@@ -282,7 +282,7 @@ export async function checkDynamicBusiness(o: ChatService, workItemId: string, a
     const criterion = Number(followup.dynamicState.servesCriterion);
     const run = o.d.orchestrator.latestRun(followup.id);
     const review = followup.evidence.findLast((entry) => entry.kind === 'review' && entry.criterion === 0 && entry.runId === run?.id);
-    if (!review) { businessNeedsPerson(o, task, root.id, m.srv_dynamic_hub_business_incomplete(), actor); return true; }
+    if (!review) { businessNeedsPerson(o, task, root.id, business.summary ?? m.srv_dynamic_hub_business_incomplete(), actor); return true; }
     transaction(o.d.db, () => {
       o.d.workItems.addEvidence(root.id, [{ ...review, criterion, runId: null }], actor);
       if (businessPersonMissing(o, o.d.workItems.get(root.id))) return businessNeedsPerson(o, task, root.id, business.summary ?? m.srv_dynamic_hub_business_incomplete(), actor);

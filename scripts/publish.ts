@@ -35,7 +35,7 @@ import {
   type ReleaseEntry,
 } from '../packages/server/src/updates.ts';
 import { pruneLocalReleases } from './localReleases.ts';
-import { readReleaseToken, registerSentryRelease } from './sentryRelease.ts';
+import { readReleaseOrganization, readReleaseToken, registerSentryRelease } from './sentryRelease.ts';
 import { knownReleases, planLinuxOnly, planLinuxPublish, planPublish, planWindowsOnly, planWindowsPublish, type LinuxArchBuildInput, type WindowsArchBuildInput } from './publishPlan.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -173,9 +173,9 @@ try {
 }
 
 // Sentry learns the release, so issues resolved "in the next release" name this version (scripts/sentryRelease.ts).
-const sentryRelease = await registerSentryRelease({ version, commit, token: readReleaseToken() });
+const sentryRelease = await registerSentryRelease({ version, commit, token: readReleaseToken(), organization: readReleaseOrganization() });
 console.log(sentryRelease === 'registered' ? `Sentry knows release orqestria@${version}`
-  : sentryRelease === 'skipped' ? 'Sentry release skipped: no SENTRY_RELEASE_TOKEN or ~/.orqestria/sentry-release-token'
+  : sentryRelease === 'skipped' ? 'Sentry release skipped: no token or organization (scripts/sentryRelease.ts)'
     : `Sentry release orqestria@${version} not registered; register it by hand so fixes name it`);
 
 // The release is out: a clean-up that fails must not make it look unpublished.

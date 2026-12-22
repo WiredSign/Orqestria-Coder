@@ -354,6 +354,26 @@ describe('A phase that needs no changes', () => {
     expect(rt.orchestrator.artifact(impl.artifactId!).content).toContain('README.md already documents both functions');
     expect(reviewerPrompts.some((p) => p.includes('The lead made no changes in this phase and explains why'))).toBe(true);
   });
+
+  it('hands the reviewers the whole result, however long, when it changed no file', async () => {
+    const report = `${'Sampled record, checked against its source. '.repeat(180)}\nLast measured value: 42 of 42.`;
+    const reviewerPrompts: string[] = [];
+    const script: ScriptFn = async (req) => {
+      if (req.role === 'reviewer') {
+        reviewerPrompts.push(req.prompt);
+        return { answer: APPROVE };
+      }
+      if (req.mode === 'workspace_write' && req.phase === 'documentation') writeFileSync(join(req.cwd, 'notes.md'), 'x\n');
+      return { answer: req.phase === 'implementation' ? report : 'done' };
+    };
+    const { rt, project } = await setup(script);
+    const item = rt.workItems.create({ projectId: project.id, type: 'subtask', title: 'Audit the records' }, 'test');
+    await rt.orchestrator.start(item.id, 'test');
+    await rt.orchestrator.waitForIdle();
+    const impl = rt.orchestrator.attempts(rt.orchestrator.latestRun(item.id)!.id).find((a) => a.phase === 'implementation')!;
+    expect(rt.orchestrator.artifact(impl.artifactId!).content).toContain(report);
+    expect(reviewerPrompts.some((p) => p.includes(report))).toBe(true);
+  });
 });
 
 describe('Dependent work sees its dependencies', () => {

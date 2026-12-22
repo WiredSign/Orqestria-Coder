@@ -600,6 +600,20 @@ describe('Dynamic bounded reserve and business check', () => {
     expect(backend.calls).toHaveLength(1);
   });
 
+  it('names what is missing when the one followup ended without proving it', async () => {
+    const { rt, root, child, task } = await setupEpic(() => ({ answer: '```orqestria-business-check\n' + JSON.stringify({ verdict: 'missing', summary: 'No printed invoice was compared with its stored total', criteria: [], followup: { title: 'Compare a printed invoice', description: 'Print one invoice and compare its total', servesCriterion: 0 } }) + '\n```' }));
+    vi.spyOn(rt.orchestrator, 'startOrQueue').mockResolvedValue({} as never);
+    markCompleted(rt, child);
+    await rt.chat.checkDynamicBusiness(root.id, 'test'); await rt.chat.idle();
+    const followup = rt.workItems.get((rt.workItems.get(root.id).dynamicState.reserveItemIds as string[])[0]!);
+    const runId = markCompleted(rt, followup);
+    rt.db.prepare("UPDATE work_items SET evidence = '[]' WHERE id = ?").run(followup.id);
+    rt.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify({ schemaVersion: 1,
+      openPoints: [{ phase: 'dynamic', gate: 'review', lines: ['no printer was reachable'], at: new Date().toISOString() }] }), runId);
+    await rt.chat.checkDynamicBusiness(root.id, 'test'); await rt.chat.idle();
+    expect(rt.chat.tasks.get(task.id)).toMatchObject({ status: 'awaiting_unblock', question: { businessCheck: true, why: expect.stringContaining('No printed invoice was compared with its stored total') } });
+  });
+
   it('does not start a business check for a cancelled child', async () => {
     const { rt, root, child, backend } = await setupEpic();
     markCompleted(rt, child, 'cancelled');

@@ -1782,8 +1782,8 @@ describe('domains over the API (M2, Task 8)', { timeout: 30_000 }, () => {
     expect(((await testOnly.json()) as any).error).toMatchObject({ code: 'validation_error', message: m.srv_publish_domain_live_only() });
     const taken = await created({ targetId: target.id, domain: 'pelda.hu' });
     expect(taken.status).toBe(409);
-    const nowhere = await created({ targetId: target.id, domain: 'interdesigncorp.hu' });
-    expect(((await nowhere.json()) as any).error).toMatchObject({ code: 'validation_error', message: m.srv_publish_domain_not_found({ domain: 'interdesigncorp.hu' }) });
+    const nowhere = await created({ targetId: target.id, domain: 'nincs-ilyen.hu' });
+    expect(((await nowhere.json()) as any).error).toMatchObject({ code: 'validation_error', message: m.srv_publish_domain_not_found({ domain: 'nincs-ilyen.hu' }) });
     expect((await get('/api/domain-bindings/no-such-binding')).status).toBe(404);
   });
 

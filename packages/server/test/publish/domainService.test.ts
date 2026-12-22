@@ -336,9 +336,9 @@ describe('a domain binding is made for a Live target that has published (M2-1)',
   });
 
   it('a name no zone answers for is refused at once as not found (Ruling 4): nobody waits on a domain that does not exist', async () => {
-    const error = await refusalOf(rt.publish.createBinding(live.id, 'interdesigncorp.hu', 'person'));
+    const error = await refusalOf(rt.publish.createBinding(live.id, 'nincs-ilyen.hu', 'person'));
 
-    expect(error).toMatchObject({ code: 'validation_error', message: m.srv_publish_domain_not_found({ domain: 'interdesigncorp.hu' }), details: { reason: 'domain_not_found' } });
+    expect(error).toMatchObject({ code: 'validation_error', message: m.srv_publish_domain_not_found({ domain: 'nincs-ilyen.hu' }), details: { reason: 'domain_not_found' } });
     expect(store().bindingsFor(live.id)).toEqual([]);
     expect(checks.asked.detect).toEqual([]);
   });
