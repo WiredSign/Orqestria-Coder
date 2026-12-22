@@ -1,0 +1,8 @@
+{
+  "venture_name": "Startup Venture Studio",
+  "venture_description": "Six GPT specialists turn ideas or research findings into evidence-based venture decisions and approved MVP handoffs. VENTURE is the single business owner; DISCOVERY, PRODUCT, MODEL, LAUNCH and FINANCE collaborate through nineteen defined operations.",
+  "venture_readme": "Includes six role skills, a shared protocol, three reused discovery/experiment/pricing skills, nineteen operation contracts, templates, an offline financial and record checker, and an approval-gated read-only research workflow. Select VENTURE as project lead in the existing project controls after import; installation does not assign an owner, grant tool access, launch experiments or approve spending. Use the existing Knowledge Base and board for records; dedicated dashboard tabs and a new state engine are not included. Review imported scripts before use. Existing installations and user overrides are preserved rather than automatically upgraded.",
+  "venture_requirements": "Orqestria supporting catalog-v1 import and custom research workflows; authorized Codex/GPT access. Python 3 is optional for the offline calculator. Sources, independent reviewers and external actions require their normal access/approval.",
+  "venture_workflow_name": "Venture Studio research",
+  "venture_workflow_description": "Read-only investigation and venture decision, each followed by human approval. No build, launch or default-workflow replacement."
+}

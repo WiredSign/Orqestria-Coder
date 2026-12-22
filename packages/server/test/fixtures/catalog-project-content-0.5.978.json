@@ -1,0 +1,62 @@
+[
+  {
+    "id": "orqestria-project-foundation-crm",
+    "projectSha256": "01688c301fbfcc8857d1e2a4aa067687f905eb4e838709c382ffdc53b949d9c3"
+  },
+  {
+    "id": "orqestria-project-foundation-erp",
+    "projectSha256": "029d20871ffb9e87413e81fbdb9039fdc42f00e9a699b2172f03572e00c2ac72"
+  },
+  {
+    "id": "orqestria-project-foundation-inventory",
+    "projectSha256": "ad1d95d263f557390f4386b3abbff65c987131765ac1390994c1bca981354634"
+  },
+  {
+    "id": "orqestria-project-foundation-project-management",
+    "projectSha256": "b1d0e22f6a14227d30e4d4055716f5221ad6f760e97081a3bfa8d796c5949bb9"
+  },
+  {
+    "id": "orqestria-project-foundation-support",
+    "projectSha256": "60faacb119ec28a69e3fcca502f8235a4bb76872a6072521eefe72be815e10b6"
+  },
+  {
+    "id": "orqestria-project-foundation-hr",
+    "projectSha256": "f8b80708c3bb8cb00d1fe57bc5572acb47ca05b219934025b817fa00758f47d5"
+  },
+  {
+    "id": "orqestria-project-foundation-recruitment",
+    "projectSha256": "3ce60791f621b8d8a5a522ed89ba133669ea9f1ff7d883afade734ec0112603b"
+  },
+  {
+    "id": "orqestria-project-foundation-documents",
+    "projectSha256": "51f06cd4775b97a58598ff0e867b6577adea5d33e30c7d7a08f832745c2d2cf1"
+  },
+  {
+    "id": "orqestria-project-foundation-portals",
+    "projectSha256": "c12a6176e4c0cbac4dbdf15269b7d6839cd1df6600bfd0a5ff1804dc8f1a8d71"
+  },
+  {
+    "id": "orqestria-project-foundation-learning",
+    "projectSha256": "5695526971d7949c04d8f87ba7354e8fce4e36959d667e862cb285fc742947ff"
+  },
+  {
+    "id": "orqestria-project-foundation-app-builders",
+    "projectSha256": "26d6d108fb7193bbfec2279f73d025befdc60126018a4865eb176ddca4dbe823"
+  },
+  {
+    "id": "orqestria-project-foundation-field-service",
+    "projectSha256": "5bb02ed46955da8acab89468611a710a5624f64f0117156af2d7117628441caa"
+  },
+  {
+    "id": "orqestria-project-foundation-automation",
+    "projectSha256": "40c5470985070e31970a5d458d569a948934d344cb24549237605bc4b864857d"
+  },
+  {
+    "id": "orqestria-project-starter-laravel",
+    "projectSha256": "b2c3b2fc232b2a39f2e4cd3de209251ada7a328770289d03cda88adcb99fd83b"
+  },
+  {
+    "id": "orqestria-project-starter-nextjs",
+    "projectSha256": "149fbeafc55fa48c203228df4bd9db38519ad7f712a7c6cd0fda72671f0d0b7e"
+  }
+]

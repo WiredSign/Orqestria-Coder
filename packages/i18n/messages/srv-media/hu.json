@@ -1,0 +1,9 @@
+{
+  "srv_media_invalid": "Érvénytelen médiabeállítás vagy kérés.",
+  "srv_media_test_failed": "A Gemini-kapcsolat tesztje sikertelen. Ellenőrizd a kulcsot, a modellhozzáférést és a hálózatot, majd próbáld újra.",
+  "srv_media_missing": "Narráció készítése előtt csatlakoztasd a Geminit az Integrációknál vagy a kapcsolatkártyán.",
+  "srv_media_changed": "A kapcsolat megváltozott a kérés közben. Folytatás előtt frissítsd az állapotát.",
+  "srv_media_generation_failed": "A Gemini nem adott vissza érvényes hangot. Ellenőrizd a kvótát és a modellhozzáférést. A kérés nem lett automatikusan megismételve.",
+  "srv_media_readonly": "Ez a futás nem hozhat létre és nem menthet médiafájlokat.",
+  "srv_media_storage": "A médiakapcsolat beállításait nem sikerült beolvasni vagy menteni. A meglévő beállítások megmaradtak."
+}

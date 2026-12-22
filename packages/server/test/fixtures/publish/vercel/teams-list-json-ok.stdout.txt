@@ -1,0 +1,16 @@
+{
+  "teams": [
+    {
+      "id": "team_exampleExampleExample00",
+      "slug": "example-team",
+      "name": "example-team's projects",
+      "plan": "hobby",
+      "current": true
+    }
+  ],
+  "pagination": {
+    "count": 1,
+    "next": null,
+    "prev": 1769324844180
+  }
+}

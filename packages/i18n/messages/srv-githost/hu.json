@@ -1,0 +1,19 @@
+{
+  "srv_githost_not_configured": "A bejelentkezés még nem érhető el. Az alkalmazás kiadójának be kell állítania a szolgáltató nyilvános OAuth-kliensazonosítóját.",
+  "srv_githost_sign_in_required": "A folytatáshoz jelentkezz be újra a Git-szolgáltatódhoz.",
+  "srv_githost_request_failed": "A Git-szolgáltató nem tudta teljesíteni a kérést. Ellenőrizd a kapcsolatodat, majd próbáld újra.",
+  "srv_githost_access_denied": "A hozzáférést nem hagytad jóvá. Újraindíthatod a bejelentkezést.",
+  "srv_githost_session_missing": "Ez a bejelentkezési munkamenet már nem érhető el. Indítsd újra a bejelentkezést.",
+  "srv_githost_invalid_repository": "Válassz egy írható GitHub-, GitLab- vagy Bitbucket-repót a biztonságos HTTPS-címével.",
+  "srv_githost_repository_unavailable": "Ez a tároló nem érhető el, vagy a fiókod nem tölthet fel bele.",
+  "srv_githost_invalid_name": "A tároló neve 1–100 betűből, számból, pontból, kötőjelből vagy aláhúzásból állhat. Kezdd betűvel vagy számmal.",
+  "srv_githost_create_conflict": "Már létezik ilyen nevű tároló, és nem használható új privát tárolóként. Válassz másik nevet vagy egy meglévő tárolót.",
+  "srv_githost_create_unknown": "A szolgáltató még nem igazolta, hogy létrejött-e a tároló. Ellenőrizd a szolgáltatói fiókodat. Az újrapróbálkozás előbb ellenőrzi a tárolót, és csak utána hoz létre bármit.",
+  "srv_githost_git_failed": "A Git-művelet nem sikerült. Ellenőrizd a kapcsolatodat, a tárolóhoz való hozzáférésedet és az ágvédelmet, majd próbáld újra.",
+  "srv_githost_storage_failed": "A Git-szolgáltató kapcsolata nem menthető biztonságosan. Ellenőrizd az Orqestria adatmappájához való hozzáférést, majd próbáld újra.",
+  "srv_githost_account_changed": "Megváltozott a Git-szolgáltatói fiókod. A folytatás előtt ellenőrizd újra a kiválasztott repót.",
+  "srv_githost_bitbucket_broker_invalid": "A Bitbucket belépési szolgáltatás címének HTTPS-t vagy helyi visszacsatolási címet kell használnia.",
+  "srv_githost_bitbucket_invalid_token": "Illessz be egy érvényes Bitbucket API-tokent szóközök és sortörések nélkül.",
+  "srv_githost_bitbucket_browser_unavailable": "A Bitbucket böngészős belépés még nem érhető el. API-tokennel csatlakozhatsz.",
+  "srv_githost_bitbucket_workspace_required": "Válassz egy Bitbucket-munkaterületet a repó kiválasztása vagy létrehozása előtt."
+}

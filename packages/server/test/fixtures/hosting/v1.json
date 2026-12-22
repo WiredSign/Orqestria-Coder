@@ -1,0 +1,314 @@
+{
+  "contract": "orqestria-hosting",
+  "version": 1,
+  "operationKinds": [
+    "create",
+    "deploy",
+    "start",
+    "stop",
+    "archive",
+    "delete",
+    "restore"
+  ],
+  "operationStatuses": [
+    "awaiting_artifact",
+    "accepted",
+    "running",
+    "reconciling",
+    "succeeded",
+    "failed",
+    "cancelled"
+  ],
+  "terminalStatuses": [
+    "succeeded",
+    "failed",
+    "cancelled"
+  ],
+  "targetStates": [
+    "reserved",
+    "provisioning",
+    "live",
+    "stopped",
+    "archived"
+  ],
+  "errors": {
+    "unauthenticated": 401,
+    "forbidden": 403,
+    "target_not_found": 404,
+    "quota_unavailable": 409,
+    "payment_locked": 409,
+    "admin_locked": 409,
+    "approval_changed": 409,
+    "idempotency_conflict": 409,
+    "confirmation_required": 409,
+    "invalid_request": 422,
+    "recovery_code_invalid": 422,
+    "rate_limited": 429
+  },
+  "overview": {
+    "licenceId": "K7Q2M9XD",
+    "quota": {
+      "entitled": 2,
+      "available": 0,
+      "reserved": 1,
+      "used": 1
+    },
+    "paymentLock": false,
+    "adminLock": false,
+    "dueAt": "2026-12-01T00:00:00Z",
+    "graceEndsAt": null,
+    "stoppedAt": null,
+    "archiveEligibleAt": null,
+    "targets": [
+      {
+        "targetId": "tgt_8f3a01",
+        "projectId": "prj_2b7c90",
+        "hostname": "lumen-crm.hosting.example",
+        "state": "live",
+        "paymentLock": false,
+        "adminLock": false,
+        "dueAt": "2026-12-01T00:00:00Z",
+        "graceEndsAt": null,
+        "stoppedAt": null,
+        "archiveEligibleAt": null
+      },
+      {
+        "targetId": "tgt_8f3a02",
+        "projectId": null,
+        "hostname": null,
+        "state": "reserved",
+        "paymentLock": false,
+        "adminLock": false,
+        "dueAt": "2026-12-01T00:00:00Z",
+        "graceEndsAt": null,
+        "stoppedAt": null,
+        "archiveEligibleAt": null
+      }
+    ]
+  },
+  "overviewLocked": {
+    "licenceId": "R3F8W2NB",
+    "quota": {
+      "entitled": 1,
+      "available": 0,
+      "reserved": 0,
+      "used": 1
+    },
+    "paymentLock": true,
+    "adminLock": false,
+    "dueAt": "2026-11-01T00:00:00Z",
+    "graceEndsAt": "2026-11-11T00:00:00Z",
+    "stoppedAt": "2026-11-11T00:42:10Z",
+    "archiveEligibleAt": "2026-11-16T00:42:10Z",
+    "targets": [
+      {
+        "targetId": "tgt_1d6e30",
+        "projectId": "prj_77c1e4",
+        "hostname": "harbor-books.hosting.example",
+        "state": "stopped",
+        "paymentLock": true,
+        "adminLock": false,
+        "dueAt": "2026-11-01T00:00:00Z",
+        "graceEndsAt": "2026-11-11T00:00:00Z",
+        "stoppedAt": "2026-11-11T00:42:10Z",
+        "archiveEligibleAt": "2026-11-16T00:42:10Z"
+      }
+    ]
+  },
+  "operationRunning": {
+    "operationId": "op_4d9e10",
+    "targetId": "tgt_8f3a02",
+    "kind": "create",
+    "status": "running",
+    "step": "dns",
+    "updatedAt": "2026-11-06T09:15:02Z",
+    "errorCode": null,
+    "retryAt": null
+  },
+  "operationReconciling": {
+    "operationId": "op_4d9e11",
+    "targetId": "tgt_8f3a01",
+    "kind": "deploy",
+    "status": "reconciling",
+    "step": "provider_call",
+    "updatedAt": "2026-11-06T09:20:00Z",
+    "errorCode": "provider_timeout",
+    "retryAt": "2026-11-06T09:25:00Z"
+  },
+  "operationFutureStatus": {
+    "operationId": "op_4d9e12",
+    "targetId": "tgt_8f3a01",
+    "kind": "deploy",
+    "status": "paused_by_provider",
+    "step": "provider_call",
+    "updatedAt": "2026-11-06T09:30:00Z",
+    "errorCode": null,
+    "retryAt": null
+  },
+  "operationRequest": {
+    "idempotencyKey": "4f0f2a8e-5b1c-4c55-9a43-0d2a6c1e7b19",
+    "licenceId": "K7Q2M9XD",
+    "projectId": "prj_2b7c90",
+    "targetId": null,
+    "kind": "create",
+    "deployAfterCreate": true,
+    "approvalDigest": "sha256:0b7f5e4a9c3d2b1a0f9e8d7c6b5a49382716f5e4d3c2b1a09f8e7d6c5b4a3928",
+    "releaseDigest": "sha256:9e8d7c6b5a49382716f5e4d3c2b1a09f8e7d6c5b4a39280b7f5e4a9c3d2b1a0f"
+  },
+  "operationRequestRepeated": {
+    "releaseDigest": "sha256:9e8d7c6b5a49382716f5e4d3c2b1a09f8e7d6c5b4a39280b7f5e4a9c3d2b1a0f",
+    "approvalDigest": "sha256:0b7f5e4a9c3d2b1a0f9e8d7c6b5a49382716f5e4d3c2b1a09f8e7d6c5b4a3928",
+    "deployAfterCreate": true,
+    "kind": "create",
+    "targetId": null,
+    "projectId": "prj_2b7c90",
+    "licenceId": "K7Q2M9XD",
+    "idempotencyKey": "4f0f2a8e-5b1c-4c55-9a43-0d2a6c1e7b19"
+  },
+  "operationRequestChanged": {
+    "idempotencyKey": "4f0f2a8e-5b1c-4c55-9a43-0d2a6c1e7b19",
+    "licenceId": "K7Q2M9XD",
+    "projectId": "prj_2b7c90",
+    "targetId": null,
+    "kind": "create",
+    "deployAfterCreate": true,
+    "approvalDigest": "sha256:0b7f5e4a9c3d2b1a0f9e8d7c6b5a49382716f5e4d3c2b1a09f8e7d6c5b4a3928",
+    "releaseDigest": "sha256:1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809"
+  },
+  "foreignTarget": {
+    "status": 404,
+    "body": {
+      "error": "target_not_found"
+    }
+  },
+  "idempotencyConflict": {
+    "status": 409,
+    "body": {
+      "error": "idempotency_conflict",
+      "operationId": "op_4d9e10"
+    }
+  },
+  "signing": {
+    "note": "A test-only key derived from a public phrase. Never accept it outside tests.",
+    "testOnlySeed": "6d4a3940744e79e1d564bf2353db7726fdaa46afdb4ffccbc94e45a0347d0999",
+    "publicKey": "F0sHCcnoapPIvTsFrfhvkIElBXHPYjSooPQZ6rK9YlM",
+    "fingerprint": "85ef 86be ad9a",
+    "headers": {
+      "subject": "X-Orqestria-Subject",
+      "timestamp": "X-Orqestria-Timestamp",
+      "signature": "X-Orqestria-Signature"
+    },
+    "windowSeconds": 300,
+    "request": {
+      "subjectId": "dev_3c9a71",
+      "method": "POST",
+      "path": "/api/v1/hosting/operations",
+      "timestamp": 1793956502,
+      "body": "{\"idempotencyKey\":\"4f0f2a8e-5b1c-4c55-9a43-0d2a6c1e7b19\",\"licenceId\":\"K7Q2M9XD\"}"
+    },
+    "message": "orqestria-hosting-v1\nrequest\nPOST\n/api/v1/hosting/operations\n1793956502\n41722bb1105a806ff921a4496f0643bb3a279870599b3d748e88dd6a202c4764",
+    "signature": "chJgmJSTWVVIDTWZEWvnzcjswT94u1iKcgdmqqALJ09oFzvTX-raU_k69N9GSawD0eJZLoTDbnKvygrcv3Q9DQ"
+  },
+  "deviceChallengeRequest": {
+    "licenceId": "K7Q2M9XD",
+    "licence": "ORQ1.<the signed licence document this Orqestria holds>",
+    "publicKey": "F0sHCcnoapPIvTsFrfhvkIElBXHPYjSooPQZ6rK9YlM",
+    "deviceName": "Studio Mac",
+    "signedAt": 1793956502,
+    "proof": "_nARez6u4udBMZTo9gXmdu7_IUOWW8vafAbyxnYpMV-wIL7ziL9rPoYQ0D3fTCTIvGTyM2bc3bv0NIstWrNBDg"
+  },
+  "deviceChallengeMessage": "orqestria-hosting-v1\nchallenge\nK7Q2M9XD\nF0sHCcnoapPIvTsFrfhvkIElBXHPYjSooPQZ6rK9YlM\n1793956502",
+  "deviceChallenge": {
+    "challengeId": "chl_6b1f02",
+    "expiresAt": "2026-11-06T10:15:02Z",
+    "accountUrl": "https://orqestria.com/account/licences/42"
+  },
+  "redeemRequest": {
+    "code": "48213907",
+    "signedAt": 1793956560,
+    "proof": "6KCJ1JyCBotL1I0KXyN0N7gFuz2joU2slzVdNmyeoal7AV8iAXGEZakeLShibbdDdswMQfvFGKdcedT1yEueCA"
+  },
+  "redeemMessage": "orqestria-hosting-v1\nredeem\nchl_6b1f02\n1793956560",
+  "deviceRegistered": {
+    "subjectId": "dev_3c9a71",
+    "licenceId": "K7Q2M9XD"
+  },
+  "reconnectRequest": {
+    "licenceId": "K7Q2M9XD",
+    "targetId": "tgt_8f3a01",
+    "projectId": "prj_2b7c90",
+    "confirm": false
+  },
+  "reconnected": {
+    "targetId": "tgt_8f3a01",
+    "projectId": "prj_2b7c90",
+    "hostname": "lumen-crm.hosting.example",
+    "state": "live",
+    "paymentLock": false,
+    "adminLock": false,
+    "dueAt": "2026-12-01T00:00:00Z",
+    "graceEndsAt": null,
+    "stoppedAt": null,
+    "archiveEligibleAt": null
+  },
+  "confirmationRequired": {
+    "status": 409,
+    "body": {
+      "error": "confirmation_required"
+    }
+  },
+  "artifactReceipt": {
+    "artifactRef": "art_5c2e81",
+    "digest": "sha256:9e8d7c6b5a49382716f5e4d3c2b1a09f8e7d6c5b4a39280b7f5e4a9c3d2b1a0f",
+    "size": 48213907
+  },
+  "runnerClaim": {
+    "claimId": "clm_7a4b20",
+    "operationId": "op_4d9e10",
+    "targetId": "tgt_8f3a02",
+    "step": "deploy_release",
+    "expiresAt": "2026-11-06T09:20:02Z",
+    "hostname": "k3m9x2qa.hosting.example",
+    "machine": {
+      "privateIpv4": "10.114.0.12",
+      "hostKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFixtureOnlyHostKeyNeverOnAMachine0000000000"
+    },
+    "release": {
+      "artifactRef": "art_5c2e81",
+      "digest": "sha256:9e8d7c6b5a49382716f5e4d3c2b1a09f8e7d6c5b4a39280b7f5e4a9c3d2b1a0f",
+      "previousDigest": null
+    }
+  },
+  "runnerClaimRestore": {
+    "claimId": "clm_7a4b21",
+    "operationId": "op_4d9e11",
+    "targetId": "tgt_8f3a01",
+    "step": "restore_release",
+    "expiresAt": "2026-11-06T09:31:00Z",
+    "hostname": "lumen-crm.hosting.example",
+    "machine": {
+      "privateIpv4": "10.114.0.11",
+      "hostKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFixtureOnlyHostKeyNeverOnAMachine1111111111"
+    },
+    "release": {
+      "artifactRef": null,
+      "digest": "sha256:1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
+      "previousDigest": null
+    }
+  },
+  "claimReportWorking": {
+    "outcome": "working",
+    "errorCode": null
+  },
+  "claimReportFailed": {
+    "outcome": "failed",
+    "errorCode": "deploy_failed"
+  },
+  "checkoutHandoffRequest": {
+    "licenceId": "K7Q2M9XD"
+  },
+  "checkoutHandoff": {
+    "checkoutUrl": "https://orqestria.com/account/hosting/checkout/Xq3vT9bWm2LpR7cZ0dKf8hJ4nYs6Ua1EoGi5Ct-_wB0",
+    "expiresAt": "2026-11-07T10:30:00Z"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "srv_external_forbidden": "This connection cannot access this project or operation.",
+  "srv_external_uncertain": "This request was already admitted, but its final outcome was not recorded. Inspect the project status before submitting another request.",
+  "srv_external_cli_usage": "Usage: orqestria agent tools | call TOOL --input FILE | watch --project ID [--after N] | mcp. Set ORQESTRIA_AGENT_URL and ORQESTRIA_AGENT_TOKEN, or use --url and --token-file. Use --input - for stdin.",
+  "srv_external_cli_config_error": "Set a valid HTTP(S) MCP endpoint and a connection token. Unencrypted HTTP is accepted only for localhost.",
+  "srv_external_cli_http_error": "The connection returned HTTP {status}. Check the endpoint, token and whether Orqestria is running.",
+  "srv_external_cli_failed": "The connection failed. Check whether Orqestria is running and the URL is reachable."
+}

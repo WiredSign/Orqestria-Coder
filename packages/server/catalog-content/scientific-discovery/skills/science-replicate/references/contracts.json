@@ -1,0 +1,201 @@
+[
+  {
+    "id": "science.reproduction",
+    "version": "1.0.0",
+    "description": "Rerun and inspect computational claims",
+    "owner": "REPLICATE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "code",
+        "data",
+        "environment",
+        "expected_outputs"
+      ],
+      "properties": {
+        "code": {
+          "description": "Explicit code; unknowns must be marked with their reason."
+        },
+        "data": {
+          "description": "Explicit data; unknowns must be marked with their reason."
+        },
+        "environment": {
+          "description": "Explicit environment; unknowns must be marked with their reason."
+        },
+        "expected_outputs": {
+          "description": "Explicit expected outputs; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "run_comparison",
+        "receipts",
+        "limitations"
+      ],
+      "properties": {
+        "run_comparison": {
+          "description": "Explicit run comparison; unknowns must be marked with their reason."
+        },
+        "receipts": {
+          "description": "Explicit receipts; unknowns must be marked with their reason."
+        },
+        "limitations": {
+          "description": "Explicit limitations; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Actually rerun independently of author, inspect hashes and compare with prespecified tolerances.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Code review without execution is NOT_RUN, not reproduced.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Code review without execution is NOT_RUN, not reproduced.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.falsification",
+    "version": "1.0.0",
+    "description": "Design the cheapest decisive counter-test",
+    "owner": "REPLICATE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "hypothesis",
+        "rival_mechanisms",
+        "assumptions"
+      ],
+      "properties": {
+        "hypothesis": {
+          "description": "Explicit hypothesis; unknowns must be marked with their reason."
+        },
+        "rival_mechanisms": {
+          "description": "Explicit rival mechanisms; unknowns must be marked with their reason."
+        },
+        "assumptions": {
+          "description": "Explicit assumptions; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "negative_controls",
+        "severe_tests",
+        "decision_impact"
+      ],
+      "properties": {
+        "negative_controls": {
+          "description": "Explicit negative controls; unknowns must be marked with their reason."
+        },
+        "severe_tests": {
+          "description": "Explicit severe tests; unknowns must be marked with their reason."
+        },
+        "decision_impact": {
+          "description": "Explicit decision impact; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Seek observations that separate rivals, not just confirm the favored model.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "An impossible falsifier leaves the hypothesis unconfirmed.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "An impossible falsifier leaves the hypothesis unconfirmed.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.red-team",
+    "version": "1.0.0",
+    "description": "Close bounded methodological review",
+    "owner": "REPLICATE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "dossier",
+        "provenance",
+        "author_ids"
+      ],
+      "properties": {
+        "dossier": {
+          "description": "Explicit dossier; unknowns must be marked with their reason."
+        },
+        "provenance": {
+          "description": "Explicit provenance; unknowns must be marked with their reason."
+        },
+        "author_ids": {
+          "description": "Explicit author ids; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "blockers",
+        "resolution_conditions"
+      ],
+      "properties": {
+        "verdict": {
+          "description": "Explicit verdict; unknowns must be marked with their reason."
+        },
+        "blockers": {
+          "description": "Explicit blockers; unknowns must be marked with their reason."
+        },
+        "resolution_conditions": {
+          "description": "Explicit resolution conditions; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Audit leakage, HARKing, multiplicity, identity, retractions and independence; max two rounds.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Author self-review cannot be labeled independent.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Author self-review cannot be labeled independent.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  }
+]

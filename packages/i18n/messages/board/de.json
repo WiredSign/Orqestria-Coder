@@ -1,0 +1,162 @@
+{
+  "board_type_epic": "Epic",
+  "board_type_task": "Aufgabe",
+  "board_type_subtask": "Unteraufgabe",
+  "board_type_bug": "Bug",
+  "board_type_spike": "Spike",
+  "board_priority_low": "Niedrig",
+  "board_priority_medium": "Mittel",
+  "board_priority_high": "Hoch",
+  "board_priority_urgent": "Dringend",
+  "board_state_backlog": "Backlog",
+  "board_state_ready": "Bereit",
+  "board_state_running": "Läuft",
+  "board_state_validating": "Validierung",
+  "board_state_done": "Erledigt",
+  "board_state_blocked": "Blockiert",
+  "board_state_waiting_approval": "Wartet auf Freigabe",
+  "board_state_paused": "Pausiert",
+  "board_state_failed": "Fehlgeschlagen",
+  "board_state_cancelled": "Abgebrochen",
+  "board_state_review": "Review",
+  "board_state_deployed": "Deploy",
+  "board_verdict_approved": "Review freigegeben",
+  "board_verdict_changes_requested": "Änderungen angefordert",
+  "board_verdict_rejected": "Review abgelehnt",
+  "board_is_working": "arbeitet",
+  "board_stale_chip": "Wissen geändert",
+  "board_stale_hint": "Ein freigegebenes Dokument, auf dem diese Arbeit aufbaut, hat eine neuere Version",
+  "board_sentry_chip": "Sentry {id}",
+  "board_chat_chip": "Chat",
+  "board_chat_hint": "Aus dem Agenten-Hub übernommen",
+  "board_lead": "Verantwortlich",
+  "board_reviewer": "Reviewer",
+  "board_comments": "Kommentare",
+  "board_tokens_hint": "Bisher {count} Token, Eingabe und Ausgabe, wie die KI-Werkzeuge sie gemeldet haben",
+  "board_empty_column": "Keine Arbeitselemente",
+  "board_agent_filter_label": "Arbeitselemente nach Agent filtern",
+  "board_agent_filter_show": "Arbeitselemente mit Beteiligung von {name} anzeigen",
+  "board_agent_filter_clear": "Filter für {name} aufheben und alle Arbeitselemente anzeigen",
+  "board_progress_default": "Wird bearbeitet…",
+  "board_progress_done": "Erledigt",
+  "board_progress_failed": "Fehlgeschlagen",
+  "board_move_hint": "Alt + Pfeiltasten verschieben die Karte zwischen Spalten und innerhalb einer Spalte.",
+  "board_move_moved": "„{title}“ nach {column} verschoben, Position {position} von {total}",
+  "board_move_rejected": "„{title}“ konnte nicht verschoben werden",
+  "board_move_rejected_reason": "„{title}“ konnte nicht verschoben werden: {reason}",
+  "board_move_not_allowed": "„{title}“ kann nicht nach {column} verschoben werden",
+  "board_removal_trash_label": "Zum Löschen hier ablegen",
+  "board_removal_trash_hover": "Loslassen zum Löschen",
+  "board_removal_archive_label": "Aufgabe archivieren",
+  "board_removal_archive_hover": "Loslassen zum Archivieren",
+  "board_removal_delete_title": "Dieses Arbeitselement löschen?",
+  "board_removal_delete_body": "„{title}“ und seine Unteraufgaben verschwinden endgültig vom Board und aus dem Archiv. Ihr Verlauf (Ereignisse, Commits und Branches) bleibt erhalten.",
+  "board_removal_delete_yes": "Ja, löschen",
+  "board_removal_deleting": "Wird gelöscht…",
+  "board_removal_archive_title": "Dieses Arbeitselement archivieren?",
+  "board_removal_archive_body": "„{title}“ und seine Unteraufgaben verschwinden vom Board. Du kannst sie aus dem Archiv wiederherstellen.",
+  "board_removal_archive_yes": "Ja, archivieren",
+  "board_removal_archiving": "Wird archiviert…",
+  "board_removal_cancel": "Abbrechen",
+  "board_removal_archived": "„{title}“ archiviert",
+  "board_removal_deleted": "„{title}“ gelöscht",
+  "board_removal_archive_all_label": "Alle Elemente in {column} archivieren",
+  "board_removal_archive_all_title": "Alles in {column} archivieren?",
+  "board_removal_archive_all_yes": "Alle archivieren",
+  "board_quick_add_label": "Neue Aufgabe",
+  "board_quick_add_placeholder": "Aufgabenname…",
+  "board_quick_add_input_label": "Neue Aufgabe in {column}",
+  "board_quick_add_added": "„{title}“ zu {column} hinzugefügt",
+  "board_quick_add_failed": "Die Aufgabe konnte nicht hinzugefügt werden",
+  "board_quick_add_failed_reason": "Die Aufgabe konnte nicht hinzugefügt werden: {reason}",
+  "board_projects_switcher_label": "Projekt wechseln",
+  "board_projects_search": "Projekte suchen…",
+  "board_projects_clear_search": "Suche löschen",
+  "board_projects_no_matches": "Keine passenden Projekte",
+  "board_projects_new_project": "Neues Projekt",
+  "board_projects_running": "{count} laufend",
+  "board_projects_blocked": "{count} blockiert",
+  "board_projects_idle": "Inaktiv",
+  "board_announce_moved": "{agent} hat „{title}“ nach {column} verschoben",
+  "board_announce_started": "{agent} arbeitet jetzt an „{title}“",
+  "board_announce_finished": "{agent} arbeitet nicht mehr an „{title}“",
+  "board_announce_commented": "{agent} hat „{title}“ kommentiert",
+  "board_announce_created": "{agent} hat „{title}“ erstellt",
+  "board_announce_removed": "{agent} hat „{title}“ entfernt",
+  "board_removal_archive_all_body": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "1 Arbeitselement und seine Unteraufgaben verschwinden vom Board; Elemente mit offener Unteraufgabe bleiben. Du kannst sie aus dem Archiv wiederherstellen.",
+        "countPlural=other": "{count} Arbeitselemente und ihre Unteraufgaben verschwinden vom Board; Elemente mit offener Unteraufgabe bleiben. Du kannst sie aus dem Archiv wiederherstellen."
+      }
+    }
+  ],
+  "board_removal_archived_all": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "1 Arbeitselement archiviert",
+        "countPlural=other": "{count} Arbeitselemente archiviert"
+      }
+    }
+  ],
+  "board_removal_archived_all_kept": [
+    {
+      "declarations": [
+        "input count",
+        "input kept",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "1 Arbeitselement archiviert; {kept} auf dem Board geblieben (offene Unteraufgaben oder Läufe)",
+        "countPlural=other": "{count} Arbeitselemente archiviert; {kept} auf dem Board geblieben (offene Unteraufgaben oder Läufe)"
+      }
+    }
+  ],
+  "board_removal_archive_all_kept": [
+    {
+      "declarations": [
+        "input kept",
+        "local keptPlural = kept: plural"
+      ],
+      "selectors": [
+        "keptPlural"
+      ],
+      "match": {
+        "keptPlural=one": "Nichts wurde archiviert: Das Element hat eine offene Unteraufgabe oder einen offenen Lauf.",
+        "keptPlural=other": "Nichts wurde archiviert: Alle {kept} Elemente haben eine offene Unteraufgabe oder einen offenen Lauf."
+      }
+    }
+  ],
+  "board_state_live": "Live",
+  "board_roadmap_chip": "Roadmap",
+  "board_knowledge_chip": "Wissensdatenbank ({count})",
+  "board_roadmap_hint": "Baut einen Teil der Roadmap des Projekts",
+  "board_waiting_on": "Wartet auf",
+  "board_error_chip": "ERR-{number}",
+  "board_security_chip": "Sicherheitslücke",
+  "board_card_stopped": "Angehalten",
+  "board_card_stopped_hint": "Die Aufgabe, zu der diese Arbeit gehört, wurde angehalten, daher startet sie nichts. Mit Fortsetzen geht sie weiter.",
+  "board_card_continue": "Fortsetzen",
+  "board_card_continue_failed": "Die Aufgabe ließ sich nicht fortsetzen: {error}",
+  "board_card_start": "Starten",
+  "board_card_start_hint": "Ihre Aufgabe wurde angehalten, bevor diese Arbeit begann. Mit Starten geht die Aufgabe hier weiter.",
+  "board_steps_label": "Schritt {current} von {total}: {phase}",
+  "board_steps_done_label": "Alle {total} Schritte erledigt"
+}

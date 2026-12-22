@@ -1,0 +1,372 @@
+{
+  "knowledge_type_spec": "Spezifikation",
+  "knowledge_type_architecture": "Architektur",
+  "knowledge_type_adr": "ADR",
+  "knowledge_type_ux": "UX-Notizen",
+  "knowledge_type_impl_plan": "Implementierungsplan",
+  "knowledge_type_impl_note": "Implementierungsnotiz",
+  "knowledge_type_bug": "Bug",
+  "knowledge_type_spike": "Spike-Entscheidung",
+  "knowledge_type_plan": "Plan",
+  "knowledge_type_note": "Notiz",
+  "knowledge_type_devlog": "Entwicklungsprotokoll",
+  "knowledge_no_project_title": "Kein Projekt ausgewählt",
+  "knowledge_no_project_body": "Wähle ein Projekt in der Seitenleiste.",
+  "knowledge_page_lead": "Freigegebene Spezifikationen, Designs, ADRs und Notizen dieses Projekts. Agenten lesen sie als Kontext; Arbeit, die auf einer älteren Version aufbaut, wird markiert.",
+  "knowledge_search_placeholder": "Spezifikationen, Designs, ADRs, Notizen durchsuchen…",
+  "knowledge_search_graph_placeholder": "Dokumente, Themen, Arbeitselemente hervorheben…",
+  "knowledge_search_label": "Wissensdatenbank durchsuchen",
+  "knowledge_type_filter_label": "Dokumenttyp",
+  "knowledge_type_filter_all": "Alle Typen",
+  "knowledge_view_label": "Ansicht",
+  "knowledge_view_list": "Liste",
+  "knowledge_view_graph": "Graph",
+  "knowledge_new_document": "Neues Dokument",
+  "knowledge_open_document": "Dokument öffnen",
+  "knowledge_open_work_item": "Arbeitselement öffnen",
+  "knowledge_list_no_documents": "Noch keine Dokumente",
+  "knowledge_list_no_matches": "Keine passenden Dokumente",
+  "knowledge_list_no_matches_hint": "Versuch es mit anderen Wörtern; die Suche ignoriert Akzente und findet Wortanfänge.",
+  "knowledge_list_empty_hint": "Freigegebene Spezifikationen, Designs, ADRs und Implementierungsnotizen erscheinen hier, sobald die Agenten Phasen abschließen.",
+  "knowledge_list_version": "Version",
+  "knowledge_list_updated": "Aktualisiert",
+  "knowledge_list_thumb_title": "Im Wissensgraphen anzeigen",
+  "knowledge_list_thumb_label": "„{title}“ im Wissensgraphen anzeigen",
+  "knowledge_badge_approved": "Freigegeben",
+  "knowledge_badge_human": "Von einer Person bearbeitet",
+  "knowledge_badge_outdated": "Wirkt veraltet",
+  "knowledge_outdated_title": "Dieses Dokument wirkt veraltet",
+  "knowledge_outdated_by_review": "Wissensprüfung von „{item}“",
+  "knowledge_outdated_by_update": "Wissensaktualisierung von „{item}“",
+  "knowledge_outdated_by": "Markiert",
+  "knowledge_outdated_dismiss": "Verwerfen",
+  "knowledge_outdated_dismiss_label": "Markierung verwerfen: {reason}",
+  "knowledge_badge_proposals": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Vorschlag",
+        "countPlural=other": "{count} Vorschläge"
+      }
+    }
+  ],
+  "knowledge_badge_stale": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} veraltetes Arbeitselement",
+        "countPlural=other": "{count} veraltete Arbeitselemente"
+      }
+    }
+  ],
+  "knowledge_consistency_check": "Konsistenz prüfen",
+  "knowledge_consistency_title": [
+    {
+      "declarations": [
+        "input result",
+        "input documents",
+        "local documentsPlural = documents: plural"
+      ],
+      "selectors": [
+        "documentsPlural"
+      ],
+      "match": {
+        "documentsPlural=one": "Konsistenzprüfung — {result} in {documents} Dokument",
+        "documentsPlural=other": "Konsistenzprüfung — {result} in {documents} Dokumenten"
+      }
+    }
+  ],
+  "knowledge_consistency_findings": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Befund",
+        "countPlural=other": "{count} Befunde"
+      }
+    }
+  ],
+  "knowledge_consistency_no_findings": "keine Befunde",
+  "knowledge_consistency_ok": "Die Dokumente stimmen mit dem Code auf dem Standard-Branch und den Aufgaben-Branches sowie mit den akzeptierten Anforderungen überein.",
+  "knowledge_diff_none": "Keine Unterschiede.",
+  "knowledge_diff_label": [
+    {
+      "declarations": [
+        "input added",
+        "input removed",
+        "local addedPlural = added: plural"
+      ],
+      "selectors": [
+        "addedPlural"
+      ],
+      "match": {
+        "addedPlural=one": "{added} Zeile hinzugefügt, {removed} entfernt",
+        "addedPlural=other": "{added} Zeilen hinzugefügt, {removed} entfernt"
+      }
+    }
+  ],
+  "knowledge_diff_too_large": "(zu groß für einen zeilenweisen Vergleich)",
+  "knowledge_doc_back": "Alle Dokumente",
+  "knowledge_doc_tab_document": "Dokument",
+  "knowledge_doc_tab_revisions": "Versionen ({count})",
+  "knowledge_doc_tab_proposals": "Vorschläge ({count})",
+  "knowledge_doc_protected": "Eine Person hat dieses Dokument bearbeitet, daher können Agenten es nicht überschreiben. Was sie stattdessen schreiben würden, wartet unter Vorschläge.",
+  "knowledge_doc_image_label": "{name} in voller Größe anzeigen",
+  "knowledge_doc_no_text": "Dieses Dokument hat noch keinen Text.",
+  "knowledge_doc_allow_agents": "Agenten-Updates erlauben",
+  "knowledge_doc_protect": "Vor Agenten schützen",
+  "knowledge_goals_draft_note": "Das Team hat diese Ziele aus dem Brief entworfen, und die Agenten planen danach. Bestätige sie, wenn sie stimmen, oder bearbeite sie: Speichern deiner Fassung bestätigt sie auch.",
+  "knowledge_goals_confirm": "Ziele bestätigen",
+  "knowledge_doc_provenance": "Herkunft",
+  "knowledge_doc_editor_placeholder": "Schreib das Dokument.",
+  "knowledge_doc_editor_label": "Dokumenttext",
+  "knowledge_doc_no_pictures": "Zu einem Dokument der Wissensdatenbank kannst du keine Bilder hinzufügen",
+  "knowledge_doc_save_version": "Als neue Version speichern",
+  "knowledge_doc_discard_confirm": "Möchtest du die Änderungen an diesem Dokument verwerfen?",
+  "knowledge_doc_editing": "Du bearbeitest v{version}. Nach dem Speichern können Agenten das Dokument nicht mehr überschreiben.",
+  "knowledge_provenance_edited_by": "Bearbeitet von",
+  "knowledge_provenance_a_person": "einer Person",
+  "knowledge_provenance_accepted_by": "Vorschlag angenommen von",
+  "knowledge_provenance_phase": "Phase",
+  "knowledge_provenance_reviews": "Reviews",
+  "knowledge_provenance_artifact": "Artefakt",
+  "knowledge_provenance_commit": "Commit",
+  "knowledge_provenance_extracted_from": "Extrahiert aus",
+  "knowledge_provenance_built_on": "Basiert auf",
+  "knowledge_provenance_same_content": "Gleicher Inhalt wie",
+  "knowledge_provenance_content_hash": "Inhalts-Hash",
+  "knowledge_provenance_task": "Aufgabe",
+  "knowledge_provenance_chat": "Chat",
+  "knowledge_provenance_lead": "Verantwortlicher Agent",
+  "knowledge_provenance_open_task": "Aufgabe öffnen",
+  "knowledge_provenance_open_chat": "Unterhaltung im Agenten-Hub öffnen",
+  "knowledge_provenance_open_agent": "Profil von {name} öffnen",
+  "knowledge_provenance_open_commit": "Diesen Commit auf der Git-Seite öffnen",
+  "knowledge_developments_title": "Entwicklungen",
+  "knowledge_developments_wrote": "Geschrieben oder aktualisiert",
+  "knowledge_developments_built_on": "Basiert auf",
+  "knowledge_developments_version": "v{version}",
+  "knowledge_developments_version_stale": "v{version}, inzwischen veraltet",
+  "knowledge_developments_open": "Auf der Git-Seite öffnen",
+  "knowledge_developments_none": "Noch keine Entwicklung hat dieses Dokument geschrieben oder darauf aufgebaut.",
+  "knowledge_developments_failed": "Die Entwicklungen konnten nicht geladen werden.",
+  "knowledge_revisions_edited_by": "bearbeitet von {name}",
+  "knowledge_revisions_accepted_by": "Vorschlag angenommen von {name}",
+  "knowledge_revisions_approved_in": "freigegeben in {phase}",
+  "knowledge_revisions_written": "geschrieben",
+  "knowledge_revisions_compare": "Mit v{version} vergleichen",
+  "knowledge_proposals_empty": "Keine Vorschläge. Agenten schlagen hier nur dann Änderungen vor, wenn eine Person das Dokument bearbeitet hat.",
+  "knowledge_proposals_on": "Vorschlag zu v{version}",
+  "knowledge_proposals_from": "aus {phase}",
+  "knowledge_proposals_pending": "Ausstehend",
+  "knowledge_proposals_accepted_by": "Angenommen von {name}",
+  "knowledge_proposals_rejected_by": "Abgelehnt von {name}",
+  "knowledge_proposals_accept": "Als neue Version annehmen",
+  "knowledge_proposals_reject": "Ablehnen",
+  "knowledge_new_heading": "Neues Projektdokument",
+  "knowledge_new_lead": "Projektweite Dokumente bekommt jedes Arbeitselement dieses Projekts als Kontext. Sie sind vor dem Überschreiben durch Agenten geschützt.",
+  "knowledge_new_title": "Titel",
+  "knowledge_new_title_placeholder": "z. B. Coding-Konventionen, Deployment-Architektur",
+  "knowledge_new_type": "Typ",
+  "knowledge_new_content": "Inhalt",
+  "knowledge_new_editor_placeholder": "Schreib das Dokument. Agenten bekommen es bei jedem Arbeitselement dieses Projekts als Kontext.",
+  "knowledge_new_markdown_hint": "Markdown funktioniert hier (# Überschrift, **fett**, Listen, `Code`); Tabellen und Bilder brauchen die Markdown-Ansicht. Ohne Titel benennt die erste #-Überschrift das Dokument.",
+  "knowledge_new_draft_back": "Dein ungespeicherter Entwurf ist wieder da.",
+  "knowledge_new_start_over": "Neu beginnen",
+  "knowledge_new_similar_one": "Es gibt ein ähnliches Dokument:",
+  "knowledge_new_similar_many": "Es gibt ähnliche Dokumente:",
+  "knowledge_new_open_instead": "Stattdessen „{title}“ öffnen",
+  "knowledge_new_draft_note": "Beim Schließen bleibt der Text als Entwurf erhalten",
+  "knowledge_new_shortcut_creates": "erstellt",
+  "knowledge_new_create": "Dokument erstellen",
+  "knowledge_new_error_title": "Gib dem Dokument einen Titel oder beginne den Text mit einer #-Überschrift.",
+  "knowledge_new_error_content": "Schreib den Inhalt des Dokuments; Überschriften allein geben den Agenten nichts an die Hand.",
+  "knowledge_new_hint_note": "Konventionen und Fakten, die jeder Agent kennen sollte",
+  "knowledge_new_hint_architecture": "Komponenten, Datenfluss und Grenzen",
+  "knowledge_new_hint_adr": "Eine Entscheidung, ihr Kontext und ihre Folgen",
+  "knowledge_new_hint_ux": "Nutzer, Abläufe und Regeln für die Oberfläche",
+  "knowledge_new_hint_spec": "Was gebaut wird und woran du erkennst, dass es funktioniert",
+  "knowledge_new_outline_overview": "Überblick",
+  "knowledge_new_outline_components": "Komponenten",
+  "knowledge_new_outline_data_flow": "Datenfluss",
+  "knowledge_new_outline_constraints": "Einschränkungen",
+  "knowledge_new_outline_context": "Kontext",
+  "knowledge_new_outline_decision": "Entscheidung",
+  "knowledge_new_outline_consequences": "Konsequenzen",
+  "knowledge_new_outline_users_goals": "Nutzer und Ziele",
+  "knowledge_new_outline_flows": "Abläufe",
+  "knowledge_new_outline_interface_rules": "Regeln für die Oberfläche",
+  "knowledge_new_outline_goal": "Ziel",
+  "knowledge_new_outline_requirements": "Anforderungen",
+  "knowledge_new_outline_out_of_scope": "Nicht im Umfang",
+  "knowledge_new_outline_acceptance": "Akzeptanzkriterien",
+  "knowledge_graph_drawing": "Wissensgraph wird gezeichnet…",
+  "knowledge_graph_load_failed": "Der Wissensgraph konnte nicht geladen werden",
+  "knowledge_graph_empty_hint": "Die Karte füllt sich, sobald die Agenten Spezifikationen, Designs, ADRs und Notizen freigeben oder du Dokumente hinzufügst.",
+  "knowledge_graph_failed_hint": "Die Listenansicht enthält weiterhin alle Dokumente.",
+  "knowledge_graph_label": "Wissensgraph",
+  "knowledge_graph_title": "Wissenskarte",
+  "knowledge_graph_help": "Zieh einen Knoten, um ihn zu verschieben, scrolle zum Zoomen und klick auf ein Dokument oder Arbeitselement, um es zu öffnen.",
+  "knowledge_graph_canvas_label": "Wissensgraph: {nodes} und {links}. Plus und Minus zoomen, die Pfeiltasten verschieben die Ansicht, 0 zeigt den ganzen Graphen. Die Listenansicht enthält dieselben Dokumente.",
+  "knowledge_graph_nodes": "{count} Knoten",
+  "knowledge_graph_links": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Verbindung",
+        "countPlural=other": "{count} Verbindungen"
+      }
+    }
+  ],
+  "knowledge_graph_documents": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Dokument",
+        "countPlural=other": "{count} Dokumente"
+      }
+    }
+  ],
+  "knowledge_graph_in_documents": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "in {count} Dokument",
+        "countPlural=other": "in {count} Dokumenten"
+      }
+    }
+  ],
+  "knowledge_graph_centred": "Zentriert auf {label} mit {count} Nachbarn.",
+  "knowledge_graph_legend": "Legende",
+  "knowledge_graph_project": "Projekt",
+  "knowledge_graph_topic": "Thema",
+  "knowledge_graph_work_item": "Arbeitselement",
+  "knowledge_graph_doc_type": "Dokumenttyp",
+  "knowledge_graph_stale_legend": "Baut auf einer älteren Version auf",
+  "knowledge_graph_stat_nodes": "Knoten",
+  "knowledge_graph_stat_links": "Verbindungen",
+  "knowledge_graph_stat_documents": "Dokumente",
+  "knowledge_graph_zoom_in": "Vergrößern",
+  "knowledge_graph_zoom_out": "Verkleinern",
+  "knowledge_graph_fit": "Ganzen Graphen zeigen",
+  "knowledge_graph_hint_fit": "Klick, um den ganzen Graphen zu zeigen",
+  "knowledge_graph_hint_list_type": "Klick, um diese Dokumente aufzulisten",
+  "knowledge_graph_hint_search_topic": "Klick, um die Dokumente danach zu durchsuchen",
+  "knowledge_graph_hint_open_work_item": "Klick, um das Arbeitselement zu öffnen",
+  "knowledge_graph_hint_open_document": "Klick, um das Dokument zu öffnen",
+  "knowledge_graph_work_item_kind": "Arbeitselement · {type}",
+  "knowledge_graph_archived": "archiviert",
+  "knowledge_graph_updated": "aktualisiert {time}",
+  "knowledge_graph_human": "von einer Person bearbeitet",
+  "knowledge_graph_rel_has_type": "{from} hat Dokumente vom Typ {to}",
+  "knowledge_graph_rel_contains": "{from} enthält {to}",
+  "knowledge_graph_rel_mentions": "{from} erwähnt {to}",
+  "knowledge_graph_rel_written_for": "{from} wurde für {to} geschrieben",
+  "knowledge_graph_rel_read_by": "{from} wird von {to} gelesen",
+  "knowledge_graph_rel_read_by_stale": "{from} wird in einer älteren Version von {to} gelesen",
+  "knowledge_graph_rel_pinned_by": "{from} ist an {to} angeheftet",
+  "knowledge_graph_rel_built_on": "{from} baut auf {to} auf",
+  "knowledge_graph_rel_parent": "{from} ist das übergeordnete Element von {to}",
+  "knowledge_editor_uploading": "Bild wird hochgeladen…",
+  "knowledge_editor_bold": "Fett",
+  "knowledge_editor_italic": "Kursiv",
+  "knowledge_editor_underline": "Unterstrichen",
+  "knowledge_editor_strike": "Durchgestrichen",
+  "knowledge_editor_quote": "Zitat",
+  "knowledge_editor_code_block": "Codeblock",
+  "knowledge_editor_numbered_list": "Nummerierte Liste",
+  "knowledge_editor_bulleted_list": "Aufzählung",
+  "knowledge_editor_link": "Link",
+  "knowledge_editor_clear_formatting": "Formatierung entfernen",
+  "knowledge_editor_text_style": "Textstil",
+  "knowledge_editor_toolbar_label": "Formatierung für {label}",
+  "knowledge_editor_visual": "Visuell",
+  "knowledge_editor_view": "Editoransicht",
+  "knowledge_editor_source_label": "{label} (Markdown)",
+  "knowledge_editor_image_failed": "{name} konnte nicht geladen werden",
+  "knowledge_editor_opens_markdown": "Dieser Text verwendet {features}, was der visuelle Editor nicht beibehalten kann, daher öffnet er sich als Markdown.",
+  "knowledge_editor_switch_confirm": "Der visuelle Editor kann {features} nicht beibehalten. Trotzdem wechseln? Diese Teile gehen beim Speichern verloren.",
+  "knowledge_editor_feature_tables": "Tabellen",
+  "knowledge_editor_feature_images": "Bilder",
+  "knowledge_editor_feature_horizontal_rules": "horizontale Linien",
+  "knowledge_editor_feature_nested_lists": "verschachtelte Listen",
+  "knowledge_editor_feature_task_lists": "Aufgabenlisten",
+  "knowledge_editor_feature_footnotes": "Fußnoten",
+  "knowledge_rules_limits_title": "Fragt immer dich",
+  "knowledge_rules_limit_money": "Geld ausgeben",
+  "knowledge_rules_limit_dns": "DNS ändern",
+  "knowledge_rules_limit_data": "Daten löschen",
+  "knowledge_rules_limit_first_live": "Die erste Veröffentlichung auf Live",
+  "knowledge_rules_mechanics_title": "So macht es Orqestria",
+  "knowledge_rules_mechanic_test_first": "Arbeit geht zuerst auf Test, wenn das Projekt eines hat.",
+  "knowledge_fresh_current": "Quelle unverändert",
+  "knowledge_fresh_review": "Prüfung erforderlich",
+  "knowledge_fresh_unknown": "Aktualität unbekannt",
+  "knowledge_purpose_reference": "Referenz",
+  "knowledge_purpose_decision": "Entscheidungsprotokoll",
+  "knowledge_purpose_observation": "Beobachtung",
+  "knowledge_purpose_log": "Entwicklungsverlauf",
+  "knowledge_purpose_unknown": "Nicht zugeordnet",
+  "knowledge_purpose_filter": "Dokumentzweck",
+  "knowledge_filter_all": "Alle, Referenzen zuerst",
+  "knowledge_filter_history": "Verlauf und Beobachtungen",
+  "knowledge_source_register": "Quelle registrieren",
+  "knowledge_source_path": "Dateipfad im Repository",
+  "knowledge_source_title": "Quellentitel",
+  "knowledge_source_hint": "Liest eine eingecheckte Datei aus dem Standardbranch. Bearbeite die Originaldatei und aktualisiere dann diesen Stand.",
+  "knowledge_source_refresh": "Aus Repository aktualisieren",
+  "knowledge_source_owned": "Diese Quelle wird im Repository gepflegt. Hier siehst du einen versionierten Stand.",
+  "knowledge_sources": "Quellen und Prüfung",
+  "knowledge_source_none": "Keine geprüfte Quelle erfasst. Eine Freigabe belegt weder Aktualität noch Umsetzung.",
+  "knowledge_source_checked": "Quelle erfasst: {date}",
+  "knowledge_consistency_limits": "Prüft erfasste Quellen, Versionen und Struktur. Inhaltliche Richtigkeit und Vollständigkeit werden nicht bestätigt.",
+  "knowledge_graph_rel_source": "{from} verwendet die Quelle {to}",
+  "knowledge_graph_rel_supersedes": "{from} ersetzt ausdrücklich {to}",
+  "knowledge_historical_version": "Historische Quelle: v{version}. Du siehst die damals erfasste Version.",
+  "knowledge_decisions_title": "Entscheidungen und aktueller Status",
+  "knowledge_decision_proposed": "Vorgeschlagen",
+  "knowledge_decision_current": "Aktuell",
+  "knowledge_decision_superseded": "Abgelöst",
+  "knowledge_decision_withdrawn": "Zurückgezogen",
+  "knowledge_decision_person": "Person",
+  "knowledge_decision_agent": "Agent",
+  "knowledge_decision_scope_work": "Gilt für den zugehörigen Arbeitspunkt",
+  "knowledge_decision_scope_project": "Gilt für dieses Projekt",
+  "knowledge_decision_source": "Quelldokument v{version}",
+  "knowledge_decision_replaced_by": "Abgelöst durch:"
+}

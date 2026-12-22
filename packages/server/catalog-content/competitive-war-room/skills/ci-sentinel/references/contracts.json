@@ -1,0 +1,172 @@
+[
+  {
+    "id": "ci.kiq-designer",
+    "version": "1.0.0",
+    "description": "Design decision-linked intelligence questions",
+    "owner": "SENTINEL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "business_goal",
+        "decision",
+        "horizon",
+        "exposure"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "kiqs",
+        "falsifiers",
+        "priorities",
+        "stop_rules"
+      ]
+    },
+    "method": "For each decision identify what observation would change the choice, affected segment, deadline, accountable owner and minimum evidence. Exclude questions with no decision consequence.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "A broad request to monitor everything becomes bounded questions, not an unlimited crawl."
+    ],
+    "tests": [
+      {
+        "scenario": "A broad request to monitor everything becomes bounded questions, not an unlimited crawl.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.source-registry",
+    "version": "1.0.0",
+    "description": "Register authorized source and refresh profiles",
+    "owner": "SENTINEL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "sources",
+        "purpose",
+        "access",
+        "retention",
+        "budget"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "source_profiles",
+        "coverage_gaps",
+        "refresh_plan"
+      ]
+    },
+    "method": "Record root owner, canonical URL, allowed retrieval method, access state, freshness SLA, legal/ToS review date, request rate, cost and retention. Default new automation to paused until scope/budget approval.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "A public interactive page is not assumed to provide a free API or scraping rights."
+    ],
+    "tests": [
+      {
+        "scenario": "A public interactive page is not assumed to provide a free API or scraping rights.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.alert-triage",
+    "version": "1.0.0",
+    "description": "Prepare bounded deduplicated alerts",
+    "owner": "SENTINEL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "event",
+        "exposure",
+        "history",
+        "thresholds"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "severity",
+        "rationale",
+        "candidate",
+        "next_check"
+      ]
+    },
+    "method": "Use impact/urgency/novelty separately with confidence. Verify high severity; deduplicate event identity across URLs, honor cooldown, reopen only on materially changed evidence. Persist notification receipt only after confirmed authorized delivery.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "Unchanged event remains suppressed after cooldown; new material revision may reopen."
+    ],
+    "tests": [
+      {
+        "scenario": "Unchanged event remains suppressed after cooldown; new material revision may reopen.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.executive-brief",
+    "version": "1.0.0",
+    "description": "Synthesize decision-ready intelligence",
+    "owner": "SENTINEL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "reviewed_analysis",
+        "prior_brief",
+        "decisions"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "executive_brief",
+        "source_index",
+        "approvals"
+      ]
+    },
+    "method": "Select3–5 meaningful developments or fewer if warranted; separate observation/company claim/inference/scenario/recommendation, business exposure and dissent. Include7/30/90 actions, delta from prior brief, source reliability and actual cost.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "No meaningful change yields a short unchanged status instead of invented urgency."
+    ],
+    "tests": [
+      {
+        "scenario": "No meaningful change yields a short unchanged status instead of invented urgency.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  }
+]

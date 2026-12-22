@@ -1,0 +1,77 @@
+[
+  {
+    "id": "model.canvas",
+    "version": "1.0.0",
+    "purpose": "Make the business model explicit",
+    "owner": "MODEL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "ICP",
+        "value_hypothesis",
+        "alternatives"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "Lean_Canvas",
+        "BMC",
+        "value_proposition",
+        "monetization_options"
+      ]
+    },
+    "method": "Connect jobs/pains/gains to offer, segments, relationships, channels, revenue, costs, activities, resources and partners. Compare three plausible monetization mechanisms when justified; explain exclusions. Use first principles and pattern transfer; preserve value/cost consistency. Reuse pricing-packaging only as proposal guidance.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Canvas cells are sourced facts or labeled hypotheses.",
+      "Revenue units align with buyer/value/cost units."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "A marketplace with no supply acquisition plan exposes that gap instead of assuming network effects."
+    ]
+  },
+  {
+    "id": "model.competitive-position",
+    "version": "1.0.0",
+    "purpose": "Test differentiation against real substitutes",
+    "owner": "MODEL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "offer",
+        "source_backed_alternatives"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "competitive_matrix",
+        "ERRC",
+        "forces",
+        "moat_tests"
+      ]
+    },
+    "method": "Include status quo and manual substitutes. Compare Porter forces, switching costs and ERRC options with dated source references. A network effect requires a demonstrated change in user value as relevant participation grows, not growing user counts. Write moat mechanism, imitation risk and falsification test.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "No invented competitor price or performance.",
+      "Differentiation is a testable customer benefit, not a slogan."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "More users alone cannot be recorded as proven network effects."
+    ]
+  }
+]

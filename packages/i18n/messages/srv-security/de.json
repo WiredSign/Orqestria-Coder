@@ -1,0 +1,19 @@
+{
+  "srv_security_source_not_found": "Die Sicherheitsdatenquelle wurde nicht gefunden",
+  "srv_security_source_builtin_delete": "Integrierte Sicherheitsquellen können nicht gelöscht werden; schalte sie stattdessen aus",
+  "srv_security_source_url_invalid": "Gib eine gültige HTTPS-URL für den Sicherheits-Feed ein",
+  "srv_security_finding_not_found": "Der Sicherheitsbefund wurde nicht gefunden",
+  "srv_security_mode_invalid": "Ungültiger Sicherheitsautomatisierungsmodus",
+  "srv_security_env_runtime_eol_title": "{runtime} {cycle} bekommt keine Sicherheitskorrekturen mehr",
+  "srv_security_env_runtime_eol_summary": "{runtime} {cycle} bekommt seit {date} keine Sicherheitskorrekturen mehr, und {where} nutzt es noch. Stell die App dort, wo der Code die Version festlegt, auf {runtime} {target} um und veröffentliche sie erneut.",
+  "srv_security_env_runtime_patch_title": "{runtime} {version} liegt hinter dem Sicherheitsrelease {latest}",
+  "srv_security_env_runtime_patch_summary": "{host} führt {runtime} {version} aus. Das neueste Release dieser Reihe ist {latest} und behebt bekannte Probleme. Bau die App auf dem neuesten {runtime}-{cycle}-Image und veröffentliche sie erneut.",
+  "srv_security_env_drift_title": "Der Server führt {runtime} {version} aus, der Code verlangt {declared}",
+  "srv_security_env_drift_summary": "{host} führt {runtime} {version} aus, aber {file} legt {declared} fest. Die Live-App kann sich anders verhalten als getestet. Veröffentliche erneut, damit der Server zum Code passt.",
+  "srv_security_env_os_eol_title": "{os} {version} bekommt keine Sicherheitskorrekturen mehr",
+  "srv_security_env_os_eol_summary": "{host} läuft mit {os} {version}, dessen Standard-Support am {date} endete. Zieh den Server auf ein unterstütztes Release um.",
+  "srv_security_env_updates_title": "Wartende Sicherheitsupdates auf {host}: {count}",
+  "srv_security_env_updates_summary": "Für diese Pakete gibt es ein noch nicht installiertes Sicherheitsupdate: {packages}. Installier sie auf dem Server, zum Beispiel mit automatischen Sicherheitsupdates.",
+  "srv_security_env_reboot_title": "{host} muss neu starten, um die Sicherheitsupdates abzuschließen",
+  "srv_security_env_reboot_summary": "Die Updates sind installiert, aber der Server nutzt den alten Kernel oder alte Bibliotheken, bis er neu startet."
+}

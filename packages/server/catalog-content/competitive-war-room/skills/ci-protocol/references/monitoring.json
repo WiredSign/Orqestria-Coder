@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "status": "PAUSED",
+  "project_id": null,
+  "owner_agent_id": null,
+  "company": null,
+  "regions": [],
+  "languages": [],
+  "watchlist": [],
+  "kiqs": [],
+  "sources": [],
+  "schedule_proposals": {
+    "critical": "source-specific after approval",
+    "daily": "triage",
+    "weekly": "digest",
+    "monthly": "landscape",
+    "quarterly": "strategy"
+  },
+  "budget": {
+    "currency": null,
+    "money_cap": null,
+    "token_cap": null,
+    "time_seconds_cap": null,
+    "max_requests": null,
+    "max_parallel": 1,
+    "max_retries": 2,
+    "max_review_rounds": 2
+  },
+  "alerts": {
+    "cooldown_seconds": 86400,
+    "p0_impact": 5,
+    "p0_urgency": 5,
+    "p1_impact": 3,
+    "p1_urgency": 3,
+    "recipients": [],
+    "channel_binding": null,
+    "max_age_seconds": 86400
+  },
+  "scheduler_binding": null,
+  "approval_id": null,
+  "retention_days": null,
+  "note": "Proposed defaults only. Not runnable recurring collection until owner, sources, scope, limits, retention and actual authorized tool bindings are supplied."
+}

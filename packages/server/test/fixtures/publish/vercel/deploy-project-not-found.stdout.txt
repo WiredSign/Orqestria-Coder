@@ -1,0 +1,24 @@
+{
+  "status": "error",
+  "reason": "project_not_found",
+  "message": "Project \"orqestria-spike-b\" was not found in the current scope (example-team). To create it, retry with --create-if-missing. If it lives in a different team or account, retry with --scope <team-slug|your-username> or run `vercel switch <team-slug|your-username>` to change scope.",
+  "scope": "example-team",
+  "next": [
+    {
+      "command": "vercel deploy --project orqestria-spike-b --non-interactive --global-config <global-config> --create-if-missing",
+      "when": "create the project"
+    },
+    {
+      "command": "vercel teams ls",
+      "when": "list accessible teams"
+    },
+    {
+      "command": "vercel deploy --project orqestria-spike-b --scope <team-slug> --non-interactive",
+      "when": "retry with a specific team"
+    },
+    {
+      "command": "vercel switch <team-slug>",
+      "when": "change the default scope"
+    }
+  ]
+}

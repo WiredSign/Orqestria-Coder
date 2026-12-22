@@ -1,0 +1,22 @@
+{
+  "name": "@orqestria/sites-mcp",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "One-command MCP installer, local directory deploy bridge, and hardened shared-VPS agent for Orqestria Sites",
+  "bin": {
+    "orqestria-sites-mcp": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./agent": "./src/agent.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node --disable-warning=ExperimentalWarning src/bundle.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

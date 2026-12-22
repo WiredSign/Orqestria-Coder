@@ -1,0 +1,22 @@
+{
+  "common_cancel": "Mégse",
+  "common_close": "Bezárás",
+  "common_save": "Mentés",
+  "common_saving": "Mentés…",
+  "common_on": "Bekapcsolva",
+  "common_off": "Ki",
+  "common_add": "Hozzáadás",
+  "common_remove": "Eltávolítás",
+  "common_edit": "Szerkesztés",
+  "common_delete": "Törlés",
+  "common_deleting": "Törlés…",
+  "common_loading": "Betöltés…",
+  "common_copy": "Másolás",
+  "common_copied": "Másolva",
+  "common_retry": "Újra",
+  "common_download": "Letöltés",
+  "common_open": "Megnyitás",
+  "common_create": "Létrehozás",
+  "common_previous": "Előző",
+  "common_next": "Következő"
+}

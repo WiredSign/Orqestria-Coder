@@ -1,0 +1,35 @@
+{
+  "status": "error",
+  "reason": "build_failed",
+  "message": "Command \"echo 'failing on purpose' && exit 1\" exited with 1",
+  "deployment": {
+    "id": "dpl_671CBsJRk5Gm8dTzfAhan6jHcix9",
+    "url": "https://orqestria-spike-c4rw2mlux-example-team.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/example-team/orqestria-spike/671CBsJRk5Gm8dTzfAhan6jHcix9",
+    "readyState": "ERROR",
+    "target": null,
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_671CBsJRk5Gm8dTzfAhan6jHcix9",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "error": {
+      "name": "BUILD_ERROR",
+      "message": "Command \"echo 'failing on purpose' && exit 1\" exited with 1"
+    }
+  },
+  "next": [
+    {
+      "command": "vercel inspect orqestria-spike-c4rw2mlux-example-team.vercel.app --logs --non-interactive -Q <global-config>",
+      "when": "read build logs"
+    },
+    {
+      "command": "vercel deploy --non-interactive -Q <global-config>",
+      "when": "retry deploy"
+    }
+  ]
+}

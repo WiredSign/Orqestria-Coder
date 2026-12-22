@@ -1,0 +1,197 @@
+[
+  {
+    "id": "science.causal-dag",
+    "version": "1.0.0",
+    "description": "Represent causal assumptions",
+    "owner": "CAUSAL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "variables",
+        "temporal_order",
+        "mechanisms"
+      ],
+      "properties": {
+        "variables": {
+          "description": "Explicit variables; unknowns must be marked with their reason."
+        },
+        "temporal_order": {
+          "description": "Explicit temporal order; unknowns must be marked with their reason."
+        },
+        "mechanisms": {
+          "description": "Explicit mechanisms; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "dag",
+        "assumptions",
+        "selection_variables"
+      ],
+      "properties": {
+        "dag": {
+          "description": "Explicit dag; unknowns must be marked with their reason."
+        },
+        "assumptions": {
+          "description": "Explicit assumptions; unknowns must be marked with their reason."
+        },
+        "selection_variables": {
+          "description": "Explicit selection variables; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Record alternative arrows, common causes, collider and mediator roles; detect cycles.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Conditioning on a collider can open a path.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Conditioning on a collider can open a path.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.identifiability",
+    "version": "1.0.0",
+    "description": "Assess conditional identification",
+    "owner": "CAUSAL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "dag",
+        "estimand",
+        "observed_variables"
+      ],
+      "properties": {
+        "dag": {
+          "description": "Explicit dag; unknowns must be marked with their reason."
+        },
+        "estimand": {
+          "description": "Explicit estimand; unknowns must be marked with their reason."
+        },
+        "observed_variables": {
+          "description": "Explicit observed variables; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "assessment",
+        "conditions",
+        "measurement_plan"
+      ],
+      "properties": {
+        "assessment": {
+          "description": "Explicit assessment; unknowns must be marked with their reason."
+        },
+        "conditions": {
+          "description": "Explicit conditions; unknowns must be marked with their reason."
+        },
+        "measurement_plan": {
+          "description": "Explicit measurement plan; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Check backdoor only within its scope; separately justify IV/RDD/DiD/frontdoor where proposed.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "No valid candidate backdoor set does not prove global nonidentifiability.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "No valid candidate backdoor set does not prove global nonidentifiability.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.mechanism-builder",
+    "version": "1.0.0",
+    "description": "Construct distinguishable rival mechanisms",
+    "owner": "CAUSAL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "phenomenon",
+        "evidence",
+        "variables"
+      ],
+      "properties": {
+        "phenomenon": {
+          "description": "Explicit phenomenon; unknowns must be marked with their reason."
+        },
+        "evidence": {
+          "description": "Explicit evidence; unknowns must be marked with their reason."
+        },
+        "variables": {
+          "description": "Explicit variables; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "mechanisms",
+        "predictions",
+        "falsifiers"
+      ],
+      "properties": {
+        "mechanisms": {
+          "description": "Explicit mechanisms; unknowns must be marked with their reason."
+        },
+        "predictions": {
+          "description": "Explicit predictions; unknowns must be marked with their reason."
+        },
+        "falsifiers": {
+          "description": "Explicit falsifiers; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Specify at least two plausible alternatives where appropriate, negative controls and sensitivity.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Correlation alone cannot select a causal direction.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Correlation alone cannot select a causal direction.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  }
+]

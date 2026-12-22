@@ -1,0 +1,19 @@
+{
+  "srv_security_source_not_found": "A biztonsági adatforrás nem található",
+  "srv_security_source_builtin_delete": "A beépített biztonsági források nem törölhetők; kapcsold ki őket helyette",
+  "srv_security_source_url_invalid": "Adj meg egy érvényes HTTPS URL-t a biztonsági hírcsatornához",
+  "srv_security_finding_not_found": "A biztonsági találat nem található",
+  "srv_security_mode_invalid": "Érvénytelen biztonsági automatizálási mód",
+  "srv_security_env_runtime_eol_title": "A(z) {runtime} {cycle} már nem kap biztonsági javítást",
+  "srv_security_env_runtime_eol_summary": "A(z) {runtime} {cycle} {date} óta nem kap biztonsági javítást, és a(z) {where} még ezt használja. Állítsd át az alkalmazást {runtime} {target} verzióra ott, ahol a kód megadja a verziót, majd tedd közzé újra.",
+  "srv_security_env_runtime_patch_title": "A(z) {runtime} {version} lemaradt a(z) {latest} biztonsági kiadásról",
+  "srv_security_env_runtime_patch_summary": "{host} a(z) {runtime} {version} verziót futtatja. Ennek a sorozatnak a legújabb kiadása a(z) {latest}, ami ismert hibákat javít. Építsd újra az alkalmazást a legújabb {runtime} {cycle} képre, és tedd közzé újra.",
+  "srv_security_env_drift_title": "A szerveren {runtime} {version} fut, a kód {declared} verziót kér",
+  "srv_security_env_drift_summary": "{host} a(z) {runtime} {version} verziót futtatja, de a(z) {file} {declared} verziót ad meg. Az éles alkalmazás másképp viselkedhet, mint amit teszteltetek. Tedd közzé újra, hogy a szerver egyezzen a kóddal.",
+  "srv_security_env_os_eol_title": "A(z) {os} {version} már nem kap biztonsági javítást",
+  "srv_security_env_os_eol_summary": "{host} a(z) {os} {version} rendszert futtatja, aminek az általános támogatása {date} napon lejárt. Költöztesd a szervert egy támogatott kiadásra.",
+  "srv_security_env_updates_title": "Telepítésre váró biztonsági frissítések itt: {host}: {count}",
+  "srv_security_env_updates_summary": "Ezekhez a csomagokhoz van még nem telepített biztonsági frissítés: {packages}. Telepítsd őket a szerveren, például automatikus biztonsági frissítésekkel.",
+  "srv_security_env_reboot_title": "{host} újraindításra vár a biztonsági frissítések befejezéséhez",
+  "srv_security_env_reboot_summary": "A frissítések telepítve vannak, de a szerver a régi kernelt vagy könyvtárakat futtatja, amíg újra nem indul."
+}

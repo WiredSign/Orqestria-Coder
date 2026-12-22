@@ -1,0 +1,20 @@
+{
+  "media_flow_summary": "Generate videos with Flow in your browser.",
+  "media_flow_music_summary": "Generate music with Flow Music in your browser.",
+
+  "media_key_label": "Gemini API key",
+  "media_enabled": "Enabled",
+  "media_test_save": "Test and save",
+  "media_test": "Test connection",
+  "media_retry": "Retry",
+  "media_checking": "Checking connection…",
+  "media_unavailable": "Connection status unavailable",
+  "media_connected": "Connected · model access checked",
+  "media_disconnected": "Not connected",
+  "media_request_failed": "The connection could not be updated. Check your connection and credentials, then try again.",
+  "media_gemini_description": "Create narration with Gemini for your videos.",
+  "media_flow_description": "Allow agents to use Flow video in your browser. Sign in to Google in the browser when asked.",
+  "media_flow_music_description": "Allow agents to use Flow Music in your browser. Sign in to Google in the browser when asked.",
+  "media_key_private": "Your key goes directly to secure project settings. It is never sent as a chat message.",
+  "media_get_key": "Get an API key in Google AI Studio"
+}

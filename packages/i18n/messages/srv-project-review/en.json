@@ -1,0 +1,57 @@
+{
+  "srv_project_review_finding_unknown": "This finding no longer exists",
+  "srv_project_review_idea_unknown": "This idea no longer exists",
+  "srv_project_review_option_unknown": "Choose one of the offered answers",
+  "srv_project_review_needs_answer": "The project lead is not sure here. Answer its question first.",
+  "srv_project_review_closed": "This is already closed or being worked on",
+  "srv_project_review_interrupted": "The review was stopped before it finished",
+  "srv_project_review_timeout": "The review ran out of time",
+  "srv_project_review_failed_run": "The project lead's run failed",
+  "srv_project_review_unusable": "The project lead's answer could not be used, even at the second try",
+  "srv_project_review_no_cli": "None of the project lead's AI tools can run now",
+  "srv_project_review_power_off": "Orqestria is switched off",
+  "srv_project_review_paused": "The project is paused",
+  "srv_project_review_no_lead": "Choose a project lead first",
+  "srv_project_review_no_goal": "Write down the project's goal first: there is nothing to measure it against",
+  "srv_project_review_no_code": "The project has no committed code yet",
+  "srv_project_review_journey_unusable": "This path could not be checked automatically",
+  "srv_project_review_journey_failed": "Walking this path on the running product failed twice: {reason}",
+  "srv_project_review_journey_consequence": "Whoever uses the product cannot get to this result now.",
+  "srv_project_review_task_opening": "The project review found this and it should be fixed: {title}",
+  "srv_project_review_task_consequence": "What it causes: {text}",
+  "srv_project_review_task_decision": "I was asked: {question}\nMy decision: {choice}",
+  "srv_project_review_task_evidence": "Where it can be seen:",
+  "srv_project_review_task_done": "Done when the problem above no longer exists in the running product and a check proves it.",
+  "srv_project_review_task_done_journey": "Done when this path can be walked to its end in the running product: {title}",
+  "srv_project_review_notice_title": "Project review: {project}",
+  "srv_project_review_notice_blocking": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} new problem stands in the way of the goal.",
+        "countPlural=other": "{count} new problems stand in the way of the goal."
+      }
+    }
+  ],
+  "srv_project_review_notice_asks": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} question needs your answer.",
+        "countPlural=other": "{count} questions need your answer."
+      }
+    }
+  ]
+}

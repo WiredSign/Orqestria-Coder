@@ -1,0 +1,967 @@
+/*
+ * App shell and the sidebar project switcher — ported from ContentTrail
+ * resources/views/templates/webadmin/layouts/sidebar.blade.php (company selector 90-210)
+ * and public/webadmin/css/webadmin-sidebar-replay-safe.css. ContentTrail's workspace
+ * switcher becomes the Projects switcher (decision D3).
+ */
+
+.cai-app {
+  min-height: 100vh;
+  background: var(--cai-page-bg);
+  font-family: var(--cai-font-sans);
+  color: var(--cai-text-strong);
+}
+
+.cai-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--cai-sidebar-width);
+  background: var(--cai-sidebar-bg);
+  border-right: 1px solid var(--cai-sidebar-border);
+  box-shadow: 0 -2px 5px rgba(52, 58, 64, 0.06);
+  display: flex;
+  flex-direction: column;
+  z-index: 1005;
+}
+
+.cai-brand {
+  height: var(--cai-topbar-height);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+}
+
+/* The Orqestria wordmark when expanded; only its round mark when collapsed. */
+.cai-brand__name {
+  display: block;
+  width: auto;
+  height: 36px;
+}
+.cai-brand__mark {
+  display: none;
+  width: 32px;
+  height: 32px;
+}
+/* The logo opens the Agent Hub, the start page. */
+.cai-brand__home { display: flex; align-items: center; border-radius: var(--cai-radius-sm); }
+.cai-brand__home:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 4px; }
+
+/* ContentTrail's .vertical-menu-btn: in the sidebar header when expanded, in the topbar when collapsed. */
+.cai-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cai-radius-sm);
+  background: transparent;
+  color: var(--cai-nav-text);
+  font-size: 24px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.cai-menu-btn:hover { color: var(--cai-text-strong); background: var(--cai-surface-muted); }
+.cai-menu-btn:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+.cai-menu-btn--topbar { display: none; margin-left: -8px; }
+
+/* ---- Project switcher ---- */
+
+.project-switcher {
+  position: relative;
+  padding: 0 16px 6px;
+}
+
+.project-switcher__button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  background: var(--cai-surface-subtle);
+  border: 1px solid var(--cai-input-border);
+  border-radius: var(--cai-radius-md);
+  padding: 8px;
+  min-height: 48px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.project-switcher__button:hover,
+.project-switcher__button[aria-expanded="true"] {
+  border-color: var(--cai-accent);
+  background: var(--cai-accent-soft);
+}
+.project-switcher__button:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+
+.project-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--cai-accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  overflow: hidden;
+}
+.project-icon--folder {
+  position: relative;
+  border-radius: 0;
+  background: url('/icons/project-folder.svg') center / contain no-repeat;
+  overflow: visible;
+  color: #5824c4;
+  font-family: 'Plus Jakarta Sans', var(--cai-font-sans);
+  font-size: 10px;
+}
+.project-icon__monogram { position: absolute; inset: 31% 2% 15% 10%; display: flex; align-items: center; justify-content: center; letter-spacing: -.3px; }
+.project-icon img { width: 100%; height: 100%; object-fit: cover; }
+.project-icon--sm { width: 26px; height: 26px; border-radius: 6px; font-size: 11px; }
+
+.project-icon--folder.project-icon--sm { font-size: 8px; }
+
+.project-switcher__text { flex: 1; min-width: 0; }
+.project-switcher__name {
+  /* A block, so a long name stops at the card's edge with an ellipsis instead of running out. */
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cai-text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+.project-switcher__status {
+  font-size: 10px;
+  color: var(--cai-text-faint);
+  line-height: 1.3;
+  display: flex;
+  gap: 6px;
+}
+.project-switcher__status .is-running { color: var(--cai-accent); font-weight: 600; }
+.project-switcher__status .is-blocked { color: var(--cai-danger); font-weight: 600; }
+.project-switcher__chevron { font-size: 18px; color: var(--cai-text-faint); flex-shrink: 0; transition: transform 0.15s; }
+.project-switcher__button[aria-expanded="true"] .project-switcher__chevron { transform: rotate(180deg); }
+
+/* Drops over the navigation like ContentTrail's Bootstrap dropdown: the button's width, 2px below it. */
+.project-switcher__menu {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 16px;
+  right: 16px;
+  margin-top: 2px;
+  background: #fff;
+  border-radius: var(--cai-radius-md);
+  border: 1px solid var(--cai-input-border);
+  box-shadow: var(--cai-shadow-menu);
+  padding: 8px;
+  z-index: 1010;
+}
+.project-switcher__menu[hidden] { display: none; }
+
+.project-switcher__search { position: relative; padding: 4px 4px 8px; }
+.project-switcher__search i.bx-search {
+  position: absolute;
+  top: calc(50% - 2px);
+  left: 13px;
+  transform: translateY(-50%);
+  color: var(--cai-text-faint);
+  font-size: 15px;
+  pointer-events: none;
+}
+.project-switcher__search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 28px 0 30px;
+  font: inherit;
+  font-size: 12px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--cai-input-border);
+  background: var(--cai-surface-subtle);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.project-switcher__search input:focus {
+  outline: none;
+  border-color: var(--cai-accent);
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+.project-switcher__clear {
+  position: absolute;
+  top: calc(50% - 2px);
+  right: 10px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--cai-text-faint);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  font-size: 16px;
+}
+.project-switcher__clear:hover { color: var(--cai-accent); }
+.project-switcher__divider { border-top: 1px solid #f1f5f9; margin: 0 4px 6px; }
+
+.project-switcher__list { list-style: none; margin: 0; padding: 0; }
+.project-switcher__list.is-scrollable { max-height: 260px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+
+.project-switcher__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 2px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--cai-text-strong);
+  border: 0;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+.project-switcher__item:hover,
+.project-switcher__item:focus-visible { background: var(--cai-surface-muted); outline: none; }
+.project-switcher__item[aria-current="true"] { background: var(--cai-accent-soft); }
+.project-switcher__item-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-switcher__item .bx-check { color: var(--cai-accent); font-size: 16px; }
+
+.project-switcher__empty {
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--cai-text-faint);
+}
+.project-switcher__empty i { font-size: 20px; display: block; margin-bottom: 4px; color: var(--cai-text-ghost); }
+
+.project-switcher__new {
+  border-top: 1px solid var(--cai-input-border);
+  margin-top: 6px;
+  padding-top: 4px;
+}
+.project-switcher__new button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--cai-text-muted);
+  border: 0;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.project-switcher__new button:hover { background: var(--cai-surface-muted); }
+.project-switcher__new i { font-size: 16px; color: var(--cai-text-faint); }
+
+/* ---- New task: ContentTrail's "Create content" CTA (sidebar.blade.php 248-262) ---- */
+
+/* [ct] li padding 4px 20px 8px; the sides follow the project switcher here so both are as wide. */
+.cai-cta { position: relative; padding: 4px 16px 8px; }
+/* The white chevron at the right edge (newAction.ts) sits on the button; the label keeps clear of it. */
+.cai-cta__split { position: relative; }
+.cai-cta__button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 40px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cai-cta-gradient);
+  color: #fff;
+  font-family: var(--cai-font-nav);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--cai-cta-shadow);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cai-cta__button i { font-size: 20px; flex-shrink: 0; }
+.cai-cta__button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* The chevron lifts with the button it sits on. */
+.cai-cta__split:hover .cai-cta__button,
+.cai-cta__split:hover .cai-cta__more { transform: translateY(-1px); }
+.cai-cta__split:hover .cai-cta__button { box-shadow: var(--cai-cta-shadow-hover); }
+.cai-cta__button:focus-visible,
+.cai-cta__more:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+.cai-cta__more {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0 12px 12px 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.15s;
+}
+.cai-cta__more:hover,
+.cai-cta__more[aria-expanded="true"] { background: rgb(255 255 255 / 14%); }
+.cai-cta__more i { font-size: 18px; transition: transform 0.15s; }
+.cai-cta__more[aria-expanded="true"] i { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .cai-cta__button,
+  .cai-cta__more,
+  .cai-cta__more i { transition: none; }
+  .cai-cta__split:hover .cai-cta__button,
+  .cai-cta__split:hover .cai-cta__more { transform: none; }
+}
+
+/* New task or New chat, as the project switcher's menu: the button's width, just below it. */
+.cai-cta__menu {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 16px;
+  right: 16px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--cai-input-border);
+  border-radius: var(--cai-radius-md);
+  box-shadow: var(--cai-shadow-menu);
+  z-index: 1010;
+}
+.cai-cta__menu[hidden] { display: none; }
+.cai-cta__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--cai-text-strong);
+  text-align: left;
+  cursor: pointer;
+}
+.cai-cta__item + .cai-cta__item { margin-top: 2px; }
+.cai-cta__item:hover,
+.cai-cta__item:focus-visible { background: var(--cai-surface-muted); outline: none; }
+.cai-cta__item[aria-checked="true"] { background: var(--cai-accent-soft); }
+.cai-cta__item i { font-size: 17px; color: var(--cai-text-faint); }
+.cai-cta__item span { flex: 1; min-width: 0; }
+.cai-cta__item .bx-check { color: var(--cai-accent); visibility: hidden; }
+.cai-cta__item[aria-checked="true"] .bx-check { visibility: visible; }
+.cai-cta__item:disabled { color: var(--cai-text-faint); opacity: 0.5; cursor: not-allowed; }
+.cai-cta__item:disabled:hover,
+.cai-cta__item:disabled:focus-visible { background: none; }
+
+/* ---- Sidebar navigation ([wa] metismenu look) ---- */
+
+/* The nav, not the list, is the sidebar's flex child: it scrolls when the menu is taller than the window. */
+.cai-sidebar > nav { flex: 1; min-height: 0; overflow-y: auto; }
+.cai-nav { list-style: none; margin: 8px 0 0; padding: 0; }
+.cai-nav__items { list-style: none; margin: 0; padding: 0; }
+/* A group title folds its items up, as ContentTrail's .menu-title with the chevron on the right. */
+.cai-nav__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  user-select: none;
+  text-align: left;
+  font-family: inherit;
+  padding: 12px 25px 6px;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--cai-nav-text);
+  font-weight: 600;
+}
+.cai-nav__title:hover { color: var(--cai-nav-text-active); }
+.cai-nav__title i { font-size: 16px; transition: transform 0.2s; }
+.cai-nav__title[aria-expanded="true"] i { transform: rotate(-180deg); }
+.cai-nav__title[aria-expanded="false"] + .cai-nav__items { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cai-nav__title i { transition: none; }
+}
+.cai-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.8rem 1rem;
+  margin: 0 15px;
+  border-radius: 12px;
+  color: var(--cai-nav-text);
+  font-family: var(--cai-font-nav);
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.cai-nav a i { font-size: 18px; }
+.cai-nav a:hover { color: var(--cai-nav-text-active); }
+.cai-nav a[aria-current="page"] { background: var(--cai-sidebar-active-bg); color: var(--cai-nav-text-active); }
+/* [ct] sidebar.blade.php 353-363 count pill (22px, 11px bold, .shadow-sm), red for blocked work.
+   a11y: #dc2626, as white 11px text on #ef4444 is 3.8:1. */
+.cai-nav__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 22px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+/* New: the Agent Hub's count of conversations in progress, before the red count of those waiting for the person.
+   a11y: white 11px text on #2563eb is 5.2:1. */
+.cai-nav__badge[data-tone="blue"] { background: #2563eb; }
+.cai-nav__badge + .cai-nav__badge { margin-left: 4px; }
+.cai-nav__pct {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cai-nav-text);
+  font-variant-numeric: tabular-nums;
+}
+.cai-nav a:hover .cai-nav__pct,
+.cai-nav a[aria-current="page"] .cai-nav__pct {
+  color: var(--cai-nav-text-active);
+}
+
+/* ---- Main area ---- */
+
+.cai-main { margin-left: var(--cai-sidebar-width); padding: 0 32px 24px; }
+
+/* New: while the board shows, it takes the rest of the viewport so short columns still reach the bottom. */
+.cai-main:has(> #board-root:not([hidden])) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.cai-main > #board-root:not([hidden]) { flex: 1 0 auto; display: flex; flex-direction: column; }
+#board-root > .kanban-board { flex: 1 0 auto; }
+
+/* ---- Collapsed sidebar (ContentTrail body[data-sidebar-size="sm"]) ---- */
+
+.cai-app[data-sidebar-size="sm"] .cai-sidebar { width: var(--cai-sidebar-collapsed-width); }
+.cai-app[data-sidebar-size="sm"] .cai-main { margin-left: var(--cai-sidebar-collapsed-width); }
+.cai-app.has-sidebar-motion .cai-sidebar { transition: width 0.2s; }
+.cai-app.has-sidebar-motion .cai-main { transition: margin-left 0.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .cai-app.has-sidebar-motion .cai-sidebar,
+  .cai-app.has-sidebar-motion .cai-main { transition: none; }
+}
+
+.cai-app[data-sidebar-size="sm"] .cai-menu-btn--topbar { display: inline-flex; }
+.cai-app[data-sidebar-size="sm"] .cai-brand .cai-menu-btn { display: none; }
+.cai-app[data-sidebar-size="sm"] .cai-brand { justify-content: center; padding: 0; }
+.cai-app[data-sidebar-size="sm"] .cai-brand__mark { display: block; }
+
+/* Labels leave the layout but keep naming their controls for screen readers. */
+.cai-app[data-sidebar-size="sm"] .cai-brand__name,
+.cai-app[data-sidebar-size="sm"] .project-switcher__text,
+.cai-app[data-sidebar-size="sm"] .cai-cta:not(:hover) .cai-cta__button:not(:focus-visible) span,
+.cai-app[data-sidebar-size="sm"] .cai-nav a span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cai-app[data-sidebar-size="sm"] .project-switcher { padding: 0 14px 6px; }
+.cai-app[data-sidebar-size="sm"] .project-switcher__button { justify-content: center; padding: 4px 0; min-height: 42px; }
+.cai-app[data-sidebar-size="sm"] .project-switcher__chevron { display: none; }
+.cai-app[data-sidebar-size="sm"] .project-switcher__menu {
+  position: absolute;
+  top: 100%;
+  left: 13px;
+  right: auto;
+  width: 250px;
+  margin: 4px 0 0;
+}
+
+/* [ct] webadmin-sidebar-replay-safe.css 17-62: the icon alone on an 8px-round button; on hover it
+   opens out with its label, as the menu items do. */
+.cai-app[data-sidebar-size="sm"] .cai-cta { position: relative; padding: 2px 14px 8px; }
+.cai-app[data-sidebar-size="sm"] .cai-cta__button { padding: 11px 0; border-radius: 8px; }
+/* The icon rail keeps the picked action only; the chevron and its menu wait for the wide sidebar. */
+.cai-app[data-sidebar-size="sm"] .cai-cta__more,
+.cai-app[data-sidebar-size="sm"] .cai-cta__menu { display: none; }
+.cai-app[data-sidebar-size="sm"] .cai-cta:hover .cai-cta__button,
+.cai-app[data-sidebar-size="sm"] .cai-cta__button:focus-visible {
+  position: relative;
+  z-index: 3;
+  width: 220px;
+  justify-content: flex-start;
+  padding: 11px;
+}
+
+/* Group titles become dividers, and only the groups open in the wide sidebar show their icons (a
+   folded group goes with its divider); the nav must not clip the item flyouts. */
+.cai-app[data-sidebar-size="sm"] .cai-sidebar > nav { overflow: visible; }
+.cai-app[data-sidebar-size="sm"] .cai-nav { padding-top: 15px; }
+.cai-app[data-sidebar-size="sm"] .cai-nav__title { display: none; }
+.cai-app[data-sidebar-size="sm"] .cai-nav__group:has(> .cai-nav__title[aria-expanded="false"]) { display: none; }
+/* A divider only after a group that shows. */
+.cai-app[data-sidebar-size="sm"] .cai-nav__group:has(> .cai-nav__title[aria-expanded="true"]) ~ .cai-nav__group::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 10px 20px;
+  background: var(--cai-sidebar-border);
+}
+.cai-app[data-sidebar-size="sm"] .cai-nav a {
+  position: relative;
+  width: 40px;
+  box-sizing: border-box;
+  justify-content: center;
+  padding: 12px 0;
+  white-space: nowrap;
+}
+.cai-app[data-sidebar-size="sm"] .cai-nav a i { flex-shrink: 0; }
+.cai-app[data-sidebar-size="sm"] .cai-nav li:hover > a,
+.cai-app[data-sidebar-size="sm"] .cai-nav a:focus-visible {
+  z-index: 2;
+  width: 220px;
+  justify-content: flex-start;
+  padding: 12px 11px;
+  color: var(--cai-nav-text-active);
+  background: var(--cai-sidebar-active-bg);
+  box-shadow: 3px 5px 10px rgba(54, 61, 71, 0.1);
+  transition: none;
+}
+.cai-app[data-sidebar-size="sm"] .cai-nav li:hover > a span,
+.cai-app[data-sidebar-size="sm"] .cai-nav a:focus-visible span {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+/* On the icon rail a count sits small on the icon's top-right corner; the opened item shows it whole. */
+.cai-app[data-sidebar-size="sm"] .cai-nav a .cai-nav__badge {
+  position: absolute;
+  top: 2px;
+  right: -4px;
+  width: auto;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  overflow: visible;
+  clip-path: none;
+  border-radius: 8px;
+  font-size: 10px;
+  box-shadow: 0 0 0 2px var(--cai-sidebar-bg);
+}
+/* Two counts on the rail: the blue one sits on the icon's bottom-right corner. */
+.cai-app[data-sidebar-size="sm"] .cai-nav a .cai-nav__badge[data-tone="blue"]:has(+ .cai-nav__badge) { top: auto; bottom: 2px; }
+.cai-app[data-sidebar-size="sm"] .cai-nav li:hover > a .cai-nav__badge,
+.cai-app[data-sidebar-size="sm"] .cai-nav a:focus-visible .cai-nav__badge {
+  position: static;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  font-size: 11px;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/*
+ * [ct] #page-topbar: stays in place while the page scrolls under it, frosted (topbar.blade.php
+ * inline style). The masthead holds it together with the bars above it (a newer version, the
+ * licence ending), so those stay in view as well. Sticky rather than fixed, so the page keeps its
+ * offset; it spans the main area's side padding. Under the sidebar (1005) and its menus, above the page.
+ */
+.cai-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 1004;
+  display: flow-root; /* the bars' margins stay inside it, rather than pushing the page down */
+  margin: 0 -32px;
+  padding: 0 32px;
+  background: rgb(248 249 251 / 10%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+/* Positioned, so the topbar's menus still open from the topbar and not from the top of the bars. */
+.cai-topbar {
+  position: relative;
+  height: var(--cai-topbar-height);
+  display: flex;
+  align-items: center;
+  gap: 12px; /* 16px before the Open project button joined the chips and the search on the 1440 px topbar */
+}
+.cai-topbar__spacer { flex: 1; }
+/*
+ * The topbar is one row (app/topbarFit.ts measures it): while its actions (Publish, Open project,
+ * the notification bell) and chips do not fit, first the CLI chips drop their names and keep the
+ * ring and the value (each chip's aria-label still names its CLI), then the machine load goes, then
+ * the CLI and presence strips; at the last level Open project's label may shorten with an ellipsis.
+ */
+.cai-topbar:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .quota-chip__name { display: none; }
+.cai-topbar:is([data-fit="2"], [data-fit="3"]) .load-chip { display: none; }
+.cai-topbar[data-fit="3"] :is(.quota-strip, .presence-strip) { display: none; }
+.cai-topbar[data-fit="3"] :is(.open-project, .open-project__main) { flex-shrink: 1; min-width: 0; }
+
+/*
+ * Inside the Mac app the window has no title bar (app/macWindow.ts): its buttons sit in a strip at
+ * the top of the sidebar, which pushes the brand down, so strip and brand together stay as tall as
+ * the top bar. The strip, the top bar and its empty space move the window; every control in the
+ * top bar, and any dialog over it, stays clickable.
+ */
+:root[data-window="mac"] { --cai-window-buttons: 28px; --cai-sidebar-collapsed-width: 82px; }
+:root[data-window="mac"] .cai-sidebar::before { content: ""; flex: none; height: var(--cai-window-buttons); -webkit-app-region: drag; }
+/* The lower brand row would bring the project switcher up to the logo: the same gap below it as in a browser. */
+:root[data-window="mac"] .cai-brand { height: calc(var(--cai-topbar-height) - var(--cai-window-buttons)); margin-bottom: 14px; }
+:root[data-window="mac"] .cai-topbar { -webkit-app-region: drag; }
+:root[data-window="mac"] .cai-topbar > :not(.cai-topbar__spacer) { -webkit-app-region: no-drag; }
+:root[data-window="mac"] dialog { -webkit-app-region: no-drag; }
+/*
+ * The window's own frosted glass (vibrancy, packages/mac/src/windowConfig.ts) shows through the
+ * sidebar under a lavender-tinted liquid-glass glaze, with darker slate labels/icons for crisp
+ * contrast and translucent glass capsules that let the blur shine through.
+ */
+:root[data-window="mac"],
+:root[data-window="mac"] body,
+:root[data-window="mac"] .cai-app { background: transparent; }
+:root[data-window="mac"] .cai-main { min-height: 100vh; background: var(--cai-page-bg); }
+:root[data-window="mac"] .cai-sidebar {
+  background: linear-gradient(165deg, rgb(238 242 255 / 26%) 0%, rgb(237 233 254 / 16%) 52%, rgb(245 243 255 / 24%) 100%);
+  border-right-color: rgb(99 102 241 / 14%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 72%), inset -1px 0 0 rgb(255 255 255 / 62%);
+  --cai-nav-text: #1e293b;
+  --cai-nav-text-active: #0f172a;
+  --cai-text-muted: #334155;
+}
+:root[data-window="mac"] .cai-nav__title {
+  color: #334155;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 40%);
+}
+:root[data-window="mac"] .cai-nav a,
+:root[data-window="mac"] .cai-all-functions {
+  color: #1e293b;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 35%);
+}
+:root[data-window="mac"] .cai-menu-btn { color: #1e293b; }
+:root[data-window="mac"] .cai-sidebar-footer { border-top-color: rgb(99 102 241 / 14%); }
+:root[data-window="mac"] .project-switcher__button {
+  background: rgb(255 255 255 / 32%);
+  border-color: rgb(255 255 255 / 48%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%);
+}
+:root[data-window="mac"] .project-switcher__button:hover,
+:root[data-window="mac"] .project-switcher__button[aria-expanded="true"] {
+  border-color: var(--cai-accent);
+  background: rgb(238 242 255 / 46%);
+}
+:root[data-window="mac"] .cai-nav a[aria-current="page"] {
+  background: rgb(255 255 255 / 34%);
+  color: #0f172a;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%), 0 0 0 1px rgb(255 255 255 / 38%);
+}
+:root[data-window="mac"] .cai-all-functions:hover {
+  background: rgb(255 255 255 / 34%);
+}
+/*
+ * Folded, the sidebar is 82 points wide there: 15 points on both sides of the window's buttons
+ * (packages/mac/src/main.ts WINDOW_BUTTONS), and its logo, project, New task button and icons grow
+ * with it (about 82 / 70). A hovered item still opens its wide flyout.
+ */
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .cai-brand__mark { width: 38px; height: 38px; }
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .project-switcher { padding: 0 16px 6px; }
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .project-switcher__button { min-height: 48px; }
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .project-switcher .project-icon { width: 38px; height: 38px; font-size: 16px; }
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .cai-cta { padding: 2px 16px 8px; }
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .cai-cta__button { padding: 13px 0; }
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .cai-cta__button i { font-size: 23px; }
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .cai-cta:hover .cai-cta__button,
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .cai-cta__button:focus-visible { padding: 13px; }
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .cai-nav a { width: 48px; margin: 0 17px; padding: 14px 0; }
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .cai-nav a i { font-size: 21px; }
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .cai-nav li:hover > a,
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .cai-nav a:focus-visible { width: 220px; padding: 14px 13px; }
+
+.presence-strip { display: flex; align-items: center; }
+/* Nobody working: an empty strip would still take a gap of the topbar on each side. */
+.presence-strip:empty { display: none; }
+.presence-strip__agent { display: flex; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.presence-strip__agent:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+.presence-strip .avatar { width: 32px; height: 32px; position: relative; overflow: visible; }
+.presence-strip .avatar img { border-radius: 50%; }
+.presence-strip__agent + .presence-strip__agent { margin-left: -8px; }
+.presence-strip .avatar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  background: var(--cai-success);
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+}
+
+/* CLI usage limits in the topbar: one chip per CLI, the ring shows its tightest live window. */
+.quota-strip { position: relative; }
+.quota-strip[hidden], .quota-panel[hidden] { display: none; }
+.quota-strip__chips { display: flex; gap: 6px; }
+.quota-chip {
+  --quota-color: var(--cai-text-ghost);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 5px;
+  border: 1px solid var(--cai-border-hover);
+  border-radius: var(--cai-radius-pill);
+  background: var(--cai-surface);
+  color: var(--cai-text-strong);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.quota-chip:hover { background: var(--cai-surface-subtle); }
+.quota-chip[aria-expanded="true"] { background: var(--cai-surface-muted); }
+.quota-chip__value { color: var(--cai-text-muted); font-variant-numeric: tabular-nums; }
+.quota-chip[data-level="ok"] { --quota-color: var(--cai-success); }
+.quota-chip[data-level="soft"] { --quota-color: var(--cai-warning); }
+.quota-chip[data-level="held"] { --quota-color: var(--cai-danger); border-color: rgba(239, 68, 68, 0.45); }
+.quota-chip[data-level="held"] .quota-chip__value { color: #b91c1c; }
+.quota-chip[data-level="degraded"] { --quota-color: var(--cai-text-muted); }
+.quota-ring { flex: none; }
+.quota-ring circle { fill: none; stroke-width: 3; }
+.quota-ring__track { stroke: var(--cai-surface-muted); }
+.quota-ring__value { stroke: var(--quota-color); stroke-linecap: round; }
+.quota-chip[data-level="unknown"] .quota-ring__track { stroke: var(--cai-text-ghost); stroke-dasharray: 2 2.7; }
+.quota-chip[data-level="held"] .quota-ring__track { stroke: rgba(239, 68, 68, 0.25); }
+
+.quota-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  padding: 12px 14px;
+  background: var(--cai-surface);
+  border: 1px solid var(--cai-input-border);
+  border-radius: var(--cai-radius-md);
+  box-shadow: var(--cai-shadow-menu);
+  font-size: 13px;
+  color: var(--cai-text);
+  z-index: 1010;
+}
+.quota-panel__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--cai-text-strong); }
+.quota-panel__level { font-size: 12px; color: var(--cai-text-muted); }
+.quota-panel__status { display: inline-flex; align-items: center; gap: 8px; }
+.quota-panel__pause {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; padding: 0;
+  border: 1px solid var(--cai-border-hover); border-radius: var(--cai-radius-pill);
+  background: var(--cai-surface); color: var(--cai-text-strong); font-size: 16px; cursor: pointer;
+}
+.quota-panel__pause:hover { background: var(--cai-surface-subtle); }
+.quota-panel__pause[aria-pressed="true"] { border-color: rgba(239, 68, 68, 0.45); color: #b91c1c; }
+.quota-panel__pause:disabled { opacity: 0.6; cursor: progress; }
+.quota-panel__level[data-level="ok"] { color: #15803d; }
+.quota-panel__level[data-level="soft"] { color: #b45309; }
+.quota-panel__level[data-level="held"] { color: #b91c1c; }
+.quota-panel__meta { margin: 2px 0 8px; font-size: 12px; color: var(--cai-text-muted); }
+.quota-panel__note { margin: 8px 0; font-size: 12px; color: var(--cai-text-muted); }
+.quota-window { padding: 6px 0 2px; border-top: 1px solid var(--cai-border); }
+.quota-window__row { display: flex; justify-content: space-between; gap: 8px; }
+.quota-window__row b { color: var(--cai-text-strong); font-weight: 600; font-variant-numeric: tabular-nums; }
+.quota-window__bar { height: 4px; margin-top: 5px; border-radius: 2px; background: var(--cai-surface-muted); overflow: hidden; }
+.quota-window__bar span { display: block; height: 100%; background: #94a3b8; }
+.quota-panel[data-level="ok"] { --quota-color: var(--cai-success); }
+.quota-panel[data-level="soft"] { --quota-color: var(--cai-warning); }
+.quota-panel[data-level="held"] { --quota-color: var(--cai-danger); }
+.quota-window.is-peak .quota-window__bar span { background: var(--quota-color, #94a3b8); }
+.quota-window.is-expired { color: var(--cai-text-muted); }
+.quota-panel__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--cai-text-muted); }
+.quota-panel__source { min-width: 0; }
+.quota-panel__refresh {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--cai-text-muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.quota-panel__refresh:hover:not(:disabled),
+.quota-panel__refresh:focus-visible {
+  color: var(--cai-text);
+  text-decoration-color: currentColor;
+}
+.quota-panel__refresh:disabled { opacity: 0.65; cursor: default; }
+.quota-panel__link { flex: none; border: 0; background: none; padding: 0; font: inherit; color: var(--cai-text-strong); text-decoration: underline; cursor: pointer; }
+
+.cai-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0 24px;
+  gap: 12px;
+}
+.cai-page-header h1 { font-size: 20px; font-weight: 600; margin: 0; color: var(--cai-text-strong); }
+.cai-page-header__title { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.cai-page-header__subtitle { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--cai-text-strong); }
+.cai-page-header__title:has(.board-agent-filter:not([hidden])) { flex-wrap: wrap; row-gap: 8px; }
+.cai-page-header__title:has(.board-agent-filter:not([hidden])) > div:first-of-type { min-width: 0; overflow-wrap: anywhere; }
+.board-agent-filter { display: flex; flex-wrap: wrap; align-items: center; padding: 3px; }
+.board-agent-filter[hidden] { display: none; }
+.board-agent-filter__agent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+/* Overlapping like the security agents; the hovered, focused or chosen one comes to the front. */
+.board-agent-filter__agent { position: relative; }
+.board-agent-filter__agent + .board-agent-filter__agent { margin-left: -16px; }
+.board-agent-filter__agent:hover, .board-agent-filter__agent:focus-visible, .board-agent-filter__agent[aria-pressed="true"] { z-index: 1; }
+.board-agent-filter__agent .avatar { width: 30px; height: 30px; font-size: 12px; }
+.board-agent-filter__agent.is-muted { opacity: 0.35; }
+.board-agent-filter__agent:hover { opacity: 1; border-color: var(--cai-border-hover); }
+.board-agent-filter__agent[aria-pressed="true"] { border-color: var(--cai-accent); }
+.board-agent-filter__agent:focus-visible { opacity: 1; outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+@media (pointer: coarse) { .board-agent-filter__agent { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .board-agent-filter__agent { transition: none; } }
+/* [ct] data-crm-back-action: a 44px icon button left of the title */
+.cai-back-button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  font-size: 20px;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+.cai-back-button[hidden] { display: none; }
+.cai-back-button:hover { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+.cai-back-button:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cai-back-button { transition: none; } }
+.cai-page-header__actions { display: flex; gap: 8px; align-items: center; }
+
+.cai-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--cai-radius-sm);
+  border: 1px solid var(--cai-input-border);
+  background: #fff;
+  color: var(--cai-text-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cai-button:hover { border-color: var(--cai-accent); }
+/* The main action of a view: dark; primary is the same button. */
+.cai-button--dark, .cai-button--primary { background: var(--cai-dark-button); border-color: var(--cai-dark-button); color: #fff; }
+.cai-button--dark:hover, .cai-button--primary:hover { background: #1e293b; }
+.cai-button[aria-pressed="true"] { background: var(--cai-accent); border-color: var(--cai-accent); color: #fff; }
+
+/* A CLI that is not installed or not signed in (quotaStrip.ts 'off'): nothing runs on it until it is. */
+.quota-chip[data-level="off"] { border-color: rgba(239, 68, 68, 0.45); }
+.quota-chip[data-level="off"] .quota-ring__track { stroke: rgba(239, 68, 68, 0.35); stroke-dasharray: 2 2.7; }
+.quota-chip[data-level="off"] .quota-chip__value { display: inline-flex; color: #b91c1c; font-size: 15px; }
+.quota-panel__level[data-level="off"] { color: #b91c1c; font-weight: 600; }
+.quota-panel .cli-signin { margin-bottom: 4px; }
+
+/* The existing sidebar buttons form a drawer on narrow screens; content keeps the full width. */
+@media (max-width: 760px) {
+  .cai-app .cai-main { margin-left: 0; min-width: 0; padding: 0 16px 24px; }
+  .cai-app[data-sidebar-size="sm"] .cai-main { margin-left: 0; }
+  .cai-app .cai-sidebar { width: min(270px, calc(100vw - 48px)); overflow-y: auto; box-shadow: 10px 0 40px rgb(15 23 42 / 18%); }
+  .cai-app[data-sidebar-size="sm"] .cai-sidebar { display: none; }
+  .cai-app .cai-masthead { margin: 0 -16px; padding: 0 16px; }
+  .cai-app .cai-topbar { gap: 8px; }
+  .cai-app .cai-topbar__spacer, .cai-app .cai-search { min-width: 0; }
+  .cai-app .cai-search { margin-right: 0; }
+  .cai-app .cai-topbar .load-chip, .cai-app .cai-topbar .presence-strip, .cai-app .cai-topbar .quota-strip { display: none; }
+  .cai-app .open-project { min-width: 0; max-width: 140px; }
+  .cai-app .open-project__main { min-width: 0; }
+  .cai-app .cai-page-header { flex-direction: column; align-items: stretch; gap: 12px; }
+  .cai-app .cai-page-header__title { gap: 12px; }
+  .cai-app .cai-page-header__actions { flex-wrap: wrap; }
+  .cai-app .cai-page-header__actions .cai-button { height: auto; min-height: 38px; max-width: 100%; }
+  .cai-app #publish-root { min-width: 0; padding: 0 0 24px; }
+}
+
+.quota-panel__agents { display: flex; align-items: center; margin: 8px 0; padding: 2px; }
+.quota-panel__agents > .avatar,
+.quota-panel__agents-more { flex: 0 0 28px; width: 28px; height: 28px; border: 2px solid var(--cai-surface); border-radius: 50%; font-size: 10px; }
+.quota-panel__agents > .avatar + .avatar,
+.quota-panel__agents-more { margin-left: -7px; }
+.quota-panel__agents > .avatar:hover { z-index: 1; }
+.quota-panel__agents-more { position: relative; padding: 0; background: var(--cai-input-border); color: var(--cai-text-muted); font-family: inherit; font-weight: 600; cursor: pointer; }
+.quota-panel__agents-more:hover { color: var(--cai-text-strong); }
+.quota-panel__agents-more:focus-visible { outline: 2px solid var(--cai-text-strong); outline-offset: 2px; }
+.quota-panel__agents.is-expanded { flex-wrap: wrap; gap: 6px; max-height: 180px; overflow-y: auto; }
+.quota-panel__agents.is-expanded > .avatar,
+.quota-panel__agents.is-expanded > .quota-panel__agents-more { margin-left: 0; }
+
+:root[data-window="mac"] .cai-app[data-sidebar-size="sm"] .project-switcher .project-icon--folder { font-size: 12px; }
+
+/* The desktop pages opened from the phone app (phoneSurface.ts): its menu is the navigation. */
+:root[data-surface="phone"] .cai-app .cai-sidebar,
+:root[data-surface="phone"] .cai-app [data-sidebar-toggle] { display: none; }
+:root[data-surface="phone"] .cai-app .cai-main { margin-left: 0; min-width: 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); }
+:root[data-surface="phone"] .cai-app .cai-masthead { padding-top: env(safe-area-inset-top); }
+.cai-phone-back { display: none; }
+:root[data-surface="phone"] .cai-phone-back {
+  display: inline-flex; flex: 0 0 auto; align-items: center; gap: 2px; height: 36px; padding: 0 12px 0 6px;
+  border-radius: 999px; background: #f1f0fb; color: #5b5bd6; font-weight: 600; font-size: 14px; text-decoration: none;
+}
+:root[data-surface="phone"] .cai-phone-back i { font-size: 22px; }
+/* A wide table scrolls in its own place instead of widening the page. */
+:root[data-surface="phone"] .cai-main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+:root[data-surface="phone"] .cai-main code { overflow-wrap: anywhere; }

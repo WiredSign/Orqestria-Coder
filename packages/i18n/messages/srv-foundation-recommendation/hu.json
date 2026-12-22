@@ -1,0 +1,13 @@
+{
+  "srv_foundation_recommendation_invalid": "Írd le az építendő projektet (legfeljebb 16 000 karakterben).",
+  "srv_foundation_recommendation_licence": "Az ajánlás kéréséhez aktiválj egy érvényes Orqestria-licencet.",
+  "srv_foundation_recommendation_no_cli": "Nincs elérhető, bejelentkezett AI-szolgáltató. Csatlakoztass egyet, majd próbáld újra.",
+  "srv_foundation_recommendation_failed": "Az ajánlás nem készült el. Próbáld újra; még nem választottunk repót.",
+  "srv_foundation_recommendation_output": "A modell nem adott érvényes katalógusajánlást. Próbáld újra, vagy válassz projektalapot.",
+  "srv_foundation_recommendation_cancelled": "Az ajánlás megszakadt.",
+  "srv_foundation_recommendation_timeout": "Az ajánlás túl sokáig tartott. Próbáld újra, vagy válassz projektalapot.",
+  "srv_foundation_recommendation_expert_disabled": "{name} ki van kapcsolva. A közös ajánláshoz kapcsold be ezt az ügynököt.",
+  "srv_foundation_recommendation_expert_changed": "{name} beállításai megváltoztak az ajánlás készítése közben. Próbáld újra az aktuális beállításokkal.",
+  "srv_foundation_recommendation_expert_unavailable": "{name} nem tud futni a beállított szolgáltatókkal és modellekkel. Ellenőrizd az ügynök modellbeállításait és a szolgáltatói kapcsolatokat.",
+  "srv_foundation_recommendation_expert_failed": "{name} nem készített érvényes értékelést, így közös ajánlás sem készült. Próbáld újra, vagy válassz projektalapot."
+}

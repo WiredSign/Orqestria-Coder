@@ -1,0 +1,23 @@
+{
+  "search_placeholder": "Munkaelemek, beszélgetések, skillek, ügynökök keresése…",
+  "search_label": "Keresés",
+  "search_results_label": "Találatok",
+  "search_searching": "Keresés…",
+  "search_no_results": "Nincs találat erre: „{query}”",
+  "search_restart_runtime": "A kereséshez indítsd újra az Orqestria futtatókörnyezetét: a most futó még a keresés bevezetése előtt indult el.",
+  "search_unreachable": "A keresés nem érte el a futtatókörnyezetet.",
+  "search_group_work_items": "Munkaelemek",
+  "search_group_conversations": "Beszélgetések",
+  "search_group_knowledge": "Tudásbázis",
+  "search_group_skills": "Skillek",
+  "search_group_team": "AI-csapat",
+  "search_group_menu": "Menüpontok",
+  "search_answering_now": "épp válaszol",
+  "search_action_graph": "Gráf",
+  "search_agent_inactive": "{role} · inaktív",
+  "search_menu_subtitle": "Navigáció",
+  "search_origin_configured": "Beállított mappa",
+  "search_origin_project": "Ez a repó",
+  "search_origin_manual": "Itt készült",
+  "search_origin_import": "Importálva"
+}

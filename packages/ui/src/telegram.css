@@ -1,0 +1,16 @@
+/* Settings › Telegram (app/telegramSettings.ts): Cortex's bot, its BotFather steps and the linked chat. */
+.tg-head { display: flex; align-items: center; gap: 14px; }
+.tg-head__logo { flex: none; width: 52px; height: 52px; border-radius: 16px; box-shadow: 0 10px 25px rgba(24, 24, 27, 0.18); }
+.tg-head__title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tg-head__title h2 { margin: 0; }
+.tg-steps { margin: 8px 0 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; line-height: 1.5; }
+.tg-steps .cai-button { display: inline-flex; align-items: center; gap: 4px; margin-left: 2px; }
+.tg-copy { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px dashed #a5b4fc; border-radius: 6px; background: #eef2ff; cursor: pointer; font: inherit; }
+.tg-copy code { font-size: 13px; }
+.tg-waiting { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.tg-connected h2 .bx { color: var(--cai-success, #16a34a); }
+.tg-connected .kb-actions .cai-button { display: inline-flex; align-items: center; gap: 6px; }
+.tg-token summary { cursor: pointer; font-weight: 600; }
+.tg-token[open] summary { margin-bottom: 12px; }
+@media (max-width: 640px) { .tg-head { flex-wrap: wrap; } }
+#telegram-root > .cai-error:empty, #telegram-root > .dash-muted:empty, #project-telegram-root > .cai-error:empty, #project-telegram-root > .dash-muted:empty { display: none; }

@@ -1,0 +1,14 @@
+Vercel CLI 65.0.0
+Loading teams…
+
+  Directory       /work/project
+
+Searching for existing projects…
+
+✓ Linked          example-team/orqestria-spike
+
+Retrieving project…
+> Downloading a fresh `VERCEL_OIDC_TOKEN` for orqestria-spike
+Downloading
+
+✓ Created         .env.local file and added it to .gitignore

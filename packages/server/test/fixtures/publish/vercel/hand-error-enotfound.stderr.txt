@@ -1,0 +1,2 @@
+Vercel CLI 65.0.0
+Error: getaddrinfo ENOTFOUND api.vercel.com

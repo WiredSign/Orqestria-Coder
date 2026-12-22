@@ -1,0 +1,7 @@
+{
+  "srv_roadmap_agent_invalid": "The Roadmap tool request is invalid. Read the tool schema and try again.",
+  "srv_roadmap_agent_unauthorized": "This Roadmap run permission has expired or was revoked.",
+  "srv_roadmap_agent_forbidden": "This run does not have permission to change the Roadmap.",
+  "srv_roadmap_agent_unavailable": "Roadmap maintenance is unavailable for this run.",
+  "srv_roadmap_agent_failed": "The Roadmap operation failed. Read its status before retrying."
+}

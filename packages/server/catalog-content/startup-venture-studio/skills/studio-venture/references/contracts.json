@@ -1,0 +1,230 @@
+[
+  {
+    "id": "venture.brief",
+    "version": "1.0.0",
+    "purpose": "Record a bounded venture research mandate",
+    "owner": "VENTURE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "input_mode",
+        "idea_or_problem",
+        "known_context"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "project_id",
+        "business_owner",
+        "objective",
+        "ICP",
+        "constraints",
+        "non_goals",
+        "success",
+        "open_questions"
+      ]
+    },
+    "method": "Choose IDEA_TO_VENTURE, OPPORTUNITY_TO_VENTURE or COMPANY_TO_NEW_BUSINESS. Preserve inherited evidence levels; a Problem Card is not customer validation. Ask only decision-changing missing questions. Record country, resources, time/money scope and approval boundaries. Check actual project owner through the existing service; if VENTURE is not selected, report activation pending rather than claiming ownership.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "One project ID, one accountable VENTURE; missing budget never authorizes spending.",
+      "Ideas remain hypotheses until evidence supports them."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "An imported Opportunity Card with no interviews must remain an unvalidated input."
+    ]
+  },
+  {
+    "id": "venture.hypothesis-map",
+    "version": "1.0.0",
+    "purpose": "Find the decision-driving uncertainty",
+    "owner": "VENTURE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "brief",
+        "evidence_register"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "hypotheses",
+        "current_bottleneck",
+        "ordered_tests",
+        "stop_condition"
+      ]
+    },
+    "method": "Write falsifiable claims with competing explanations. Rank impact, uncertainty and testability using justified ordinal bands. Estimate information value by whether an affordable observation changes the decision, not a fabricated expected-return probability. Build dependency edges; only evidence-independent tasks run in parallel.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Each task has owner, inputs, output and bound.",
+      "No downstream conclusion assumes an unfinished upstream result."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "With no buyer and elaborate product ideas, prioritize buyer evidence rather than feature refinement."
+    ]
+  },
+  {
+    "id": "venture.red-team",
+    "version": "1.0.0",
+    "purpose": "Obtain bounded independent challenge",
+    "owner": "VENTURE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "full_dossier",
+        "reviewer_identity",
+        "review_budget"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "findings",
+        "critical_open",
+        "decisive_tests",
+        "review_status"
+      ]
+    },
+    "method": "Use an existing independent reviewer outside authorship of the claim. Ask why customers will not pay, why unsolved, who blocks buying, market/CAC/LTV errors, technical/legal/privacy/operational risks, strongest counterevidence and cheapest decisive test. Compare best case and alternatives. Limit rounds; preserve unresolved dissent. No reviewer means G7 incomplete.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Self-critique cannot be labeled independent review.",
+      "A critical unresolved supported objection blocks advance."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "At the review-round cap escalate or pause; do not silently mark approved."
+    ]
+  },
+  {
+    "id": "venture.gate-decision",
+    "version": "1.0.0",
+    "purpose": "Record a justified and authorized venture decision",
+    "owner": "VENTURE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "gate_evidence",
+        "review_findings",
+        "approval_record"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "decision_record",
+        "gate_status",
+        "next_action"
+      ]
+    },
+    "method": "Evaluate G1–G8 using shared rules. Use canonical PROCEED_TO_MVP, CUSTOMER_VALIDATION_REQUIRED, DEEPER_RESEARCH, PIVOT, MONITOR or REJECT. A high score cannot erase a blocker. For MVP require actual approval and acceptance criteria plus technical owner. Record alternatives, evidence, dissent, authority, timestamps, reversibility and reopen condition.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Missing evidence blocks the relevant gate, not every harmless preparation task.",
+      "Recommendation is distinct from authorization to execute."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "An approved-looking PRD without a real approval record must not enter BUILD_HANDOFF."
+    ]
+  },
+  {
+    "id": "venture.exec-report",
+    "version": "1.0.0",
+    "purpose": "Synthesize a Hungarian decision report",
+    "owner": "VENTURE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "project_state",
+        "all_dossiers",
+        "cost_observations"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "executive_report",
+        "14_30_90_actions",
+        "traceability_index"
+      ]
+    },
+    "method": "Produce all fourteen report sections in the shared template. Link highlighted claims to evidence or ASSUMPTION. Show score coverage, NOT_ASSESSED fields, separate evidence class and critical risks. Measure uncertainty removed, decisions changed and actual time/cost where available rather than counting documents. Report planned versus completed work.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Missing score inputs are not imputed zero or full marks.",
+      "Unmeasured cost/time is unknown, never free."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "Two negative findings can be a successful research result despite no MVP recommendation."
+    ]
+  },
+  {
+    "id": "venture.dev-handoff",
+    "version": "1.0.0",
+    "purpose": "Transfer an approved MVP without changing business ownership",
+    "owner": "VENTURE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "approved_PRD",
+        "approval_record",
+        "technical_owner"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "ticket_package",
+        "dependency_graph",
+        "handoff_record"
+      ]
+    },
+    "method": "Use existing project tickets/board/pipeline. Attach goal, ICP/JTBD, value proposition, journey, scope/out-of-scope, acceptance, privacy/security, constraints, dependencies, events, evidence, risks and approval reference. Technical lead owns delivery planning/verification; VENTURE remains business owner. No deploy/outreach authority follows from code-task approval.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "One project ID across tickets and evidence.",
+      "Human approval and technical owner exist; no unresolved critical blocker."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "Reject a handoff that lacks acceptance criteria or tries to replace VENTURE with a technical owner."
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "domain": {
+    "name": "orqestria-spike-s1-7q3x.com",
+    "registrar": "Third Party",
+    "expiresAt": null,
+    "creator": "example-team",
+    "createdAt": 1792684545339,
+    "edgeNetwork": true,
+    "renewalPrice": null
+  },
+  "nameservers": {
+    "intended": [
+      "ns1.vercel-dns.com",
+      "ns2.vercel-dns.com"
+    ],
+    "current": []
+  },
+  "projects": [
+    {
+      "name": "orqestria-spike",
+      "domains": [
+        "www.orqestria-spike-s1-7q3x.com",
+        "orqestria-spike-s1-7q3x.com"
+      ]
+    }
+  ],
+  "configuration": {
+    "misconfigured": true
+  }
+}

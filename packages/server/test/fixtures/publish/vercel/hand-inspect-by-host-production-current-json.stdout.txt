@@ -1,0 +1,14 @@
+{
+  "id": "dpl_BvRt6YC8EfN6FNdB8KDcGXcsLDJe",
+  "name": "orqestria-spike",
+  "url": "orqestria-spike-lcc67ktds-example-team.vercel.app",
+  "target": "production",
+  "readyState": "READY",
+  "createdAt": 1792565424432,
+  "duration": {
+    "startTime": 1792565425000,
+    "timeToReady": 4100
+  },
+  "builds": [],
+  "contextName": "example-team"
+}

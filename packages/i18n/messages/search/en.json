@@ -1,0 +1,23 @@
+{
+  "search_placeholder": "Search work items, conversations, skills, agents…",
+  "search_label": "Search",
+  "search_results_label": "Search results",
+  "search_searching": "Searching…",
+  "search_no_results": "No results for “{query}”",
+  "search_restart_runtime": "Restart the Orqestria runtime to search: the one running was started before the search was added.",
+  "search_unreachable": "The search could not reach the runtime.",
+  "search_group_work_items": "Work items",
+  "search_group_conversations": "Conversations",
+  "search_group_knowledge": "Knowledge Base",
+  "search_group_skills": "Skills",
+  "search_group_team": "AI team",
+  "search_group_menu": "Menu items",
+  "search_answering_now": "answering now",
+  "search_action_graph": "Graph",
+  "search_agent_inactive": "{role} · inactive",
+  "search_menu_subtitle": "Navigation",
+  "search_origin_configured": "Configured folder",
+  "search_origin_project": "This repository",
+  "search_origin_manual": "Written here",
+  "search_origin_import": "Imported"
+}

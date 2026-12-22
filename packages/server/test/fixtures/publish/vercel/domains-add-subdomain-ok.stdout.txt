@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "reason": "domain_added",
+  "message": "Domain orqestria-check.orqestria.com added to project orqestria-spike.",
+  "next": [
+    {
+      "command": "vercel domains verify orqestria-check.orqestria.com --non-interactive -Q <global-config>",
+      "when": "to check DNS configuration and see the records you need to set"
+    },
+    {
+      "command": "vercel domains inspect orqestria-check.orqestria.com --non-interactive -Q <global-config>",
+      "when": "to inspect domain configuration and ownership"
+    }
+  ],
+  "hint": "Follow up with one of the commands in next[]."
+}

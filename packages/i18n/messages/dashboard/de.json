@@ -1,0 +1,609 @@
+{
+  "dashboard_event_backlog_selected": "Aufgabe aus dem Backlog ausgewählt",
+  "dashboard_event_backlog_assessing": "Die Projektleitung bewertet das Backlog",
+  "dashboard_event_backlog_decided": "Die Projektleitung hat eine Backlog-Entscheidung festgehalten",
+  "dashboard_ago_seconds": "vor {count} Sek.",
+  "dashboard_ago_minutes": "vor {count} Min.",
+  "dashboard_ago_hours": "vor {count} Std.",
+  "dashboard_ago_days": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "vor {count} Tag",
+        "countPlural=other": "vor {count} Tagen"
+      }
+    }
+  ],
+  "dashboard_section_waiting": "Wartet auf dich",
+  "dashboard_section_clis": "Agenten-CLIs",
+  "dashboard_scheduling_settings": "Planungseinstellungen",
+  "dashboard_section_projects": "Projekte",
+  "dashboard_section_team": "KI-Team",
+  "dashboard_manage_team": "Team verwalten",
+  "dashboard_section_activity": "Letzte Aktivitäten",
+  "dashboard_names_and": "{list} und {last}",
+  "dashboard_summary_waiting": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Arbeitselement wartet auf deine Freigabe.",
+        "countPlural=other": "{count} Arbeitselemente warten auf deine Freigabe."
+      }
+    }
+  ],
+  "dashboard_summary_nothing_waits": "Nichts wartet auf dich.",
+  "dashboard_summary_no_team": "Es gibt noch kein KI-Team.",
+  "dashboard_summary_many_working": "{names} und {count} weitere arbeiten.",
+  "dashboard_summary_one_working": "{names} arbeitet.",
+  "dashboard_summary_some_working": "{names} arbeiten.",
+  "dashboard_summary_idle": "Das Team ist inaktiv.",
+  "dashboard_summary_paused": "{cli} ist bis {time} pausiert.",
+  "dashboard_limit_weekly": "Wochenlimit",
+  "dashboard_limit_rate": "Ratenlimit",
+  "dashboard_limit_days": "{count}-Tage-Limit",
+  "dashboard_limit_hours": "{count}-Stunden-Limit",
+  "dashboard_limit_minutes": "{count}-Minuten-Limit",
+  "dashboard_hold_at_percent": "{limit} liegt bei {used}%. Neue Läufe warten ab {hold}%, bis es zurückgesetzt wird.",
+  "dashboard_hold_reached": "{limit} erreicht, laut Meldung der CLI.",
+  "dashboard_hold_rate_limited": "Ratenlimit erreicht, laut Meldung der CLI.",
+  "dashboard_hold_quota_exhausted": "Kontingent erschöpft, laut Meldung der CLI.",
+  "dashboard_cli_paused_until": "Pausiert bis {time}",
+  "dashboard_cli_paused_by_hand": "Von Hand pausiert",
+  "dashboard_cli_unreliable_until": "Unzuverlässig bis {time}",
+  "dashboard_cli_degraded_note": "Die Ausgabe war {count}-mal hintereinander nicht lesbar.",
+  "dashboard_cli_near_limit": "Nahe am Limit",
+  "dashboard_cli_others_first": "Agenten auf den anderen CLIs kommen zuerst dran.",
+  "dashboard_cli_available": "Verfügbar",
+  "dashboard_cli_not_signed_in": "Nicht angemeldet",
+  "dashboard_cli_not_installed": "Nicht installiert",
+  "dashboard_cli_sign_in_note": "Die Agenten auf diesem CLI warten, bis du dich anmeldest.",
+  "dashboard_cli_install_note": "Orqestria installiert dir das offizielle Tool hier.",
+  "dashboard_cli_agents_models": "{names} mit {models}",
+  "dashboard_cli_agent_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Agent",
+        "countPlural=other": "{count} Agenten"
+      }
+    }
+  ],
+  "dashboard_cli_no_agent": "Kein Agent nutzt diese CLI.",
+  "dashboard_cli_usage_unknown": "Nutzung unbekannt: Diese CLI hat ihre Limits nicht gemeldet. Sie wird erst nach einem Rate-Limit-Fehler pausiert.",
+  "dashboard_cli_slots": [
+    {
+      "declarations": [
+        "input count",
+        "input running",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{running} von {count} Agentenprozess aktiv",
+        "countPlural=other": "{running} von {count} Agentenprozessen aktiv"
+      }
+    }
+  ],
+  "dashboard_cli_slots_waiting": [
+    {
+      "declarations": [
+        "input count",
+        "input running",
+        "input waiting",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{running} von {count} Agentenprozess aktiv, {waiting} in der Warteschlange",
+        "countPlural=other": "{running} von {count} Agentenprozessen aktiv, {waiting} in der Warteschlange"
+      }
+    }
+  ],
+  "dashboard_cli_limits_reported": "Limits {time} von {source} gemeldet",
+  "dashboard_limit_unknown": "unbekannt",
+  "dashboard_limit_reset_since": "Seit dieser Meldung zurückgesetzt; wartet auf eine neue",
+  "dashboard_limit_resets": "Wird {when} zurückgesetzt",
+  "dashboard_limit_no_reset": "Keine Rücksetzzeit gemeldet",
+  "dashboard_limit_used": "{limit}: {used} genutzt",
+  "dashboard_runs_day": [
+    {
+      "declarations": [
+        "input count",
+        "input day",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{day}: {count} Lauf",
+        "countPlural=other": "{day}: {count} Läufe"
+      }
+    }
+  ],
+  "dashboard_runs_day_failed": [
+    {
+      "declarations": [
+        "input count",
+        "input day",
+        "input failed",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{day}: {count} Lauf, {failed} fehlgeschlagen",
+        "countPlural=other": "{day}: {count} Läufe, {failed} fehlgeschlagen"
+      }
+    }
+  ],
+  "dashboard_runs_tokens": "{input} Tokens Eingabe, {output} Ausgabe",
+  "dashboard_runs_tokens_partial": [
+    {
+      "declarations": [
+        "input count",
+        "input input",
+        "input output",
+        "input reported",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{input} Tokens Eingabe, {output} Ausgabe (gemeldet von {reported} von {count} Lauf)",
+        "countPlural=other": "{input} Tokens Eingabe, {output} Ausgabe (gemeldet von {reported} von {count} Läufen)"
+      }
+    }
+  ],
+  "dashboard_runs_no_tokens": "Keine Token-Zahlen gemeldet",
+  "dashboard_runs_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Lauf",
+        "countPlural=other": "{count} Läufe"
+      }
+    }
+  ],
+  "dashboard_runs_none": "Keine Läufe",
+  "dashboard_runs_in_week": "in 7 Tagen",
+  "dashboard_runs_in_week_failed": "in 7 Tagen, {failed} fehlgeschlagen",
+  "dashboard_runs_none_in_week": "in den letzten 7 Tagen",
+  "dashboard_provider_held_until": "Zurückgehalten bis {time}",
+  "dashboard_provider_degraded_until": "Beeinträchtigt bis {time}",
+  "dashboard_provider_near_limit": "Nahe am Limit: andere bevorzugt",
+  "dashboard_provider_degraded_note": "Ausgabe {count}-mal hintereinander nicht lesbar",
+  "dashboard_provider_slots": [
+    {
+      "declarations": [
+        "input limit",
+        "input running",
+        "local limitPlural = limit: plural"
+      ],
+      "selectors": [
+        "limitPlural"
+      ],
+      "match": {
+        "limitPlural=one": "{running} von {limit} Agentenprozess aktiv",
+        "limitPlural=other": "{running} von {limit} Agentenprozessen aktiv"
+      }
+    }
+  ],
+  "dashboard_provider_slots_waiting": [
+    {
+      "declarations": [
+        "input limit",
+        "input running",
+        "input waiting",
+        "local limitPlural = limit: plural"
+      ],
+      "selectors": [
+        "limitPlural"
+      ],
+      "match": {
+        "limitPlural=one": "{running} von {limit} Agentenprozess aktiv, {waiting} in der Warteschlange",
+        "limitPlural=other": "{running} von {limit} Agentenprozessen aktiv, {waiting} in der Warteschlange"
+      }
+    }
+  ],
+  "dashboard_work_item": "Arbeitselement",
+  "dashboard_approval_asked": "{phase} in {project}, angefragt {time}",
+  "dashboard_review": "Prüfen",
+  "dashboard_part_done": "erledigt",
+  "dashboard_part_running": "in Arbeit",
+  "dashboard_part_waiting": "zur Freigabe",
+  "dashboard_part_blocked": "blockiert",
+  "dashboard_part_todo": "offen",
+  "dashboard_no_projects": "Noch keine Projekte. Registriere ein Repository über das Projektmenü.",
+  "dashboard_work_items": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Arbeitselement",
+        "countPlural=other": "{count} Arbeitselemente"
+      }
+    }
+  ],
+  "dashboard_no_work_items": "Keine Arbeitselemente",
+  "dashboard_no_work_items_yet": "Noch keine Arbeitselemente",
+  "dashboard_no_agents": "Noch keine Agenten. Füge das Standard-Team auf der Seite „KI-Team“ hinzu.",
+  "dashboard_member_working": "Arbeitet an „{title}“ ({phase}) in {project}",
+  "dashboard_member_reviewing": "Prüft „{title}“ ({phase}) in {project}",
+  "dashboard_member_some_item": "ein Arbeitselement",
+  "dashboard_member_some_project": "einem Projekt",
+  "dashboard_member_idle": "Inaktiv",
+  "dashboard_member_off": "Ausgeschaltet",
+  "dashboard_event_execution_started": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Ein Agent hat mit der Arbeit begonnen",
+        "countPlural=other": "{count} Agentenschritte gestartet"
+      }
+    }
+  ],
+  "dashboard_event_execution_finished": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Ein Agent hat einen Schritt abgeschlossen",
+        "countPlural=other": "{count} Agentenschritte abgeschlossen"
+      }
+    }
+  ],
+  "dashboard_event_execution_handoff": "Arbeit an einen anderen Agenten übergeben",
+  "dashboard_event_review_submitted": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Review eingereicht",
+        "countPlural=other": "{count} Reviews eingereicht"
+      }
+    }
+  ],
+  "dashboard_event_run_started": "Lauf gestartet",
+  "dashboard_event_run_resumed": "Lauf fortgesetzt",
+  "dashboard_event_run_queued": "Lauf eingereiht",
+  "dashboard_event_run_phase_started": "Nächste Phase gestartet",
+  "dashboard_event_run_completed": "Lauf abgeschlossen",
+  "dashboard_event_run_blocked": "Lauf blockiert",
+  "dashboard_event_run_failed": "Lauf fehlgeschlagen",
+  "dashboard_event_run_checkout_changed": "Dein Projektordner hat sich während eines Laufs geändert",
+  "dashboard_event_run_checkout_unchecked": "Dein Projektordner konnte nach einem Lauf nicht geprüft werden",
+  "dashboard_event_work_item_created": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Arbeitselement erstellt",
+        "countPlural=other": "{count} Arbeitselemente erstellt"
+      }
+    }
+  ],
+  "dashboard_event_work_item_updated": "Arbeitselement bearbeitet",
+  "dashboard_event_work_item_state_changed": "Arbeitselement verschoben",
+  "dashboard_event_work_item_archived": "Arbeitselement archiviert",
+  "dashboard_event_work_item_restored": "Arbeitselement wiederhergestellt",
+  "dashboard_event_work_item_deleted": "Arbeitselement gelöscht",
+  "dashboard_event_artifact_frozen": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Phasenergebnis gespeichert",
+        "countPlural=other": "{count} Phasenergebnisse gespeichert"
+      }
+    }
+  ],
+  "dashboard_event_comment_posted": "Kommentar veröffentlicht",
+  "dashboard_event_approval_requested": "Freigabe angefordert",
+  "dashboard_event_approval_decided": "Über Freigabe entschieden",
+  "dashboard_event_skill_discovered": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Neuer Skill gefunden",
+        "countPlural=other": "{count} neue Skills gefunden"
+      }
+    }
+  ],
+  "dashboard_event_skill_added": "Skill hinzugefügt",
+  "dashboard_event_skill_trust_changed": "Skill-Vertrauen geändert",
+  "dashboard_event_agent_created": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Agent hinzugefügt",
+        "countPlural=other": "{count} Agenten hinzugefügt"
+      }
+    }
+  ],
+  "dashboard_event_agent_updated": "Agent geändert",
+  "dashboard_event_project_registered": "Projekt hinzugefügt",
+  "dashboard_event_project_board_settings_changed": "Board-Einstellungen geändert",
+  "dashboard_event_provider_quota_observed": "Nutzungslimits gemeldet",
+  "dashboard_event_provider_held": "Eine CLI wurde pausiert",
+  "dashboard_event_provider_released": "Eine CLI ist wieder verfügbar",
+  "dashboard_event_provider_paused": "Eine CLI wurde von Hand pausiert",
+  "dashboard_event_provider_degraded": "Eine CLI wurde unzuverlässig",
+  "dashboard_event_provider_recovered": "Eine CLI arbeitet wieder zuverlässig",
+  "dashboard_event_system_backup_created": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Backup gespeichert",
+        "countPlural=other": "{count} Backups gespeichert"
+      }
+    }
+  ],
+  "dashboard_event_system_integrity_failed": "Datenbankprüfung fehlgeschlagen",
+  "dashboard_event_knowledge_revised": "Wissensdokument überarbeitet",
+  "dashboard_event_knowledge_devlog_failed": "Entwicklungsprotokoll nicht geschrieben",
+  "dashboard_event_worktree_created": "Worktree erstellt",
+  "dashboard_event_worktree_git_pointer_restored": ".git-Datei des Worktrees wiederhergestellt",
+  "dashboard_event_worktree_restored": "Worktree aus seinem Branch neu aufgebaut",
+  "dashboard_event_chat_message_posted": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Nachricht im Agenten-Hub",
+        "countPlural=other": "{count} Nachrichten im Agenten-Hub"
+      }
+    }
+  ],
+  "dashboard_event_chat_message_completed": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Agenten-Hub hat geantwortet",
+        "countPlural=other": "{count} Antworten im Agenten-Hub"
+      }
+    }
+  ],
+  "dashboard_event_chat_proposal_created": "Arbeitselement im Agenten-Hub vorgeschlagen",
+  "dashboard_event_chat_task_updated": "Arbeitselement aus dem Agenten-Hub geändert",
+  "dashboard_event_chat_conversation_deleted": "Agenten-Hub-Unterhaltung gelöscht",
+  "dashboard_event_times": "{text} ({count}-mal)",
+  "dashboard_no_activity": "Bisher ist nichts passiert.",
+  "dashboard_you": "Du",
+  "dashboard_quoted": "„{title}“",
+  "dashboard_until_reset": "zurückgesetzt",
+  "dashboard_until_minutes": "in {minutes} Min.",
+  "dashboard_until_hours": "in {hours} Std.",
+  "dashboard_until_hours_minutes": "in {hours} Std. {minutes} Min.",
+  "dashboard_until_days": "in {days} T.",
+  "dashboard_until_days_hours": "in {days} T. {hours} Std.",
+  "dashboard_unit_days": "{count} T.",
+  "dashboard_unit_hours": "{count} Std.",
+  "dashboard_level_held": "zurückgehalten bis {time}",
+  "dashboard_level_paused": "von Hand pausiert",
+  "dashboard_level_degraded": "beeinträchtigt bis {time}",
+  "dashboard_level_soft": "nahe am Limit",
+  "dashboard_level_available": "verfügbar",
+  "dashboard_level_unknown": "keine Limits gemeldet",
+  "dashboard_level_not_signed_in": "nicht angemeldet",
+  "dashboard_level_not_installed": "nicht installiert",
+  "dashboard_chip_usage": "{percent} des Fensters {window} genutzt",
+  "dashboard_chip_no_usage": "keine Nutzungslimits gemeldet",
+  "dashboard_strip_label": "CLI-Nutzungslimits",
+  "dashboard_panel_slots": "{running} von {limit} aktiv",
+  "dashboard_panel_slots_waiting": "{running} von {limit} aktiv, {waiting} in der Warteschlange",
+  "dashboard_panel_default_model": "Standardmodell",
+  "dashboard_panel_not_reported": "Diese CLI hat noch keine Nutzungslimits gemeldet. Sie wird nur nach einem Rate-Limit-Fehler zurückgehalten.",
+  "dashboard_panel_expired": "zurückgesetzt, wartet auf eine neue Meldung",
+  "dashboard_panel_resets": "wird {when} zurückgesetzt",
+  "dashboard_panel_refresh": "aktualisieren",
+  "dashboard_panel_refreshing": "wird aktualisiert…",
+  "dashboard_panel_link": "Dashboard",
+  "dashboard_code_loading": "Repositorys werden gelesen…",
+  "dashboard_code_failed": "Dieses Repository konnte nicht gelesen werden.",
+  "dashboard_code_no_repo": "In diesem Repository ist noch nichts committet.",
+  "dashboard_code_no_languages": "Noch kein Quellcode",
+  "dashboard_code_other": "Sonstige",
+  "dashboard_code_since": "seit {date}",
+  "dashboard_code_languages_label": "Sprachen: {list}",
+  "dashboard_code_stack_label": "Frameworks und Tools",
+  "dashboard_code_figure_lines": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Codezeile",
+        "countPlural=other": "Codezeilen"
+      }
+    }
+  ],
+  "dashboard_code_figure_files": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Datei",
+        "countPlural=other": "Dateien"
+      }
+    }
+  ],
+  "dashboard_code_figure_commits": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Commit",
+        "countPlural=other": "Commits"
+      }
+    }
+  ],
+  "dashboard_code_figure_branches": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Branch",
+        "countPlural=other": "Branches"
+      }
+    }
+  ],
+  "dashboard_code_figure_ai": "der Commits vom KI-Team",
+  "dashboard_code_activity_label": "Commits pro Tag in den letzten {weeks} Wochen",
+  "dashboard_code_day_commits": [
+    {
+      "declarations": [
+        "input day",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{day}: {count} Commit",
+        "countPlural=other": "{day}: {count} Commits"
+      }
+    }
+  ],
+  "dashboard_code_recent": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Commit in den letzten 30 Tagen",
+        "countPlural=other": "{count} Commits in den letzten 30 Tagen"
+      }
+    }
+  ],
+  "dashboard_code_quiet": "Keine Commits in den letzten 30 Tagen",
+  "dashboard_code_last_commit": "Letzter Commit {time}",
+  "dashboard_code_less": "Weniger",
+  "dashboard_code_more": "Mehr",
+  "dashboard_event_chat_message_waiting": "Antwort im Agenten-Hub wartet auf ein Kontingent",
+  "dashboard_event_chat_message_resumed": "Antwort im Agenten-Hub geht weiter",
+  "dashboard_event_notice_posted": "Mitteilung gesendet",
+  "dashboard_event_agent_deleted": "Agent gelöscht",
+  "dashboard_panel_quota_report": "Kontingentbericht von {provider}",
+  "dashboard_panel_pause": "{provider} pausieren",
+  "dashboard_panel_resume": "{provider} fortsetzen",
+  "dashboard_panel_paused_note": "Bis du sie mit Play fortsetzt, startet darauf nichts Neues. Laufende Läufe werden fertig.",
+  "dashboard_panel_agents_expand": "Alle Agenten anzeigen ({count} weitere)",
+  "dashboard_panel_agents_collapse": "Weniger Agenten anzeigen",
+  "dashboard_provider_frugal_plan": "Sparmodus ({plan}-Abo): Das starke Modell plant nur große Arbeit",
+  "dashboard_provider_frugal_burn": "Sparmodus (Kontingent schwindet schnell): Das starke Modell plant nur große Arbeit"
+}

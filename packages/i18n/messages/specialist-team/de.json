@@ -1,0 +1,12 @@
+{
+  "specialist_team_discovery_title": "Unternehmensanalyse und Ideen",
+  "specialist_team_discovery_description": "Erfasse deine Geschäftsabläufe, entdecke Kundenbedürfnisse und prüfe Ideen anhand von Belegen.",
+  "specialist_team_opensource_title": "Open-Source-Systeme",
+  "specialist_team_opensource_description": "Bewerte Sicherheit, Wartung und Lizenzpflichten und plane dauerhaft tragfähige Erweiterungen.",
+  "specialist_team_frontend_title": "Frontend und Designsysteme",
+  "specialist_team_frontend_description": "Entwickle barrierefreie Komponenten, konsistente Designsysteme und verlässliche Oberflächen für dein Framework.",
+  "specialist_team_ai_title": "KI-Automatisierung und Kostenkontrolle",
+  "specialist_team_ai_description": "Wähle passende APIs, begrenze Ausgaben und entwickle messbare, wiederherstellbare KI-Abläufe.",
+  "specialist_team_recovery_title": "Sicherung und Wiederherstellung",
+  "specialist_team_recovery_description": "Schütze kritische Daten und belege, dass Dienste innerhalb vereinbarter Ziele wiederhergestellt werden können."
+}

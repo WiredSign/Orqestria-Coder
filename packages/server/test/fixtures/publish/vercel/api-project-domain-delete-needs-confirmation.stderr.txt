@@ -1,0 +1,1 @@
+Error: DELETE operations require confirmation. Use --dangerously-skip-permissions to skip confirmation in non-interactive mode.

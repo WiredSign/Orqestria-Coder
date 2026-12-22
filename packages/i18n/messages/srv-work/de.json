@@ -1,0 +1,264 @@
+{
+  "srv_work_skill_ids_invalid": "Gib bis zu 20 unterschiedliche Skill-IDs an.",
+  "srv_work_project_not_found": "Projekt nicht gefunden",
+  "srv_work_project_archived": "Das Projekt ist archiviert",
+  "srv_work_title_required": "Ein Titel ist erforderlich",
+  "srv_work_parent_other_project": "Das übergeordnete Element gehört zu einem anderen Projekt",
+  "srv_work_limit_depth": [
+    {
+      "declarations": [
+        "input max",
+        "local maxPlural = max: plural"
+      ],
+      "selectors": [
+        "maxPlural"
+      ],
+      "match": {
+        "maxPlural=one": "Unteraufgaben können nicht tiefer als {max} Ebene verschachtelt werden.",
+        "maxPlural=other": "Unteraufgaben können nicht tiefer als {max} Ebenen verschachtelt werden."
+      }
+    }
+  ],
+  "srv_work_limit_depth_agent": [
+    {
+      "declarations": [
+        "input max",
+        "local maxPlural = max: plural"
+      ],
+      "selectors": [
+        "maxPlural"
+      ],
+      "match": {
+        "maxPlural=one": "Unteraufgaben können nicht tiefer als {max} Ebene verschachtelt werden. Schließ stattdessen die aktuelle Unteraufgabe ab oder blockiere sie.",
+        "maxPlural=other": "Unteraufgaben können nicht tiefer als {max} Ebenen verschachtelt werden. Schließ stattdessen die aktuelle Unteraufgabe ab oder blockiere sie."
+      }
+    }
+  ],
+  "srv_work_limit_total": "Diese übergeordnete Aufgabe hat bereits die maximale Gesamtzahl an Unteraufgaben ({max}). Verwende bestehende Unteraufgaben wieder, schließ sie ab oder archiviere sie, statt weitere anzulegen.",
+  "srv_work_limit_open": "Diese übergeordnete Aufgabe hat bereits die maximale Zahl offener Unteraufgaben ({max}). Schließ eine bestehende Unteraufgabe ab oder archiviere sie, bevor du eine neue anlegst.",
+  "srv_work_limit_duplicate": "Unter dieser übergeordneten Aufgabe gibt es bereits eine ähnliche offene Unteraufgabe („{title}“). Verwende die bestehende wieder oder aktualisiere sie, statt ein Duplikat anzulegen.",
+  "srv_work_work_item_not_found": "Arbeitselement nicht gefunden",
+  "srv_work_dependency_other_project": "Abhängigkeiten müssen innerhalb eines Projekts bleiben",
+  "srv_work_dependency_cycle": "Die Abhängigkeit würde einen Zyklus erzeugen",
+  "srv_work_changed_since_read": "Das Arbeitselement hat sich seit dem Lesen geändert",
+  "srv_work_criteria_revision_invalid": "Eine Überarbeitung behält alle Akzeptanzkriterien und gibt jedem einen Wortlaut",
+  "srv_work_invalid_transition": "Ein Arbeitselement kann nicht von {from} nach {to} verschoben werden",
+  "srv_work_changed_concurrently": "Das Arbeitselement wurde gleichzeitig geändert",
+  "srv_work_changed_meanwhile": "Das Arbeitselement hat sich inzwischen geändert; lade es neu",
+  "srv_work_choose_lead": "Wähle den verantwortlichen Agenten für die Zuteilung „{mode}“",
+  "srv_work_reviewer_is_lead": "Ein Reviewer kann nicht zugleich verantwortlich sein: Reviews müssen unabhängig sein",
+  "srv_work_agent_not_found": "Agent nicht gefunden",
+  "srv_work_skill_not_found": "Skill nicht gefunden",
+  "srv_work_other_project": "„{name}“ gehört zu einem anderen Projekt",
+  "srv_work_skill_blocked": "„{name}“ ist blockiert; aktiviere es zuerst auf der Skills-Seite",
+  "srv_work_skill_untrusted": "„{name}“ ist in der aktuellen Version nicht vertrauenswürdig; prüfe es zuerst auf der Skills-Seite und vertraue ihm",
+  "srv_work_skill_missing": "„{name}“ fehlt in seinem Ordner",
+  "srv_work_document_not_found": "Wissensdokument nicht gefunden",
+  "srv_work_document_not_approved": "Nur freigegebene Dokumente können angeheftet werden; „{title}“ ist {status}",
+  "srv_work_reopen_not_done": "Nur ein erledigtes Arbeitselement kann wieder geöffnet werden (jetzt {state})",
+  "srv_work_not_archived": "Dieses Arbeitselement ist nicht im Archiv",
+  "srv_work_open_run_archive": "Brich zuerst den Lauf von „{title}“ ab; Arbeit mit einem offenen Lauf kann nicht archiviert werden",
+  "srv_work_open_run_delete": "Brich zuerst den Lauf von „{title}“ ab; Arbeit mit einem offenen Lauf kann nicht gelöscht werden",
+  "srv_work_run_already_open": "Dieses Arbeitselement hat bereits einen offenen Lauf",
+  "srv_work_start_state": "Ein Lauf kann nur aus backlog oder ready starten (jetzt {state})",
+  "srv_work_dependencies_pending": "Die Abhängigkeiten sind noch nicht erledigt",
+  "srv_work_no_active_agent": "Kein aktiver Agent im KI-Team",
+  "srv_work_cannot_pause": "Ein Lauf im Zustand {state} kann nicht pausiert werden",
+  "srv_work_nothing_to_resume": "Es gibt keinen pausierten oder blockierten Lauf zum Fortsetzen",
+  "srv_work_budget_used": "Der Lauf hat {used} von {max} Agentenläufen verbraucht. Starte ihn neu, damit er ein frisches Kontingent bekommt.",
+  "srv_work_nothing_to_cancel": "Es gibt keinen Lauf zum Abbrechen",
+  "srv_work_run_limit": [
+    {
+      "declarations": [
+        "input active",
+        "local activePlural = active: plural"
+      ],
+      "selectors": [
+        "activePlural"
+      ],
+      "match": {
+        "activePlural=one": "Dieses Projekt hat bereits {active} aktiven Lauf, mehr erlauben seine Board-Einstellungen nicht; warte, bis einer fertig ist, oder erhöhe „Aktive Läufe“",
+        "activePlural=other": "Dieses Projekt hat bereits {active} aktive Läufe, mehr erlauben seine Board-Einstellungen nicht; warte, bis einer fertig ist, oder erhöhe „Aktive Läufe“"
+      }
+    }
+  ],
+  "srv_work_approval_already": "Die Freigabe ist bereits {state}",
+  "srv_work_say_what_to_change": "Schreib, was sich ändern soll",
+  "srv_work_run_not_found": "Lauf nicht gefunden",
+  "srv_work_artifact_not_found": "Artefakt nicht gefunden",
+  "srv_work_approval_not_found": "Freigabe nicht gefunden",
+  "srv_work_attempt_not_found": "Phasenversuch nicht gefunden",
+  "srv_work_no_open_run": "Dieses Arbeitselement hat keinen offenen Lauf",
+  "srv_work_effect_noted": "für den nächsten Agentenlauf notiert",
+  "srv_work_effect_no_open_run": "kein offener Lauf; für den nächsten Lauf notiert",
+  "srv_work_effect_approval_answered": "die offene Freigabe wurde mit „Änderungen anfordern“ beantwortet",
+  "srv_work_effect_restart_on_resume": "die aktuelle Phase startet mit deiner Änderung neu, sobald der Lauf fortgesetzt wird",
+  "srv_work_effect_restarted": "die aktuelle Phase wurde mit deiner Änderung neu gestartet",
+  "srv_work_effect_nothing_running": "es lief nichts; die Anweisung ist notiert",
+  "srv_work_effect_paused": "der Lauf ist pausiert; setze ihn fort, damit es mit deiner Anweisung weitergeht",
+  "srv_work_invalid_branch": "Ungültiger Branch-Name",
+  "srv_work_hub_setting_range": "{key} muss eine ganze Zahl von {min} bis {max} sein",
+  "srv_work_task_not_found": "Aufgabe nicht gefunden",
+  "srv_work_setting_boolean": "{key} muss true oder false sein",
+  "srv_work_setting_text": "{key} muss ein Befehl als Text sein, oder null für automatisch",
+  "srv_work_unknown_setting": "Unbekannte Board-Einstellung {key}",
+  "srv_work_setting_range": "{key} muss eine ganze Zahl zwischen {min} und {max} sein",
+  "srv_work_idempotency_conflict": "Der Idempotenzschlüssel wurde bereits für ein anderes Ereignis verwendet",
+  "srv_work_message_empty": "Die Nachricht ist leer",
+  "srv_work_comment_too_long": "Ein Kommentar darf höchstens {max} Zeichen haben (Board-Einstellungen: maximale Kommentarlänge); dieser hat {length}",
+  "srv_work_comment_not_found": "Kommentar nicht gefunden",
+  "srv_work_timeline_agent": "Agent",
+  "srv_work_timeline_comment": "Kommentar",
+  "srv_work_timeline_change_request": "Änderungsanfrage",
+  "srv_work_timeline_stop": "Stopp",
+  "srv_work_timeline_lead": "{phase} · Versuch {attempt}",
+  "srv_work_timeline_lead_decision": "{phase} · Versuch {attempt} · {decision}",
+  "srv_work_timeline_round": "Runde {attempt}",
+  "srv_work_timeline_round_decision": "Runde {attempt} · {decision}",
+  "srv_work_reuse_mode_reuse": "Bestehendes wiederverwenden",
+  "srv_work_reuse_mode_extend": "Bestehendes erweitern",
+  "srv_work_reuse_mode_new": "Neu bauen",
+  "srv_work_timeline_review": "Review von {phase} · Versuch {attempt}: {verdict}",
+  "srv_work_timeline_review_round": "Review · Runde {attempt}: {verdict}",
+  "srv_work_timeline_image": "Hat ein Bild erstellt",
+  "srv_work_verdict_approved": "freigegeben",
+  "srv_work_verdict_changes_requested": "Änderungen angefordert",
+  "srv_work_verdict_rejected": "abgelehnt",
+  "srv_work_verdict_invalid": "ungültig",
+  "srv_work_milestone_run_started": "Die Arbeit hat begonnen",
+  "srv_work_milestone_run_blocked": "Die Arbeit ist stehen geblieben",
+  "srv_work_milestone_run_blocked_repeated": "Die Arbeit ist {count}-mal hintereinander genauso stehen geblieben",
+  "srv_work_milestone_run_waiting": "Die Arbeit pausiert und geht von selbst weiter",
+  "srv_work_milestone_run_completed": "Die Arbeit ist fertig",
+  "srv_work_milestone_run_paused": "Die Arbeit wurde pausiert",
+  "srv_work_milestone_run_resumed": "Die Arbeit geht weiter",
+  "srv_work_milestone_run_cancelled": "Die Arbeit wurde abgebrochen",
+  "srv_work_milestone_approval_requested": "Deine Freigabe wird gebraucht",
+  "srv_work_milestone_approval_decided": "Über die Freigabe wurde entschieden",
+  "srv_work_milestone_integration_completed": "Die Änderung wurde ins Projekt gemergt",
+  "srv_work_milestone_integration_conflict": "Die Änderung kollidiert mit anderen Änderungen im Projekt",
+  "srv_work_milestone_integration_tests_failed": "Nach dem Merge sind die Tests fehlgeschlagen",
+  "srv_work_milestone_integration_checkout_dirty": "Noch nicht gemergt: Im Projektordner gibt es nicht committete Änderungen",
+  "srv_work_milestone_integration_nothing_to_integrate": "Es gab nichts zu mergen",
+  "srv_work_milestone_reply_failed": "Keine Antwort: gerade konnte kein Agent auf deine Nachricht antworten",
+  "srv_work_milestone_tests_passed": "Tests bestanden ({command})",
+  "srv_work_milestone_tests_failed": "Tests fehlgeschlagen ({command}); zurück an die Entwicklung",
+  "srv_work_milestone_tests_none": "Automatischer Testschritt nicht ausgeführt: kein Befehl erkannt",
+  "srv_work_milestone_tests_unsafe": "Tests gefunden ({command}), aber nicht ausgeführt: Sie würden eine Datenbank leeren",
+  "srv_work_milestone_tests_off": "Tests sind in diesem Projekt ausgeschaltet",
+  "srv_work_milestone_tests_not_started": "Tests konnten nicht starten ({command}); die Prüfung ist unvollständig",
+  "srv_work_milestone_tests_timed_out": "Tests wurden nicht rechtzeitig fertig ({command}); die Prüfung ist unvollständig",
+  "srv_work_milestone_tests_stood_in": "Tests konnten hier nicht laufen ({command}); stattdessen hat eine unabhängige Prüfung die Kriterien bestätigt",
+  "srv_work_stand_in_refused": "Eine Prüfung kann nur für die Tests des Projekts einspringen, wenn sie hier nicht laufen konnten, für genannte Kriterien und mit einer Art, sie zu bestätigen.",
+  "srv_work_milestone_tryout_shown": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Ausprobiert: 1 Bild",
+        "countPlural=other": "Ausprobiert: {count} Bilder"
+      }
+    }
+  ],
+  "srv_work_milestone_tryout_screen_status": "Ausprobiert: „{screen}“ antwortet mit einem Fehler (HTTP {status}); zurück an die Entwicklung",
+  "srv_work_milestone_tryout_screen_uncaught": "Ausprobiert: „{screen}“ wirft einen Fehler in der Seite; zurück an die Entwicklung",
+  "srv_work_milestone_tryout_screen_layout": "Ausprobiert: „{screen}“ hat ein kaputtes Layout (abgeschnitten, unlesbar oder außerhalb des Bildschirms); zurück an die Entwicklung",
+  "srv_work_milestone_tryout_screen_content": "Ausprobiert: „{screen}“ zeigt nicht, was er zeigen soll; zurück an die Entwicklung",
+  "srv_work_milestone_tryout_start": "Ausprobiert: die App ist wegen der Änderung nicht gestartet ({step}); zurück an die Entwicklung",
+  "srv_work_milestone_tryout_app_failing": "Ausprobiert: die ganze App antwortet mit Fehlern; die erforderliche Vorschau ist nicht bestätigt",
+  "srv_work_milestone_tryout_not_started": "Nicht ausprobiert: die App konnte hier nicht gestartet werden",
+  "srv_work_phase_merge_resolution": "Merge-Konfliktlösung",
+  "srv_work_phase_planning": "Planung",
+  "srv_work_phase_specification": "Spezifikation",
+  "srv_work_phase_design": "Architektur und UX-Design",
+  "srv_work_phase_implementation_plan": "Implementierungsplan",
+  "srv_work_phase_implementation": "Implementierung",
+  "srv_work_phase_testing": "Tests",
+  "srv_work_phase_preview": "Vorschau",
+  "srv_work_phase_documentation": "Dokumentation",
+  "srv_work_phase_diagnosis": "Diagnose",
+  "srv_work_phase_fix_plan": "Fix-Plan",
+  "srv_work_phase_fix": "Fix",
+  "srv_work_phase_regression": "Regressionstests",
+  "srv_work_phase_investigation": "Untersuchung",
+  "srv_work_phase_decision": "Entscheidung",
+  "srv_work_checkout_changed": [
+    {
+      "declarations": [
+        "input paths",
+        "input others",
+        "local othersPlural = others: plural"
+      ],
+      "selectors": [
+        "others",
+        "othersPlural"
+      ],
+      "match": {
+        "others=0, othersPlural=*": "Während dieser Agent lief, haben sich Dateien in deinem Projektordner geändert: {paths}. Unter Windows lassen sich die CLIs nicht vollständig abschotten. Prüf sie und gib dann frei, um fortzufahren.",
+        "others=*, othersPlural=one": "Während dieser Agent lief, haben sich Dateien in deinem Projektordner geändert: {paths}. Gleichzeitig hat {others} weiterer Agent an diesem Projekt gearbeitet. Unter Windows lassen sich die CLIs nicht vollständig abschotten. Prüf sie und gib dann frei, um fortzufahren.",
+        "others=*, othersPlural=other": "Während dieser Agent lief, haben sich Dateien in deinem Projektordner geändert: {paths}. Gleichzeitig haben {others} weitere Agenten an diesem Projekt gearbeitet. Unter Windows lassen sich die CLIs nicht vollständig abschotten. Prüf sie und gib dann frei, um fortzufahren."
+      }
+    }
+  ],
+  "srv_work_checkout_unchecked": "Während dieser Agent lief, konnte Orqestria deinen Projektordner nicht auf Änderungen prüfen ({error}). Unter Windows lassen sich die CLIs nicht vollständig abschotten. Prüf deinen Projektordner und gib dann frei, um fortzufahren.",
+  "srv_work_checkout_status_too_long": "git status listet zu viele geänderte und nicht versionierte Dateien zum Vergleichen auf (über {size} Ausgabe); nimm große generierte Ordner wie node_modules in die .gitignore auf",
+  "srv_work_checkout_branch_unresolved": "konnte nicht feststellen, auf welchen Commit der aktuelle Branch deines Projektordners ({branch}) zeigt",
+  "srv_work_phase_knowledge_review": "Wissensprüfung",
+  "srv_work_phase_knowledge_update": "Wissensaktualisierung",
+  "srv_work_knowledge_update_no_candidates": "Die Wissensaktualisierung hat nicht festgehalten, welche Dokumente sie geprüft hat, und deshalb nichts geändert",
+  "srv_work_knowledge_update_unreadable": "Die Antwort der Wissensaktualisierung ließ sich nicht auf die geprüften Dokumente anwenden, deshalb hat sie nichts geändert: {error}",
+  "srv_work_timeline_golive_published_live": "Live veröffentlicht",
+  "srv_work_timeline_golive_published_test": "Auf Test veröffentlicht",
+  "srv_work_timeline_golive_waiting": "Die Veröffentlichung wartet auf dich",
+  "srv_work_timeline_golive_failed": "Die Veröffentlichung ist fehlgeschlagen",
+  "srv_work_timeline_golive_other_branch": "In {branch} gemergt, aber Veröffentlichen veröffentlicht nicht aus diesem Branch",
+  "srv_work_golive_body_version": "Version {sha} · {subject}",
+  "srv_work_golive_body_version_only": "Version {sha}",
+  "srv_work_golive_body_by_rules": "Nach den Regeln: „{quote}“",
+  "srv_work_golive_body_by_you": "Von dir veröffentlicht.",
+  "srv_work_golive_body_failed": "Öffne Veröffentlichen, um zu sehen, was schiefging.",
+  "srv_work_golive_reason_merge_only": "Du hast es ohne Veröffentlichung gemergt. Es geht live, wenn du veröffentlichst.",
+  "srv_work_golive_reason_no_decision": "Orqestria konnte nach den Regeln nicht entscheiden und wartet deshalb auf dich.",
+  "srv_work_golive_reason_test_failed": "Die Veröffentlichung auf Test ist fehlgeschlagen, deshalb blieb Live, wie es ist.",
+  "srv_work_golive_reason_live_failed": "Die Veröffentlichung auf Live ist fehlgeschlagen.",
+  "srv_work_golive_refusal_blocked": "Es braucht einen Wert, der noch nicht gesetzt ist.",
+  "srv_work_golive_refusal_no_rule": "Für diese Umgebung ist automatisches Veröffentlichen nicht eingeschaltet.",
+  "srv_work_golive_refusal_first_live": "Die erste Veröffentlichung auf Live startest immer du.",
+  "srv_work_golive_refusal_new_warning": "Im Plan ist etwas Neues, das du dir ansehen solltest.",
+  "srv_work_golive_refusal_cost": "Es würde monatlich mehr kosten.",
+  "srv_work_golive_refusal_dns": "Es würde das DNS deiner Domain ändern.",
+  "srv_work_golive_refusal_destructive": "Es könnte Daten löschen, zum Beispiel durch eine Änderung der Datenbank.",
+  "srv_work_golive_refusal_test_first": "Es ist noch nicht durch Test gegangen.",
+  "srv_work_golive_reason_busy": "Eine andere Veröffentlichung wartet auf deine Entscheidung, deshalb konnte diese nicht starten.",
+  "srv_work_golive_reason_publish_error": "Die Veröffentlichung konnte nicht starten. Öffne Veröffentlichen, um zu sehen, warum.",
+  "srv_work_golive_reason_rolled_back": "Live wurde auf eine Version vor dieser Arbeit zurückgesetzt. Sie geht wieder live, wenn du sie veröffentlichst.",
+  "srv_work_golive_reason_behind": "„{title}“ wird zurückgehalten, und diese Veröffentlichung würde es mit live bringen.",
+  "srv_work_recovery_reconcile": "Der unterbrochene Lauf könnte eine externe Aktion bereits ausgeführt haben. Prüfe seine Ergebnisse und eventuell noch laufende Prozesse, bevor du über die Fortsetzung entscheidest.",
+  "srv_work_evidence_missing": "Diese Abnahmekriterien sind noch durch nichts belegt: {criteria}. Füge einen Test, eine Vorschau oder eine Prüfung durch einen Reviewer hinzu, oder markiere sie mit Begründung als von dir geprüft.",
+  "srv_work_assert_reason_required": "Gib an, warum du es selbst geprüft hast",
+  "srv_work_evidence_criterion_unknown": "Es gibt kein Abnahmekriterium mit dieser Nummer",
+  "srv_work_phase_dynamic": "Dynamisch",
+  "srv_work_contract_validation_failed": "Schnittstellenvertragsüberprüfung fehlgeschlagen: {reason}",
+  "srv_work_contract_incompatible_types": "Vertragsabweichung zwischen Aufgaben: Eingabe '{input}' erwartet '{expected}', aber Ausgabe '{output}' liefert '{actual}'.",
+  "srv_work_contract_missing_output": "Vertragsabhängigkeitsfehler: Aufgabe '{task}' stellt erwartete Ausgabe '{output}' nicht bereit.",
+  "srv_work_integration_interrupted": "Die Integration wurde unterbrochen. Der Aufgaben-Branch bleibt erhalten. Prüfe das Integrationsergebnis, bevor du es erneut versuchst.",
+  "srv_work_followup_invalid": "Gib einen Grund, eine Anfrage-ID und einen zukünftigen ISO-8601-Zeitpunkt mit Zeitzone an, höchstens ein Jahr im Voraus.",
+  "srv_work_followup_conflict": "Dieser Versuch hat bereits eine andere Fortsetzungsanfrage. Verwende die ursprüngliche Anfrage-ID und denselben Inhalt erneut.",
+  "srv_work_project_paused": "Dieses Projekt ist pausiert. Setze es fort, damit Arbeit starten oder weiterlaufen kann.",
+  "srv_work_status_read_only": "Diese Antwort kann den Stand der Arbeit nur lesen. Sie ändert Arbeit nur, wenn sie auf deine letzte Nachricht antwortet.",
+  "srv_work_status_record_not_found": "Dieser Eintrag ist nicht verfügbar.",
+  "srv_work_status_failed": "Die Abfrage des Arbeitsstands ist fehlgeschlagen. Lies den aktuellen Stand, bevor du es erneut versuchst.",
+  "srv_work_status_needs_answer": "Diese Arbeit wartet auf deine Antwort auf ihre Frage. Beantworte sie auf ihrer Karte.",
+  "srv_work_status_uncertain": "Ein unterbrochener Lauf dieser Arbeit kann außerhalb dieses Rechners gewirkt haben. Prüfe sein Ergebnis und setze sie dann selbst auf ihrer Karte fort.",
+  "srv_work_merge_resolution_stale": "Dieser Merge-Konflikt ist nicht mehr aktuell. Aktualisiere die Aufgabe und versuche den Merge erneut.",
+  "srv_work_test_database_own": "„{database}“ ist die Datenbank, die dieses Projekt selbst nutzt, deshalb dürfen die Tests sie nicht leeren.",
+  "srv_work_test_database_not_named": "Die Tests dieses Projekts nennen die {connection}-Datenbank „{database}“ nicht, es gibt also nichts freizugeben.",
+  "srv_work_milestone_tests_inherited": "Die Tests schlagen auch auf dem Default-Branch fehl ({command}); diese Änderung hat es nicht verursacht",
+  "srv_work_base_repair_title": "Default-Branch reparieren: {command} schlägt fehl",
+  "srv_work_base_repair_findings_title": "Default-Branch reparieren: was die Prüfer dort gefunden haben"
+}

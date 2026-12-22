@@ -1,0 +1,13 @@
+{
+  "srv_documents_invalid": "The document request contains an invalid file, value or size.",
+  "srv_documents_compile": "The document could not be compiled: {details}",
+  "srv_documents_timeout": "The document operation stopped or exceeded its time limit.",
+  "srv_documents_unavailable": "PDF Studio is unavailable. Check the integration and its bundled resources.",
+  "srv_documents_preview": "The PDF preview could not be created: {details}",
+  "srv_documents_access": "This run cannot access or change this document.",
+  "srv_documents_revision": "The document revision changed. Inspect the latest revision before editing or delivering it.",
+  "srv_documents_review": "Inspect every page of this revision and record the content and visual review before final delivery.",
+  "srv_documents_checks": "Required document checks have not passed. Correct the document or explicitly deliver a draft.",
+  "srv_documents_busy": "PDF Studio is busy. Wait for the current operation to finish and try again.",
+  "srv_documents_settings": "Change PDF Studio through its Integrations setting."
+}

@@ -1,0 +1,10 @@
+{
+  "srv_publish_agent_invalid": "Az eszközkérés nem megfelelő. Ellenőrizd a megadható adatokat, és próbáld újra.",
+  "srv_publish_agent_forbidden": "Ez a művelet ebben a helyzetben nem érhető el ennek az ügynöknek.",
+  "srv_publish_agent_unauthorized": "Ez az ügynöki munkamenet véget ért. Folytasd új üzenetben vagy új feladatfuttatásban.",
+  "srv_publish_agent_failed": "A művelet nem fejeződött be. Újrapróbálás előtt ellenőrizd az állapotát.",
+  "srv_publish_agent_request_changed": "A javaslat elkészítése óta megváltoztak a beállítások. Kérj új javaslatot az ügynöktől.",
+  "srv_publish_agent_request_not_found": "Ez a beállítási javaslat nem érhető el ebben a projektben.",
+  "srv_publish_agent_request_owner": "Ezt a beállítási javaslatot csak te hagyhatod jóvá vagy utasíthatod el.",
+  "srv_publish_agent_ftp_confirmation": "Az FTP titkosítás nélkül küldi a belépési adataidat és a fájlokat. A folytatáshoz erősítsd meg ezt a választást."
+}

@@ -1,0 +1,13 @@
+{
+  "status": "action_required",
+  "reason": "project_required_for_subdomain",
+  "action": "add_with_project",
+  "message": "Only apex domains can be added without a project. To add the subdomain orqestria-spike-s1.example.com, pass a project: vercel domains add orqestria-spike-s1.example.com <project> --non-interactive -Q <global-config>",
+  "next": [
+    {
+      "command": "vercel domains add orqestria-spike-s1.example.com <project> --non-interactive -Q <global-config>",
+      "when": "to add this subdomain to a specific project"
+    }
+  ],
+  "hint": "Run one of the commands in next[] to complete without prompting."
+}

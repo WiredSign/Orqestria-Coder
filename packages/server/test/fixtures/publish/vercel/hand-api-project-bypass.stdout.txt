@@ -1,0 +1,24 @@
+{
+  "accountId": "team_exampleExampleExample00",
+  "id": "prj_PVYjKiDHjbGljkPFBxCAuANrrjHL",
+  "name": "orqestria-spike",
+  "framework": null,
+  "nodeVersion": "24.x",
+  "hasDeployments": true,
+  "latestDeployments": [],
+  "targets": {},
+  "ssoProtection": {
+    "deploymentType": "all_except_custom_domains"
+  },
+  "passwordProtection": null,
+  "protectionBypass": {
+    "example-bypass-secret-0000000002": {
+      "scope": "automation-bypass",
+      "isEnvVar": false,
+      "createdAt": 1792565400000,
+      "createdBy": "user_example"
+    }
+  },
+  "createdAt": 1792565064460,
+  "updatedAt": 1792565424432
+}

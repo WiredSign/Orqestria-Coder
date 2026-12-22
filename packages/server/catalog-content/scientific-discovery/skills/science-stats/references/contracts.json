@@ -1,0 +1,274 @@
+[
+  {
+    "id": "science.study-design",
+    "version": "1.0.0",
+    "description": "Specify a decisive ethical study",
+    "owner": "STATS",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "hypothesis",
+        "estimand",
+        "context"
+      ],
+      "properties": {
+        "hypothesis": {
+          "description": "Explicit hypothesis; unknowns must be marked with their reason."
+        },
+        "estimand": {
+          "description": "Explicit estimand; unknowns must be marked with their reason."
+        },
+        "context": {
+          "description": "Explicit context; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "sap",
+        "governance"
+      ],
+      "properties": {
+        "protocol": {
+          "description": "Explicit protocol; unknowns must be marked with their reason."
+        },
+        "sap": {
+          "description": "Explicit sap; unknowns must be marked with their reason."
+        },
+        "governance": {
+          "description": "Explicit governance; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Choose design, measurement, controls, randomization/blinding where relevant and ethical route.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "A regulated study stays a plan without institutional permission.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "A regulated study stays a plan without institutional permission.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.power-precision",
+    "version": "1.0.0",
+    "description": "Plan precision or power with assumptions",
+    "owner": "STATS",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "effect",
+        "variance",
+        "alpha",
+        "design"
+      ],
+      "properties": {
+        "effect": {
+          "description": "Explicit effect; unknowns must be marked with their reason."
+        },
+        "variance": {
+          "description": "Explicit variance; unknowns must be marked with their reason."
+        },
+        "alpha": {
+          "description": "Explicit alpha; unknowns must be marked with their reason."
+        },
+        "design": {
+          "description": "Explicit design; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "sample_plan",
+        "formula",
+        "assumptions",
+        "sensitivity"
+      ],
+      "properties": {
+        "sample_plan": {
+          "description": "Explicit sample plan; unknowns must be marked with their reason."
+        },
+        "formula": {
+          "description": "Explicit formula; unknowns must be marked with their reason."
+        },
+        "assumptions": {
+          "description": "Explicit assumptions; unknowns must be marked with their reason."
+        },
+        "sensitivity": {
+          "description": "Explicit sensitivity; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Name tails/allocation/clustering/attrition and method; vary uncertain parameters.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Unknown variance or effect cannot become an exact power claim.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Unknown variance or effect cannot become an exact power claim.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.preregistration",
+    "version": "1.0.0",
+    "description": "Draft planned analysis transparently",
+    "owner": "STATS",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "prior_data_access",
+        "amendments"
+      ],
+      "properties": {
+        "protocol": {
+          "description": "Explicit protocol; unknowns must be marked with their reason."
+        },
+        "prior_data_access": {
+          "description": "Explicit prior data access; unknowns must be marked with their reason."
+        },
+        "amendments": {
+          "description": "Explicit amendments; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "draft",
+        "status",
+        "submission_requirements"
+      ],
+      "properties": {
+        "draft": {
+          "description": "Explicit draft; unknowns must be marked with their reason."
+        },
+        "status": {
+          "description": "Explicit status; unknowns must be marked with their reason."
+        },
+        "submission_requirements": {
+          "description": "Explicit submission requirements; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Record outcomes already seen; external submission needs authorization and actual receipt.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "A post-result plan is exploratory, not retroactive preregistration.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "A post-result plan is exploratory, not retroactive preregistration.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.reporting-router",
+    "version": "1.0.0",
+    "description": "Select relevant reporting guidance",
+    "owner": "STATS",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "domain",
+        "study_type",
+        "purpose"
+      ],
+      "properties": {
+        "domain": {
+          "description": "Explicit domain; unknowns must be marked with their reason."
+        },
+        "study_type": {
+          "description": "Explicit study type; unknowns must be marked with their reason."
+        },
+        "purpose": {
+          "description": "Explicit purpose; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "guidelines",
+        "scope",
+        "version",
+        "uncovered"
+      ],
+      "properties": {
+        "guidelines": {
+          "description": "Explicit guidelines; unknowns must be marked with their reason."
+        },
+        "scope": {
+          "description": "Explicit scope; unknowns must be marked with their reason."
+        },
+        "version": {
+          "description": "Explicit version; unknowns must be marked with their reason."
+        },
+        "uncovered": {
+          "description": "Explicit uncovered; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Use EQUATOR/discipline guidance; distinguish reporting from risk-of-bias appraisal.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Physics simulation must not automatically get CONSORT.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Physics simulation must not automatically get CONSORT.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  }
+]

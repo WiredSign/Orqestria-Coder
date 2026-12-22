@@ -1,0 +1,6 @@
+{
+  "status_app_endpoint_invalid": "Adj meg nyilvános HTTPS-végpontot hitelesítési adatok, lekérdezési paraméterek és hivatkozásrész nélkül.",
+  "status_app_response_invalid": "Az alkalmazás érvénytelen vagy lejárt mérést adott vissza.",
+  "status_app_connection_failed": "Az alkalmazás mérése nem volt elérhető 10 másodpercen belül.",
+  "status_app_token_invalid": "Használj 32–512 betűből, számból, kötőjelből vagy aláhúzásból álló véletlen tokent."
+}

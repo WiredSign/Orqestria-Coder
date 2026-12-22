@@ -1,0 +1,12 @@
+{
+  "srv_application_invalid_page": "Érvénytelen lapozási paraméterek.",
+  "srv_application_snapshot_changed": "Az adatok megváltoztak. Kezdd újra az első oldaltól.",
+  "srv_application_failed": "Az alkalmazásműveletet nem sikerült végrehajtani.",
+  "srv_application_registration_conflict": "Az alkalmazásműveleteket egyedi névvel, a kiszolgáló indulása előtt kell regisztrálni.",
+  "srv_application_sentry_issue_not_found": "A Sentry-hibajegy nem található",
+  "srv_application_proposal_changed": "Ez a javaslat megváltozott vagy már nem érhető el. Kérj új javaslatot.",
+  "srv_application_agent_not_exclusive": "Itt csak a kizárólag ehhez a projekthez létrehozott, aktív agent módosítható.",
+  "srv_application_proposal_skill_invalid": "Egy kiválasztott skill nem érhető el, nem megbízható vagy másik projekthez tartozik.",
+  "srv_application_ticket_acknowledgement": "A javaslat alkalmazása előtt nézd át a pontos hibajegymódosítást egy frissített kliensben.",
+  "srv_application_ticket_reopen_unsupported": "Ezt a hibajegyet egy befejezett feladat lezárta. Ezzel a javaslattal nem nyitható újra."
+}

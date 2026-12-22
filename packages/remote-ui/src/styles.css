@@ -1,0 +1,350 @@
+/* @orqestria/remote-ui — responsive web & iOS/Android companion workspace */
+.rui-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.rui-shell[data-platform="ios"],
+.rui-shell[data-platform="android"],
+.rui-shell[data-platform="phone"] {
+  min-height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.rui-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e4e4e7;
+  background: #fafafa;
+}
+
+.rui-header__device {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rui-e2ee-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  color: #15803d;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.rui-select,
+.rui-input,
+.rui-composer textarea {
+  padding: 8px 12px;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  background: #ffffff;
+  color: #18181b;
+}
+
+.rui-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  overflow-y: auto;
+}
+
+.rui-conv-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.rui-chip {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  background: #f4f4f5;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rui-chip.is-active {
+  background: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
+}
+
+.rui-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 240px;
+  overflow-y: auto;
+}
+
+.rui-msg {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.45;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.rui-msg--user {
+  align-self: flex-end;
+  background: #18181b;
+  color: #ffffff;
+}
+
+.rui-msg--assistant {
+  align-self: flex-start;
+  background: #f4f4f5;
+  color: #18181b;
+}
+
+.rui-composer {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid #f4f4f5;
+}
+
+.rui-composer textarea {
+  flex: 1;
+  resize: vertical;
+}
+
+.rui-btn {
+  padding: 9px 14px;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #18181b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rui-btn--primary {
+  background: #18181b;
+  border-color: #18181b;
+  color: #ffffff;
+}
+
+.rui-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rui-card {
+  padding: 14px;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rui-card--row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rui-card h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.rui-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rui-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f4f4f5;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rui-files {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rui-file-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rui-file-btn.is-active {
+  border-color: #18181b;
+  background: #fafafa;
+}
+
+.rui-diff {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #18181b;
+  color: #f4f4f5;
+  font-size: 12px;
+  overflow-x: auto;
+}
+
+.rui-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #e4e4e7;
+  background: #fafafa;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.rui-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border: 0;
+  background: none;
+  color: #52525b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rui-tab.is-active {
+  color: #18181b;
+  box-shadow: inset 0 2px 0 #18181b;
+}
+
+.rui-tab__count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+}
+
+.rui-center-card {
+  margin: auto;
+  padding: 32px 24px;
+  max-width: 420px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.rui-muted {
+  margin: 0;
+  color: #71717a;
+  font-size: 14px;
+}
+
+.rui-section-title {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Message rows: a reply may carry the team's mark beside it. */
+.rui-msg-row { display: flex; gap: 10px; align-items: flex-start; }
+.rui-msg-row--user { justify-content: flex-end; }
+.rui-msg-row__avatar { flex: none; width: 30px; height: 30px; border-radius: 50%; }
+
+.rui-chat-empty { margin: auto; padding: 24px 16px; display: grid; justify-items: center; gap: 8px; text-align: center; }
+.rui-chat-empty h2 { margin: 0; font-size: 18px; }
+
+.rui-composer__bar { display: flex; justify-content: flex-end; }
+.rui-send {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #18181b;
+  color: #fff;
+  opacity: 0.45;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.rui-send svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rui-send.is-active { opacity: 1; }
+.rui-send:disabled { opacity: 0.45; cursor: default; }
+
+/* The phone board (board.ts): a strip of columns, one column on screen, swiped with snap. */
+.rui-board { padding-left: 0; padding-right: 0; gap: 12px; }
+.rui-board__tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 16px 4px; scrollbar-width: none; }
+.rui-board__tabs::-webkit-scrollbar { display: none; }
+.rui-board__tab {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+  border: 1px solid #e4e4e7; border-radius: 999px; background: #ffffff; color: #52525b;
+  font: 600 13px/1 inherit; cursor: pointer;
+}
+.rui-board__count { min-width: 18px; padding: 2px 6px; border-radius: 999px; background: #f4f4f5; color: #3f3f46; font-size: 11px; text-align: center; }
+.rui-board__tab.is-active { background: #f1edff; border-color: #c4b5fd; color: #4c1d95; }
+.rui-board__tab.is-active .rui-board__count { background: #ddd6fe; color: #4c1d95; }
+.rui-board__tab.is-attention { border-color: #fecaca; color: #991b1b; }
+.rui-board__tab.is-attention .rui-board__count { background: #ef4444; color: #ffffff; }
+.rui-board__tab.is-attention.is-active { background: #fef2f2; }
+.rui-board__columns { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rui-board__columns::-webkit-scrollbar { display: none; }
+.rui-board__column { flex: 0 0 100%; box-sizing: border-box; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; }
+.rui-board__card {
+  display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 13px 14px; text-align: left;
+  border: 1px solid #ececf1; border-radius: 16px; background: #ffffff; color: #18181b; font: inherit;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+}
+button.rui-board__card { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease; }
+button.rui-board__card:active { transform: scale(0.985); }
+.rui-board__flag { align-self: flex-start; padding: 3px 9px; border-radius: 999px; background: #fef2f2; color: #991b1b; font-size: 11px; font-weight: 600; }
+.rui-board__title { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.rui-board__progress { display: flex; align-items: center; gap: 8px; }
+.rui-board__track { flex: 1; height: 5px; border-radius: 3px; background: #f1f1f4; overflow: hidden; }
+.rui-board__fill { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+.rui-board__steps { font-size: 12px; color: #71717a; font-variant-numeric: tabular-nums; }
+.rui-board__meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #71717a; }
+.rui-board__lead { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.rui-board__avatar { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #ede9fe; color: #5b21b6; font-size: 10px; font-weight: 700; }
+.rui-board__prio { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.rui-board__prio.is-urgent { background: #fef2f2; color: #b91c1c; }
+.rui-board__prio.is-high { background: #fff7ed; color: #c2410c; }
+.rui-board__comments { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }

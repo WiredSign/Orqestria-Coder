@@ -1,0 +1,27 @@
+{
+  "name": "@orqestria/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Orqestria's messages in English, Hungarian and German: per-namespace catalogs compiled offline with Paraglide JS",
+  "exports": {
+    ".": "./src/index.ts",
+    "./build": "./src/build.ts"
+  },
+  "scripts": {
+    "compile": "node --disable-warning=ExperimentalWarning src/build.ts",
+    "compile:force": "node --disable-warning=ExperimentalWarning src/build.ts --force",
+    "pretest": "npm run compile",
+    "test": "vitest run",
+    "pretypecheck": "npm run compile",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@inlang/paraglide-js": "2.29.0",
+    "@inlang/plugin-message-format": "4.5.4",
+    "@inlang/sdk": "^4.0.4",
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  }
+}

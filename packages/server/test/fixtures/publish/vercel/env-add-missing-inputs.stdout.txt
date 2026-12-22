@@ -1,0 +1,19 @@
+{
+  "status": "action_required",
+  "reason": "missing_requirements",
+  "missing": [
+    "missing_value",
+    "missing_environment"
+  ],
+  "message": "Provide all required inputs for non-interactive mode: --value or stdin; environment (production, preview, development, or a comma-separated list). Example: `env add SPIKE_OTHER --environment <production | preview | development> --value \"<value>\" --yes`",
+  "next": [
+    {
+      "command": "vercel env add SPIKE_OTHER --environment <production | preview | development> --value \"<value>\" --yes --non-interactive -Q <global-config>"
+    },
+    {
+      "command": "vercel env add SPIKE_OTHER --environment production,preview,development --value \"<value>\" --no-sensitive --yes --non-interactive -Q <global-config>",
+      "when": "Add one non-sensitive variable to all listed environments"
+    }
+  ],
+  "hint": "Run one of the commands in next[] to complete without prompting."
+}

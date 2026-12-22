@@ -1,0 +1,18 @@
+{
+  "srv_gitremote_review_expired": "Diese Verbindungsübersicht ist abgelaufen. Prüfe das Repository erneut.",
+  "srv_gitremote_review_again": "Dieser Upload wurde bereits versucht. Prüfe den aktuellen Repository-Status erneut, bevor du fortfährst.",
+  "srv_gitremote_cannot_connect": "Behebe vor dem Verbinden das in der Übersicht angezeigte Problem.",
+  "srv_gitremote_review_changed": "Der Branch, die Git-Konfiguration oder die Angaben zum Remote-Repository haben sich geändert. Prüfe die Verbindung erneut.",
+  "srv_gitremote_push_failed": "Der Upload wurde nicht abgeschlossen. Deine bestehende Git-Konfiguration bleibt erhalten. Prüfe das Repository vor einem neuen Versuch.",
+  "srv_gitremote_push_uncertain": "Das Upload-Ergebnis konnte nicht überprüft werden. Deine Git-Konfiguration bleibt erhalten. Prüfe das Remote-Repository vor einem neuen Versuch.",
+  "srv_gitremote_pushed_config_changed": "Der Upload ist abgeschlossen, aber die lokalen Git-Einstellungen haben sich inzwischen geändert. Prüfe erneut, um die Verbindung abzuschließen.",
+  "srv_gitremote_configuration_changed": "Das Remote hat eigene oder geänderte Ziele. Prüfe vor dem Verbinden seine Git-Konfiguration.",
+  "srv_gitremote_commit_required": "Wähle vor dem Verbinden einen lokalen Branch mit mindestens einem Commit.",
+  "srv_gitremote_url_rewrite": "Git-Regeln zum Umschreiben von URLs sind eingerichtet. Prüfe oder entferne sie, bevor du die Browser-Anmeldung verwendest.",
+  "srv_gitremote_upstream_exists": "Dieser Branch verfolgt bereits ein anderes Ziel. Seine bestehende Verbindung bleibt erhalten.",
+  "srv_gitremote_nonempty_repository": "Dieses Repository enthält einen Verlauf, der nicht zu deinem lokalen Branch gehört. Wähle ein leeres Repository oder gleiche zuerst die Verläufe ab.",
+  "srv_gitremote_inspection_failed": "Das Repository konnte nicht geprüft werden. Prüfe deine Verbindung und den Repository-Zugriff und versuche es erneut.",
+  "srv_gitremote_config_failed": "Der Upload ist abgeschlossen, aber die Verbindung konnte nicht gespeichert werden. Die vorherigen Git-Einstellungen wurden wiederhergestellt. Prüfe erneut, um die Verbindung abzuschließen.",
+  "srv_gitremote_config_recovery_required": "Der Upload ist abgeschlossen, aber die Verbindungseinstellungen konnten nicht vollständig wiederhergestellt werden. Prüfe vor dem Fortfahren die lokale Git-Konfiguration.",
+  "srv_gitremote_tracking_failed": "Upload und Verbindung wurden gespeichert, aber die lokale Tracking-Referenz konnte nicht aktualisiert werden. Prüfe die Verbindung erneut."
+}

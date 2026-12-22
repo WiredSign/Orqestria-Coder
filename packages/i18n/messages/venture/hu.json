@@ -1,0 +1,8 @@
+{
+  "venture_name": "Startup Venture Studio",
+  "venture_description": "Hat GPT-szakértő alakít ötleteket vagy kutatási eredményeket bizonyítékokra épülő üzleti döntéssé és jóváhagyott MVP-átadássá. VENTURE az egyetlen üzleti projektgazda; DISCOVERY, PRODUCT, MODEL, LAUNCH és FINANCE tizenkilenc meghatározott műveleten keresztül dolgozik vele.",
+  "venture_readme": "A csomag hat szerepskillt, közös protokollt, három újrahasznált ügyfélkutatási/kísérleti/árazási skillt, tizenkilenc műveleti szerződést, sablonokat, offline pénzügyi és rekordellenőrzőt, valamint jóváhagyási kapukkal ellátott, csak olvasó kutatási workflow-t tartalmaz. Import után a meglévő projektbeállításokban válaszd VENTURE-t vezetőnek; a telepítés nem jelöl ki gazdát, nem ad eszközjogot, nem indít kísérletet és nem engedélyez költést. A rekordokat a meglévő tudásbázisban és táblán kezeld; külön dashboardfülek és új állapotmotor nem készültek. Használat előtt ellenőrizd az importált szkripteket. A korábbi telepítések és felhasználói módosítások megmaradnak, nem frissülnek automatikusan.",
+  "venture_requirements": "Katalógus-v1 importot és egyéni kutatási workflow-t támogató Orqestria, jogosultan használt Codex/GPT-hozzáférés szükséges. Az offline számolóhoz opcionálisan Python 3 kell. A forrásokhoz, független reviewerhez és külső műveletekhez a szokásos hozzáférés/jóváhagyás szükséges.",
+  "venture_workflow_name": "Venture Studio kutatás",
+  "venture_workflow_description": "Csak olvasó vizsgálat és üzleti döntés, mindkettő után emberi jóváhagyással. Nem indít fejlesztést vagy kampányt, és nem cseréli le az alapértelmezett workflow-t."
+}

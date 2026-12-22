@@ -1,0 +1,23 @@
+{
+  "status": "error",
+  "reason": "domain_not_owned",
+  "message": "Not authorized to use orqestria-spike-s1.example.com (403) domains add is for domains you already own or control via DNS. If you have not purchased the domain yet, run 'domains buy' to get its price, and buy it only after the user approves that price; use 'domains transfer-in' to move an existing registration to Vercel.",
+  "next": [
+    {
+      "command": "vercel domains inspect orqestria-spike-s1.example.com --non-interactive -Q <global-config>",
+      "when": "to inspect domain configuration and ownership"
+    },
+    {
+      "command": "vercel domains buy orqestria-spike-s1.example.com --non-interactive -Q <global-config>",
+      "when": "to buy the domain; it returns the price and needed details, and charges nothing until a person approves the price"
+    },
+    {
+      "command": "vercel domains transfer-in --non-interactive -Q <global-config>",
+      "when": "to transfer a domain you already own from another registrar into Vercel"
+    },
+    {
+      "command": "open 'https://vercel.com/dashboard/domains'",
+      "when": "to open the Domains dashboard in your browser"
+    }
+  ]
+}

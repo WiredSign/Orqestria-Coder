@@ -1,0 +1,35 @@
+{
+  "id": "dpl_7kemFpQZY94Q5pg5tbLwoLETDhxY",
+  "name": "orqestria-spike",
+  "url": "orqestria-spike-m051z348a-example-team.vercel.app",
+  "target": "preview",
+  "readyState": "ERROR",
+  "createdAt": 1792565214463,
+  "duration": {
+    "startTime": 1792565216100,
+    "timeToReady": 41964
+  },
+  "buildMachine": {
+    "cores": 2,
+    "memory": 8192,
+    "machine": "basic",
+    "selectionType": "fixed",
+    "selectionSource": "plan-default"
+  },
+  "builds": [
+    {
+      "id": "bld_5khv1n80n",
+      "deploymentId": "dpl_7kemFpQZY94Q5pg5tbLwoLETDhxY",
+      "entrypoint": ".",
+      "readyState": "READY",
+      "readyStateAt": 1792565214391,
+      "createdAt": 1792565214391,
+      "createdIn": "sfo1",
+      "use": "@vercel/vc-build",
+      "config": {},
+      "output": [],
+      "fingerprint": null
+    }
+  ],
+  "contextName": "example-team"
+}

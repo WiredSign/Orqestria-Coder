@@ -1,0 +1,12 @@
+{
+  "srv_application_invalid_page": "Invalid page parameters.",
+  "srv_application_snapshot_changed": "The data changed. Start again from the first page.",
+  "srv_application_failed": "The application operation could not be completed.",
+  "srv_application_registration_conflict": "Application operations must be unique and registered before listening.",
+  "srv_application_sentry_issue_not_found": "Sentry issue not found",
+  "srv_application_proposal_changed": "This proposal changed or is no longer available. Request a new proposal.",
+  "srv_application_agent_not_exclusive": "Only an active agent created exclusively for this project can be updated here.",
+  "srv_application_proposal_skill_invalid": "A selected skill is unavailable, untrusted or belongs to another project.",
+  "srv_application_ticket_acknowledgement": "Review the exact ticket change in an updated client before applying this proposal.",
+  "srv_application_ticket_reopen_unsupported": "This ticket is resolved by a completed task. Its status cannot be reopened with this proposal."
+}

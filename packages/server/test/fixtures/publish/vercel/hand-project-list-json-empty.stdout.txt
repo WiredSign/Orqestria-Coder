@@ -1,0 +1,10 @@
+{
+  "projects": [],
+  "pagination": {
+    "count": 0,
+    "next": null,
+    "prev": null
+  },
+  "contextName": "example-team",
+  "elapsed": "512ms"
+}

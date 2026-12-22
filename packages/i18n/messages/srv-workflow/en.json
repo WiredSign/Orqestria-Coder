@@ -1,0 +1,156 @@
+{
+  "srv_workflow_not_found": "Workflow not found",
+  "srv_workflow_changed_elsewhere": "This workflow changed elsewhere; reload it",
+  "srv_workflow_archived_unchangeable": "This workflow is archived and cannot be changed",
+  "srv_workflow_has_problems": "This workflow has problems",
+  "srv_workflow_reset_built_in_only": "Only a built-in workflow can be reset",
+  "srv_workflow_built_in_not_archivable": "A built-in workflow cannot be archived",
+  "srv_workflow_archive_default": [
+    {
+      "declarations": [
+        "input types",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "This workflow is the default for {types}; make another workflow the default first",
+        "countPlural=other": "This workflow is the default for {types}; make another workflow the default first"
+      }
+    }
+  ],
+  "srv_workflow_unknown": "There is no workflow {key}",
+  "srv_workflow_archived_pick_another": "The workflow {name} is archived; pick another one",
+  "srv_workflow_change_before_start": "The workflow can only be changed before the work starts (current state: {state})",
+  "srv_workflow_layout_too_many": "At most 30 cards",
+  "srv_workflow_unknown_provider": "Unknown provider {provider}",
+  "srv_workflow_unknown_level": "Unknown model level {level}",
+  "srv_workflow_level_model_required": "The {level} model for {provider} must be a model name",
+  "srv_workflow_level_light": "light",
+  "srv_workflow_level_balanced": "balanced",
+  "srv_workflow_level_strong": "strong",
+  "srv_workflow_type_epic": "Epic",
+  "srv_workflow_type_task": "Task",
+  "srv_workflow_type_subtask": "Subtask",
+  "srv_workflow_type_bug": "Bug",
+  "srv_workflow_type_spike": "Spike",
+  "srv_workflow_state_backlog": "Backlog",
+  "srv_workflow_state_ready": "Ready",
+  "srv_workflow_state_running": "Running",
+  "srv_workflow_state_validating": "Validating",
+  "srv_workflow_state_done": "Done",
+  "srv_workflow_state_blocked": "Blocked",
+  "srv_workflow_state_waiting_approval": "Waiting for approval",
+  "srv_workflow_state_paused": "Paused",
+  "srv_workflow_state_failed": "Failed",
+  "srv_workflow_state_cancelled": "Cancelled",
+  "srv_workflow_lead_missing": "The lead of {step} is not an agent that exists. Pick another agent or leave the lead on Auto.",
+  "srv_workflow_lead_inactive": "The lead of {step}, {agent}, is inactive. Activate the agent, pick another one, or leave the lead on Auto.",
+  "srv_workflow_reviewer_same_provider": "{reviewer} cannot review {step}: it uses the same provider as the lead, {lead}. Pick a reviewer from another provider.",
+  "srv_workflow_too_many_reviewers": [
+    {
+      "declarations": [
+        "input step",
+        "input chosen",
+        "input count",
+        "input extra",
+        "local chosenPlural = chosen: plural"
+      ],
+      "selectors": [
+        "chosenPlural"
+      ],
+      "match": {
+        "chosenPlural=one": "{step} has {chosen} chosen reviewer but a reviewer count of {count}. Raise the count or remove {extra}.",
+        "chosenPlural=other": "{step} has {chosen} chosen reviewers but a reviewer count of {count}. Raise the count or remove {extra}."
+      }
+    }
+  ],
+  "srv_workflow_reviewer_count_range": "The reviewer count of {step} is {value}, but it must be a whole number from {min} to {max}.",
+  "srv_workflow_revision_rounds_range": "The revision rounds of {step} are {value}, but they must be a whole number from {min} to {max}, or left to the Board setting.",
+  "srv_workflow_fix_attempts_range": "The fix attempts of {step} are {value}, but they must be a whole number from {min} to {max}, or left to the Board setting.",
+  "srv_workflow_instructions_too_long": "The instructions of {step} are {length} characters long, but the limit is {max}.",
+  "srv_workflow_budget_range": [
+    {
+      "declarations": [
+        "input value",
+        "input min",
+        "input max",
+        "local valuePlural = value: plural"
+      ],
+      "selectors": [
+        "valuePlural"
+      ],
+      "match": {
+        "valuePlural=one": "The budget is {value} agent run, but it must be a whole number from {min} to {max}.",
+        "valuePlural=other": "The budget is {value} agent runs, but it must be a whole number from {min} to {max}."
+      }
+    }
+  ],
+  "srv_workflow_unknown_model": "The model {model} for {step} is not in the known models of {provider}. It may still work, and {agent}'s own model is the fallback if it does not.",
+  "srv_workflow_skill_unusable": [
+    {
+      "declarations": [
+        "input step",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "A skill on {step} is missing or no longer usable and will be skipped when the step runs.",
+        "countPlural=other": "{count} skills on {step} are missing or no longer usable and will be skipped when the step runs."
+      }
+    }
+  ],
+  "srv_workflow_empty": "Add at least one step between Start and Done.",
+  "srv_workflow_unknown_step": "Step {number} has a type, {type}, that Orqestria does not know.",
+  "srv_workflow_automatic_step": "{step} is an automatic step: Orqestria adds it when it is needed, so it cannot be placed in the workflow.",
+  "srv_workflow_duplicate_step": "{step} appears more than once. A step type can be used only once in a workflow.",
+  "srv_workflow_planning_not_last": "{step} creates the work items that follow, so it has to be the last step.",
+  "srv_workflow_knowledge_review_not_first": "{step} must be the first step, so that every later step can use what it finds.",
+  "srv_workflow_knowledge_update_not_last": "{step} must be the last step, so that it sees everything the work delivered.",
+  "srv_workflow_knowledge_update_with_planning": "{update} and {planning} cannot be in one workflow: both must be the last step.",
+  "srv_workflow_tests_without_code": "{step} needs an {codeSteps} step before it, so there is a change to test.",
+  "srv_workflow_on_fail_target": "When {step} fails, the run can only go back to the latest code step or to an earlier {codeSteps} step of this workflow.",
+  "srv_workflow_projects_without_tests": [
+    {
+      "declarations": [
+        "input step",
+        "input count",
+        "input projects",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{step} runs no tests for {projects}: it has no automated tests that can run.",
+        "countPlural=other": "{step} runs no tests for {projects}: they have no automated tests that can run."
+      }
+    }
+  ],
+  "srv_workflow_affected_fallback": [
+    {
+      "declarations": [
+        "input step",
+        "input count",
+        "input projects",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{step} runs affected tests only, but {projects} has no affected-tests command, so all tests run there.",
+        "countPlural=other": "{step} runs affected tests only, but {projects} have no affected-tests command, so all tests run there."
+      }
+    }
+  ],
+  "srv_workflow_automatic_type_mismatch": "The settings of the automatic step {step} are marked as settings of {other}. An automatic step can only have settings of its own.",
+  "srv_workflow_no_default": "{type} has no default workflow. Make this workflow the default for {type}, or keep another workflow as its default.",
+  "srv_workflow_description_too_long": "The description is {length} characters long, but the limit is {max}."
+}
+

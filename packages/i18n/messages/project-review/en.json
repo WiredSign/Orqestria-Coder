@@ -1,0 +1,80 @@
+{
+  "project_review_title": "Project review",
+  "project_review_never": "The project lead has not looked over the whole project yet.",
+  "project_review_running": "The project lead is looking over the whole project…",
+  "project_review_failed": "The last review did not finish: {reason}",
+  "project_review_on_track": "On track",
+  "project_review_at_risk": "At risk",
+  "project_review_off_track": "Off track",
+  "project_review_reviewed_at": "Reviewed {when}",
+  "project_review_now": "Review now",
+  "project_review_auto": "Review by itself",
+  "project_review_no_findings": "It found nothing that stands in the way of the goal.",
+  "project_review_resolved": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} earlier finding is solved.",
+        "countPlural=other": "{count} earlier findings are solved."
+      }
+    }
+  ],
+  "project_review_acts": "It fixes what it is sure of by itself and asks about the rest.",
+  "project_review_reports": "It only reports: nothing starts until you say so.",
+  "project_review_blocks_goal": "Blocks the goal",
+  "project_review_hurts_goal": "Weakens the goal",
+  "project_review_question": "Question for you",
+  "project_review_assumption": "Assumption, not proven yet",
+  "project_review_fix": "Fix it",
+  "project_review_fix_label": "Fix it: {title}",
+  "project_review_roadmap": "Add to the Roadmap",
+  "project_review_roadmap_label": "Add to the Roadmap: {title}",
+  "project_review_dismiss": "Not a problem",
+  "project_review_dismiss_label": "Not a problem: {title}",
+  "project_review_answer_label": "{answer} (answer to: {title})",
+  "project_review_in_work": "Being worked on",
+  "project_review_on_roadmap": "On the Roadmap",
+  "project_review_open_task": "Open the task",
+  "project_review_open_task_label": "Open the task: {title}",
+  "project_review_ideas": "The team's ideas, judged",
+  "project_review_idea_build": "Build",
+  "project_review_idea_recommended": "Recommended",
+  "project_review_idea_ask": "You decide",
+  "project_review_idea_later": "Later",
+  "project_review_idea_reject": "No",
+  "project_review_idea_from": "{agent}’s idea",
+  "project_review_idea_value": "Value {value}/5",
+  "project_review_effort_small": "small work",
+  "project_review_effort_medium": "medium work",
+  "project_review_effort_large": "large work",
+  "project_review_idea_against": "Against it: {text}",
+  "project_review_idea_do": "Build it",
+  "project_review_idea_do_label": "Build it: {title}",
+  "project_review_idea_no": "No, thanks",
+  "project_review_idea_no_label": "No, thanks: {title}",
+  "project_review_ideas_more": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} idea for later or turned down",
+        "countPlural=other": "{count} ideas for later or turned down"
+      }
+    }
+  ],
+  "project_review_journeys": "Walked paths",
+  "project_review_journey_passed": "works",
+  "project_review_journey_failed": "fails",
+  "project_review_journey_not_run": "not checked"
+}

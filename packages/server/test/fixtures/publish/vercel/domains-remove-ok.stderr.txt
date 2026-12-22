@@ -1,0 +1,6 @@
+Vercel CLI 65.0.0
+Fetching domain orqestria-spike-s1-7q3x.com under example-team
+WARNING! The domain is currently used by 1 project.
+> We found conflicts when attempting to remove "orqestria-spike-s1-7q3x.com".
+WARNING! This domain's 1 alias will be removed. Run `vercel alias ls` to list them.
+> Success! Domain orqestria-spike-s1-7q3x.com removed [3s]

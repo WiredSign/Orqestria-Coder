@@ -1,0 +1,8 @@
+{
+  "ci_name": "Competitive War Room",
+  "ci_description": "Sechs GPT-Spezialisten arbeiten als ein quellenkritisches Wettbewerbsanalyse-Team unter SENTINEL: WATCH, OFFER, PRODUCT RADAR, SCENARIO und CHALLENGE unterstützen Entscheidungen mit zwanzig definierten Operationen.",
+  "ci_readme": "Enthält sieben CI-Skills, zwei wiederverwendete Recherche-/Pricing-Skills, Quellen- und Alarmverträge, Offline-Werkzeuge für Preise, Duplikate, Cooldowns und Kalibrierung, Vorlagen sowie einen Workflow für Recherche, Prüfung und Entscheidung. Wähle SENTINEL nach dem Import als Projektleitung. Die Überwachung startet pausiert; Quellen, Zeitplanung und Benachrichtigungen brauchen Einrichtung und Freigabe. Keine globalen Toolrechte, autonomen Ausgaben oder neues Dashboard. Prüfe importierte Skripte; deine Anpassungen bleiben erhalten.",
+  "ci_requirements": "Catalog-v1 und eigene Workflows; autorisierte Codex/GPT-Modelle. Optional Python3 für Offline-Werkzeuge. Die automatische Prüferauswahl unterstützt einen anderen GPT-Agenten; fest zugewiesene Workflow-Prüfer desselben Providers sind eingeschränkt. CHALLENGE ist ein separater fachlicher Prüfschritt. Laufende Überwachung erfordert freigegebene Quellen und eine vorhandene Zeitplanungsanbindung.",
+  "ci_workflow_name": "War Room Analyseprüfung",
+  "ci_workflow_description": "Nur lesende Recherche, unabhängige Prüfung und Leitungsentscheidung mit menschlichen Freigaben."
+}

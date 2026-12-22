@@ -1,0 +1,2 @@
+Vercel CLI 65.0.0
+> Success! Record rec_5538d2fae564ded78b571633 removed [272ms]

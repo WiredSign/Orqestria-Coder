@@ -1,0 +1,20 @@
+Vercel CLI 65.0.0
+Deploying orqestria-spike
+  Inspect         https://vercel.com/example-team/orqestria-spike/BvRt6YC8EfN6FNdB8KDcGXcsLDJe
+  Production      https://orqestria-spike-lcc67ktds-example-team.vercel.app
+Building…
+[2K[1A[2K[G  Production      https://orqestria-spike-lcc67ktds-example-team.vercel.app
+Completing…
+▲ Aliased         https://orqestria-spike.vercel.app
+
+✓ Ready in 2s
+
+! Deployment Protection is on for this project (Vercel Authentication). Use `vercel curl` to access it.
+
+Next steps:
+- Check the production response:
+  vercel curl https://orqestria-spike.vercel.app -Q <global-config>
+- View build logs:
+  vercel inspect orqestria-spike-lcc67ktds-example-team.vercel.app --logs -Q <global-config>
+- Create a new deployment from the same source:
+  vercel redeploy orqestria-spike-lcc67ktds-example-team.vercel.app -Q <global-config>

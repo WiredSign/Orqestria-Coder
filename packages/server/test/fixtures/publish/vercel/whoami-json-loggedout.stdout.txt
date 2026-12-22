@@ -1,0 +1,5 @@
+{
+  "loggedIn": false,
+  "cliVersion": "65.0.0",
+  "linkedProject": null
+}

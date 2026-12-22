@@ -1,0 +1,19 @@
+{
+  "srv_security_source_not_found": "Security data source was not found",
+  "srv_security_source_builtin_delete": "Built-in security sources cannot be deleted; turn them off instead",
+  "srv_security_source_url_invalid": "Enter a valid HTTPS URL for the security feed",
+  "srv_security_finding_not_found": "Security finding was not found",
+  "srv_security_mode_invalid": "Invalid security automation mode",
+  "srv_security_env_runtime_eol_title": "{runtime} {cycle} no longer gets security fixes",
+  "srv_security_env_runtime_eol_summary": "{runtime} {cycle} stopped receiving security fixes on {date}, and {where} still uses it. Move the app to {runtime} {target} where the code sets the version, then publish again.",
+  "srv_security_env_runtime_patch_title": "{runtime} {version} is behind the security release {latest}",
+  "srv_security_env_runtime_patch_summary": "{host} runs {runtime} {version}. The newest release of this line is {latest}, which fixes known problems. Build the app on the newest {runtime} {cycle} image and publish again.",
+  "srv_security_env_drift_title": "The server runs {runtime} {version}, the code asks for {declared}",
+  "srv_security_env_drift_summary": "{host} runs {runtime} {version}, but {file} sets {declared}. The live app may behave differently from what was tested. Publish again so the server matches the code.",
+  "srv_security_env_os_eol_title": "{os} {version} no longer gets security fixes",
+  "srv_security_env_os_eol_summary": "{host} runs {os} {version}, whose standard support ended on {date}. Move the server to a supported release.",
+  "srv_security_env_updates_title": "Security updates waiting on {host}: {count}",
+  "srv_security_env_updates_summary": "These packages have a security update that is not installed yet: {packages}. Install them on the server, for example with automatic security updates.",
+  "srv_security_env_reboot_title": "{host} must restart to finish its security updates",
+  "srv_security_env_reboot_summary": "The updates are installed, but the server keeps running the old kernel or libraries until it restarts."
+}

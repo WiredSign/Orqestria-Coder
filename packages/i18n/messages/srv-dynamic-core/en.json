@@ -1,0 +1,10 @@
+{
+  "srv_dynamic_core_frozen": "This task’s Dynamic scope and limits were fixed when it started.",
+  "srv_dynamic_core_invalid_contract": "The Dynamic task contract is invalid.",
+  "srv_dynamic_core_invalid_checks": "Required checks must match the acceptance criteria.",
+  "srv_dynamic_core_missing_proof": "The required Dynamic verification or project lead outcome check is incomplete.",
+  "srv_dynamic_core_named_reviews_missing": "Required final verification is missing from: {names}. This task cannot finish or be integrated until they approve the current result.",
+  "srv_dynamic_core_final_reviewer_missing": "No independent final check is available. The project lead must arrange verification before this task can finish.",
+  "srv_dynamic_core_epic_plan": "Plan and split this Dynamic epic in Agent Hub first. Its child tasks execute the work; the project lead checks the overall result.",
+  "srv_dynamic_core_workflow_shape": "Dynamic requires its autonomous execution step followed by testing. Configure its rules and limits in the Dynamic settings."
+}

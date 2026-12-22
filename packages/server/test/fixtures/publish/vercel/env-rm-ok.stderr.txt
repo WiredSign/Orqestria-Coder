@@ -1,0 +1,4 @@
+Vercel CLI 65.0.0
+Retrieving project…
+Removing
+Removed Environment Variable [307ms]

@@ -1,0 +1,68 @@
+/* Fonts and icons are vendored from npm so the app works offline on localhost. */
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/montserrat/500.css";
+@import "@fontsource/montserrat/600.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+@import "boxicons/css/boxicons.min.css";
+
+@import "./tokens.css";
+@import "./board.css";
+@import "./presence.css";
+@import "./tooltip.css";
+@import "./sidebar.css";
+@import "./allFunctions.css";
+@import "./search.css";
+@import "./panel.css";
+@import "./app.css";
+@import "./update.css";
+@import "./licence.css";
+@import "./dashboard.css";
+@import "./projectOverview.css";
+@import "./knowledge.css";
+@import "./errors.css";
+@import "./roadmap.css";
+@import "./skillEditor.css";
+@import "./taskModal.css";
+@import "./scheduledTasks.css";
+@import "./removal.css";
+@import "./boardSettings.css";
+@import "./agentHub.css";
+@import "./aiGuide.css";
+@import "./attachments.css";
+@import "./openProject.css";
+@import "./screenshots.css";
+@import "./skillImport.css";
+@import "./projectSkills.css";
+@import "./projectLead.css";
+@import "./agentEditor.css";
+@import "./hubAgentProposal.css";
+@import "./hubSettingsProposal.css";
+@import "./hubSignIn.css";
+@import "./cliSignIn.css";
+@import "./setup.css";
+@import "./git.css";
+@import "./workflows.css";
+@import "./publish.css";
+@import "./security.css";
+@import "./securityMap.css";
+@import "./noticeToast.css";
+@import "./problemReport.css";
+@import "./gitStatus.css";
+@import "./browserPreview.css";
+@import "./telegram.css";
+@import "./remoteSettings.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Font on body, not only .cai-app: SortableJS's drag fallback and the AI cursor layer are appended to body. */
+body {
+  margin: 0;
+  font-family: var(--cai-font-sans);
+  color: var(--cai-text-strong);
+  background: var(--cai-page-bg);
+}

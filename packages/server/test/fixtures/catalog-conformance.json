@@ -1,0 +1,383 @@
+{
+  "validVersions": [
+    "0.0.0",
+    "1.2.3",
+    "1.2.3-alpha",
+    "1.2.3-alpha.1",
+    "1.2.3-0",
+    "1.2.3-01alpha",
+    "1.2.3-beta.1+build.1",
+    "1.2.3+001"
+  ],
+  "invalidVersions": [
+    "01.2.3",
+    "1.02.3",
+    "1.2.03",
+    "1.2.3-01",
+    "1.2.3-alpha.01",
+    "1.2.3-alpha..1",
+    "1.2.3-alpha.",
+    "1.2.3-.",
+    "1.2.3+build..1",
+    "1.2.3+build.",
+    "1.2.3+",
+    "1.2.3-",
+    "1.2.3\n",
+    "1.2.3-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  "invalidMutations": [
+    {
+      "name": "credential path .env.production",
+      "path": [
+        "entities",
+        "projects",
+        "0",
+        "files",
+        "0",
+        "path"
+      ],
+      "value": ".env.production"
+    },
+    {
+      "name": "credential path config/.env.local",
+      "path": [
+        "entities",
+        "projects",
+        "0",
+        "files",
+        "0",
+        "path"
+      ],
+      "value": "config/.env.local"
+    },
+    {
+      "name": "credential path .env.EXAMPLE.backup",
+      "path": [
+        "entities",
+        "projects",
+        "0",
+        "files",
+        "0",
+        "path"
+      ],
+      "value": ".env.EXAMPLE.backup"
+    },
+    {
+      "name": "credential path src/.env",
+      "path": [
+        "entities",
+        "projects",
+        "0",
+        "files",
+        "0",
+        "path"
+      ],
+      "value": "src/.env"
+    },
+    {
+      "name": "persona null",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "persona"
+      ],
+      "value": null
+    },
+    {
+      "name": "fallbackModels null",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "fallbackModels"
+      ],
+      "value": null
+    },
+    {
+      "name": "fallbackEngines null",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "fallbackEngines"
+      ],
+      "value": null
+    },
+    {
+      "name": "persona list",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "persona"
+      ],
+      "value": []
+    },
+    {
+      "name": "fallbackModels object",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "fallbackModels"
+      ],
+      "value": {}
+    },
+    {
+      "name": "fallbackEngines object",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "fallbackEngines"
+      ],
+      "value": {}
+    },
+    {
+      "name": "automatic list",
+      "path": [
+        "entities",
+        "workflows",
+        "0",
+        "definition",
+        "automatic"
+      ],
+      "value": []
+    },
+    {
+      "name": "automatic null",
+      "path": [
+        "entities",
+        "workflows",
+        "0",
+        "definition",
+        "automatic"
+      ],
+      "value": null
+    },
+    {
+      "name": "layout list",
+      "path": [
+        "entities",
+        "workflows",
+        "0",
+        "definition",
+        "layout"
+      ],
+      "value": []
+    },
+    {
+      "name": "layout null",
+      "path": [
+        "entities",
+        "workflows",
+        "0",
+        "definition",
+        "layout"
+      ],
+      "value": null
+    },
+    {
+      "name": "steps object",
+      "path": [
+        "entities",
+        "workflows",
+        "0",
+        "definition",
+        "steps"
+      ],
+      "value": {}
+    },
+    {
+      "name": "agent skill links object",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "skills"
+      ],
+      "value": {}
+    },
+    {
+      "name": "project files object",
+      "path": [
+        "entities",
+        "projects",
+        "0",
+        "files"
+      ],
+      "value": {}
+    },
+    {
+      "name": "project agents object",
+      "path": [
+        "entities",
+        "projects",
+        "0",
+        "agentIds"
+      ],
+      "value": {}
+    },
+    {
+      "name": "project skills object",
+      "path": [
+        "entities",
+        "projects",
+        "0",
+        "skillIds"
+      ],
+      "value": {}
+    },
+    {
+      "name": "project workflows object",
+      "path": [
+        "entities",
+        "projects",
+        "0",
+        "workflowIds"
+      ],
+      "value": {}
+    },
+    {
+      "name": "empty entity group object",
+      "path": [
+        "entities",
+        "teams"
+      ],
+      "value": {}
+    },
+    {
+      "name": "package requirements object",
+      "path": [
+        "package",
+        "requirements"
+      ],
+      "value": {}
+    },
+    {
+      "name": "empty package name",
+      "path": [
+        "package",
+        "name"
+      ],
+      "value": ""
+    },
+    {
+      "name": "package root number",
+      "path": [
+        "package",
+        "root"
+      ],
+      "value": 1
+    }
+  ],
+  "validMutations": [
+    {
+      "name": "persona object",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "persona"
+      ],
+      "value": {}
+    },
+    {
+      "name": "fallbackModels list",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "fallbackModels"
+      ],
+      "value": []
+    },
+    {
+      "name": "fallbackEngines list",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "fallbackEngines"
+      ],
+      "value": []
+    },
+    {
+      "name": "nullable preferredModel",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "preferredModel"
+      ],
+      "value": null
+    },
+    {
+      "name": "nullable preferredEffort",
+      "path": [
+        "entities",
+        "agents",
+        "0",
+        "profile",
+        "preferredEffort"
+      ],
+      "value": null
+    },
+    {
+      "name": "nullable budget",
+      "path": [
+        "entities",
+        "workflows",
+        "0",
+        "definition",
+        "budget"
+      ],
+      "value": null
+    },
+    {
+      "name": "empty automatic object",
+      "path": [
+        "entities",
+        "workflows",
+        "0",
+        "definition",
+        "automatic"
+      ],
+      "value": {}
+    },
+    {
+      "name": "empty layout object",
+      "path": [
+        "entities",
+        "workflows",
+        "0",
+        "definition",
+        "layout"
+      ],
+      "value": {}
+    },
+    {
+      "name": "example environment source",
+      "path": [
+        "entities",
+        "projects",
+        "0",
+        "files",
+        "0",
+        "path"
+      ],
+      "value": ".env.example"
+    }
+  ]
+}

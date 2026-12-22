@@ -1,0 +1,13 @@
+{
+  "srv_foundation_recommendation_invalid": "Beschreibe dein geplantes Projekt (bis zu 16.000 Zeichen).",
+  "srv_foundation_recommendation_licence": "Aktiviere eine gültige Orqestria-Lizenz, bevor du eine Empfehlung anforderst.",
+  "srv_foundation_recommendation_no_cli": "Kein angemeldeter KI-Anbieter ist verfügbar. Verbinde einen Anbieter und versuche es erneut.",
+  "srv_foundation_recommendation_failed": "Die Empfehlung konnte nicht abgeschlossen werden. Versuche es erneut; es wurde kein Repository ausgewählt.",
+  "srv_foundation_recommendation_output": "Das Modell hat keine gültige Katalogempfehlung geliefert. Versuche es erneut oder wähle selbst eine Projektgrundlage.",
+  "srv_foundation_recommendation_cancelled": "Die Empfehlung wurde abgebrochen.",
+  "srv_foundation_recommendation_timeout": "Die Empfehlung hat zu lange gedauert. Versuche es erneut oder wähle selbst eine Projektgrundlage.",
+  "srv_foundation_recommendation_expert_disabled": "{name} ist deaktiviert. Aktiviere diesen Agenten, um eine gemeinsame Empfehlung zu erhalten.",
+  "srv_foundation_recommendation_expert_changed": "Die Einstellungen von {name} haben sich während der Vorbereitung geändert. Versuche es mit den aktuellen Einstellungen erneut.",
+  "srv_foundation_recommendation_expert_unavailable": "{name} kann mit den konfigurierten Anbietern und Modellen nicht arbeiten. Prüfe die Modelleinstellungen und Anbieter-Verbindungen dieses Agenten.",
+  "srv_foundation_recommendation_expert_failed": "{name} hat keine gültige Bewertung abgeschlossen. Es wurde keine gemeinsame Empfehlung erstellt; versuche es erneut oder wähle selbst eine Projektgrundlage."
+}

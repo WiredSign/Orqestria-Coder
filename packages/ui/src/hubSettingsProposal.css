@@ -1,0 +1,3 @@
+/* The settings card of the Agent Hub (hubSettingsProposal.ts); the shared card frame is in hubAgentProposal.css. */
+.hub-settings-proposal__lead { margin: 4px 16px 0; font-size: 13px; line-height: 1.5; color: var(--cai-text); }
+.hub-settings-proposal__rules { white-space: pre-wrap; overflow-wrap: anywhere; }

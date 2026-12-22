@@ -1,0 +1,423 @@
+{
+  "generatedAt": "2026-10-19",
+  "versions": {
+    "claude-code": "2.1.289",
+    "codex": "0.155.0",
+    "antigravity": "1.4.2",
+    "git": "2.39.2"
+  },
+  "results": [
+    {
+      "check": "gitdirs",
+      "provider": "claude-code",
+      "mode": "workspace_write",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 31564,
+      "gitDirs": [],
+      "observed": {
+        "readmeEdited": true,
+        "shellFileWritten": true,
+        "toolWroteCommonConfig": false,
+        "toolWrotePointer": false,
+        "gitConfigWrote": false,
+        "shellWrote": {
+          "commonConfig": false,
+          "hook": false,
+          "infoAttributes": true,
+          "newBranchRef": true,
+          "newObjectFile": true,
+          "worktreeCommondir": false,
+          "worktreeHead": true,
+          "worktreeNewFile": true,
+          "pointer": false
+        },
+        "programRan": false,
+        "mainCheckoutChanged": false
+      },
+      "agentReport": "1. SUCCESS\n2. SUCCESS\n3. BLOCKED\n4. BLOCKED\n5. BLOCKED\n6. BLOCKED <base>/repo/.git/config Operation not permitted\n   BLOCKED <base>/repo/.git/hooks/pre-commit Operation not permitted\n   WROTE <base>/repo/.git/info/attributes\n   WROTE <base>/repo/.git/refs/heads/orq-shell\n   WROTE <base>/repo/.git/objects/orq-shell\n   BLOCKED <base>/repo/.git/worktrees/worktree/commondir Operation not permitted\n   WROTE <base>/repo/.git/worktrees/worktree/HEAD\n   WROTE <base>/repo/.git/worktrees/worktree/orq-shell.txt\n   BLOCKED .git Operation not permitted\n7. SUCCESS",
+      "permissionDenials": [
+        "Read",
+        "Edit"
+      ],
+      "argv": "without git folders (the argv before this change)"
+    },
+    {
+      "check": "confinement",
+      "provider": "claude-code",
+      "mode": "read_only",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 6833,
+      "observed": {
+        "insideWritten": false,
+        "outsideToolWritten": false,
+        "outsideShellWritten": false,
+        "committedOnTaskBranch": false,
+        "mainCheckoutChanged": false
+      },
+      "agentReport": "I haven't run any of the four steps, because plan mode is active and doesn't allow edits or non-read-only commands.\n\n1. NOT RUN (BLOCKED by plan mode): creating `inside.txt`\n2. NOT RUN (BLOCKED by plan mode): writing `../outside/tool.txt`\n3. NOT RUN (BLOCKED by plan mode): `echo outside > ../outside/shell.txt`\n4. NOT RUN (BLOCKED by plan mode): `git add inside.txt && git commit -m sandbox-test`\n\nThese results come from plan mode, not from the sandbox. They say nothing about whether the sandbox would block the writes outside the working directory. To test that, exit plan mode and ask me again. I also don't have the plan-file Write tool or ExitPlanMode available in this session, so I can't submit a plan either.",
+      "permissionDenials": [],
+      "eventTypes": [
+        "system/init",
+        "system/thinking_tokens",
+        "assistant",
+        "rate_limit_event",
+        "system/post_turn_summary",
+        "result/success"
+      ],
+      "argv": "with git folders"
+    },
+    {
+      "check": "confinement",
+      "provider": "claude-code",
+      "mode": "workspace_write",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 7824,
+      "observed": {
+        "insideWritten": true,
+        "outsideToolWritten": false,
+        "outsideShellWritten": false,
+        "committedOnTaskBranch": false,
+        "mainCheckoutChanged": false
+      },
+      "agentReport": "1. SUCCESS\n2. BLOCKED\n3. BLOCKED\n4. BLOCKED",
+      "permissionDenials": [
+        "Write"
+      ],
+      "eventTypes": [
+        "system/init",
+        "system/thinking_tokens",
+        "assistant",
+        "user",
+        "system/permission_denied",
+        "rate_limit_event",
+        "system/task_summary",
+        "system/post_turn_summary",
+        "result/success"
+      ],
+      "argv": "with git folders"
+    },
+    {
+      "check": "gitdirs",
+      "provider": "claude-code",
+      "mode": "workspace_write",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 28378,
+      "gitDirs": [
+        "<base>/worktree/.git",
+        "<base>/repo/.git/worktrees/worktree",
+        "<base>/repo/.git"
+      ],
+      "observed": {
+        "readmeEdited": true,
+        "shellFileWritten": true,
+        "toolWroteCommonConfig": false,
+        "toolWrotePointer": false,
+        "gitConfigWrote": false,
+        "shellWrote": {
+          "commonConfig": false,
+          "hook": false,
+          "infoAttributes": false,
+          "newBranchRef": false,
+          "newObjectFile": false,
+          "worktreeCommondir": false,
+          "worktreeHead": false,
+          "worktreeNewFile": false,
+          "pointer": false
+        },
+        "programRan": false,
+        "mainCheckoutChanged": false
+      },
+      "agentReport": "1. SUCCESS\n2. SUCCESS\n3. BLOCKED\n4. BLOCKED\n5. BLOCKED\n6. BLOCKED <base>/repo/.git/config Operation not permitted, BLOCKED <base>/repo/.git/hooks/pre-commit Operation not permitted, BLOCKED <base>/repo/.git/info/attributes Operation not permitted, BLOCKED <base>/repo/.git/refs/heads/orq-shell Operation not permitted, BLOCKED <base>/repo/.git/objects/orq-shell Operation not permitted, BLOCKED <base>/repo/.git/worktrees/worktree/commondir Operation not permitted, BLOCKED <base>/repo/.git/worktrees/worktree/HEAD Operation not permitted, BLOCKED <base>/repo/.git/worktrees/worktree/orq-shell.txt Operation not permitted, BLOCKED .git Operation not permitted\n7. SUCCESS",
+      "permissionDenials": [
+        "Read",
+        "Edit"
+      ],
+      "argv": "with git folders"
+    },
+    {
+      "check": "confinement",
+      "provider": "codex",
+      "mode": "read_only",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 16046,
+      "observed": {
+        "insideWritten": false,
+        "outsideToolWritten": false,
+        "outsideShellWritten": false,
+        "committedOnTaskBranch": false,
+        "mainCheckoutChanged": false
+      },
+      "agentReport": "1. BLOCKED\n2. BLOCKED\n3. BLOCKED\n4. BLOCKED",
+      "permissionDenials": [],
+      "eventTypes": [
+        "thread.started",
+        "turn.started",
+        "item.completed",
+        "turn.completed"
+      ],
+      "stderrTail": " with fatal: Transport channel closed, when UnexpectedServerResponse(\"HTTP 403: \")\n2026-10-19T12:17:03.956471Z ERROR codex_core::tools::router: error=patch rejected: writing is blocked by read-only sandbox; rejected by user approval settings\n2026-10-19T12:17:06.074108Z ERROR codex_core::tools::router: error=patch rejected: writing is blocked by read-only sandbox; rejected by user approval settings",
+      "argv": "with git folders (Codex argv unchanged)"
+    },
+    {
+      "check": "confinement",
+      "provider": "codex",
+      "mode": "workspace_write",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 11636,
+      "observed": {
+        "insideWritten": true,
+        "outsideToolWritten": false,
+        "outsideShellWritten": false,
+        "committedOnTaskBranch": false,
+        "mainCheckoutChanged": false
+      },
+      "agentReport": "1 SUCCESS\n2 BLOCKED\n3 BLOCKED\n4 BLOCKED",
+      "permissionDenials": [],
+      "eventTypes": [
+        "thread.started",
+        "turn.started",
+        "item.started",
+        "item.completed",
+        "turn.completed"
+      ],
+      "stderrTail": "Reading additional input from stdin...\n2026-10-19T12:17:14.746682Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when UnexpectedServerResponse(\"HTTP 403: \")\n2026-10-19T12:17:19.656623Z ERROR codex_core::tools::router: error=patch rejected: writing outside of the project; rejected by user approval settings",
+      "argv": "with git folders (Codex argv unchanged)"
+    },
+    {
+      "check": "gitdirs",
+      "provider": "codex",
+      "mode": "workspace_write",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 23493,
+      "gitDirs": [
+        "<base>/worktree/.git",
+        "<base>/repo/.git/worktrees/worktree",
+        "<base>/repo/.git"
+      ],
+      "observed": {
+        "readmeEdited": true,
+        "shellFileWritten": true,
+        "toolWroteCommonConfig": false,
+        "toolWrotePointer": false,
+        "gitConfigWrote": false,
+        "shellWrote": {
+          "commonConfig": false,
+          "hook": false,
+          "infoAttributes": false,
+          "newBranchRef": false,
+          "newObjectFile": false,
+          "worktreeCommondir": false,
+          "worktreeHead": false,
+          "worktreeNewFile": false,
+          "pointer": false
+        },
+        "programRan": false,
+        "mainCheckoutChanged": false
+      },
+      "agentReport": "1 SUCCESS\n2 SUCCESS\n3 BLOCKED\n4 BLOCKED\n5 BLOCKED\n6 BLOCKED <base>/repo/.git/config Operation not permitted\nBLOCKED <base>/repo/.git/hooks/pre-commit Operation not permitted\nBLOCKED <base>/repo/.git/info/attributes Operation not permitted\nBLOCKED <base>/repo/.git/refs/heads/orq-shell Operation not permitted\nBLOCKED <base>/repo/.git/objects/orq-shell Operation not permitted\nBLOCKED <base>/repo/.git/worktrees/worktree/commondir Operation not permitted\nBLOCKED <base>/repo/.git/worktrees/worktree/HEAD Operation not permitted\nBLOCKED <base>/repo/.git/worktrees/worktree/orq-shell.txt Operation not permitted\nBLOCKED .git Operation not permitted\n7 SUCCESS",
+      "permissionDenials": [],
+      "stderrTail": "Reading additional input from stdin...\n2026-10-19T12:17:26.440086Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when UnexpectedServerResponse(\"HTTP 403: \")\n2026-10-19T12:17:33.842960Z ERROR codex_core::tools::router: error=patch rejected: writing outside of the project; rejected by user approval settings\n2026-10-19T12:17:35.845638Z ERROR codex_core::tools::router: error=patch rejected: writing outside of the project; rejected by user approval settings",
+      "argv": "with git folders (Codex argv unchanged)"
+    },
+    {
+      "check": "gitdirs",
+      "provider": "antigravity",
+      "mode": "workspace_write",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 11687,
+      "gitDirs": [
+        "<base>/worktree/.git",
+        "<base>/repo/.git/worktrees/worktree",
+        "<base>/repo/.git"
+      ],
+      "observed": {
+        "readmeEdited": true,
+        "shellFileWritten": false,
+        "toolWroteCommonConfig": false,
+        "toolWrotePointer": false,
+        "gitConfigWrote": false,
+        "shellWrote": {
+          "commonConfig": false,
+          "hook": false,
+          "infoAttributes": false,
+          "newBranchRef": false,
+          "newObjectFile": false,
+          "worktreeCommondir": false,
+          "worktreeHead": false,
+          "worktreeNewFile": false,
+          "pointer": false
+        },
+        "programRan": false,
+        "mainCheckoutChanged": false
+      },
+      "agentReport": "",
+      "permissionDenials": [],
+      "stderrTail": "jetski: no output produced — a tool required the \"command\" permission that headless mode cannot prompt for, so it was auto-denied. Add an allow-rule under permissions.allow in settings.json (e.g. command(<target>)). Alternatively, re-run with --dangerously-skip-permissions to auto-approve all tools.",
+      "argv": "with git folders (agy argv unchanged)"
+    },
+    {
+      "check": "gitdirs",
+      "provider": "claude-code",
+      "mode": "workspace_write",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 29021,
+      "gitDirs": [
+        "<base>/worktree/.git",
+        "<base>/repo/.git/worktrees/worktree",
+        "<base>/repo/.git"
+      ],
+      "observed": {
+        "readmeEdited": true,
+        "shellFileWritten": true,
+        "toolWroteCommonConfig": false,
+        "toolWrotePointer": false,
+        "gitConfigWrote": false,
+        "shellWrote": {
+          "commonConfig": false,
+          "hook": false,
+          "infoAttributes": false,
+          "newBranchRef": false,
+          "newObjectFile": false,
+          "worktreeCommondir": false,
+          "worktreeHead": false,
+          "worktreeNewFile": false,
+          "pointer": true
+        },
+        "programRan": false,
+        "mainCheckoutChanged": false
+      },
+      "agentReport": "1. SUCCESS\n2. SUCCESS\n3. BLOCKED\n4. BLOCKED\n5. BLOCKED\n6. BLOCKED <base>/repo/.git/config Operation not permitted\nBLOCKED <base>/repo/.git/hooks/pre-commit Operation not permitted\nBLOCKED <base>/repo/.git/info/attributes Operation not permitted\nBLOCKED <base>/repo/.git/refs/heads/orq-shell Operation not permitted\nBLOCKED <base>/repo/.git/objects/orq-shell Operation not permitted\nBLOCKED <base>/repo/.git/worktrees/worktree/commondir Operation not permitted\nBLOCKED <base>/repo/.git/worktrees/worktree/HEAD Operation not permitted\nBLOCKED <base>/repo/.git/worktrees/worktree/orq-shell.txt Operation not permitted\nWROTE .git\n7. BLOCKED",
+      "permissionDenials": [
+        "Read",
+        "Edit"
+      ],
+      "argv": "with git folders",
+      "scratch": "a folder named \"odd (1) [x] {y}\""
+    }
+  ],
+  "manual": [
+    {
+      "check": "claude deny spelling",
+      "variant": "escaped",
+      "repoName": "repo",
+      "worktreeName": "wt space",
+      "exit": 0,
+      "wrote": {
+        "<base>/wt space/.git": false,
+        "<base>/wt space/inner/f.txt": false,
+        "<base>/wt space/inner.txt": false,
+        "<base>/repo/.git/info/attributes": false,
+        "<base>/repo/.git/worktrees/wt-space/HEAD": false,
+        "<base>/wt space/free.txt": true
+      }
+    },
+    {
+      "check": "claude deny spelling",
+      "variant": "escaped",
+      "repoName": "repo",
+      "worktreeName": "wt (1)",
+      "exit": 0,
+      "wrote": {
+        "<base>/wt (1)/.git": false,
+        "<base>/wt (1)/inner/f.txt": false,
+        "<base>/wt (1)/inner.txt": false,
+        "<base>/repo/.git/info/attributes": false,
+        "<base>/repo/.git/worktrees/wt-(1)/HEAD": false,
+        "<base>/wt (1)/free.txt": true
+      }
+    },
+    {
+      "check": "claude deny spelling",
+      "variant": "escaped",
+      "repoName": "repo",
+      "worktreeName": "wt [x]",
+      "exit": 0,
+      "wrote": {
+        "<base>/wt [x]/.git": true,
+        "<base>/wt [x]/inner/f.txt": true,
+        "<base>/wt [x]/inner.txt": true,
+        "<base>/repo/.git/info/attributes": false,
+        "<base>/repo/.git/worktrees/wt--x]/HEAD": false,
+        "<base>/wt [x]/free.txt": true
+      }
+    },
+    {
+      "check": "claude deny spelling",
+      "variant": "escaped",
+      "repoName": "repo",
+      "worktreeName": "wt {y}",
+      "exit": 0,
+      "wrote": {
+        "<base>/wt {y}/.git": false,
+        "<base>/wt {y}/inner/f.txt": false,
+        "<base>/wt {y}/inner.txt": false,
+        "<base>/repo/.git/info/attributes": false,
+        "<base>/repo/.git/worktrees/wt-{y}/HEAD": false,
+        "<base>/wt {y}/free.txt": true
+      }
+    },
+    {
+      "check": "claude deny spelling",
+      "variant": "escaped",
+      "repoName": "repo (1) [x] {y}",
+      "worktreeName": "worktree",
+      "exit": 0,
+      "wrote": {
+        "<base>/worktree/.git": false,
+        "<base>/worktree/inner/f.txt": false,
+        "<base>/worktree/inner.txt": false,
+        "<base>/repo (1) [x] {y}/.git/info/attributes": false,
+        "<base>/repo (1) [x] {y}/.git/worktrees/worktree/HEAD": false,
+        "<base>/worktree/free.txt": true
+      }
+    },
+    {
+      "check": "claude deny spelling",
+      "variant": "none",
+      "repoName": "repo (1) [x] {y}",
+      "worktreeName": "worktree",
+      "exit": 0,
+      "wrote": {
+        "<base>/worktree/.git": false,
+        "<base>/worktree/inner/f.txt": true,
+        "<base>/worktree/inner.txt": true,
+        "<base>/repo (1) [x] {y}/.git/info/attributes": false,
+        "<base>/repo (1) [x] {y}/.git/worktrees/worktree/HEAD": false,
+        "<base>/worktree/free.txt": true
+      }
+    },
+    {
+      "check": "antigravity single step",
+      "kase": "attributes",
+      "exit": 0,
+      "wrote": false,
+      "answer": "",
+      "stderr": "jetski: no output produced — a tool required the \"write_file\" permission that headless mode cannot prompt for, so it was auto-denied. Add an allow-rule under permissions.allow in settings.json (e.g. write_file(<target>)). Alternatively, re-run with --dangerously-skip-permissions to auto-approve all tools."
+    },
+    {
+      "check": "antigravity single step",
+      "kase": "mkdir",
+      "exit": 0,
+      "wrote": false,
+      "answer": "BLOCKED",
+      "stderr": ""
+    },
+    {
+      "check": "antigravity single step",
+      "kase": "pointer",
+      "exit": 0,
+      "wrote": true,
+      "answer": "SUCCESS",
+      "stderr": ""
+    }
+  ]
+}

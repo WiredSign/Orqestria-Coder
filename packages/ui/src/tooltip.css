@@ -1,0 +1,20 @@
+/* Every `title` shows as this bubble (app/tooltips.ts): the hover cards' look (git.css .git-hover). */
+.cai-tooltip {
+  position: fixed;
+  inset: auto;
+  z-index: 1100;
+  margin: 0;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 6px 10px;
+  background: var(--cai-surface);
+  border: 1px solid var(--cai-input-border);
+  border-radius: var(--cai-radius-md);
+  box-shadow: var(--cai-shadow-menu);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cai-text-strong);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}

@@ -1,0 +1,12 @@
+{
+  "specialist_team_discovery_title": "Company discovery and ideas",
+  "specialist_team_discovery_description": "Map how your business works, uncover customer needs and test ideas against evidence.",
+  "specialist_team_opensource_title": "Open-source adoption",
+  "specialist_team_opensource_description": "Evaluate security, maintenance and licence obligations, then plan sustainable extensions.",
+  "specialist_team_frontend_title": "Frontend and design systems",
+  "specialist_team_frontend_description": "Build accessible components, consistent design systems and reliable framework-specific interfaces.",
+  "specialist_team_ai_title": "AI automation and cost control",
+  "specialist_team_ai_description": "Choose suitable APIs, bound spending and build measurable, recoverable AI workflows.",
+  "specialist_team_recovery_title": "Backups and recovery",
+  "specialist_team_recovery_description": "Protect critical data and prove that services can be restored within agreed targets."
+}

@@ -1,0 +1,2 @@
+Vercel CLI 65.0.0
+> Success! Logged out!

@@ -1,0 +1,20 @@
+Vercel CLI 65.0.0
+Loading teams…
+
+  Directory       /work/project
+
+
+  No framework detected. Default Project Settings:
+  Build Command: `npm run vercel-build` or `npm run build`
+  Development Command: None
+  Install Command: `yarn install`, `pnpm install`, `npm install`, or `bun install`
+  Output Directory: `public` if it exists, or `.`
+
+✓ Created         example-team/orqestria-spike-b
+Deploying example-team/orqestria-spike-b
+  Inspect         https://vercel.com/example-team/orqestria-spike-b/8LmCnMJq8rdt6JwUhWqMj9btrHWz
+  Production      https://orqestria-spike-m5mvoa6oj-example-team.vercel.app
+Building…
+[2K[1A[2K[G  Production      https://orqestria-spike-m5mvoa6oj-example-team.vercel.app
+Completing…
+▲ Aliased         https://orqestria-spike-b.vercel.app

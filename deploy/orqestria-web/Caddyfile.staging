@@ -1,0 +1,20 @@
+# LOCAL STAGING ONLY. No production imports, domains, TLS or administration endpoint.
+# ORQESTRIA_STAGING_ROOT must be the owned directory returned by createStagingSession().
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+http://127.0.0.1:{$ORQESTRIA_STAGING_PORT:8137} {
+	bind 127.0.0.1
+	@feeds path /updates/latest.json /updates/latest-windows.json /updates/latest-linux.json /updates/releases.json /updates/releases-windows.json /updates/releases-linux.json
+	handle @feeds {
+		root * "{$ORQESTRIA_STAGING_ROOT}/feed-current"
+		header Cache-Control "no-store"
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}

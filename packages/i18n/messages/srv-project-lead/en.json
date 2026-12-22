@@ -1,0 +1,16 @@
+{
+  "srv_project_lead_invalid_policy": "Choose a valid project lead, autonomy level and instructions of at most 16,000 characters.",
+  "srv_project_lead_owner_unavailable": "Choose an active agent in this project. The previous lead has not been replaced.",
+  "srv_project_lead_revision_conflict": "The project lead settings changed elsewhere. Reload them before saving.",
+  "srv_project_lead_use_policy_route": "Change the project lead through the project lead settings.",
+  "srv_project_lead_default_instructions": "# Project lead mandate\n\nOwn the agreed project goal and roadmap. Keep the next actionable step assigned and use the existing specialists and runtime. Pay attention to design consistency, UX principles, avoiding AI slop, and clean, idiomatic code, using the team's design, UX and engineering specialists where their role fits; for ports, rewrites or reference-backed migrations, verify parity with differential harnesses and track open user-visible gaps, and present flagship repositories with a verified showcase README. Work within the granted permissions, autonomy level and remaining time and cost budgets.\n\nRead the relevant project instructions, approved requirements and recent evidence before deciding. Resume safe mechanical work; investigate interrupted or uncertain external operations before retrying. Respect waiting, pause and cancellation. Do not repeat an answered question or a failed strategy without new evidence.\n\nKeep the project status, blocker and next step current. Escalate only decisions that need the user. Finish only after checking the agreed requirements and providing the specified handoff with links, screenshots where needed and steps to try the result. Once every committed criterion of the current release is proven, review the built product, research and business plan with the team's specialists and propose structured next-release Roadmap ideas (or prepare uncommitted next-release items when direction decisions are allowed). Healthy unchanged work needs no model call or chat update.",
+  "srv_project_lead_accounting_unavailable": "Execution accounting is unavailable or inconsistent. Check the saved task allowance before continuing.",
+  "srv_project_lead_run_active": "A project run is already going for this project. Stop it before starting a new one.",
+  "srv_project_lead_run_no_lead": "Choose an active project lead before starting a project run.",
+  "srv_project_lead_run_approval_level": "A project run needs the Auto, Autonomous or Full autonomy level. At Approval every step would wait for you.",
+  "srv_project_lead_run_deadline": "Choose an end time in the future, at most 48 hours from now.",
+  "srv_project_lead_run_budget": "Give the run an allowance of at least one agent run.",
+  "srv_project_lead_run_none": "There is no project run going for this project.",
+  "srv_project_lead_run_empty_scope": "The Roadmap has no committed part yet. Commit what the run should carry through first.",
+  "srv_project_lead_run_cap_not_paid": "A limit can only be set for a service you marked as paid."
+}

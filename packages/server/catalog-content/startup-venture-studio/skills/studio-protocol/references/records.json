@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "pack_id": "orqestria.startup-venture-studio",
+  "evidence": {
+    "required": [
+      "id",
+      "project_id",
+      "claim",
+      "kind",
+      "status",
+      "origin_id",
+      "source",
+      "date",
+      "access",
+      "method",
+      "sample",
+      "owner",
+      "counterevidence"
+    ],
+    "kind": [
+      "HYPOTHESIS",
+      "EXTERNAL_SIGNAL",
+      "INTERVIEW",
+      "OBSERVED_BEHAVIOR",
+      "PAYMENT"
+    ],
+    "status": [
+      "UNTESTED",
+      "IN_RESEARCH",
+      "PARTIALLY_SUPPORTED",
+      "SUPPORTED",
+      "CONTRADICTED",
+      "INVALIDATED"
+    ],
+    "optional": [
+      "synthetic",
+      "next_test",
+      "limitations"
+    ]
+  },
+  "experiment": {
+    "required": [
+      "experiment_id",
+      "project_id",
+      "hypothesis_id",
+      "owner",
+      "target_segment",
+      "method",
+      "sample_plan",
+      "pre_registered_success_criteria",
+      "stop_rule",
+      "budget",
+      "duration",
+      "permissions",
+      "metrics",
+      "status",
+      "actual_results",
+      "limitations",
+      "decision_impact"
+    ],
+    "status": [
+      "PREPARED",
+      "APPROVED",
+      "RUNNING",
+      "COMPLETED",
+      "STOPPED",
+      "INCONCLUSIVE"
+    ]
+  },
+  "number": {
+    "required": [
+      "value",
+      "tag",
+      "source",
+      "unit",
+      "date"
+    ],
+    "tag": [
+      "MEASURED",
+      "EXTERNAL_VERIFIED",
+      "CALCULATED",
+      "ESTIMATED",
+      "ASSUMED"
+    ]
+  },
+  "owner": {
+    "business_owner_role": "VENTURE",
+    "business_owner_count": 1,
+    "technical_owner": "separate responsibility on delivery tasks"
+  },
+  "tool_grants": []
+}

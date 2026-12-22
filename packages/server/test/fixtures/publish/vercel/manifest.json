@@ -1,0 +1,2559 @@
+[
+  {
+    "name": "login-device-flow-approved",
+    "command": "login",
+    "args": [
+      "login"
+    ],
+    "env": "agent",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stderr": "login-device-flow-approved.stderr.txt"
+    },
+    "note": "Recorded in an environment with CLAUDECODE set; the plugin-hint line that this causes is removed. Approved by the person in the browser; the \"Congratulations\" text and the erase sequences follow the link."
+  },
+  {
+    "name": "login-device-flow-pending",
+    "command": "login",
+    "args": [
+      "login",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": null,
+    "durationMs": null,
+    "streams": {
+      "stderr": "login-device-flow-pending.stderr.txt"
+    },
+    "note": "Process killed after 7 seconds while it waited for the approval (SIGTERM to the process group). Plain mode also prints the \"Waiting for authentication...\" spinner line."
+  },
+  {
+    "name": "login-device-flow-expired",
+    "command": "login",
+    "args": [
+      "login"
+    ],
+    "env": "agent",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 604000,
+    "streams": {
+      "stderr": "login-device-flow-expired.stderr.txt"
+    },
+    "note": "Left unapproved: the process exits 1 after about 604 seconds (10 minutes 4 seconds; the device code lives 10 minutes) and prints nothing more. No error text. durationMs is approximate."
+  },
+  {
+    "name": "logout-ok",
+    "command": "logout",
+    "args": [
+      "logout"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stderr": "logout-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "version-ok",
+    "command": null,
+    "args": [
+      "--version"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 75,
+    "streams": {
+      "stdout": "version-ok.stdout.txt",
+      "stderr": "version-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "whoami-ok",
+    "command": "whoami",
+    "args": [
+      "whoami"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 960,
+    "streams": {
+      "stdout": "whoami-ok.stdout.txt",
+      "stderr": "whoami-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "whoami-json-ok",
+    "command": "whoami",
+    "args": [
+      "whoami",
+      "--json"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1569,
+    "streams": {
+      "stdout": "whoami-json-ok.stdout.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "whoami-loggedout",
+    "command": "whoami",
+    "args": [
+      "whoami"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 278,
+    "streams": {
+      "stderr": "whoami-loggedout.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "whoami-json-loggedout",
+    "command": "whoami",
+    "args": [
+      "whoami",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 269,
+    "streams": {
+      "stdout": "whoami-json-loggedout.stdout.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "teams-list-ok",
+    "command": "teams",
+    "args": [
+      "teams",
+      "list"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1360,
+    "streams": {
+      "stdout": "teams-list-ok.stdout.txt",
+      "stderr": "teams-list-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "teams-list-json-ok",
+    "command": "teams",
+    "args": [
+      "teams",
+      "list",
+      "--json"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1445,
+    "streams": {
+      "stdout": "teams-list-json-ok.stdout.txt",
+      "stderr": "teams-list-json-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "project-list-json-ok",
+    "command": "project",
+    "args": [
+      "project",
+      "list",
+      "--json",
+      "--filter",
+      "orqestria-spike"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1138,
+    "streams": {
+      "stdout": "project-list-json-ok.stdout.txt",
+      "stderr": "project-list-json-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "project-add-new-ok",
+    "command": "project",
+    "args": [
+      "project",
+      "add",
+      "orqestria-spike"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1083,
+    "streams": {
+      "stderr": "project-add-new-ok.stderr.txt"
+    },
+    "note": "`project add` is a deprecated alias of `project create`."
+  },
+  {
+    "name": "project-create-existing-name-reused",
+    "command": "project",
+    "args": [
+      "project",
+      "create",
+      "orqestria-spike"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1014,
+    "streams": {
+      "stderr": "project-create-existing-name-reused.stderr.txt"
+    },
+    "note": "Exit 0 and \"Success! Project ... added\" for a name that already exists: nothing is created and nothing says it was reused."
+  },
+  {
+    "name": "project-create-uppercase-refused",
+    "command": "project",
+    "args": [
+      "project",
+      "create",
+      "Orqestria-Spike"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 883,
+    "streams": {
+      "stderr": "project-create-uppercase-refused.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "project-create-invalid-chars-refused",
+    "command": "project",
+    "args": [
+      "project",
+      "create",
+      "orqestria spike!"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 876,
+    "streams": {
+      "stderr": "project-create-invalid-chars-refused.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "project-inspect-json-ok",
+    "command": "project",
+    "args": [
+      "project",
+      "inspect",
+      "orqestria-spike",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1291,
+    "streams": {
+      "stdout": "project-inspect-json-ok.stdout.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "project-protection-show-json",
+    "command": "project",
+    "args": [
+      "project",
+      "protection",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 936,
+    "streams": {
+      "stdout": "project-protection-show-json.stdout.txt",
+      "stderr": "project-protection-show-json.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "project-protection-enable-bypass-ok",
+    "command": "project",
+    "args": [
+      "project",
+      "protection",
+      "enable",
+      "orqestria-spike",
+      "--protection-bypass",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1291,
+    "streams": {
+      "stdout": "project-protection-enable-bypass-ok.stdout.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "project-delete-ok",
+    "command": "project",
+    "args": [
+      "project",
+      "delete",
+      "orqestria-spike",
+      "--yes",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1705,
+    "streams": {
+      "stderr": "project-delete-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "project-delete-confirmation-required",
+    "command": "project",
+    "args": [
+      "project",
+      "delete",
+      "orqestria-spike-b",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 2,
+    "durationMs": 955,
+    "streams": {
+      "stdout": "project-delete-confirmation-required.stdout.txt",
+      "stderr": "project-delete-confirmation-required.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "link-requires-yes",
+    "command": "link",
+    "args": [
+      "link"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 199,
+    "streams": {
+      "stderr": "link-requires-yes.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "link-ok",
+    "command": "link",
+    "args": [
+      "link",
+      "--yes",
+      "--project",
+      "orqestria-spike"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1691,
+    "streams": {
+      "stderr": "link-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "link-without-project-creates-project",
+    "command": "link",
+    "args": [
+      "link",
+      "--yes"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2407,
+    "streams": {
+      "stderr": "link-without-project-creates-project.stderr.txt"
+    },
+    "note": "Hazard: `link --yes` without --project creates a project named after the folder and tries to connect the git remote."
+  },
+  {
+    "name": "env-add-production-ok",
+    "command": "env",
+    "args": [
+      "env",
+      "add",
+      "SPIKE_VAR",
+      "--environment",
+      "production"
+    ],
+    "env": "clean",
+    "stdin": "pipe",
+    "exit": 0,
+    "durationMs": 1430,
+    "streams": {
+      "stderr": "env-add-production-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "env-add-preview-ok",
+    "command": "env",
+    "args": [
+      "env",
+      "add",
+      "SPIKE_VAR",
+      "--environment",
+      "preview",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "pipe",
+    "exit": 0,
+    "durationMs": 2107,
+    "streams": {
+      "stderr": "env-add-preview-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "env-add-already-exists",
+    "command": "env",
+    "args": [
+      "env",
+      "add",
+      "SPIKE_VAR",
+      "--environment",
+      "preview",
+      "--yes"
+    ],
+    "env": "clean",
+    "stdin": "pipe",
+    "exit": 1,
+    "durationMs": 1375,
+    "streams": {
+      "stderr": "env-add-already-exists.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "env-add-missing-inputs",
+    "command": "env",
+    "args": [
+      "env",
+      "add",
+      "SPIKE_OTHER",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1678,
+    "streams": {
+      "stdout": "env-add-missing-inputs.stdout.txt",
+      "stderr": "env-add-missing-inputs.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "env-add-stdin-needs-environment",
+    "command": "env",
+    "args": [
+      "env",
+      "add",
+      "SPIKE_OTHER",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "pipe",
+    "exit": 2,
+    "durationMs": 727,
+    "streams": {
+      "stderr": "env-add-stdin-needs-environment.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "env-add-positional-preview-prompt-exit0",
+    "command": "env",
+    "args": [
+      "env",
+      "add",
+      "SPIKE_VAR",
+      "preview"
+    ],
+    "env": "clean",
+    "stdin": "pipe",
+    "exit": 0,
+    "durationMs": 1147,
+    "streams": {
+      "stderr": "env-add-positional-preview-prompt-exit0.stderr.txt"
+    },
+    "note": "Trap: without --non-interactive a prompt is printed, stdin ends, exit 0, nothing was added."
+  },
+  {
+    "name": "env-add-no-environment-prompt-exit0",
+    "command": "env",
+    "args": [
+      "env",
+      "add",
+      "SPIKE_OTHER"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1671,
+    "streams": {
+      "stderr": "env-add-no-environment-prompt-exit0.stderr.txt"
+    },
+    "note": "Trap: same, for the type prompt."
+  },
+  {
+    "name": "env-ls-ok",
+    "command": "env",
+    "args": [
+      "env",
+      "ls"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1103,
+    "streams": {
+      "stdout": "env-ls-ok.stdout.txt",
+      "stderr": "env-ls-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "env-ls-json-ok",
+    "command": "env",
+    "args": [
+      "env",
+      "ls",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1115,
+    "streams": {
+      "stdout": "env-ls-json-ok.stdout.txt",
+      "stderr": "env-ls-json-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "env-rm-ok",
+    "command": "env",
+    "args": [
+      "env",
+      "rm",
+      "SPIKE_VAR",
+      "--environment",
+      "preview",
+      "--yes",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1399,
+    "streams": {
+      "stderr": "env-rm-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "env-rm-missing",
+    "command": "env",
+    "args": [
+      "env",
+      "rm",
+      "SPIKE_NOPE",
+      "--yes",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1101,
+    "streams": {
+      "stdout": "env-rm-missing.stdout.txt",
+      "stderr": "env-rm-missing.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "env-rm-confirmation-required",
+    "command": "env",
+    "args": [
+      "env",
+      "rm",
+      "SPIKE_VAR",
+      "--environment",
+      "preview",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1205,
+    "streams": {
+      "stdout": "env-rm-confirmation-required.stdout.txt",
+      "stderr": "env-rm-confirmation-required.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "env-rm-prompt-exit0",
+    "command": "env",
+    "args": [
+      "env",
+      "rm",
+      "SPIKE_VAR",
+      "--environment",
+      "production"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1098,
+    "streams": {
+      "stderr": "env-rm-prompt-exit0.stderr.txt"
+    },
+    "note": "Trap: no --non-interactive, no --yes: prompt printed, exit 0, nothing removed."
+  },
+  {
+    "name": "deploy-first-production-ok",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2575,
+    "streams": {
+      "stdout": "deploy-first-production-ok.stdout.txt",
+      "stderr": "deploy-first-production-ok.stderr.txt"
+    },
+    "note": "The first deployment of a project is production even without --prod."
+  },
+  {
+    "name": "deploy-preview-ok",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2789,
+    "streams": {
+      "stdout": "deploy-preview-ok.stdout.txt",
+      "stderr": "deploy-preview-ok.stderr.txt"
+    },
+    "note": "The folder still carried a stale link to a deleted project; --project won."
+  },
+  {
+    "name": "deploy-preview-plain-ok",
+    "command": "deploy",
+    "args": [
+      "deploy"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2468,
+    "streams": {
+      "stdout": "deploy-preview-plain-ok.stdout.txt",
+      "stderr": "deploy-preview-plain-ok.stderr.txt"
+    },
+    "note": "No --non-interactive and no agent variable: the URL is the only stdout line; the id is only in the Inspect URL on stderr."
+  },
+  {
+    "name": "deploy-prod-ok",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--prod",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2354,
+    "streams": {
+      "stdout": "deploy-prod-ok.stdout.txt",
+      "stderr": "deploy-prod-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "deploy-prod-plain-ok",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--prod"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2255,
+    "streams": {
+      "stdout": "deploy-prod-plain-ok.stdout.txt",
+      "stderr": "deploy-prod-plain-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "deploy-nowait-ok",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--no-wait",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2448,
+    "streams": {
+      "stdout": "deploy-nowait-ok.stdout.txt",
+      "stderr": "deploy-nowait-ok.stderr.txt"
+    },
+    "note": "readyState is INITIALIZING although the message says \"ready\"."
+  },
+  {
+    "name": "deploy-build-failed",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 9003,
+    "streams": {
+      "stdout": "deploy-build-failed.stdout.txt",
+      "stderr": "deploy-build-failed.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "deploy-build-failed-plain",
+    "command": "deploy",
+    "args": [
+      "deploy"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 7136,
+    "streams": {
+      "stdout": "deploy-build-failed-plain.stdout.txt",
+      "stderr": "deploy-build-failed-plain.stderr.txt"
+    },
+    "note": "Exit 1, and a URL on stdout anyway."
+  },
+  {
+    "name": "deploy-project-not-found",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike-b",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1890,
+    "streams": {
+      "stdout": "deploy-project-not-found.stdout.txt",
+      "stderr": "deploy-project-not-found.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "deploy-create-if-missing-ok",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike-b",
+      "--create-if-missing",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 3949,
+    "streams": {
+      "stdout": "deploy-create-if-missing-ok.stdout.txt",
+      "stderr": "deploy-create-if-missing-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "deploy-unlinked-creates-project",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 3338,
+    "streams": {
+      "stdout": "deploy-unlinked-creates-project.stdout.txt",
+      "stderr": "deploy-unlinked-creates-project.stderr.txt"
+    },
+    "note": "Hazard: an unlinked folder without --project creates a project named after the folder and deploys it to production."
+  },
+  {
+    "name": "deploy-verify-login-page-false-positive",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike",
+      "--verify",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 4407,
+    "streams": {
+      "stdout": "deploy-verify-login-page-false-positive.stdout.txt",
+      "stderr": "deploy-verify-login-page-false-positive.stderr.txt"
+    },
+    "note": "--verify reported 200 for the Vercel login page of the protected preview, not for the app."
+  },
+  {
+    "name": "deploy-loggedout",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike-b",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 174,
+    "streams": {
+      "stderr": "deploy-loggedout.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "inspect-building-json",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "dpl_GPDEz9Mww2LbF1SwpUrESmG4P7qY",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1805,
+    "streams": {
+      "stdout": "inspect-building-json.stdout.txt",
+      "stderr": "inspect-building-json.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "inspect-building-text",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "dpl_7kemFpQZY94Q5pg5tbLwoLETDhxY",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1632,
+    "streams": {
+      "stderr": "inspect-building-text.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "inspect-ready-json",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "dpl_GPDEz9Mww2LbF1SwpUrESmG4P7qY",
+      "--wait",
+      "--timeout",
+      "3m",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 22334,
+    "streams": {
+      "stdout": "inspect-ready-json.stdout.txt",
+      "stderr": "inspect-ready-json.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "inspect-ready-text",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "dpl_BvRt6YC8EfN6FNdB8KDcGXcsLDJe",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1593,
+    "streams": {
+      "stderr": "inspect-ready-text.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "inspect-errored-json",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "dpl_7kemFpQZY94Q5pg5tbLwoLETDhxY",
+      "--wait",
+      "--timeout",
+      "3m",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 23800,
+    "streams": {
+      "stdout": "inspect-errored-json.stdout.txt",
+      "stderr": "inspect-errored-json.stderr.txt"
+    },
+    "note": "Exit 1 because the deployment ended in ERROR (missing output directory)."
+  },
+  {
+    "name": "inspect-errored-logs",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "dpl_7kemFpQZY94Q5pg5tbLwoLETDhxY",
+      "--logs",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1843,
+    "streams": {
+      "stderr": "inspect-errored-logs.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "inspect-wait-timeout",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "dpl_7kemFpQZY94Q5pg5tbLwoLETDhxY",
+      "--wait",
+      "--timeout",
+      "3s",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 4205,
+    "streams": {
+      "stdout": "inspect-wait-timeout.stdout.txt",
+      "stderr": "inspect-wait-timeout.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "inspect-not-found",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "dpl_doesnotexist0000000000000000",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 970,
+    "streams": {
+      "stderr": "inspect-not-found.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "list-json-ok",
+    "command": "list",
+    "args": [
+      "list",
+      "orqestria-spike",
+      "--json",
+      "--limit",
+      "3",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1164,
+    "streams": {
+      "stdout": "list-json-ok.stdout.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "curl-protected-ok",
+    "command": "curl",
+    "args": [
+      "curl",
+      "/",
+      "--deployment",
+      "https://orqestria-spike-5embd3lbb-example-team.vercel.app"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1866,
+    "streams": {
+      "stdout": "curl-protected-ok.stdout.txt",
+      "stderr": "curl-protected-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "curl-non-interactive-flag-reaches-curl",
+    "command": "curl",
+    "args": [
+      "curl",
+      "/",
+      "--deployment",
+      "https://orqestria-spike-5embd3lbb-example-team.vercel.app",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 2,
+    "durationMs": 3404,
+    "streams": {
+      "stderr": "curl-non-interactive-flag-reaches-curl.stderr.txt"
+    },
+    "note": "The first call also generated the project's protection bypass secret (\"Generating one now\")."
+  },
+  {
+    "name": "curl-status-code-ok",
+    "command": "curl",
+    "args": [
+      "curl",
+      "/about.html",
+      "--deployment",
+      "https://orqestria-spike-5embd3lbb-example-team.vercel.app",
+      "--",
+      "-s",
+      "-o",
+      "/dev/null",
+      "-w",
+      "%{http_code}"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1653,
+    "streams": {
+      "stdout": "curl-status-code-ok.stdout.txt",
+      "stderr": "curl-status-code-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "curl-status-404",
+    "command": "curl",
+    "args": [
+      "curl",
+      "/nope.html",
+      "--deployment",
+      "https://orqestria-spike-5embd3lbb-example-team.vercel.app",
+      "--",
+      "-s",
+      "-o",
+      "/dev/null",
+      "-w",
+      "%{http_code}"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1471,
+    "streams": {
+      "stdout": "curl-status-404.stdout.txt",
+      "stderr": "curl-status-404.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "curl-fail-flag-404",
+    "command": "curl",
+    "args": [
+      "curl",
+      "/nope.html",
+      "--deployment",
+      "https://orqestria-spike-5embd3lbb-example-team.vercel.app",
+      "--",
+      "-sS",
+      "-f",
+      "-o",
+      "/dev/null"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 56,
+    "durationMs": 1694,
+    "streams": {
+      "stderr": "curl-fail-flag-404.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "alias-set-ok",
+    "command": "alias",
+    "args": [
+      "alias",
+      "set",
+      "https://orqestria-spike-5embd3lbb-example-team.vercel.app",
+      "orqestria-spike-test-example-team.vercel.app",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1934,
+    "streams": {
+      "stderr": "alias-set-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "alias-ls-ok",
+    "command": "alias",
+    "args": [
+      "alias",
+      "ls",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2724,
+    "streams": {
+      "stdout": "alias-ls-ok.stdout.txt",
+      "stderr": "alias-ls-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "alias-rm-ok",
+    "command": "alias",
+    "args": [
+      "alias",
+      "remove",
+      "orqestria-spike-test-example-team.vercel.app",
+      "--yes",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1721,
+    "streams": {
+      "stderr": "alias-rm-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "rollback-ok",
+    "command": "rollback",
+    "args": [
+      "rollback",
+      "dpl_5XwpnAMM8NrurP6CTauYcrKRkXsS",
+      "--yes",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 4366,
+    "streams": {
+      "stderr": "rollback-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "rollback-too-far-hobby",
+    "command": "rollback",
+    "args": [
+      "rollback",
+      "dpl_JA4hifFsFJsAn4H2MbrKSDfmWjGH",
+      "--yes",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1698,
+    "streams": {
+      "stderr": "rollback-too-far-hobby.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "rollback-status-ok",
+    "command": "rollback",
+    "args": [
+      "rollback",
+      "status",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 3184,
+    "streams": {
+      "stderr": "rollback-status-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "promote-ok",
+    "command": "promote",
+    "args": [
+      "promote",
+      "dpl_BvRt6YC8EfN6FNdB8KDcGXcsLDJe",
+      "--yes",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 4799,
+    "streams": {
+      "stderr": "promote-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "promote-status-ok",
+    "command": "promote",
+    "args": [
+      "promote",
+      "status",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1726,
+    "streams": {
+      "stderr": "promote-status-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "domains-add-not-authorized",
+    "command": "domains",
+    "args": [
+      "domains",
+      "add",
+      "orqestria-spike-s1.example.com",
+      "orqestria-spike",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1868,
+    "streams": {
+      "stdout": "domains-add-not-authorized.stdout.txt",
+      "stderr": "domains-add-not-authorized.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "domains-add-subdomain-needs-project",
+    "command": "domains",
+    "args": [
+      "domains",
+      "add",
+      "orqestria-spike-s1.example.com",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1603,
+    "streams": {
+      "stdout": "domains-add-subdomain-needs-project.stdout.txt",
+      "stderr": "domains-add-subdomain-needs-project.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "domains-add-ok",
+    "command": "domains",
+    "args": [
+      "domains",
+      "add",
+      "orqestria-spike-s1-7q3x.com",
+      "orqestria-spike",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2019,
+    "streams": {
+      "stdout": "domains-add-ok.stdout.txt",
+      "stderr": "domains-add-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "domains-inspect-ok",
+    "command": "domains",
+    "args": [
+      "domains",
+      "inspect",
+      "orqestria-spike-s1-7q3x.com",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2219,
+    "streams": {
+      "stderr": "domains-inspect-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "domains-inspect-no-access",
+    "command": "domains",
+    "args": [
+      "domains",
+      "inspect",
+      "orqestria-spike-s1.example.com",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 994,
+    "streams": {
+      "stderr": "domains-inspect-no-access.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "domains-verify-invalid-configuration",
+    "command": "domains",
+    "args": [
+      "domains",
+      "verify",
+      "orqestria-spike-s1-7q3x.com",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 2895,
+    "streams": {
+      "stdout": "domains-verify-invalid-configuration.stdout.txt",
+      "stderr": "domains-verify-invalid-configuration.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "domains-verify-other-scope",
+    "command": "domains",
+    "args": [
+      "domains",
+      "verify",
+      "orqestria-spike-s1.example.com",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 2801,
+    "streams": {
+      "stdout": "domains-verify-other-scope.stdout.txt",
+      "stderr": "domains-verify-other-scope.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "domains-remove-ok",
+    "command": "domains",
+    "args": [
+      "domains",
+      "remove",
+      "orqestria-spike-s1-7q3x.com",
+      "--yes",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 6755,
+    "streams": {
+      "stderr": "domains-remove-ok.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "domains-remove-prompt-exit0",
+    "command": "domains",
+    "args": [
+      "domains",
+      "remove",
+      "orqestria-spike-s1-7q3x.com",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1643,
+    "streams": {
+      "stderr": "domains-remove-prompt-exit0.stderr.txt"
+    },
+    "note": "Trap: --non-interactive without --yes still prompts, exit 0, nothing removed."
+  },
+  {
+    "name": "domains-ls-empty",
+    "command": "domains",
+    "args": [
+      "domains",
+      "ls",
+      "--non-interactive"
+    ],
+    "env": "clean",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1026,
+    "streams": {
+      "stderr": "domains-ls-empty.stderr.txt"
+    },
+    "note": null
+  },
+  {
+    "name": "hand-domains-verify-ownership",
+    "command": "domains",
+    "args": [
+      "domains",
+      "verify",
+      "orqestria-spike-s1.example.com",
+      "--project",
+      "orqestria-spike",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "source": "hand",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-domains-verify-ownership.stdout.txt"
+    },
+    "note": "Hand-written for M2 Task 7, not recorded (Ruling 1: no real domain yet; Task 1 replaces it). domains-verify-other-scope with project.verification holding the TXT challenge Vercel offers for a domain another account has (spikes section 9: the field was never seen filled)."
+  },
+  {
+    "name": "hand-api-project-domains-list-unverified",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "source": "hand",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-api-project-domains-list-unverified.stdout.txt"
+    },
+    "note": "Hand-written for M2 Task 7, not recorded (Ruling 1: no real domain yet; Task 1 replaces it). GET /v9/projects/<id>/domains: a subdomain attached but not verified, with the TXT challenge in verification[]."
+  },
+  {
+    "name": "hand-project-list-json-with-production",
+    "command": "project",
+    "args": [
+      "project",
+      "list",
+      "--json",
+      "--filter",
+      "orqestria-spike",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-project-list-json-with-production.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: a populated latestProductionUrl (spikes §4 saw one only for an unrelated project, in no fixture); shape of project-list-json-ok."
+  },
+  {
+    "name": "hand-project-list-json-empty",
+    "command": "project",
+    "args": [
+      "project",
+      "list",
+      "--json",
+      "--filter",
+      "orqestria-spike",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-project-list-json-empty.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: a lookup with no hit (spikes §15.1: no fixture)."
+  },
+  {
+    "name": "hand-project-list-json-substring",
+    "command": "project",
+    "args": [
+      "project",
+      "list",
+      "--json",
+      "--filter",
+      "orqestria-spike",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-project-list-json-substring.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: --filter is a substring match (spikes §4): a hit whose name is not the exact one."
+  },
+  {
+    "name": "hand-api-project-unlinked",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/orqestria-spike",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-api-project-unlinked.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: the project object without a link key (spikes §3 read only key names; no body was kept). ssoProtection as in project-protection-show-json; values synthetic."
+  },
+  {
+    "name": "hand-api-project-linked",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/orqestria-spike",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-api-project-linked.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: the project object of a git-linked project; the link key names are the ones spikes §3 read, every value is synthetic."
+  },
+  {
+    "name": "hand-api-project-bypass",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/orqestria-spike",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-api-project-bypass.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: the project object with an automation-bypass secret (shape of project-protection-show-json; the CLI source reads project.protectionBypass from /v9/projects)."
+  },
+  {
+    "name": "hand-api-project-unprotected",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/orqestria-spike",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-api-project-unprotected.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: a project whose previews are not protected (ssoProtection null): not seen on Hobby."
+  },
+  {
+    "name": "hand-project-protection-show-json-none",
+    "command": "project",
+    "args": [
+      "project",
+      "protection",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-project-protection-show-json-none.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: project-protection-show-json before any bypass secret existed."
+  },
+  {
+    "name": "hand-deploy-nowait-connreset",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike",
+      "--no-wait",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": null,
+    "streams": {
+      "stderr": "hand-deploy-nowait-connreset.stderr.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: deploy-nowait-ok.stderr.txt followed by a dropped connection (ECONNRESET), no JSON on stdout. Network failures were not measured (spikes §10)."
+  },
+  {
+    "name": "hand-error-403",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike",
+      "--no-wait",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": null,
+    "streams": {
+      "stderr": "hand-error-403.stderr.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: an HTTP 403 in the form the CLI prints other HTTP errors in, such as (402); not measured (spikes §15.1)."
+  },
+  {
+    "name": "hand-error-token-expired",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike",
+      "--no-wait",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": null,
+    "streams": {
+      "stderr": "hand-error-token-expired.stderr.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: an expired or revoked token; the wording is a guess, not measured (spikes §15.1)."
+  },
+  {
+    "name": "hand-error-enotfound",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike",
+      "--no-wait",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": null,
+    "streams": {
+      "stderr": "hand-error-enotfound.stderr.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: a DNS failure (ENOTFOUND); not measured (spikes §15.1)."
+  },
+  {
+    "name": "hand-error-429",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike",
+      "--no-wait",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": null,
+    "streams": {
+      "stderr": "hand-error-429.stderr.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: HTTP 429; not measured (spikes §10, §15.1)."
+  },
+  {
+    "name": "hand-list-json-by-meta",
+    "command": "list",
+    "args": [
+      "list",
+      "orqestria-spike",
+      "--json",
+      "--limit",
+      "20",
+      "--meta",
+      "orqestriaStep=run-1:vercel.upload:1",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-list-json-by-meta.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: list filtered by deployment meta (deploy --meta and list --meta are in the CLI source; list-json-ok shows the meta key); the meta value is the test step key."
+  },
+  {
+    "name": "hand-list-json-by-meta-empty",
+    "command": "list",
+    "args": [
+      "list",
+      "orqestria-spike",
+      "--json",
+      "--limit",
+      "20",
+      "--meta",
+      "orqestriaStep=run-1:vercel.upload:1",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-list-json-by-meta-empty.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: the same lookup with no deployment."
+  },
+  {
+    "name": "hand-list-json-production",
+    "command": "list",
+    "args": [
+      "list",
+      "orqestria-spike",
+      "--json",
+      "--limit",
+      "20",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-list-json-production.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: several production deployments of the spike project (ids and hosts from the recordings: lcc67ktds = dpl_BvRt6, 8n4hgg1ab = dpl_5Xwpn, mpwnwgjne = dpl_JA4hif), shape of list-json-ok; createdAt values synthetic."
+  },
+  {
+    "name": "hand-inspect-by-host-production-current-json",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "orqestria-spike.vercel.app",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-inspect-by-host-production-current-json.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: inspect of the production address before the rollback (the current deployment dpl_BvRt6, as inspect-ready-text shows it); shape of inspect-ready-json. Lookup by host or alias is source-only: getDeployment sends the host to /v13/deployments/<host>; S1 recorded inspect only by a dpl_ id. To measure in Task 22."
+  },
+  {
+    "name": "hand-inspect-by-host-production-rolled-back-json",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "orqestria-spike.vercel.app",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-inspect-by-host-production-rolled-back-json.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: inspect after rollback-ok: production at dpl_5Xwpn; shape of inspect-ready-json. Lookup by host or alias is source-only: getDeployment sends the host to /v13/deployments/<host>; S1 recorded inspect only by a dpl_ id. To measure in Task 22."
+  },
+  {
+    "name": "hand-inspect-logs-echoes-value",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "dpl_GPDEz9Mww2LbF1SwpUrESmG4P7qY",
+      "--logs",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": null,
+    "streams": {
+      "stderr": "hand-inspect-logs-echoes-value.stderr.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: inspect-errored-logs with a build line that prints an env value, for the masking of a log tail."
+  },
+  {
+    "name": "hand-inspect-by-host-production-new-json",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "orqestria-spike.vercel.app",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-inspect-by-host-production-new-json.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: inspect of the production address once a Live publish of dpl_GPDE has moved it; shape of inspect-ready-json. Lookup by host or alias is source-only: getDeployment sends the host to /v13/deployments/<host>; S1 recorded inspect only by a dpl_ id. To measure in Task 22."
+  },
+  {
+    "name": "hand-inspect-by-host-preview-json",
+    "command": "inspect",
+    "args": [
+      "inspect",
+      "orqestria-spike-test-example-team.vercel.app",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-inspect-by-host-preview-json.stdout.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: inspect of a preview host or of the stable Test alias, answering with dpl_GPDE; shape of inspect-ready-json. Lookup by host or alias is source-only: getDeployment sends the host to /v13/deployments/<host>; S1 recorded inspect only by a dpl_ id. To measure in Task 22."
+  },
+  {
+    "name": "hand-deploy-nowait-403",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike",
+      "--no-wait",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": null,
+    "streams": {
+      "stderr": "hand-deploy-nowait-403.stderr.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: deploy-nowait-ok.stderr.txt (the Inspect line came) followed by an HTTP 403, no JSON."
+  },
+  {
+    "name": "hand-deploy-nowait-garbled",
+    "command": "deploy",
+    "args": [
+      "deploy",
+      "--project",
+      "orqestria-spike",
+      "--no-wait",
+      "--non-interactive"
+    ],
+    "env": "hand-written",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": null,
+    "streams": {
+      "stdout": "hand-deploy-nowait-garbled.stdout.txt",
+      "stderr": "deploy-nowait-ok.stderr.txt"
+    },
+    "note": "Hand-written for Task 13, not recorded by spike S1: a deploy whose JSON on stdout was cut off; stderr is deploy-nowait-ok.stderr.txt, so the Inspect line came."
+  },
+  {
+    "name": "api-project-domains-list-empty",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1493,
+    "streams": {
+      "stdout": "api-project-domains-list-empty.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). GET /v9/projects/<id>/domains of a project with only its own vercel.app domain. A verified domain has no verification key at all. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domains-list-attached",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 946,
+    "streams": {
+      "stdout": "api-project-domains-list-attached.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). The apex and its www just attached (domains add each), no redirect yet; both verified: true although no DNS points here. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domains-list",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 926,
+    "streams": {
+      "stdout": "api-project-domains-list.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). After the www PATCH: www redirects (308) to the apex (decision M2-5). The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domains-list-swapped",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 906,
+    "streams": {
+      "stdout": "api-project-domains-list-swapped.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). After Make Primary's two PATCHes: www no longer redirects, the apex redirects (308) to www. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domains-list-subdomain",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 946,
+    "streams": {
+      "stdout": "api-project-domains-list-subdomain.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). A subdomain of a domain whose DNS is elsewhere (ghost.hu), just attached: verified true, apexName the zone. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domain-patch",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains/www.orqestria-spike-s1-7q3x.com",
+      "-X",
+      "PATCH",
+      "-f",
+      "redirect=orqestria-spike-s1-7q3x.com",
+      "-F",
+      "redirectStatusCode=308",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1217,
+    "streams": {
+      "stdout": "api-project-domain-patch.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). PATCH www with -f redirect=<apex> -F redirectStatusCode=308: the project domain as changed. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domain-patch-clear",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains/www.orqestria-spike-s1-7q3x.com",
+      "-X",
+      "PATCH",
+      "-F",
+      "redirect=null",
+      "-F",
+      "redirectStatusCode=null",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1015,
+    "streams": {
+      "stdout": "api-project-domain-patch-clear.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). PATCH www with -F redirect=null -F redirectStatusCode=null: -F sends JSON null, and both read back null. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domain-patch-apex-to-www",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains/orqestria-spike-s1-7q3x.com",
+      "-X",
+      "PATCH",
+      "-f",
+      "redirect=www.orqestria-spike-s1-7q3x.com",
+      "-F",
+      "redirectStatusCode=308",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 997,
+    "streams": {
+      "stdout": "api-project-domain-patch-apex-to-www.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). PATCH the apex to redirect (308) to www, after www stopped redirecting. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domain-delete",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains/orqestria-spike-s1-7q3x.com",
+      "-X",
+      "DELETE",
+      "--dangerously-skip-permissions",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1097,
+    "streams": {
+      "stdout": "api-project-domain-delete.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). DELETE /v9/projects/<id>/domains/<host> with --dangerously-skip-permissions: {} and exit 0. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domain-delete-not-found",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains/www.orqestria-spike-s1-7q3x.com",
+      "-X",
+      "DELETE",
+      "--dangerously-skip-permissions",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1010,
+    "streams": {
+      "stderr": "api-project-domain-delete-not-found.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). DELETE of a host that is no longer on the project: exit 1, the API error on stderr with (404). The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domain-delete-needs-confirmation",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains/www.orqestria-spike-s1-7q3x.com",
+      "-X",
+      "DELETE",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 272,
+    "streams": {
+      "stderr": "api-project-domain-delete-needs-confirmation.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). DELETE without --dangerously-skip-permissions: refused at once, exit 1, nothing sent (Ruling 8: the flag is needed). The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "api-project-domain-delete-redirect-target",
+    "command": "api",
+    "args": [
+      "api",
+      "/v9/projects/prj_PVYjKiDHjbGljkPFBxCAuANrrjHL/domains/www.orqestria-spike-s1-7q3x.com",
+      "-X",
+      "DELETE",
+      "--dangerously-skip-permissions",
+      "--raw",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1614,
+    "streams": {
+      "stderr": "api-project-domain-delete-redirect-target.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). DELETE of a host another host of the project still redirects to: exit 1, (409). The redirecting host must go first. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "domains-add-www-ok",
+    "command": "domains",
+    "args": [
+      "domains",
+      "add",
+      "www.orqestria-spike-s1-7q3x.com",
+      "orqestria-spike",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1061,
+    "streams": {
+      "stdout": "domains-add-www-ok.stdout.txt",
+      "stderr": "domains-add-www-ok.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). domains add www.<apex> <project> once the apex is attached. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "domains-add-subdomain-ok",
+    "command": "domains",
+    "args": [
+      "domains",
+      "add",
+      "orqestria-check.orqestria.com",
+      "orqestria-spike",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1593,
+    "streams": {
+      "stdout": "domains-add-subdomain-ok.stdout.txt",
+      "stderr": "domains-add-subdomain-ok.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). domains add of a subdomain whose zone is at another DNS host (orqestria.com at ghost.hu): success, and the zone itself is added to the account (domains ls). The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "domains-verify-apex-json",
+    "command": "domains",
+    "args": [
+      "domains",
+      "verify",
+      "orqestria-spike-s1-7q3x.com",
+      "--project",
+      "orqestria-spike",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 2766,
+    "streams": {
+      "stdout": "domains-verify-apex-json.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). domains verify <apex> --project <name> --json, the form the adapter runs, before any DNS points here: exit 1, invalid_configuration, ranks 1 and 2 for ipv4 and cname, recommended.records the rank-1 A pair. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "domains-verify-www",
+    "command": "domains",
+    "args": [
+      "domains",
+      "verify",
+      "www.orqestria-spike-s1-7q3x.com",
+      "--project",
+      "orqestria-spike",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 4406,
+    "streams": {
+      "stdout": "domains-verify-www.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). domains verify www.<apex> --project <name> --json: recommended.records holds the rank-1 CNAME at www. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "domains-verify-subdomain-misconfigured",
+    "command": "domains",
+    "args": [
+      "domains",
+      "verify",
+      "orqestria-check.orqestria.com",
+      "--project",
+      "orqestria-spike",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 2286,
+    "streams": {
+      "stdout": "domains-verify-subdomain-misconfigured.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). domains verify of the subdomain before its CNAME: current.nameservers are the zone's (ghost.hu), recommended.records the rank-1 CNAME at the label. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "domains-inspect-json-ok",
+    "command": "domains",
+    "args": [
+      "domains",
+      "inspect",
+      "orqestria-spike-s1-7q3x.com",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2824,
+    "streams": {
+      "stdout": "domains-inspect-json-ok.stdout.txt",
+      "stderr": "domains-inspect-json-ok.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). domains inspect <apex> --json of a domain this account added (registrar Third Party, expiresAt null, current nameservers empty). The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "domains-inspect-subdomain-json",
+    "command": "domains",
+    "args": [
+      "domains",
+      "inspect",
+      "orqestria-check.orqestria.com",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 3147,
+    "streams": {
+      "stdout": "domains-inspect-subdomain-json.stdout.txt",
+      "stderr": "domains-inspect-subdomain-json.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). domains inspect <subdomain> --json answers about the zone (orqestria.com) and lists no project, although the subdomain is attached. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "domains-ls-json-ok",
+    "command": "domains",
+    "args": [
+      "domains",
+      "ls",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1030,
+    "streams": {
+      "stdout": "domains-ls-json-ok.stdout.txt",
+      "stderr": "domains-ls-json-ok.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). domains ls --json after attaching a subdomain of orqestria.com and the throwaway apex: both zones are account domains (nameservers external). The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "dns-ls-new-zone",
+    "command": "dns",
+    "args": [
+      "dns",
+      "ls",
+      "orqestria-spike-s1-7q3x.com",
+      "--json",
+      "--limit",
+      "100",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 947,
+    "streams": {
+      "stdout": "dns-ls-new-zone.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). dns ls of a zone Vercel just made for an attached apex: only records Vercel made itself (creator system): three CAA at the apex, an ALIAS at the apex to the project's CNAME, and an ALIAS at *. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "dns-ls-external-zone",
+    "command": "dns",
+    "args": [
+      "dns",
+      "ls",
+      "orqestria.com",
+      "--json",
+      "--limit",
+      "100",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1407,
+    "streams": {
+      "stdout": "dns-ls-external-zone.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). dns ls of the zone Vercel made for a subdomain's apex whose DNS is elsewhere: system records only; none of the zone's real records (MX, SPF) are copied. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "dns-ls",
+    "command": "dns",
+    "args": [
+      "dns",
+      "ls",
+      "orqestria-spike-s1-7q3x.com",
+      "--json",
+      "--limit",
+      "100",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 949,
+    "streams": {
+      "stdout": "dns-ls.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). The zone before a records plan, apex and www attached: an old A at the apex, two MX, SPF, DKIM, DMARC, a blog CNAME (Review Focus 1), and Vercel's own records (system CAA, ALIAS at the apex and at *). A record of the person's at a name answers instead of Vercel's ALIAS there (measured at ns1.vercel-dns.com). The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "dns-ls-after",
+    "command": "dns",
+    "args": [
+      "dns",
+      "ls",
+      "orqestria-spike-s1-7q3x.com",
+      "--json",
+      "--limit",
+      "100",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 905,
+    "streams": {
+      "stdout": "dns-ls-after.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). The same zone after the plan's changes, made in the adapter's order (the two rank-1 A in, the old A out, the www CNAME in): it differs from dns-ls in exactly those lines. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "dns-add-ok",
+    "command": "dns",
+    "args": [
+      "dns",
+      "add",
+      "orqestria-spike-s1-7q3x.com",
+      "@",
+      "A",
+      "216.198.79.1",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1140,
+    "streams": {
+      "stderr": "dns-add-ok.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). dns add <zone> @ A <value>: @ is the apex, listed as name \"\"; the success line names the new record id; a new record's TTL is 60. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "dns-rm-ok",
+    "command": "dns",
+    "args": [
+      "dns",
+      "rm",
+      "rec_5538d2fae564ded78b571633",
+      "--yes",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 1907,
+    "streams": {
+      "stderr": "dns-rm-ok.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). dns rm <id> --yes. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "dns-rm-not-found",
+    "command": "dns",
+    "args": [
+      "dns",
+      "rm",
+      "rec_1e001a1d9e38668a17fb6cd8",
+      "--yes",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 1,
+    "durationMs": 1838,
+    "streams": {
+      "stdout": "dns-rm-not-found.stdout.txt",
+      "stderr": "dns-rm-not-found.stderr.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). dns rm of a record that is gone: exit 1, reason api_error (not a not-found reason), message \"Record <id> not found.\" The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  },
+  {
+    "name": "domains-verify-subdomain-ok",
+    "command": "domains",
+    "args": [
+      "domains",
+      "verify",
+      "orqestria-check.orqestria.com",
+      "--project",
+      "orqestria-spike",
+      "--json",
+      "--non-interactive"
+    ],
+    "env": "clean+CI=1",
+    "stdin": "ignore",
+    "exit": 0,
+    "durationMs": 2942,
+    "streams": {
+      "stdout": "domains-verify-subdomain-ok.stdout.txt"
+    },
+    "note": "Recorded for S5 on 2026-10-22 (M2 Task 1). domains verify of the subdomain once its CNAME is at the zone's primary (ns2g still old): exit 0, status ok, reason configured_correctly, configuredBy A, current.aValues the flattened .65 addresses; recommended stays, its nameservers empty. The project, its CNAME id and the throwaway apex carry S1's names (orqestria-m2-check → orqestria-spike, prj_Uujs… → prj_PVYj…, 0cec683bedf2d21e → e521449f1297f88b, orqestria-s5-k4v9.com → orqestria-spike-s1-7q3x.com); the account is anonymous as in S1."
+  }
+]

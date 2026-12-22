@@ -1,0 +1,30 @@
+{
+  "accountId": "team_exampleExampleExample00",
+  "id": "prj_PVYjKiDHjbGljkPFBxCAuANrrjHL",
+  "name": "orqestria-spike",
+  "framework": null,
+  "nodeVersion": "24.x",
+  "hasDeployments": true,
+  "latestDeployments": [],
+  "targets": {},
+  "link": {
+    "type": "github",
+    "owner": "example-owner",
+    "slug": "example-site",
+    "name": "example-site",
+    "uuid": "example-uuid",
+    "workspaceUuid": "example-workspace-uuid",
+    "gitCredentialId": "cred_example",
+    "productionBranch": "main",
+    "sourceless": true,
+    "createdAt": 1792565064460,
+    "updatedAt": 1792565064460,
+    "deployHooks": []
+  },
+  "ssoProtection": {
+    "deploymentType": "all_except_custom_domains"
+  },
+  "passwordProtection": null,
+  "createdAt": 1792565064460,
+  "updatedAt": 1792565424432
+}

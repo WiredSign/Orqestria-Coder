@@ -1,0 +1,140 @@
+/*
+ * Topbar search, ContentTrail's "Global Search" (topbar.blade.php inline styles and
+ * window.renderGlobalSearchResults): the bar, and the results dropdown under it at its full width.
+ */
+.cai-search {
+  flex: 1;
+  min-width: 160px;
+  position: relative;
+  margin-right: 16px; /* [ct] margin-right: 40px, less here: the CLI chips and the Open project button follow */
+}
+.cai-search > i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #94a3b8; /* [ct] */
+  pointer-events: none;
+}
+.cai-search > input {
+  width: 100%;
+  height: 40px;
+  border-radius: var(--cai-radius-md);
+  border: 1px solid var(--cai-input-border);
+  background: var(--cai-surface-subtle);
+  padding: 0 14px 0 38px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--cai-text-strong);
+  text-overflow: ellipsis; /* a placeholder that does not fit (a narrow window, a longer language) ends in … rather than a cut letter */
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.cai-search > input:focus {
+  border-color: var(--cai-accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.gsearch-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  background: #fff;
+  border-radius: var(--cai-radius-card);
+  border: 1px solid var(--cai-input-border);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 1050;
+}
+.gsearch-dropdown[hidden] { display: none; }
+
+.gsearch-group + .gsearch-group { margin-top: 8px; }
+.gsearch-heading {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cai-text-muted);
+  background: var(--cai-surface-subtle);
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+
+.gsearch-option {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-radius: var(--cai-radius-sm);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.gsearch-option[aria-selected="true"] { background: var(--cai-surface-muted); }
+
+.gsearch-thumb {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  margin-right: 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gsearch-thumb--icon { background: var(--cai-surface-muted); color: #64748b; font-size: 18px; }
+.gsearch-thumb--icon[style] {
+  color: var(--gsearch-tint);
+  background: color-mix(in srgb, var(--gsearch-tint) 12%, #fff);
+}
+.gsearch-thumb--face { background: var(--cai-accent); color: #fff; font-size: 13px; font-weight: 700; }
+.gsearch-thumb--face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gsearch-thumb--cortex { background: var(--cai-surface-muted) url("/brand/orqestria-mark.png") center / 22px no-repeat; }
+/* A document's own knowledge graph, on the map's night sky. */
+.gsearch-thumb--graph { background: #12123a; border: 1px solid rgba(99, 102, 241, 0.2); }
+.gsearch-thumb--graph canvas { width: 32px; height: 32px; display: block; }
+
+.gsearch-copy { min-width: 0; flex: 1; padding-right: 10px; display: flex; flex-direction: column; }
+.gsearch-title,
+.gsearch-subtitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gsearch-title { font-size: 13px; font-weight: 600; color: var(--cai-text-strong); }
+.gsearch-subtitle { font-size: 11px; color: var(--cai-text-muted); }
+
+.gsearch-action {
+  margin-left: auto;
+  flex-shrink: 0;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--cai-input-border);
+  background: #f8f9fa;
+  color: var(--cai-text-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gsearch-action i { font-size: 14px; }
+.gsearch-action:hover { background: #fff; color: var(--cai-accent); border-color: rgba(99, 102, 241, 0.35); }
+
+.gsearch-status { padding: 16px; text-align: center; font-size: 13px; color: var(--cai-text-muted); }
+.gsearch-status--error { color: #b91c1c; }
+.gsearch-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--cai-accent);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: gsearch-spin 0.75s linear infinite;
+}
+@keyframes gsearch-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .gsearch-spinner { animation-duration: 2s; } }

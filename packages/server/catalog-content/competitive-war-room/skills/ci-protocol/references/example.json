@@ -1,0 +1,13 @@
+{
+  "project_id": "CI-SAMPLE-001",
+  "synthetic": true,
+  "owners": [
+    "REPLACE_WITH_INSTALLED_SENTINEL_ID"
+  ],
+  "sources": [],
+  "claims": [],
+  "events": [],
+  "notification_receipts": [],
+  "decision": "RESEARCH_MORE",
+  "note": "Empty synthetic template; no evidence, active project or approvals."
+}

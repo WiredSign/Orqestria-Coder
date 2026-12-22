@@ -1,0 +1,10 @@
+{
+  "srv_dynamic_core_frozen": "Umfang und Grenzen dieser Dynamic-Aufgabe wurden beim Start festgelegt.",
+  "srv_dynamic_core_invalid_contract": "Die festgelegten Grenzen der Dynamic-Aufgabe sind ungültig.",
+  "srv_dynamic_core_invalid_checks": "Die erforderlichen Prüfungen müssen zu den Abnahmekriterien passen.",
+  "srv_dynamic_core_missing_proof": "Die erforderliche Dynamic-Prüfung oder die Ergebnisprüfung durch die Projektleitung ist unvollständig.",
+  "srv_dynamic_core_named_reviews_missing": "Die erforderliche Abschlussprüfung fehlt von: {names}. Die Aufgabe kann erst abgeschlossen und integriert werden, wenn sie das aktuelle Ergebnis genehmigt haben.",
+  "srv_dynamic_core_final_reviewer_missing": "Eine unabhängige Abschlussprüfung ist nicht verfügbar. Die Projektleitung muss sie organisieren, bevor die Aufgabe abgeschlossen werden kann.",
+  "srv_dynamic_core_epic_plan": "Plane und zerlege dieses dynamische Epic zuerst im Agent Hub. Seine Teilaufgaben führen die Arbeit aus; die Projektleitung prüft das Gesamtergebnis.",
+  "srv_dynamic_core_workflow_shape": "Beim dynamischen Workflow folgt auf die autonome Ausführung ein Testschritt. Regeln und Grenzen kannst du in den Dynamic-Einstellungen ändern."
+}

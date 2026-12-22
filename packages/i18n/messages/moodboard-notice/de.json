@@ -1,0 +1,9 @@
+{
+  "moodboard_notice_dismiss": "Benachrichtigung schließen",
+  "moodboard_notice_search_completed": "{project}: {count} geprüfte Designbilder hinzugefügt.",
+  "moodboard_notice_search_partial": "{project}: {count} von {requestedCount} gewünschten Designbildern hinzugefügt. Nur überprüfbare Bilder wurden übernommen.",
+  "moodboard_notice_distill_completed": "{project}: Deine Stilzusammenfassung ist zur Prüfung bereit.",
+  "moodboard_notice_search_failed": "{project}: Die Designsuche konnte nicht abgeschlossen werden.",
+  "moodboard_notice_distill_failed": "{project}: Die Stilzusammenfassung konnte nicht abgeschlossen werden.",
+  "moodboard_notice_stale": "{project}: Die Designgrundlagen haben sich geändert. Prüfe deine Auswahl, bevor du es erneut versuchst."
+}

@@ -1,0 +1,81 @@
+{
+  "records": [
+    {
+      "domainName": "orqestria-spike-s1-7q3x.com",
+      "records": [
+        {
+          "id": "rec_76642953d827bdd847f6863c",
+          "slug": "",
+          "name": "",
+          "type": "CAA",
+          "value": "0 issue \"pki.goog\"",
+          "creator": "system",
+          "created": 1792684545344,
+          "updated": 1792684545344,
+          "createdAt": 1792684545344,
+          "updatedAt": 1792684545344,
+          "ttl": 60
+        },
+        {
+          "id": "rec_d18de5246e1536b1a824e185",
+          "slug": "",
+          "name": "",
+          "type": "CAA",
+          "value": "0 issue \"sectigo.com\"",
+          "creator": "system",
+          "created": 1792684545343,
+          "updated": 1792684545343,
+          "createdAt": 1792684545343,
+          "updatedAt": 1792684545343,
+          "ttl": 60
+        },
+        {
+          "id": "rec_8b02fc96ad38ecfb2e785f85",
+          "slug": "",
+          "name": "",
+          "type": "CAA",
+          "value": "0 issue \"letsencrypt.org\"",
+          "creator": "system",
+          "created": 1792684545342,
+          "updated": 1792684545342,
+          "createdAt": 1792684545342,
+          "updatedAt": 1792684545342,
+          "ttl": 60
+        },
+        {
+          "id": "rec_9e808c9a4d3d89d3b6b41a14",
+          "slug": "",
+          "name": "*",
+          "type": "ALIAS",
+          "value": "cname.vercel-dns-017.com.",
+          "creator": "system",
+          "created": 1792684545341,
+          "updated": 1792684545341,
+          "createdAt": 1792684545341,
+          "updatedAt": 1792684545341,
+          "ttl": 60,
+          "comment": "Vercel automatically manages this record. It may change without notice."
+        },
+        {
+          "id": "rec_e8a21f148d79d8ee7366869d",
+          "slug": "",
+          "name": "",
+          "type": "ALIAS",
+          "value": "e521449f1297f88b.vercel-dns-017.com",
+          "creator": "system",
+          "created": 1792684545340,
+          "updated": 1792684545340,
+          "createdAt": 1792684545340,
+          "updatedAt": 1792684545340,
+          "ttl": 60,
+          "comment": "Vercel automatically manages this record. It may change without notice."
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "count": 5,
+    "next": null,
+    "prev": 1792684545344
+  }
+}

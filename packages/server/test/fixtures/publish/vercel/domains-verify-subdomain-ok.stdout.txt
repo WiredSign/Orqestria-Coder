@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "reason": "configured_correctly",
+  "message": "orqestria-check.orqestria.com has a valid configuration and is verified for project orqestria-spike.",
+  "domain": "orqestria-check.orqestria.com",
+  "domainStatus": "configured-correctly",
+  "configurationStatus": "configured-correctly",
+  "ok": true,
+  "issues": [],
+  "misconfigured": false,
+  "configuredBy": "A",
+  "serviceType": "external",
+  "ipStatus": "no-change",
+  "dnssecEnabled": null,
+  "acceptedChallenges": [
+    "http-01"
+  ],
+  "current": {
+    "nameservers": [
+      "ns1g.ghost.hu",
+      "ns2g.ghost.hu"
+    ],
+    "cnames": [],
+    "aValues": [
+      "64.29.17.65",
+      "216.198.79.65"
+    ]
+  },
+  "recommended": {
+    "ipv4": [
+      {
+        "rank": 1,
+        "value": [
+          "216.198.79.1",
+          "64.29.17.1"
+        ]
+      },
+      {
+        "rank": 2,
+        "value": [
+          "76.76.21.21"
+        ]
+      }
+    ],
+    "cname": [
+      {
+        "rank": 1,
+        "value": "e521449f1297f88b.vercel-dns-017.com."
+      },
+      {
+        "rank": 2,
+        "value": "cname.vercel-dns.com."
+      }
+    ],
+    "records": [
+      {
+        "type": "CNAME",
+        "name": "orqestria-check",
+        "value": "e521449f1297f88b.vercel-dns-017.com."
+      }
+    ],
+    "nameservers": []
+  },
+  "conflicts": [],
+  "domainOwnership": "current-scope",
+  "project": {
+    "idOrName": "orqestria-spike",
+    "attached": true,
+    "verified": true,
+    "verification": [],
+    "verificationError": null
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "dashboard_event_backlog_selected": "Feladat kiválasztva a Backlogból",
+  "dashboard_event_backlog_assessing": "A projektfelelős értékeli a Backlogot",
+  "dashboard_event_backlog_decided": "A projektfelelős rögzítette a backlogdöntését",
+  "dashboard_ago_seconds": "{count} másodperce",
+  "dashboard_ago_minutes": "{count} perce",
+  "dashboard_ago_hours": "{count} órája",
+  "dashboard_ago_days": "{count} napja",
+  "dashboard_section_waiting": "Rád vár",
+  "dashboard_section_clis": "Ügynök-CLI-k",
+  "dashboard_scheduling_settings": "Ütemezési beállítások",
+  "dashboard_section_projects": "Projektek",
+  "dashboard_section_team": "AI-csapat",
+  "dashboard_manage_team": "Csapat kezelése",
+  "dashboard_section_activity": "Legutóbbi események",
+  "dashboard_names_and": "{list} és {last}",
+  "dashboard_summary_waiting": "{count} munkaelem vár a jóváhagyásodra.",
+  "dashboard_summary_nothing_waits": "Semmi sem vár rád.",
+  "dashboard_summary_no_team": "Még nincs AI-csapat.",
+  "dashboard_summary_many_working": "{names} és még {count} ügynök dolgozik.",
+  "dashboard_summary_one_working": "{names} dolgozik.",
+  "dashboard_summary_some_working": "{names} dolgozik.",
+  "dashboard_summary_idle": "A csapat tétlen.",
+  "dashboard_summary_paused": "{cli} szünetel, eddig: {time}.",
+  "dashboard_limit_weekly": "Heti limit",
+  "dashboard_limit_rate": "Sebességkorlát",
+  "dashboard_limit_days": "{count} napos limit",
+  "dashboard_limit_hours": "{count} órás limit",
+  "dashboard_limit_minutes": "{count} perces limit",
+  "dashboard_hold_at_percent": "{limit}: {used}%. Az új futások {hold}%-tól a következő visszaállásig várnak.",
+  "dashboard_hold_reached": "{limit}: elérve, a CLI jelentése szerint.",
+  "dashboard_hold_rate_limited": "Sebességkorlát, a CLI jelentése szerint.",
+  "dashboard_hold_quota_exhausted": "Elfogyott a kvóta, a CLI jelentése szerint.",
+  "dashboard_cli_paused_until": "Szünetel eddig: {time}",
+  "dashboard_cli_paused_by_hand": "Kézi szüneteltetés",
+  "dashboard_cli_unreliable_until": "Megbízhatatlan eddig: {time}",
+  "dashboard_cli_degraded_note": "A kimenete {count} alkalommal egymás után nem volt értelmezhető.",
+  "dashboard_cli_near_limit": "Közel a limitjéhez",
+  "dashboard_cli_others_first": "A többi CLI-n futó ügynökök kerülnek sorra először.",
+  "dashboard_cli_available": "Elérhető",
+  "dashboard_cli_not_signed_in": "Nincs bejelentkezve",
+  "dashboard_cli_not_installed": "Nincs telepítve",
+  "dashboard_cli_sign_in_note": "Az ezen a CLI-n futó ügynökök várnak, amíg be nem jelentkezel.",
+  "dashboard_cli_install_note": "Az Orqestria itt telepíti neked a hivatalos eszközt.",
+  "dashboard_cli_agents_models": "{names}, modell: {models}",
+  "dashboard_cli_agent_count": "{count} ügynök",
+  "dashboard_cli_no_agent": "Egy ügynök sem használja ezt a CLI-t.",
+  "dashboard_cli_usage_unknown": "Ismeretlen használat: ez a CLI nem jelentette a limitjeit. Csak rate-limit hiba után szünetel.",
+  "dashboard_cli_slots": "{count} ügynökfolyamatból {running} fut",
+  "dashboard_cli_slots_waiting": "{count} ügynökfolyamatból {running} fut, {waiting} vár",
+  "dashboard_cli_limits_reported": "Limitek jelentve: {time}, forrás: {source}",
+  "dashboard_limit_unknown": "ismeretlen",
+  "dashboard_limit_reset_since": "Azóta visszaállt; új jelentésre vár",
+  "dashboard_limit_resets": "Visszaáll {when}",
+  "dashboard_limit_no_reset": "Nincs jelentett visszaállási idő",
+  "dashboard_limit_used": "{limit}: {used} felhasználva",
+  "dashboard_runs_day": "{day}: {count} futás",
+  "dashboard_runs_day_failed": "{day}: {count} futás, {failed} sikertelen",
+  "dashboard_runs_tokens": "Bemenet: {input} token, kimenet: {output}",
+  "dashboard_runs_tokens_partial": "Bemenet: {input} token, kimenet: {output} ({count} futásból {reported} jelentette)",
+  "dashboard_runs_no_tokens": "Nincs jelentett tokenszám",
+  "dashboard_runs_count": "{count} futás",
+  "dashboard_runs_none": "Nincs futás",
+  "dashboard_runs_in_week": "7 nap alatt",
+  "dashboard_runs_in_week_failed": "7 nap alatt, ebből {failed} sikertelen",
+  "dashboard_runs_none_in_week": "az elmúlt 7 napban",
+  "dashboard_provider_held_until": "Visszatartva eddig: {time}",
+  "dashboard_provider_degraded_until": "Akadozik eddig: {time}",
+  "dashboard_provider_near_limit": "Közel a limitjéhez: a többi előnyben",
+  "dashboard_provider_degraded_note": "a kimenet {count} alkalommal egymás után nem volt értelmezhető",
+  "dashboard_provider_slots": "{limit} ügynökfolyamatból {running} fut",
+  "dashboard_provider_slots_waiting": "{limit} ügynökfolyamatból {running} fut, {waiting} vár",
+  "dashboard_work_item": "Munkaelem",
+  "dashboard_approval_asked": "{phase}, {project} projekt, kérve: {time}",
+  "dashboard_review": "Átnézés",
+  "dashboard_part_done": "kész",
+  "dashboard_part_running": "folyamatban",
+  "dashboard_part_waiting": "rád vár",
+  "dashboard_part_blocked": "elakadt",
+  "dashboard_part_todo": "teendő",
+  "dashboard_no_projects": "Még nincs projekt. Regisztrálj egy repót a projektmenüből.",
+  "dashboard_work_items": "{count} munkaelem",
+  "dashboard_no_work_items": "Nincs munkaelem",
+  "dashboard_no_work_items_yet": "Még nincs munkaelem",
+  "dashboard_no_agents": "Még nincs ügynök. Add hozzá az alapértelmezett csapatot az AI-csapat oldalon.",
+  "dashboard_member_working": "Dolgozik: „{title}” ({phase}), projekt: {project}",
+  "dashboard_member_reviewing": "Review: „{title}” ({phase}), projekt: {project}",
+  "dashboard_member_some_item": "egy munkaelem",
+  "dashboard_member_some_project": "ismeretlen",
+  "dashboard_member_idle": "Tétlen",
+  "dashboard_member_off": "Kikapcsolva",
+  "dashboard_event_execution_started": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Egy ügynök munkába kezdett",
+        "countPlural=other": "{count} ügynöklépés elindult"
+      }
+    }
+  ],
+  "dashboard_event_execution_finished": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Egy ügynök befejezett egy lépést",
+        "countPlural=other": "{count} ügynöklépés befejeződött"
+      }
+    }
+  ],
+  "dashboard_event_execution_handoff": "Munka átadva egy másik ügynöknek",
+  "dashboard_event_review_submitted": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Review beküldve",
+        "countPlural=other": "{count} review beküldve"
+      }
+    }
+  ],
+  "dashboard_event_run_started": "Futás elindult",
+  "dashboard_event_run_resumed": "Futás folytatódott",
+  "dashboard_event_run_queued": "Futás sorba állítva",
+  "dashboard_event_run_phase_started": "Következő fázis elindult",
+  "dashboard_event_run_completed": "Futás befejeződött",
+  "dashboard_event_run_blocked": "Futás elakadt",
+  "dashboard_event_run_failed": "Futás sikertelen",
+  "dashboard_event_run_checkout_changed": "A projektmappád megváltozott egy futás közben",
+  "dashboard_event_run_checkout_unchecked": "A projektmappádat nem sikerült ellenőrizni egy futás után",
+  "dashboard_event_work_item_created": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Munkaelem létrehozva",
+        "countPlural=other": "{count} munkaelem létrehozva"
+      }
+    }
+  ],
+  "dashboard_event_work_item_updated": "Munkaelem szerkesztve",
+  "dashboard_event_work_item_state_changed": "Munkaelem áthelyezve",
+  "dashboard_event_work_item_archived": "Munkaelem archiválva",
+  "dashboard_event_work_item_restored": "Munkaelem visszaállítva",
+  "dashboard_event_work_item_deleted": "Munkaelem törölve",
+  "dashboard_event_artifact_frozen": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Fáziseredmény mentve",
+        "countPlural=other": "{count} fáziseredmény mentve"
+      }
+    }
+  ],
+  "dashboard_event_comment_posted": "Hozzászólás elküldve",
+  "dashboard_event_approval_requested": "Jóváhagyás kérve",
+  "dashboard_event_approval_decided": "Döntés a jóváhagyásról",
+  "dashboard_event_skill_discovered": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Új skill találva",
+        "countPlural=other": "{count} új skill találva"
+      }
+    }
+  ],
+  "dashboard_event_skill_added": "Skill hozzáadva",
+  "dashboard_event_skill_trust_changed": "Skill megbízhatósága módosult",
+  "dashboard_event_agent_created": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Ügynök hozzáadva",
+        "countPlural=other": "{count} ügynök hozzáadva"
+      }
+    }
+  ],
+  "dashboard_event_agent_updated": "Ügynök módosítva",
+  "dashboard_event_project_registered": "Projekt hozzáadva",
+  "dashboard_event_project_board_settings_changed": "Tábla beállításai módosultak",
+  "dashboard_event_provider_quota_observed": "Használati limitek jelentve",
+  "dashboard_event_provider_held": "Egy CLI szüneteltetve",
+  "dashboard_event_provider_released": "Egy CLI újra elérhető",
+  "dashboard_event_provider_paused": "Egy CLI kézi szüneteltetése",
+  "dashboard_event_provider_degraded": "Egy CLI megbízhatatlanná vált",
+  "dashboard_event_provider_recovered": "Egy CLI újra megbízhatóan működik",
+  "dashboard_event_system_backup_created": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Biztonsági mentés elkészült",
+        "countPlural=other": "{count} biztonsági mentés elkészült"
+      }
+    }
+  ],
+  "dashboard_event_system_integrity_failed": "Adatbázis-ellenőrzés sikertelen",
+  "dashboard_event_knowledge_revised": "Tudásbázis-dokumentum módosítva",
+  "dashboard_event_knowledge_devlog_failed": "A fejlesztési napló nem készült el",
+  "dashboard_event_worktree_created": "Worktree létrehozva",
+  "dashboard_event_worktree_git_pointer_restored": "Worktree .git fájlja visszaállítva",
+  "dashboard_event_worktree_restored": "Worktree újraépítve az ágából",
+  "dashboard_event_chat_message_posted": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Üzenet az Ügynökközpontban",
+        "countPlural=other": "{count} üzenet az Ügynökközpontban"
+      }
+    }
+  ],
+  "dashboard_event_chat_message_completed": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Az Ügynökközpont válaszolt",
+        "countPlural=other": "{count} válasz az Ügynökközpontban"
+      }
+    }
+  ],
+  "dashboard_event_chat_proposal_created": "Munkaelem-javaslat az Ügynökközpontban",
+  "dashboard_event_chat_task_updated": "Munkaelem módosítva az Ügynökközpontból",
+  "dashboard_event_chat_conversation_deleted": "Ügynökközpont-beszélgetés törölve",
+  "dashboard_event_times": "{text} ({count} alkalommal)",
+  "dashboard_no_activity": "Még nem történt semmi.",
+  "dashboard_you": "Te",
+  "dashboard_quoted": "„{title}”",
+  "dashboard_until_reset": "visszaállt",
+  "dashboard_until_minutes": "{minutes} perc múlva",
+  "dashboard_until_hours": "{hours} ó múlva",
+  "dashboard_until_hours_minutes": "{hours} ó {minutes} perc múlva",
+  "dashboard_until_days": "{days} nap múlva",
+  "dashboard_until_days_hours": "{days} nap {hours} ó múlva",
+  "dashboard_unit_days": "{count} nap",
+  "dashboard_unit_hours": "{count} ó",
+  "dashboard_level_held": "visszatartva eddig: {time}",
+  "dashboard_level_paused": "kézi szüneteltetés",
+  "dashboard_level_degraded": "akadozik eddig: {time}",
+  "dashboard_level_soft": "közel a limitjéhez",
+  "dashboard_level_available": "elérhető",
+  "dashboard_level_unknown": "nincs jelentett limit",
+  "dashboard_level_not_signed_in": "nincs bejelentkezve",
+  "dashboard_level_not_installed": "nincs telepítve",
+  "dashboard_chip_usage": "{window} ablak: {percent} felhasználva",
+  "dashboard_chip_no_usage": "nincs jelentett használati limit",
+  "dashboard_strip_label": "CLI-használati limitek",
+  "dashboard_panel_slots": "fut: {running}/{limit}",
+  "dashboard_panel_slots_waiting": "fut: {running}/{limit}, vár: {waiting}",
+  "dashboard_panel_default_model": "alapértelmezett modell",
+  "dashboard_panel_not_reported": "Ez a CLI még nem jelentett használati limitet. Csak rate-limit hiba után kerül visszatartásra.",
+  "dashboard_panel_expired": "visszaállt, új jelentésre vár",
+  "dashboard_panel_resets": "visszaáll {when}",
+  "dashboard_panel_refresh": "frissítés",
+  "dashboard_panel_refreshing": "frissítés…",
+  "dashboard_panel_link": "Irányítópult",
+  "dashboard_code_loading": "Repók beolvasása…",
+  "dashboard_code_failed": "Nem sikerült beolvasni ezt a repót.",
+  "dashboard_code_no_repo": "Ebben a repóban még nincs commit.",
+  "dashboard_code_no_languages": "Még nincs forráskód",
+  "dashboard_code_other": "Egyéb",
+  "dashboard_code_since": "{date} óta",
+  "dashboard_code_languages_label": "Nyelvek: {list}",
+  "dashboard_code_stack_label": "Keretrendszerek és eszközök",
+  "dashboard_code_figure_lines": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "kódsor",
+        "countPlural=other": "kódsor"
+      }
+    }
+  ],
+  "dashboard_code_figure_files": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "fájl",
+        "countPlural=other": "fájl"
+      }
+    }
+  ],
+  "dashboard_code_figure_commits": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "commit",
+        "countPlural=other": "commit"
+      }
+    }
+  ],
+  "dashboard_code_figure_branches": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "branch",
+        "countPlural=other": "branch"
+      }
+    }
+  ],
+  "dashboard_code_figure_ai": "a commitokból az AI-csapaté",
+  "dashboard_code_activity_label": "Napi commitok az elmúlt {weeks} hétben",
+  "dashboard_code_day_commits": "{day}: {count} commit",
+  "dashboard_code_recent": "{count} commit az elmúlt 30 napban",
+  "dashboard_code_quiet": "Az elmúlt 30 napban nem volt commit",
+  "dashboard_code_last_commit": "Utolsó commit: {time}",
+  "dashboard_code_less": "Kevesebb",
+  "dashboard_code_more": "Több",
+  "dashboard_event_chat_message_waiting": "Ügynökközponti válasz kvótára vár",
+  "dashboard_event_chat_message_resumed": "Ügynökközponti válasz folytatódik",
+  "dashboard_event_notice_posted": "Értesítés elküldve",
+  "dashboard_event_agent_deleted": "Ügynök törölve",
+  "dashboard_panel_quota_report": "{provider} kvótajelentése",
+  "dashboard_panel_pause": "{provider} szüneteltetése",
+  "dashboard_panel_resume": "{provider} újraindítása",
+  "dashboard_panel_paused_note": "Amíg a lejátszás gombbal újra nem indítod, nem indul rajta új futás. A már futók befejeződnek.",
+  "dashboard_panel_agents_expand": "Összes ügynök megjelenítése (további {count})",
+  "dashboard_panel_agents_collapse": "Kevesebb ügynök megjelenítése",
+  "dashboard_provider_frugal_plan": "Takarékos mód ({plan} előfizetés): az erős modell csak nagy munkát tervez",
+  "dashboard_provider_frugal_burn": "Takarékos mód (gyorsan fogy a kvóta): az erős modell csak nagy munkát tervez"
+}

@@ -1,0 +1,11 @@
+Checking MCP server health…
+
+claude.ai Gmail: https://gmail.mcp.example.test/mcp - ✔ Connected
+claude.ai Csapat CT munkatér: https://ct.example.test/mcp - ✔ Connected
+claude.ai Canva: https://mcp.canva.example.test/mcp - ! Needs authentication
+plugin:data:snowflake:  (HTTP) - - Not configured
+plugin:data:amplitude-eu: https://mcp.eu.amplitude.example.test/mcp (HTTP) - ! Needs authentication
+plugin:data:definite: https://api.definite.example.test (HTTP) - ✘ Failed to connect — MCP endpoint not found at https://api.definite.example.test/x?key=SECRET-TOKEN. Check the URL in your MCP config.
+google-ads-mcp: /opt/homebrew/bin/pipx run --spec git+https://github.com/example/google-ads-mcp.git google-ads-mcp - ✔ Connected
+ae-mcp: node /Users/someone/Developer/ae-mcp/dist/stdio-server.js --token SECRET-TOKEN - ✔ Connected
+aws-mcp: uvx mcp-proxy-for-aws@latest https://aws-mcp.example.test/mcp --metadata INSTALL_SOURCE=aws-cli - ✘ Failed to connect — -32602: "Invalid request parameters"

@@ -1,0 +1,15 @@
+{
+  "srv_dynamic_hub_scope_required": "A Dynamic munkához megfigyelhető elfogadási feltételek és legfeljebb epikből és feladatokból álló két szint szükséges.",
+  "srv_dynamic_hub_roadmap_unavailable": "A Roadmap nem érhető el, ezért ezt a javaslatot nem sikerült menteni.",
+  "srv_dynamic_hub_outside_reserve": "Ez a munka nem fér a megmaradt tartalékba, vagy nem egy eredeti elfogadási feltételt szolgál. Javaslatként vár a döntésedre.",
+  "srv_dynamic_hub_business_waiting": "Az üzleti ellenőrzéshez még bizonyíték vagy a megerősítésed szükséges.",
+  "srv_dynamic_hub_business_question": "Az elkészült eredmény megfelel a megállapodott projektcéloknak?",
+  "srv_dynamic_hub_business_yes": "Megfelel a céloknak",
+  "srv_dynamic_hub_business_no": "Még nem",
+  "srv_dynamic_hub_business_incomplete": "Az üzleti ellenőrzés nem igazolt minden megállapodott eredményt. A feladat nyitva marad.",
+  "srv_dynamic_hub_business_budget": "Az eredeti végrehajtási keretben nem maradt kapacitás az üzleti ellenőrzésre.",
+  "srv_dynamic_hub_reserve_added": "„{title}” az eredeti tartalékból létrejött a(z) {criterion}. elfogadási feltétel igazolására.",
+  "srv_dynamic_hub_independent_reviewer": "Független ellenőr",
+  "srv_dynamic_hub_business_person_proof": "Az emberi ellenőrzés megerősítette, hogy az elkészült eredmény teljesíti ezt a vállalt feltételt: {outcome}",
+  "srv_dynamic_hub_business_missing": "Ezekhez a vállalt eredményekhez még nincs bizonyíték: {outcomes}."
+}

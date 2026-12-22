@@ -1,0 +1,156 @@
+{
+  "srv_workflow_not_found": "Ablauf nicht gefunden",
+  "srv_workflow_changed_elsewhere": "Dieser Ablauf wurde anderswo geändert; lade ihn neu",
+  "srv_workflow_archived_unchangeable": "Dieser Ablauf ist archiviert und kann nicht geändert werden",
+  "srv_workflow_has_problems": "Dieser Ablauf hat Probleme",
+  "srv_workflow_reset_built_in_only": "Nur ein integrierter Ablauf kann zurückgesetzt werden",
+  "srv_workflow_built_in_not_archivable": "Ein integrierter Ablauf kann nicht archiviert werden",
+  "srv_workflow_archive_default": [
+    {
+      "declarations": [
+        "input types",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Dieser Ablauf ist der Standard für {types}; mach zuerst einen anderen Ablauf zum Standard",
+        "countPlural=other": "Dieser Ablauf ist der Standard für {types}; mach zuerst einen anderen Ablauf zum Standard"
+      }
+    }
+  ],
+  "srv_workflow_unknown": "Einen Ablauf {key} gibt es nicht",
+  "srv_workflow_archived_pick_another": "Der Ablauf „{name}“ ist archiviert; wähle einen anderen",
+  "srv_workflow_change_before_start": "Der Ablauf kann nur geändert werden, bevor die Arbeit beginnt (aktueller Status: {state})",
+  "srv_workflow_layout_too_many": "Höchstens 30 Karten",
+  "srv_workflow_unknown_provider": "Unbekannter Anbieter {provider}",
+  "srv_workflow_unknown_level": "Unbekannte Modellstufe {level}",
+  "srv_workflow_level_model_required": "Das Modell der Stufe {level} für {provider} muss ein Modellname sein",
+  "srv_workflow_level_light": "leicht",
+  "srv_workflow_level_balanced": "ausgewogen",
+  "srv_workflow_level_strong": "stark",
+  "srv_workflow_type_epic": "Epic",
+  "srv_workflow_type_task": "Aufgabe",
+  "srv_workflow_type_subtask": "Unteraufgabe",
+  "srv_workflow_type_bug": "Bug",
+  "srv_workflow_type_spike": "Spike",
+  "srv_workflow_state_backlog": "Backlog",
+  "srv_workflow_state_ready": "Bereit",
+  "srv_workflow_state_running": "Läuft",
+  "srv_workflow_state_validating": "Validierung",
+  "srv_workflow_state_done": "Erledigt",
+  "srv_workflow_state_blocked": "Blockiert",
+  "srv_workflow_state_waiting_approval": "Wartet auf Freigabe",
+  "srv_workflow_state_paused": "Pausiert",
+  "srv_workflow_state_failed": "Fehlgeschlagen",
+  "srv_workflow_state_cancelled": "Abgebrochen",
+  "srv_workflow_lead_missing": "Der Verantwortliche des Schritts „{step}“ ist kein vorhandener Agent. Wähle einen anderen Agenten oder lass den Verantwortlichen auf Automatisch.",
+  "srv_workflow_lead_inactive": "Der Verantwortliche des Schritts „{step}“, {agent}, ist inaktiv. Aktiviere den Agenten, wähle einen anderen oder lass den Verantwortlichen auf Automatisch.",
+  "srv_workflow_reviewer_same_provider": "{reviewer} kann den Schritt „{step}“ nicht reviewen: Der Agent nutzt denselben Anbieter wie der Verantwortliche, {lead}. Wähle einen Reviewer von einem anderen Anbieter.",
+  "srv_workflow_too_many_reviewers": [
+    {
+      "declarations": [
+        "input step",
+        "input chosen",
+        "input count",
+        "input extra",
+        "local chosenPlural = chosen: plural"
+      ],
+      "selectors": [
+        "chosenPlural"
+      ],
+      "match": {
+        "chosenPlural=one": "Der Schritt „{step}“ hat {chosen} gewählten Reviewer, aber eine Reviewer-Anzahl von {count}. Erhöhe die Anzahl oder entferne {extra}.",
+        "chosenPlural=other": "Der Schritt „{step}“ hat {chosen} gewählte Reviewer, aber eine Reviewer-Anzahl von {count}. Erhöhe die Anzahl oder entferne {extra}."
+      }
+    }
+  ],
+  "srv_workflow_reviewer_count_range": "Die Reviewer-Anzahl des Schritts „{step}“ ist {value}, muss aber eine ganze Zahl von {min} bis {max} sein.",
+  "srv_workflow_revision_rounds_range": "Die Überarbeitungsrunden des Schritts „{step}“ sind {value}, müssen aber eine ganze Zahl von {min} bis {max} sein oder der Board-Einstellung überlassen bleiben.",
+  "srv_workflow_fix_attempts_range": "Die Korrekturversuche des Schritts „{step}“ sind {value}, müssen aber eine ganze Zahl von {min} bis {max} sein oder der Board-Einstellung überlassen bleiben.",
+  "srv_workflow_instructions_too_long": "Die Anweisungen des Schritts „{step}“ sind {length} Zeichen lang, das Limit ist aber {max}.",
+  "srv_workflow_budget_range": [
+    {
+      "declarations": [
+        "input value",
+        "input min",
+        "input max",
+        "local valuePlural = value: plural"
+      ],
+      "selectors": [
+        "valuePlural"
+      ],
+      "match": {
+        "valuePlural=one": "Das Budget ist {value} Agentenlauf, muss aber eine ganze Zahl von {min} bis {max} sein.",
+        "valuePlural=other": "Das Budget ist {value} Agentenläufe, muss aber eine ganze Zahl von {min} bis {max} sein."
+      }
+    }
+  ],
+  "srv_workflow_unknown_model": "Das Modell {model} für den Schritt „{step}“ ist nicht unter den bekannten Modellen von {provider}. Es kann trotzdem funktionieren; wenn nicht, ist das eigene Modell von {agent} der Ersatz.",
+  "srv_workflow_skill_unusable": [
+    {
+      "declarations": [
+        "input step",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Ein Skill im Schritt „{step}“ fehlt oder ist nicht mehr nutzbar und wird übersprungen, wenn der Schritt läuft.",
+        "countPlural=other": "{count} Skills im Schritt „{step}“ fehlen oder sind nicht mehr nutzbar und werden übersprungen, wenn der Schritt läuft."
+      }
+    }
+  ],
+  "srv_workflow_empty": "Füge zwischen Start und Erledigt mindestens einen Schritt hinzu.",
+  "srv_workflow_unknown_step": "Schritt {number} hat einen Typ, {type}, den Orqestria nicht kennt.",
+  "srv_workflow_automatic_step": "Der Schritt „{step}“ ist automatisch: Orqestria fügt ihn hinzu, wenn er gebraucht wird, daher kann er nicht im Ablauf platziert werden.",
+  "srv_workflow_duplicate_step": "Der Schritt „{step}“ kommt mehr als einmal vor. Ein Schritttyp kann in einem Ablauf nur einmal verwendet werden.",
+  "srv_workflow_planning_not_last": "Der Schritt „{step}“ legt die folgenden Arbeitselemente an und muss daher der letzte Schritt sein.",
+  "srv_workflow_knowledge_review_not_first": "Der Schritt „{step}“ muss der erste Schritt sein, damit jeder spätere Schritt nutzen kann, was er findet.",
+  "srv_workflow_knowledge_update_not_last": "Der Schritt „{step}“ muss der letzte Schritt sein, damit er alles sieht, was die Arbeit geliefert hat.",
+  "srv_workflow_knowledge_update_with_planning": "„{update}“ und „{planning}“ können nicht im selben Ablauf stehen: Beide müssen der letzte Schritt sein.",
+  "srv_workflow_tests_without_code": "Vor dem Schritt „{step}“ muss {codeSteps} stehen, damit es eine Änderung zum Testen gibt.",
+  "srv_workflow_on_fail_target": "Wenn der Schritt „{step}“ fehlschlägt, kann der Lauf nur zum letzten Code-Schritt zurückgehen oder zu einem früheren Schritt dieses Ablaufs: {codeSteps}.",
+  "srv_workflow_projects_without_tests": [
+    {
+      "declarations": [
+        "input step",
+        "input count",
+        "input projects",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Der Schritt „{step}“ führt für {projects} keine Tests aus, da das Projekt keine ausführbaren automatischen Tests hat.",
+        "countPlural=other": "Der Schritt „{step}“ führt für {projects} keine Tests aus, da diese {count} Projekte keine ausführbaren automatischen Tests haben."
+      }
+    }
+  ],
+  "srv_workflow_affected_fallback": [
+    {
+      "declarations": [
+        "input step",
+        "input count",
+        "input projects",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Der Schritt „{step}“ führt nur betroffene Tests aus, aber {projects} hat keinen Befehl für betroffene Tests, daher laufen dort alle Tests.",
+        "countPlural=other": "Der Schritt „{step}“ führt nur betroffene Tests aus, aber {projects} haben keinen Befehl für betroffene Tests, daher laufen dort alle Tests."
+      }
+    }
+  ],
+  "srv_workflow_automatic_type_mismatch": "Die Einstellungen des automatischen Schritts „{step}“ sind als Einstellungen von „{other}“ markiert. Ein automatischer Schritt kann nur eigene Einstellungen haben.",
+  "srv_workflow_no_default": "Der Typ „{type}“ hat keinen Standardablauf. Mach diesen Ablauf zum Standard für „{type}“ oder behalte einen anderen Ablauf als Standard.",
+  "srv_workflow_description_too_long": "Die Beschreibung ist {length} Zeichen lang, das Limit liegt aber bei {max}."
+}
+

@@ -1,0 +1,31 @@
+/* Settings › Remote Control (app/remoteSettings.ts) */
+.rm-card { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
+.rm-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.rm-row__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.rm-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.rm-row__title { margin: 0; font-size: 15px; font-weight: 600; }
+.rm-row__hint { margin: 0; }
+.rm-field-label { font-size: 13px; font-weight: 600; color: var(--cai-text, #18181b); }
+.rm-name-input { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--cai-border, #d4d4d8); border-radius: 10px; background: var(--cai-surface-subtle, #f4f4f5); font: inherit; font-size: 14px; }
+.rm-e2ee-note { margin: 0; display: flex; align-items: flex-start; gap: 6px; font-size: 12.5px; line-height: 1.45; }
+.rm-e2ee-note .bx { margin-top: 2px; flex: none; }
+.rm-session-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rm-session-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border: 1px solid var(--cai-border, #e4e4e7); border-radius: 8px; }
+.rm-session-item__name { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.rm-live { min-height: 0; margin: 0 0 8px; }
+#remote-root > .cai-error:empty { display: none; }
+
+/* Phone access (app/phoneSettings.ts) */
+.rm-phone-body { display: flex; flex-direction: column; gap: 14px; }
+.rm-phone-pairing { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; border: 1px solid var(--cai-border, #e4e4e7); border-radius: 12px; }
+.rm-phone-pairing p { margin: 0; }
+.rm-phone-qr { width: 220px; height: 220px; padding: 10px; border-radius: 12px; background: #ffffff; border: 1px solid var(--cai-border, #e4e4e7); }
+.rm-phone-link-row { display: flex; gap: 8px; align-items: center; width: 100%; max-width: 560px; }
+.rm-phone-link { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+.rm-phone-question { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.rm-phone-code { font-size: 34px; font-weight: 700; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+.rm-phone-details { font-size: 13px; }
+.rm-phone-success { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.rm-phone-devices { display: flex; flex-direction: column; gap: 8px; }
+.rm-phone-devices .rm-session-item { display: flex; align-items: center; gap: 12px; }
+.rm-phone-devices .rm-session-item__name { flex: 1; }

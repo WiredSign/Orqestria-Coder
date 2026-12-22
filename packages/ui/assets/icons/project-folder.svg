@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="260" viewBox="0 0 320 260" fill="none">
+  <defs>
+    <linearGradient id="back" x1="42" y1="18" x2="112" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B99AFF"/><stop offset=".42" stop-color="#A481F2"/><stop offset="1" stop-color="#8053DA"/>
+    </linearGradient>
+    <linearGradient id="front" x1="72" y1="64" x2="271" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E1D4FF"/><stop offset=".5" stop-color="#D4C1FC"/><stop offset="1" stop-color="#C4ABF4"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="155" y1="61" x2="155" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4EDFF" stop-opacity=".9"/><stop offset=".35" stop-color="#F4EDFF" stop-opacity="0"/><stop offset="1" stop-color="#8057C8" stop-opacity=".15"/>
+    </linearGradient>
+    <filter id="ground" x="0" y="0" width="320" height="260" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="panel" x="12" y="45" width="308" height="215" filterUnits="userSpaceOnUse"><feDropShadow dx="-3" dy="3" stdDeviation="3" flood-color="#6941B3" flood-opacity=".22"/></filter>
+  </defs>
+  <ellipse cx="166" cy="243" rx="131" ry="6" fill="#7353AB" opacity=".16" filter="url(#ground)"/>
+  <path d="M15 45C15 27 25 17 43 17H127C138 17 144 20 150 30L165 52H272C289 52 298 61 298 78V207C298 226 287 236 270 236H43C25 236 15 226 15 208Z" fill="url(#back)"/>
+  <path d="M17 46C17 29 26 19 43 19H127C137 19 143 22 148 31L163 53H271" stroke="#DDCAFF" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+  <path d="M61 65H286C303 65 312 75 312 92V215C312 233 302 244 284 244H61C43 244 34 234 34 216V93C34 75 44 65 61 65Z" fill="url(#front)" stroke="url(#rim)" stroke-width="2" filter="url(#panel)"/>
+</svg>

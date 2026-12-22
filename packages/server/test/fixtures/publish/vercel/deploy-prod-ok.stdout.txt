@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_5XwpnAMM8NrurP6CTauYcrKRkXsS",
+    "url": "https://orqestria-spike-8n4hgg1ab-example-team.vercel.app",
+    "productionUrl": "https://orqestria-spike.vercel.app",
+    "inspectorUrl": "https://vercel.com/example-team/orqestria-spike/5XwpnAMM8NrurP6CTauYcrKRkXsS",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_5XwpnAMM8NrurP6CTauYcrKRkXsS",
+    "buildMachine": {
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment orqestria-spike-8n4hgg1ab-example-team.vercel.app ready. Production URL: https://orqestria-spike.vercel.app",
+  "next": [
+    {
+      "command": "vercel curl https://orqestria-spike.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect orqestria-spike-8n4hgg1ab-example-team.vercel.app --non-interactive -Q <global-config>",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --non-interactive -Q <global-config>",
+      "when": "Promote to production"
+    }
+  ]
+}

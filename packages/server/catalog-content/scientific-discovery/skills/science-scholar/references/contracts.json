@@ -1,0 +1,327 @@
+[
+  {
+    "id": "science.search-protocol",
+    "version": "1.0.0",
+    "description": "Make searching reproducible",
+    "owner": "SCHOLAR",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "question",
+        "databases",
+        "access"
+      ],
+      "properties": {
+        "question": {
+          "description": "Explicit question; unknowns must be marked with their reason."
+        },
+        "databases": {
+          "description": "Explicit databases; unknowns must be marked with their reason."
+        },
+        "access": {
+          "description": "Explicit access; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "queries",
+        "eligibility",
+        "screening_log"
+      ],
+      "properties": {
+        "queries": {
+          "description": "Explicit queries; unknowns must be marked with their reason."
+        },
+        "eligibility": {
+          "description": "Explicit eligibility; unknowns must be marked with their reason."
+        },
+        "screening_log": {
+          "description": "Explicit screening log; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Record exact query/date/filters and inclusion decisions; scope the search honestly.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Abstract-only evidence cannot support uninspected methods.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Abstract-only evidence cannot support uninspected methods.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.citation-graph",
+    "version": "1.0.0",
+    "description": "Resolve publications and evidence lineage",
+    "owner": "SCHOLAR",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "identifiers",
+        "metadata",
+        "relations"
+      ],
+      "properties": {
+        "identifiers": {
+          "description": "Explicit identifiers; unknowns must be marked with their reason."
+        },
+        "metadata": {
+          "description": "Explicit metadata; unknowns must be marked with their reason."
+        },
+        "relations": {
+          "description": "Explicit relations; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "typed_edges",
+        "unresolved"
+      ],
+      "properties": {
+        "nodes": {
+          "description": "Explicit nodes; unknowns must be marked with their reason."
+        },
+        "typed_edges": {
+          "description": "Explicit typed edges; unknowns must be marked with their reason."
+        },
+        "unresolved": {
+          "description": "Explicit unresolved; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Verify identity; distinguish publication from study/data root and semantic edge types.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Two articles from one study are not independent replication.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Two articles from one study are not independent replication.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.contradiction-map",
+    "version": "1.0.0",
+    "description": "Explain conflicting findings",
+    "owner": "SCHOLAR",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "studies",
+        "estimands",
+        "methods"
+      ],
+      "properties": {
+        "studies": {
+          "description": "Explicit studies; unknowns must be marked with their reason."
+        },
+        "estimands": {
+          "description": "Explicit estimands; unknowns must be marked with their reason."
+        },
+        "methods": {
+          "description": "Explicit methods; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "contradictions",
+        "moderators",
+        "decisive_test"
+      ],
+      "properties": {
+        "contradictions": {
+          "description": "Explicit contradictions; unknowns must be marked with their reason."
+        },
+        "moderators": {
+          "description": "Explicit moderators; unknowns must be marked with their reason."
+        },
+        "decisive_test": {
+          "description": "Explicit decisive test; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Compare definitions, population, timing, controls, outcomes and uncertainty before mechanism claims.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Different outcomes must not be pooled as the same effect.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Different outcomes must not be pooled as the same effect.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.risk-of-bias",
+    "version": "1.0.0",
+    "description": "Appraise design-specific bias",
+    "owner": "SCHOLAR",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "study",
+        "design",
+        "accessible_text"
+      ],
+      "properties": {
+        "study": {
+          "description": "Explicit study; unknowns must be marked with their reason."
+        },
+        "design": {
+          "description": "Explicit design; unknowns must be marked with their reason."
+        },
+        "accessible_text": {
+          "description": "Explicit accessible text; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "bias_domains",
+        "judgments",
+        "missing_information"
+      ],
+      "properties": {
+        "bias_domains": {
+          "description": "Explicit bias domains; unknowns must be marked with their reason."
+        },
+        "judgments": {
+          "description": "Explicit judgments; unknowns must be marked with their reason."
+        },
+        "missing_information": {
+          "description": "Explicit missing information; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Use domain-appropriate instruments and justify judgments; report missing methods.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "A reporting checklist is not a study-quality score.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "A reporting checklist is not a study-quality score.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.evidence-synthesis",
+    "version": "1.0.0",
+    "description": "Synthesize compatible evidence",
+    "owner": "SCHOLAR",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "evidence",
+        "estimands",
+        "dependence"
+      ],
+      "properties": {
+        "evidence": {
+          "description": "Explicit evidence; unknowns must be marked with their reason."
+        },
+        "estimands": {
+          "description": "Explicit estimands; unknowns must be marked with their reason."
+        },
+        "dependence": {
+          "description": "Explicit dependence; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "synthesis",
+        "heterogeneity",
+        "limitations"
+      ],
+      "properties": {
+        "synthesis": {
+          "description": "Explicit synthesis; unknowns must be marked with their reason."
+        },
+        "heterogeneity": {
+          "description": "Explicit heterogeneity; unknowns must be marked with their reason."
+        },
+        "limitations": {
+          "description": "Explicit limitations; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Handle shared samples, design differences, missing negative studies and selective publication; justify any pooling.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Incompatible estimands require separate or narrative synthesis.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Incompatible estimands require separate or narrative synthesis.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  }
+]

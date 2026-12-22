@@ -1,0 +1,16 @@
+{
+  "name": "@orqestria/providers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CLI provider adapters (Claude Code, Codex CLI, Antigravity agy): probes, smoke tests, stream parsing",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "smoke": "node src/smoke.ts",
+    "probe": "node src/smoke.ts --probe-only",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

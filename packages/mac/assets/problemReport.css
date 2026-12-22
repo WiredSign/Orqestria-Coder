@@ -1,0 +1,24 @@
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: #0f172a; background: #ffffff; }
+body { margin: 0; }
+.report { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+h1 { margin: 0; font-size: 17px; }
+.report__lead { margin: 0; font-size: 13px; line-height: 1.5; color: #475569; }
+.report__field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+textarea { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; resize: vertical; }
+textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.report__hint { font-weight: 400; font-size: 12px; color: #64748b; }
+.report__preview summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+pre { margin: 8px 0 0; max-height: 260px; overflow: auto; padding: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 11px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.report__status { margin: 0; min-height: 18px; font-size: 13px; }
+.report__status.is-error { color: #b91c1c; }
+.report__actions { display: flex; justify-content: flex-end; gap: 8px; }
+button { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+.report__primary { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+.report__form { display: flex; flex-direction: column; gap: 12px; }
+[hidden] { display: none !important; }
+.report__done { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 40px 16px 24px; }
+.report__check { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #dcfce7; color: #15803d; font-size: 28px; font-weight: 700; }
+.report__done h1 { font-size: 20px; }
+.report__done-body { margin: 0; font-size: 14px; line-height: 1.5; color: #334155; max-width: 440px; }
+.report__reference { margin: 4px 0 0; font-size: 12px; color: #64748b; font-family: ui-monospace, Menlo, monospace; user-select: text; }

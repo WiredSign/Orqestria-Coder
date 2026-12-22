@@ -1,0 +1,10 @@
+{
+  "srv_dynamic_core_frozen": "A feladat Dynamic hatóköre és keretei induláskor rögzültek.",
+  "srv_dynamic_core_invalid_contract": "Érvénytelen a Dynamic feladat rögzített kerete.",
+  "srv_dynamic_core_invalid_checks": "A kötelező ellenőrzéseknek illeszkedniük kell az elfogadási feltételekhez.",
+  "srv_dynamic_core_missing_proof": "Hiányzik a kötelező Dynamic ellenőrzés vagy a projektfelelős eredményellenőrzése.",
+  "srv_dynamic_core_named_reviews_missing": "Hiányzik az előírt záróellenőrzés: {names}. A feladat csak akkor zárható le és integrálható, ha jóváhagyták a jelenlegi eredményt.",
+  "srv_dynamic_core_final_reviewer_missing": "Nem érhető el független végső ellenőrzés. A projektfelelősnek kell megszerveznie, mielőtt a feladat lezárulhat.",
+  "srv_dynamic_core_epic_plan": "Ezt a Dinamikus epiket előbb tervezd és bontsd fel az Agent Hubban. A részfeladatok végzik el a munkát; az összeredményt a projektfelelős ellenőrzi.",
+  "srv_dynamic_core_workflow_shape": "A Dinamikus workflow önálló végrehajtási lépését tesztelésnek kell követnie. A szabályokat és korlátokat a Dinamikus beállításokban módosíthatod."
+}

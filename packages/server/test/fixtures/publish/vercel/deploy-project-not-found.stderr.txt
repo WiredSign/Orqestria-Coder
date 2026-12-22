@@ -1,0 +1,11 @@
+Vercel CLI 65.0.0
+Error: Project "orqestria-spike-b" was not found in the current scope (example-team).
+
+To create it:
+  vercel deploy --project orqestria-spike-b --non-interactive --global-config <global-config> --create-if-missing
+
+If it lives in a different team or account:
+  • Retry with `--scope <team-slug|your-username>`, or
+  • Run `vercel switch <team-slug|your-username>` to change scope.
+
+List accessible teams with `vercel teams ls`.

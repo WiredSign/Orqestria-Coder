@@ -1,0 +1,4 @@
+Vercel CLI 65.0.0
+Fetching Domain orqestria-spike-s1.example.com under example-team
+Error: You don't have access to the domain orqestria-spike-s1.example.com under example-team.
+> Run `vercel domains ls` to see your domains.

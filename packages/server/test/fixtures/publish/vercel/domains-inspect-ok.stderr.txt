@@ -1,0 +1,28 @@
+Vercel CLI 65.0.0
+Fetching Domain orqestria-spike-s1-7q3x.com under example-team
+> Domain orqestria-spike-s1-7q3x.com found under example-team [2s]
+
+  General
+
+    Name			orqestria-spike-s1-7q3x.com
+    Registrar			Third Party
+    Expiration Date		-
+    Creator			example-team
+    Created At			21 October 2026 08:52:22 [9s ago]
+    Edge Network		yes
+    Renewal Price		-
+
+  Nameservers
+
+    Intended Nameservers    Current Nameservers         
+    ns1.vercel-dns.com      -                      ✘    
+    ns2.vercel-dns.com      -                      ✘    
+
+  Projects
+   
+    Project            Domains                             
+    orqestria-spike    orqestria-spike-s1-7q3x.com         
+   
+WARNING! This domain is not configured properly. Check the project's Domains settings for the required DNS records, or run `vercel domains verify --help` for CLI verification options.
+  Read more: https://vercel.com/example-team/orqestria-spike/settings/domains
+

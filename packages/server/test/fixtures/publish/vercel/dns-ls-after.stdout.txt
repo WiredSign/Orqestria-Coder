@@ -1,0 +1,200 @@
+{
+  "records": [
+    {
+      "domainName": "orqestria-spike-s1-7q3x.com",
+      "records": [
+        {
+          "id": "rec_350b74c9a23f4f22d437de6a",
+          "slug": "www.orqestria-spike-s1-7q3x.com.-address",
+          "name": "www",
+          "type": "CNAME",
+          "value": "e521449f1297f88b.vercel-dns-017.com.",
+          "creator": "user_example",
+          "created": 1792685494900,
+          "updated": 1792685494900,
+          "createdAt": 1792685494900,
+          "updatedAt": 1792685494900,
+          "ttl": 60
+        },
+        {
+          "id": "rec_23389d6d0853cb3d75cd0002",
+          "slug": "orqestria-spike-s1-7q3x.com.-address-64.29.17.1",
+          "name": "",
+          "type": "A",
+          "value": "64.29.17.1",
+          "creator": "user_example",
+          "created": 1792685491938,
+          "updated": 1792685491938,
+          "createdAt": 1792685491938,
+          "updatedAt": 1792685491938,
+          "ttl": 60
+        },
+        {
+          "id": "rec_a1f8ac7c7fbbe8b09f4c9c10",
+          "slug": "orqestria-spike-s1-7q3x.com.-address-216.198.79.1",
+          "name": "",
+          "type": "A",
+          "value": "216.198.79.1",
+          "creator": "user_example",
+          "created": 1792685490805,
+          "updated": 1792685490805,
+          "createdAt": 1792685490805,
+          "updatedAt": 1792685490805,
+          "ttl": 60
+        },
+        {
+          "id": "rec_1e001a1d9e38668a17fb6cd8",
+          "slug": "blog.orqestria-spike-s1-7q3x.com.-address",
+          "name": "blog",
+          "type": "CNAME",
+          "value": "blog-host.example.",
+          "creator": "user_example",
+          "created": 1792685480559,
+          "updated": 1792685480559,
+          "createdAt": 1792685480559,
+          "updatedAt": 1792685480559,
+          "ttl": 60
+        },
+        {
+          "id": "rec_9c536a5015584603f991b13b",
+          "slug": "orqestria-spike-s1-7q3x.com.-mx-20-mx2.mail-host.example",
+          "name": "",
+          "type": "MX",
+          "value": "mx2.mail-host.example.",
+          "mxPriority": 20,
+          "creator": "user_example",
+          "created": 1792685479529,
+          "updated": 1792685479529,
+          "createdAt": 1792685479529,
+          "updatedAt": 1792685479529,
+          "ttl": 60
+        },
+        {
+          "id": "rec_e8a21f148d79d8ee7366869d",
+          "slug": "",
+          "name": "",
+          "type": "ALIAS",
+          "value": "e521449f1297f88b.vercel-dns-017.com",
+          "creator": "system",
+          "created": 1792684776315,
+          "updated": 1792685462351,
+          "createdAt": 1792684776315,
+          "updatedAt": 1792685462351,
+          "ttl": 60,
+          "comment": "Vercel automatically manages this record. It may change without notice."
+        },
+        {
+          "id": "rec_9e808c9a4d3d89d3b6b41a14",
+          "slug": "",
+          "name": "*",
+          "type": "ALIAS",
+          "value": "cname.vercel-dns-017.com.",
+          "creator": "system",
+          "created": 1792684776253,
+          "updated": 1792684776282,
+          "createdAt": 1792684776253,
+          "updatedAt": 1792684776282,
+          "ttl": 60,
+          "comment": "Vercel automatically manages this record. It may change without notice."
+        },
+        {
+          "id": "rec_fc76998fe1630f5686c55f03",
+          "slug": "_dmarc.orqestria-spike-s1-7q3x.com.-text-cd13c61402",
+          "name": "_dmarc",
+          "type": "TXT",
+          "value": "v=DMARC1; p=none",
+          "creator": "user_example",
+          "created": 1792684666807,
+          "updated": 1792684666807,
+          "createdAt": 1792684666807,
+          "updatedAt": 1792684666807,
+          "ttl": 60
+        },
+        {
+          "id": "rec_f9d5dc1108a66be30a67cf3d",
+          "slug": "google._domainkey.orqestria-spike-s1-7q3x.com.-text-e3cf9c22ab",
+          "name": "google._domainkey",
+          "type": "TXT",
+          "value": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAexample",
+          "creator": "user_example",
+          "created": 1792684665747,
+          "updated": 1792684665747,
+          "createdAt": 1792684665747,
+          "updatedAt": 1792684665747,
+          "ttl": 60
+        },
+        {
+          "id": "rec_6ad01fb174ead9aff57a3ccb",
+          "slug": "orqestria-spike-s1-7q3x.com.-text-a6d4838f06",
+          "name": "",
+          "type": "TXT",
+          "value": "v=spf1 include:_spf.mail-host.example ~all",
+          "creator": "user_example",
+          "created": 1792684660226,
+          "updated": 1792684660226,
+          "createdAt": 1792684660226,
+          "updatedAt": 1792684660226,
+          "ttl": 60
+        },
+        {
+          "id": "rec_d3b18050412674a006d17e13",
+          "slug": "orqestria-spike-s1-7q3x.com.-mx-10-mx1.mail-host.example",
+          "name": "",
+          "type": "MX",
+          "value": "mx1.mail-host.example.",
+          "mxPriority": 10,
+          "creator": "user_example",
+          "created": 1792684659152,
+          "updated": 1792684659152,
+          "createdAt": 1792684659152,
+          "updatedAt": 1792684659152,
+          "ttl": 60
+        },
+        {
+          "id": "rec_76642953d827bdd847f6863c",
+          "slug": "",
+          "name": "",
+          "type": "CAA",
+          "value": "0 issue \"pki.goog\"",
+          "creator": "system",
+          "created": 1792684545344,
+          "updated": 1792684545344,
+          "createdAt": 1792684545344,
+          "updatedAt": 1792684545344,
+          "ttl": 60
+        },
+        {
+          "id": "rec_d18de5246e1536b1a824e185",
+          "slug": "",
+          "name": "",
+          "type": "CAA",
+          "value": "0 issue \"sectigo.com\"",
+          "creator": "system",
+          "created": 1792684545343,
+          "updated": 1792684545343,
+          "createdAt": 1792684545343,
+          "updatedAt": 1792684545343,
+          "ttl": 60
+        },
+        {
+          "id": "rec_8b02fc96ad38ecfb2e785f85",
+          "slug": "",
+          "name": "",
+          "type": "CAA",
+          "value": "0 issue \"letsencrypt.org\"",
+          "creator": "system",
+          "created": 1792684545342,
+          "updated": 1792684545342,
+          "createdAt": 1792684545342,
+          "updatedAt": 1792684545342,
+          "ttl": 60
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "count": 14,
+    "next": null,
+    "prev": 1792685494900
+  }
+}

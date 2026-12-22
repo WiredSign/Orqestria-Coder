@@ -1,0 +1,13 @@
+{
+  "status": "action_required",
+  "reason": "confirmation_required",
+  "message": "Can't delete project orqestria-spike-b without --yes in non-interactive mode.",
+  "userActionRequired": true,
+  "next": [
+    {
+      "command": "vercel project delete orqestria-spike-b --non-interactive -Q <global-config> --yes",
+      "when": "Only after a human approves deleting orqestria-spike-b and its deployments"
+    }
+  ],
+  "hint": "Run one of the commands in next[] to complete without prompting."
+}

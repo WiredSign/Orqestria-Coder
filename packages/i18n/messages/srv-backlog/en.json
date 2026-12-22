@@ -1,0 +1,5 @@
+{
+  "srv_backlog_selection_failed": "The project owner could not assess the backlog. Work has not started; the assessment will retry within its retry limit.",
+  "srv_backlog_selection_invalid": "The project owner returned no valid backlog decision. No task was started.",
+  "srv_backlog_selection_changed": "The project or backlog changed during the assessment. The previous choice was discarded."
+}

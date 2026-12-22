@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "pack_id": "orqestria.competitive-war-room",
+  "owner_role": "SENTINEL",
+  "owner_count": 1,
+  "tool_grants": [],
+  "source": {
+    "required": [
+      "id",
+      "project_id",
+      "root_source_id",
+      "url",
+      "retrieved_at",
+      "published_at",
+      "region",
+      "language",
+      "locator",
+      "claim",
+      "access",
+      "method",
+      "quality"
+    ],
+    "access": [
+      "ACCESSIBLE",
+      "MANUAL_REVIEW",
+      "RESTRICTED",
+      "UNAVAILABLE"
+    ],
+    "quality": [
+      "OFFICIAL_PRIMARY",
+      "INDEPENDENT_PRIMARY",
+      "SECONDARY",
+      "USER_GENERATED",
+      "UNVERIFIED"
+    ]
+  },
+  "claim": {
+    "required": [
+      "claim_id",
+      "subject_id",
+      "type",
+      "statement",
+      "status",
+      "source_ids",
+      "root_source_ids",
+      "temporal_scope",
+      "geography",
+      "contradictory_sources",
+      "owner",
+      "confidence_rationale",
+      "review_date"
+    ],
+    "type": [
+      "OBSERVED_FACT",
+      "COMPANY_CLAIM",
+      "ANALYST_INFERENCE",
+      "SCENARIO",
+      "RECOMMENDATION"
+    ],
+    "status": [
+      "UNTESTED",
+      "WEAK_SIGNAL",
+      "PARTIALLY_SUPPORTED",
+      "SUPPORTED",
+      "CONTRADICTED",
+      "INVALIDATED"
+    ]
+  },
+  "snapshot": {
+    "required": [
+      "project_id",
+      "subject_id",
+      "source_id",
+      "observed_at",
+      "published_at",
+      "canonical_url",
+      "extraction_version",
+      "normalized_hash",
+      "fields",
+      "access",
+      "fetch_ok"
+    ]
+  },
+  "alert": {
+    "required": [
+      "event_id",
+      "subject",
+      "observation",
+      "source_ids",
+      "observed_at",
+      "published_at",
+      "impact",
+      "urgency",
+      "novelty",
+      "confidence",
+      "alternative_explanations",
+      "exposure",
+      "recommended_action",
+      "approvals_required",
+      "next_check",
+      "owner"
+    ]
+  },
+  "forecast": {
+    "required": [
+      "id",
+      "version",
+      "project_id",
+      "question",
+      "probability",
+      "created_at",
+      "deadline",
+      "resolution_rule",
+      "outcome",
+      "resolved",
+      "resolution_source"
+    ]
+  }
+}

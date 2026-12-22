@@ -1,0 +1,266 @@
+[
+  {
+    "id": "science.model-selection",
+    "version": "1.0.0",
+    "description": "Choose an adequate model and baseline",
+    "owner": "MODELER",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "question",
+        "data",
+        "resource_limits"
+      ],
+      "properties": {
+        "question": {
+          "description": "Explicit question; unknowns must be marked with their reason."
+        },
+        "data": {
+          "description": "Explicit data; unknowns must be marked with their reason."
+        },
+        "resource_limits": {
+          "description": "Explicit resource limits; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "alternatives",
+        "baseline",
+        "specification"
+      ],
+      "properties": {
+        "alternatives": {
+          "description": "Explicit alternatives; unknowns must be marked with their reason."
+        },
+        "baseline": {
+          "description": "Explicit baseline; unknowns must be marked with their reason."
+        },
+        "specification": {
+          "description": "Explicit specification; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Compare conceptual, deterministic, statistical, dynamic and learning models with unit/domain constraints.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Complexity without tested benefit is not preferred.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Complexity without tested benefit is not preferred.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.simulation",
+    "version": "1.0.0",
+    "description": "Execute authorized reproducible computation",
+    "owner": "MODELER",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "specification",
+        "code",
+        "data",
+        "authorization"
+      ],
+      "properties": {
+        "specification": {
+          "description": "Explicit specification; unknowns must be marked with their reason."
+        },
+        "code": {
+          "description": "Explicit code; unknowns must be marked with their reason."
+        },
+        "data": {
+          "description": "Explicit data; unknowns must be marked with their reason."
+        },
+        "authorization": {
+          "description": "Explicit authorization; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "run_receipt",
+        "outputs",
+        "execution_status"
+      ],
+      "properties": {
+        "run_receipt": {
+          "description": "Explicit run receipt; unknowns must be marked with their reason."
+        },
+        "outputs": {
+          "description": "Explicit outputs; unknowns must be marked with their reason."
+        },
+        "execution_status": {
+          "description": "Explicit execution status; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Inspect code; run within sandbox limits; record seed/environment/hash/command/exit/output.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "A planned run has no numerical result.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "A planned run has no numerical result.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.sensitivity",
+    "version": "1.0.0",
+    "description": "Assess structural and parameter robustness",
+    "owner": "MODELER",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "model",
+        "parameter_domains",
+        "run_manifest"
+      ],
+      "properties": {
+        "model": {
+          "description": "Explicit model; unknowns must be marked with their reason."
+        },
+        "parameter_domains": {
+          "description": "Explicit parameter domains; unknowns must be marked with their reason."
+        },
+        "run_manifest": {
+          "description": "Explicit run manifest; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "sensitivity",
+        "uncertainty",
+        "failed_checks"
+      ],
+      "properties": {
+        "sensitivity": {
+          "description": "Explicit sensitivity; unknowns must be marked with their reason."
+        },
+        "uncertainty": {
+          "description": "Explicit uncertainty; unknowns must be marked with their reason."
+        },
+        "failed_checks": {
+          "description": "Explicit failed checks; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Vary justified ranges and structure; inspect baseline, ablation, numerical and posterior predictive checks.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Tuning on a held-out test set invalidates its independence.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Tuning on a held-out test set invalidates its independence.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.sim2real",
+    "version": "1.0.0",
+    "description": "Bound model validity",
+    "owner": "MODELER",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "model",
+        "calibration_data",
+        "validation_data"
+      ],
+      "properties": {
+        "model": {
+          "description": "Explicit model; unknowns must be marked with their reason."
+        },
+        "calibration_data": {
+          "description": "Explicit calibration data; unknowns must be marked with their reason."
+        },
+        "validation_data": {
+          "description": "Explicit validation data; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "validity_scope",
+        "gaps",
+        "next_test"
+      ],
+      "properties": {
+        "validity_scope": {
+          "description": "Explicit validity scope; unknowns must be marked with their reason."
+        },
+        "gaps": {
+          "description": "Explicit gaps; unknowns must be marked with their reason."
+        },
+        "next_test": {
+          "description": "Explicit next test; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Separate numerical verification, calibration and relevant independent validation; quantify extrapolation limits.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Same data hash cannot establish independent external validation.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Same data hash cannot establish independent external validation.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  }
+]

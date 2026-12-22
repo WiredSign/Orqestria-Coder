@@ -1,0 +1,4 @@
+{
+  "srv_model_policy_catalog_unavailable": "{provider} kann derzeit nicht prüfen, welche Modelle dein Konto nutzen kann. Wähle Automatisch oder eine Modellstufe, oder verbinde dich erneut und aktualisiere die Modellliste. Deine bisherige Auswahl bleibt erhalten.",
+  "srv_model_policy_unsupported": "Das Modell „{model}“ steht nicht in der aktuellen Modellliste des verbundenen Anbieters. Wähle Automatisch oder ein aufgeführtes Modell: {alternatives}."
+}

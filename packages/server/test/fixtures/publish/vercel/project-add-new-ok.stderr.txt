@@ -1,0 +1,3 @@
+Vercel CLI 65.0.0
+! `vercel project add` is deprecated. Use `vercel project create`.
+> Success! Project orqestria-spike added (example-team) [788ms]

@@ -1,0 +1,92 @@
+{
+  "concepts": [
+    {
+      "id": "billing_invoice",
+      "stems": ["bill", "invoic", "receipt", "vat", "tax", "ledger", "szamlaz", "szamla", "afa", "konyvel", "abrechn", "rechnung", "steuer", "buchhalt", "quittung"]
+    },
+    {
+      "id": "payment_checkout",
+      "stems": ["payment", "checkout", "charge", "refund", "stripe", "payout", "fizet", "penztar", "visszaterit", "kartya", "zahlung", "bezahl", "kasse", "erstattung"]
+    },
+    {
+      "id": "subscription_pricing",
+      "stems": ["subscript", "pricing", "tariff", "plan", "renew", "quota", "elofizet", "araz", "csomag", "dij", "megujit", "abonnement", "preis", "tarif", "verlanger"]
+    },
+    {
+      "id": "authentication_login",
+      "stems": ["authent", "login", "signin", "sign-in", "logout", "session", "sso", "oauth", "passkey", "password", "belep", "bejelentkez", "hitelesit", "jelszo", "munkamenet", "anmeld", "einlogg", "authentifizier", "passwort", "sitzung"]
+    },
+    {
+      "id": "authorization_permissions",
+      "stems": ["authoriz", "permiss", "rbac", "acl", "privilege", "access", "policy", "jogosult", "hozzafer", "engedely", "szerepkor", "berecht", "zugriff", "befugnis", "rolle", "richtlinie"]
+    },
+    {
+      "id": "security_encryption",
+      "stems": ["secur", "encrypt", "cipher", "secret", "token", "audit", "vulnerab", "biztonsag", "titkosit", "kulcs", "serulekeny", "sicher", "verschlussel", "geheim", "schwachstell"]
+    },
+    {
+      "id": "inventory_warehouse",
+      "stems": ["inventor", "warehous", "stock", "sku", "depot", "restock", "raktar", "keszlet", "raktarkeszlet", "arukeszlet", "polc", "lager", "bestand", "lagerbestand", "vorrat", "magazin"]
+    },
+    {
+      "id": "shipping_fulfillment",
+      "stems": ["ship", "fulfil", "parcel", "carrier", "dispatch", "deliver", "freight", "szallit", "kiszallit", "csomag", "futar", "felad", "versand", "liefer", "zustell", "paket", "spedition"]
+    },
+    {
+      "id": "orders_cart",
+      "stems": ["order", "cart", "basket", "purchas", "merchant", "catalog", "rendel", "megrendel", "kosar", "vasarl", "termek", "bestell", "warenkorb", "einkauf", "artikel", "handler"]
+    },
+    {
+      "id": "scheduling_calendar",
+      "stems": ["schedul", "calendar", "appoint", "booking", "reserv", "timeslot", "idopont", "foglal", "naptar", "utemez", "termin", "buchung", "kalender", "reservier", "zeitplan"]
+    },
+    {
+      "id": "notifications_messaging",
+      "stems": ["notif", "alert", "email", "webhook", "inbox", "broadcast", "sms", "ertesit", "riaszt", "uzenet", "level", "benachricht", "warnung", "nachricht", "posteingang"]
+    },
+    {
+      "id": "database_storage",
+      "stems": ["databas", "migrat", "schema", "query", "sqlite", "postgres", "index", "table", "adatbazis", "migrac", "sema", "lekerdez", "tabla", "datenbank", "abfrag", "tabelle"]
+    },
+    {
+      "id": "caching_performance",
+      "stems": ["cache", "redis", "valkey", "latenc", "throughp", "memoiz", "bottleneck", "gyorsitotar", "sebesseg", "kesleltet", "teljesitmeny", "zwischenspeicher", "geschwindig", "leistung"]
+    },
+    {
+      "id": "search_indexing",
+      "stems": ["search", "retriev", "vector", "embed", "semant", "ranking", "filter", "keres", "szur", "talalat", "jelentes", "suche", "filter", "treffer", "semantisch"]
+    },
+    {
+      "id": "analytics_reporting",
+      "stems": ["analyt", "report", "metric", "dashboard", "telemetry", "chart", "export", "elemz", "riport", "jelentes", "kimutat", "diagram", "auswert", "bericht", "kennzahl", "statistik"]
+    },
+    {
+      "id": "monitoring_errors",
+      "stems": ["monitor", "observab", "logging", "sentry", "crash", "incident", "trace", "hibakovetes", "naploz", "megfigyel", "hiba", "uberwach", "protokoll", "fehler", "storung"]
+    },
+    {
+      "id": "deployment_hosting",
+      "stems": ["deploy", "release", "publish", "hosting", "server", "domain", "docker", "production", "elesit", "kiadas", "szerver", "tarhely", "veroffentlich", "bereitstell", "betrieb"]
+    },
+    {
+      "id": "testing_verification",
+      "stems": ["test", "verif", "assert", "e2e", "coverage", "reproduc", "teszt", "ellenorz", "lefedettseg", "prufung", "abdeckung", "verifizier"]
+    },
+    {
+      "id": "media_uploads",
+      "stems": ["upload", "attach", "image", "avatar", "video", "audio", "document", "feltolt", "csatolmany", "kep", "fajl", "hochladen", "anhang", "bild", "datei"]
+    },
+    {
+      "id": "users_teams",
+      "stems": ["user", "profile", "account", "member", "team", "organization", "customer", "felhasznal", "profil", "fiok", "csapat", "ugyfel", "benutzer", "konto", "mitglied", "kunde"]
+    },
+    {
+      "id": "ui_design_layout",
+      "stems": ["layout", "theme", "responsive", "modal", "sidebar", "navigation", "typography", "felulet", "elrendezes", "arculat", "menu", "oberflache", "gestaltung", "ansicht"]
+    },
+    {
+      "id": "workflow_automation",
+      "stems": ["workflow", "pipelin", "orchestr", "queue", "background", "cron", "retry", "munkafolyamat", "automatiz", "sorbanall", "hatterfeladat", "ablauf", "warteschlang", "hintergrund"]
+    }
+  ]
+}

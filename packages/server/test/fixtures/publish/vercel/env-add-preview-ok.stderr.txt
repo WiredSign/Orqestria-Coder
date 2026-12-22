@@ -1,0 +1,10 @@
+Vercel CLI 65.0.0
+Retrieving project…
+> Removed trailing newline from stdin input
+Saving…
+
+✓ Added           SPIKE_VAR
+  Project         example-team/orqestria-spike
+  Environments    Preview
+  Type            Secret
+  Stored as Secret by default. This value is hidden in the dashboard and unavailable to pulls; use `--type config` for values you need to read later.

@@ -1,0 +1,15 @@
+{
+  "srv_moodboard_ai_invalid": "Ellenőrizd a moodboard kérését, majd próbáld újra.",
+  "srv_moodboard_ai_empty": "A stílus összefoglalása előtt jelölj ki legalább egy referenciát.",
+  "srv_moodboard_ai_busy": "Ehhez a projekthez már fut egy moodboard-kérés.",
+  "srv_moodboard_ai_conflict": "Ezt a kérésazonosítót már más tartalommal használták.",
+  "srv_moodboard_ai_failed": "A designkérés sikertelen volt. Ellenőrizd a bemeneteket, és próbáld újra.",
+  "srv_moodboard_ai_interrupted": "Az előző kérés megszakadt, az eredménye bizonytalan. Ellenőrizd, mielőtt új kérést indítasz.",
+  "srv_moodboard_ai_budget": "A kérés elérte az idő- vagy futási keretét.",
+  "srv_moodboard_ai_unavailable": "Egyik beállított modell sem érhető el ehhez a kéréshez.",
+  "srv_moodboard_ai_stale": "A design vagy a kijelölt referenciák megváltoztak. Indíts új összefoglalást az aktuális kijelöléssel.",
+  "srv_moodboard_ai_cancelled": "A kérés leállítva.",
+  "srv_moodboard_ai_waiting": "Várakozás egy beállított modell elérhetőségére.",
+  "srv_moodboard_ai_no_results": "Nem találtam új, használható UI/UX-képet. Az elérhetetlen képeket, a gyűjtőoldalakat és az ismétlődő mintákat kihagytam. Próbálj konkrétabb témát, vagy adj hozzá saját képeket.",
+  "srv_moodboard_ai_authority_changed": "A projekt vagy a kijelölt ügynök megváltozott, vagy ki lett kapcsolva. Ha szükséges, indíts új kérést."
+}

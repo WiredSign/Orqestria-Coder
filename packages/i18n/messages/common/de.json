@@ -1,0 +1,22 @@
+{
+  "common_cancel": "Abbrechen",
+  "common_close": "Schließen",
+  "common_save": "Speichern",
+  "common_saving": "Wird gespeichert…",
+  "common_on": "Eingeschaltet",
+  "common_off": "Aus",
+  "common_add": "Hinzufügen",
+  "common_remove": "Entfernen",
+  "common_edit": "Bearbeiten",
+  "common_delete": "Löschen",
+  "common_deleting": "Wird gelöscht…",
+  "common_loading": "Wird geladen…",
+  "common_copy": "Kopieren",
+  "common_copied": "Kopiert",
+  "common_retry": "Erneut versuchen",
+  "common_download": "Herunterladen",
+  "common_open": "Öffnen",
+  "common_create": "Erstellen",
+  "common_previous": "Zurück",
+  "common_next": "Weiter"
+}

@@ -1,0 +1,7 @@
+{
+  "srv_repository_directory_invalid": "A katalóguskeresés érvénytelen. Ellenőrizd a repó azonosítóját és a szűrőket.",
+  "srv_repository_directory_unavailable": "A repókatalógus nem érhető el, és a beépített referencia sem olvasható. Próbáld újra később.",
+  "srv_repository_directory_archived": "Ez a repó archiválva van, ezért nem indíthatsz belőle új projektet.",
+  "srv_repository_directory_team_missing": "A közzétett repóhoz nem érhető el csapatcsomag. Válassz másik alapot, vagy frissítsd a katalógust.",
+  "srv_repository_directory_preview_expired": "Ez a projektelőnézet már nem aktuális. A projekt létrehozása előtt nyisd meg újra a repót."
+}

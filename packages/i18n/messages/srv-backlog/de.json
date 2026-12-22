@@ -1,0 +1,5 @@
+{
+  "srv_backlog_selection_failed": "Die Projektleitung konnte das Backlog nicht bewerten. Es wurde keine Aufgabe gestartet; die Bewertung wird innerhalb des Wiederholungslimits erneut versucht.",
+  "srv_backlog_selection_invalid": "Die Projektleitung hat keine gültige Backlog-Entscheidung zurückgegeben. Es wurde keine Aufgabe gestartet.",
+  "srv_backlog_selection_changed": "Das Projekt oder das Backlog hat sich während der Bewertung geändert. Die vorherige Auswahl wurde verworfen."
+}

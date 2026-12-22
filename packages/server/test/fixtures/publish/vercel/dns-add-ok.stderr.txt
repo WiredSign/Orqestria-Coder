@@ -1,0 +1,4 @@
+Vercel CLI 65.0.0
+To make sure your DNS records are applied, your domain needs to use Vercel nameservers.
+Learn More: https://vercel.link/configure-vercel-nameservers
+> Success! DNS record for domain orqestria-spike-s1-7q3x.com (rec_a1f8ac7c7fbbe8b09f4c9c10) created under example-team [805ms]

@@ -1,0 +1,13 @@
+{
+  "srv_knowledge_source_invalid": "The knowledge source is unavailable or does not belong to this project.",
+  "srv_knowledge_repository_owned": "Edit this document in its repository source, then refresh its knowledge snapshot.",
+  "srv_knowledge_decision_invalid": "This decision cannot replace the selected earlier decision. Check its project, scope, version and who approved it.",
+  "srv_knowledge_read_required": "Required source sections have not been read completely. The agent must read them before completing its work or review.",
+  "srv_knowledge_missing_source": "{title}: registered source missing: {files}",
+  "srv_knowledge_changed_source": "{title}: source or document changed; review needed.",
+  "srv_knowledge_pending": "{title}: {count} proposals awaiting a decision.",
+  "srv_knowledge_source_read_pending": "The source versions were not fully read; source verification remains pending.",
+  "srv_knowledge_updated_source_read_pending": "The updated source versions were not fully read; source verification remains pending.",
+  "srv_knowledge_agent_managed_document": "Use the owning workflow to update this managed knowledge document.",
+  "srv_knowledge_code_drift_reason": "Referenced code changed ({files}); review whether this document still matches the repository."
+}

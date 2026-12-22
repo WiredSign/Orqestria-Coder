@@ -1,0 +1,12 @@
+{
+  "srv_moodboard_notice_search_completed": "{project}: {count} verified design images added.",
+  "srv_moodboard_notice_search_partial": "{project}: {count} of {requestedCount} requested design images added. Only images we could verify were kept.",
+  "srv_moodboard_notice_distill_completed": "{project}: your style summary is ready to review.",
+  "srv_moodboard_notice_search_failed": "{project}: the design search could not finish.",
+  "srv_moodboard_notice_distill_failed": "{project}: the style summary could not finish.",
+  "srv_moodboard_notice_stale": "{project}: the design inputs changed. Review the selection before trying again.",
+  "srv_moodboard_notice_search_title": "Design inspiration ready",
+  "srv_moodboard_notice_distill_title": "Style summary ready",
+  "srv_moodboard_notice_failed_title": "Design task needs attention",
+  "srv_moodboard_notice_stale_title": "Design selection changed"
+}

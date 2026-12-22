@@ -1,0 +1,8 @@
+{
+  "srv_dynamic_invalid_settings": "Érvénytelen Dynamic-beállítások. Ellenőrizd a támogatott mezőket és korlátokat.",
+  "srv_dynamic_revision_conflict": "A Dynamic beállításai megváltoztak. Mentés előtt töltsd be őket újra.",
+  "srv_dynamic_use_settings_route": "A Dynamic beállításait a munkafolyamat erre szolgáló beállítási műveletével módosítsd.",
+  "srv_dynamic_project_inactive": "A Dynamic beállításai csak aktív projektben módosíthatók.",
+  "srv_dynamic_unauthorized": "Ez a Dynamic-beállítási munkamenet már nem jogosult a műveletre.",
+  "srv_dynamic_failed": "A Dynamic-beállítási kérés sikertelen. Sikeres módosítás nem igazolható."
+}

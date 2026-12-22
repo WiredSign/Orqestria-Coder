@@ -1,0 +1,125 @@
+[
+  {
+    "id": "ci.changelog-diff",
+    "version": "1.0.0",
+    "description": "Interpret semantic release changes",
+    "owner": "PRODUCT RADAR",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "old_release",
+        "new_release",
+        "docs"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "change_map",
+        "maturity",
+        "scope"
+      ]
+    },
+    "method": "Compare versioned capability statements; remove navigation/cookie noise before review. Keep announced/preview/GA/deprecated separate, with plan/region and release dates.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "Merged PR or preview release cannot be reported as GA adoption."
+    ],
+    "tests": [
+      {
+        "scenario": "Merged PR or preview release cannot be reported as GA adoption.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.review-gap",
+    "version": "1.0.0",
+    "description": "Find bounded customer problem clusters",
+    "owner": "PRODUCT RADAR",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "reviews",
+        "dates",
+        "sampling_method"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "clusters",
+        "contradictory_cases",
+        "bias_notes"
+      ]
+    },
+    "method": "Deduplicate syndicated/incentivized reviews, extract job/context/problem and limits. Report observed sample counts only; negative case search and denominators before prevalence claims.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "Five convenience reviews cannot establish market-wide failure rate."
+    ],
+    "tests": [
+      {
+        "scenario": "Five convenience reviews cannot establish market-wide failure rate.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.capability-matrix",
+    "version": "1.0.0",
+    "description": "Map evidenced capabilities to buyer jobs",
+    "owner": "PRODUCT RADAR",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "products",
+        "sources",
+        "personas"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "capabilities",
+        "maturity",
+        "evidence_gaps"
+      ]
+    },
+    "method": "Each cell has source/date, plan, region, status and uncertainty. Treat marketing, docs, test and usage as distinct evidence; not-observed differs from absent.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "A documentation omission does not prove the feature is missing."
+    ],
+    "tests": [
+      {
+        "scenario": "A documentation omission does not prove the feature is missing.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  }
+]

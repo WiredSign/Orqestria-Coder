@@ -1,0 +1,7 @@
+{
+  "srv_roadmap_agent_invalid": "Érvénytelen Roadmap-eszközkérés. Nézd meg az eszköz sémáját, majd próbáld újra.",
+  "srv_roadmap_agent_unauthorized": "Ez a Roadmap-futásjogosultság lejárt vagy vissza lett vonva.",
+  "srv_roadmap_agent_forbidden": "Ennek a futásnak nincs jogosultsága a Roadmap módosítására.",
+  "srv_roadmap_agent_unavailable": "Ebben a futásban nem érhető el a Roadmap karbantartása.",
+  "srv_roadmap_agent_failed": "A Roadmap-művelet sikertelen. Újrapróbálás előtt olvasd le az állapotát."
+}

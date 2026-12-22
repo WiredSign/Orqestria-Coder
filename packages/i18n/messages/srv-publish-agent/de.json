@@ -1,0 +1,10 @@
+{
+  "srv_publish_agent_invalid": "Die Werkzeuganfrage ist ungültig. Prüfe die verfügbaren Felder und versuche es erneut.",
+  "srv_publish_agent_forbidden": "Diese Aktion steht diesem Agenten hier nicht zur Verfügung.",
+  "srv_publish_agent_unauthorized": "Diese Agentensitzung ist beendet. Fahre mit einer neuen Nachricht oder einem neuen Aufgabenlauf fort.",
+  "srv_publish_agent_failed": "Die Aktion konnte nicht abgeschlossen werden. Prüfe vor einem erneuten Versuch ihren Status.",
+  "srv_publish_agent_request_changed": "Die Einstellungen haben sich seit dem Vorschlag geändert. Bitte den Agenten um einen neuen Vorschlag.",
+  "srv_publish_agent_request_not_found": "Dieser Einrichtungsvorschlag ist in diesem Projekt nicht verfügbar.",
+  "srv_publish_agent_request_owner": "Nur du kannst diesen Einrichtungsvorschlag genehmigen oder ablehnen.",
+  "srv_publish_agent_ftp_confirmation": "FTP überträgt deine Zugangsdaten und Dateien unverschlüsselt. Bestätige diese Wahl, bevor du fortfährst."
+}

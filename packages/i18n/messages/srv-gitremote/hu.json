@@ -1,0 +1,18 @@
+{
+  "srv_gitremote_review_expired": "A csatlakozás áttekintése lejárt. Ellenőrizd újra a tárolót.",
+  "srv_gitremote_review_again": "Ez a feltöltés már elindult. A folytatás előtt ellenőrizd újra a tároló tényleges állapotát.",
+  "srv_gitremote_cannot_connect": "Csatlakozás előtt oldd meg az áttekintésben jelzett problémát.",
+  "srv_gitremote_review_changed": "Megváltozott az ág, a Git konfigurációja vagy a távoli tároló adatai. Nézd át újra a csatlakozást.",
+  "srv_gitremote_push_failed": "A feltöltés nem fejeződött be. A meglévő Git-beállításaid megmaradtak. Újabb próbálkozás előtt ellenőrizd a tárolót.",
+  "srv_gitremote_push_uncertain": "A feltöltés eredménye nem ellenőrizhető. A Git-beállításaid megmaradtak. Újabb próbálkozás előtt ellenőrizd a távoli tárolót.",
+  "srv_gitremote_pushed_config_changed": "A feltöltés befejeződött, de közben megváltoztak a helyi Git-beállítások. Tekintsd át újra a kapcsolat befejezéséhez.",
+  "srv_gitremote_configuration_changed": "A távoli tároló céljai egyediek vagy megváltoztak. Csatlakozás előtt ellenőrizd a Git-beállításait.",
+  "srv_gitremote_commit_required": "Csatlakozás előtt válassz olyan helyi ágat, amelyen már van legalább egy commit.",
+  "srv_gitremote_url_rewrite": "Git URL-átírási szabályok vannak beállítva. Böngészős bejelentkezéssel történő csatlakozás előtt ellenőrizd vagy távolítsd el őket.",
+  "srv_gitremote_upstream_exists": "Ez az ág már másik célt követ. A meglévő kapcsolata változatlan maradt.",
+  "srv_gitremote_nonempty_repository": "A tároló előzményei nem részei a helyi ágadnak. Válassz üres tárolót, vagy előbb egyeztesd az előzményeket.",
+  "srv_gitremote_inspection_failed": "Nem sikerült ellenőrizni a tárolót. Ellenőrizd a hálózati kapcsolatot és a tárolóhoz való hozzáférésedet, majd próbáld újra.",
+  "srv_gitremote_config_failed": "A feltöltés befejeződött, de a kapcsolat mentése sikertelen. A korábbi Git-beállítások visszaálltak. Tekintsd át újra a kapcsolat befejezéséhez.",
+  "srv_gitremote_config_recovery_required": "A feltöltés befejeződött, de a kapcsolat beállításai nem állíthatók vissza teljesen. Folytatás előtt ellenőrizd a helyi Git-beállításokat.",
+  "srv_gitremote_tracking_failed": "A feltöltés és a kapcsolat mentése sikerült, de a helyi követési hivatkozás nem frissült. Ellenőrizd újra a kapcsolatot."
+}

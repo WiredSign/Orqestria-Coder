@@ -1,0 +1,7 @@
+{
+  "srv_roadmap_agent_invalid": "Die Roadmap-Werkzeuganfrage ist ungültig. Prüfe das Werkzeugschema und versuche es erneut.",
+  "srv_roadmap_agent_unauthorized": "Diese Roadmap-Berechtigung für den Lauf ist abgelaufen oder wurde widerrufen.",
+  "srv_roadmap_agent_forbidden": "Dieser Lauf darf die Roadmap nicht ändern.",
+  "srv_roadmap_agent_unavailable": "Die Roadmap-Pflege ist für diesen Lauf nicht verfügbar.",
+  "srv_roadmap_agent_failed": "Die Roadmap-Aktion ist fehlgeschlagen. Prüfe ihren Status, bevor du sie erneut versuchst."
+}

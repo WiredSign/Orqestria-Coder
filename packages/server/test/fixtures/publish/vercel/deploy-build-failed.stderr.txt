@@ -1,0 +1,18 @@
+Vercel CLI 65.0.0
+Deploying orqestria-spike
+Uploading [--------------------] (0.0B/208B)
+Uploading [==============------] (150.0B/208B)
+Uploading [====================] (208.0B/208B)
+  Inspect         https://vercel.com/example-team/orqestria-spike/671CBsJRk5Gm8dTzfAhan6jHcix9
+  Preview         https://orqestria-spike-c4rw2mlux-example-team.vercel.app
+Building…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Previous build caches not available.
+Downloading 2 deployment files...
+Running "vercel build"
+Vercel CLI 64.5.0
+failing on purpose
+Error: [BUILD_UTILS_SPAWN_1] Command "echo 'failing on purpose' && exit 1" exited with 1

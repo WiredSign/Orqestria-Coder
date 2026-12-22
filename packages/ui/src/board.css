@@ -1,0 +1,813 @@
+/*
+ * Kanban board, columns and cards — ported from ContentTrail
+ * resources/views/ads/task-board/index.blade.php (board 267-475, drag CSS 5193-5330),
+ * partials/card.blade.php, partials/task-avatars.blade.php and
+ * public/webadmin/css/task-board-replay-safe.css. Inline styles became classes;
+ * values are unchanged unless noted.
+ */
+
+.kanban-board {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 24px;
+  min-height: 60vh;
+}
+
+.kanban-board::-webkit-scrollbar { height: 8px; }
+.kanban-board::-webkit-scrollbar-track { background: transparent; }
+.kanban-board::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.1); border-radius: 4px; }
+
+.kanban-column {
+  min-width: 300px;
+  max-width: 340px;
+  flex: 0 0 300px;
+  background: var(--cai-column-bg);
+  backdrop-filter: blur(12px);
+  border-radius: var(--cai-radius-column);
+  border: 1px solid var(--cai-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.kanban-column:hover { border-color: var(--cai-border-hover); }
+
+.kanban-column-header {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--cai-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kanban-column-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--column-color, var(--cai-text-faint));
+  flex-shrink: 0;
+}
+
+.kanban-column-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--cai-text-strong);
+  flex: 1;
+  margin: 0;
+}
+
+/* "Archive all items" (task-board/index.blade.php 298-305, 5194-5206): shows on header hover. */
+.kanban-column-archive {
+  width: 28px;
+  height: 28px;
+  margin: -6px -4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cai-text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.15s;
+}
+
+.kanban-column-archive[hidden] { display: none; }
+.kanban-column-header:hover .kanban-column-archive,
+.kanban-column-archive:focus-visible { opacity: 1; }
+.kanban-column-archive:hover { background: rgba(0, 0, 0, 0.06); color: var(--cai-text-muted); }
+.kanban-column-archive:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 1px; }
+
+/* Touch screens have no hover to reveal it. */
+@media (hover: none) {
+  .kanban-column-archive { opacity: 1; }
+}
+
+.kanban-column-count {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: var(--cai-radius-pill);
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cai-text-muted);
+}
+
+.kanban-cards {
+  position: relative;
+  padding: 6px 12px 20px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100px;
+}
+
+.kanban-empty {
+  font-size: 12px;
+  color: var(--cai-text-faint);
+  text-align: center;
+  padding: 18px 8px;
+  border: 1.5px dashed var(--cai-input-border);
+  border-radius: var(--cai-radius-sm);
+  margin-top: 6px;
+}
+.kanban-cards:has(> .kanban-card:not([hidden]):not(.kanban-card--leaving)) .kanban-empty,
+.kanban-empty[hidden],
+.kanban-card[hidden] { display: none; }
+
+/*
+ * ---- Inline quick-add (task-board-replay-safe.css 503-605) ----
+ * Collapsed until the column header or the trigger is hovered (or the button has focus). It
+ * lives between the header and the list, so the margins replace the list padding it had there.
+ */
+
+.kanban-quick-add { padding: 0 12px; }
+
+.quick-add-trigger {
+  position: relative;
+  z-index: 5;
+  border: 1.5px dashed transparent;
+  padding: 0 10px;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  max-height: 0;
+  transform: translateY(6px) scale(0.95);
+  /* Exit transitions — children fade out fast, container shrinks after */
+  transition: opacity 0.2s ease 0s,
+    max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.05s,
+    transform 0.25s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.25s ease,
+    padding 0.3s ease 0.05s,
+    margin 0.3s ease 0.05s;
+}
+
+.quick-add-trigger.active,
+.quick-add-trigger.editing {
+  padding: 5px 10px;
+  margin: 6px 0 2px;
+  border-color: rgba(99, 102, 241, 0.35);
+  background: var(--cai-surface);
+  opacity: 1;
+  z-index: 6;
+  max-height: 60px;
+  transform: translateY(0) scale(1);
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.08);
+  /* Entrance transitions — container opens first, then children appear */
+  transition: opacity 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    max-height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.3s ease,
+    padding 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    margin 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.quick-add-trigger.active:hover {
+  border-color: rgba(99, 102, 241, 0.55);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.12);
+}
+
+/* New: the placeholder is a real button, so keyboard focus gets a visible ring on the trigger. */
+.quick-add-trigger:has(.quick-add-placeholder:focus-visible) {
+  border-color: var(--cai-accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.quick-add-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.quick-add-placeholder i {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cai-accent);
+  /* Exit: icon spins out fast */
+  transition: transform 0.2s ease, opacity 0.15s ease;
+  transform: rotate(90deg) scale(0.5);
+  opacity: 0;
+}
+
+.quick-add-trigger.active .quick-add-placeholder i {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+  /* Entrance: icon springs in with delay after container */
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s, opacity 0.25s ease 0.08s;
+}
+
+.quick-add-placeholder span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cai-text-faint);
+  /* Exit: text slides left & fades quickly */
+  transition: transform 0.18s ease, opacity 0.12s ease;
+  transform: translateX(-8px);
+  opacity: 0;
+}
+
+.quick-add-trigger.active .quick-add-placeholder span {
+  transform: translateX(0);
+  opacity: 1;
+  /* Entrance: text slides in after icon */
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s, opacity 0.25s ease 0.12s;
+}
+
+.quick-add-form { display: none; }
+
+.quick-add-trigger.editing {
+  border-color: rgba(99, 102, 241, 0.55);
+  cursor: text;
+}
+.quick-add-trigger.editing .quick-add-placeholder { display: none; }
+.quick-add-trigger.editing .quick-add-form { display: block; }
+
+.quick-add-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cai-text-strong);
+  padding: 2px 0;
+}
+.quick-add-input::placeholder { color: var(--cai-text-faint); }
+.quick-add-trigger.is-saving .quick-add-input { opacity: 0.5; }
+
+/* New: ContentTrail only logged a failed save; here the title stays and the reason shows. */
+.quick-add-error {
+  display: none;
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: #dc2626;
+}
+.quick-add-trigger.has-error { border-color: rgba(239, 68, 68, 0.6); max-height: none; }
+.quick-add-trigger.has-error .quick-add-error { display: block; }
+.quick-add-retry { margin-top: 6px; }
+.quick-add-retry[hidden] { display: none; }
+
+/* ---- Card ---- */
+
+.kanban-card {
+  background: var(--cai-surface);
+  padding: 14px;
+  border-radius: var(--cai-radius-card);
+  border: 1px solid var(--cai-border-soft);
+  box-shadow: var(--cai-shadow-card);
+  transition: box-shadow 0.2s, transform 0.15s;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+}
+
+.kanban-card:hover {
+  box-shadow: var(--cai-shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+.kanban-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--cai-surface), 0 0 0 4px var(--cai-accent);
+}
+
+/* Parent strip "behind" the card (card.blade.php 14-24, 84-89) */
+.kanban-card__parent {
+  margin: -14px -14px 0;
+  background: var(--cai-surface-muted);
+  padding: 12px 14px 22px;
+  border-radius: 11px 11px 0 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.kanban-card__parent a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cai-text);
+  text-decoration: none;
+  transition: color 0.2s;
+  min-width: 0;
+}
+.kanban-card__parent a:hover { color: #3b82f6; }
+.kanban-card__parent i { font-size: 14px; opacity: 0.7; }
+
+.kanban-card__edge-top {
+  margin: -14px -14px 0;
+  height: 14px;
+  background: var(--cai-surface);
+  border-radius: 12px 12px 0 0;
+  position: relative;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+  border-top: 1px solid rgba(0, 0, 0, 0.03);
+  z-index: 1;
+}
+
+.kanban-card__chips {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.chip {
+  --chip-color: var(--cai-type-task);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: color-mix(in srgb, var(--chip-color) 12.5%, transparent);
+  /* a11y: ContentTrail used the base colour for the text (2–3.9:1); the 700 shade of the same hue reaches 4.5:1. */
+  color: var(--chip-text, var(--chip-color));
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--cai-radius-chip);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.chip i { font-size: 14px; line-height: 1; }
+/* Related records (chat, roadmap, git, knowledge) sit together on their own, quieter row. */
+.kanban-card__waiting { display: flex; align-items: center; gap: 4px; min-width: 0; margin: -4px 0 10px; font-size: 11px; color: var(--cai-text-muted); }
+.kanban-card__waiting > i { font-size: 13px; flex-shrink: 0; }
+.kanban-card__waiting > span:first-of-type { flex-shrink: 0; }
+.kanban-card__waiting a { min-width: 0; color: var(--cai-text); font-weight: 600; text-decoration: none; }
+.kanban-card__waiting a:hover { color: #3b82f6; }
+.kanban-card__waiting-more { flex-shrink: 0; font-weight: 600; }
+.kanban-card__links { display: flex; flex-wrap: wrap; gap: 3px; margin: -2px 0 8px; align-items: center; }
+.kanban-card__links .chip { font-size: 10px; font-weight: 500; padding: 1px 4px; gap: 2px; }
+.kanban-card__links .chip i { font-size: 11px; }
+.chip--link { text-decoration: none; cursor: pointer; max-width: 100%; }
+button.chip--link { border: 0; font-family: inherit; }
+.chip--link > span { overflow: hidden; text-overflow: ellipsis; }
+.chip--link:hover { text-decoration: underline; }
+.chip--link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.chip-documents { min-width: 0; max-width: 100%; }
+.chip-documents[open] { flex-basis: 100%; }
+.chip-documents summary { width: fit-content; list-style: none; }
+.chip-documents summary::-webkit-details-marker { display: none; }
+.chip-documents[open] summary .bx-chevron-down { transform: rotate(180deg); }
+.chip-documents__list { display: grid; gap: 4px; padding-top: 6px; }
+.chip-documents__list a {
+  display: block; padding: 5px 8px; border-radius: 6px;
+  background: #f1f5f9; color: #475569; font-size: 11px; line-height: 1.5;
+  text-decoration: none; overflow-wrap: anywhere;
+}
+.chip-documents__list a:hover { text-decoration: underline; }
+.chip-documents__list a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.chip--chat,
+.chip--roadmap,
+.chip--git,
+.chip--knowledge,
+.chip--sentry,
+.chip--security {
+  background: #f1f5f9;
+  color: #475569;
+  border: 0;
+}
+.is-linked-target { outline: 2px solid var(--cai-accent); outline-offset: 3px; border-radius: 8px; }
+
+.chip--epic { --chip-color: var(--cai-type-epic); --chip-text: #6d28d9; }
+.chip--task { --chip-color: var(--cai-type-task); --chip-text: #4338ca; }
+.chip--subtask { --chip-color: var(--cai-type-subtask); --chip-text: #0369a1; }
+.chip--bug { --chip-color: var(--cai-type-bug); --chip-text: #be123c; }
+.chip--spike { --chip-color: var(--cai-type-spike); --chip-text: #b45309; }
+.chip--low { --chip-color: var(--cai-priority-low); --chip-text: #475569; }
+.chip--medium { --chip-color: var(--cai-priority-medium); --chip-text: #1d4ed8; }
+.chip--high { --chip-color: var(--cai-priority-high); --chip-text: #c2410c; }
+.chip--urgent { --chip-color: var(--cai-priority-urgent); --chip-text: #b91c1c; }
+.chip--state { --chip-color: #64748b; --chip-text: #475569; }
+
+.verdict-icon { font-size: 16px; line-height: 1; }
+.verdict-icon--approved { color: var(--cai-success); }
+.verdict-icon--changes_requested,
+.verdict-icon--rejected { color: var(--cai-warning); }
+
+.kanban-card__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cai-text-strong);
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.kanban-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  gap: 8px;
+}
+
+.kanban-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--cai-text-faint);
+  min-width: 0;
+}
+
+.card-comment-badge,
+.card-phase {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.card-phase { overflow: hidden; text-overflow: ellipsis; }
+
+/* What the card's runs took so far: small and quiet, a figure to glance at, not a badge. */
+.card-tokens {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cai-text-muted);
+  white-space: nowrap;
+}
+
+/* ---- Step dots: where the card's run stands (runSteps.ts) ---- */
+
+.card-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--cai-text);
+  min-width: 0;
+}
+.card-steps__dots { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.card-steps__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  min-width: 4px;
+}
+.card-steps__dot[data-step="done"] { background: #64748b; }
+.card-steps__dot[data-step="pending"] { border: 1.5px solid #cbd5e1; }
+.card-steps__dot[data-step="active"] { border: 2px solid var(--cai-accent); animation: card-step-pulse 1.6s ease-in-out infinite; }
+.card-steps__dot[data-step="waiting"],
+.card-steps__dot[data-step="paused"] { border: 2px solid var(--cai-warning); }
+.card-steps__dot[data-step="blocked"] { background: var(--cai-danger); }
+.card-steps__dot[data-step="stopped"] { border: 2px solid #94a3b8; }
+.card-steps__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-steps__count { margin-left: auto; flex-shrink: 0; color: var(--cai-text-faint); font-variant-numeric: tabular-nums; }
+.card-steps--done .card-steps__label { color: var(--cai-text-faint); }
+
+@keyframes card-step-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.35); }
+  50% { box-shadow: 0 0 0 3px rgba(99, 102, 241, 0); }
+}
+
+/* ---- Avatars (task-avatars.blade.php) ---- */
+
+.avatar-stack { display: flex; align-items: center; }
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--avatar-color, var(--cai-accent));
+  border: 2px solid #fff;
+  box-shadow: var(--cai-shadow-avatar-ring);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.avatar + .avatar { margin-left: -10px; }
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+
+/* ---- Subtasks block "behind" the card (card.blade.php 172-197) ---- */
+
+.kanban-card__edge-bottom {
+  margin: 14px -14px -14px;
+  height: 14px;
+  background: var(--cai-surface);
+  border-radius: 0 0 12px 12px;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  z-index: 2;
+}
+
+.kanban-card__subtasks {
+  margin: 0 -14px -14px;
+  background: var(--cai-surface-muted);
+  padding: 24px 14px 14px;
+  border-radius: 0 0 11px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.subtask-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cai-text);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  padding: 8px 10px;
+  border-radius: var(--cai-radius-sm);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.subtask-link:hover { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); transform: translateY(-1px); }
+.subtask-link__title { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.subtask-link__title i { font-size: 14px; color: var(--cai-text-faint); }
+
+.status-pill {
+  --pill-color: var(--cai-text-faint);
+  flex-shrink: 0;
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--pill-color) 8%, transparent);
+  color: var(--pill-color);
+  font-weight: 600;
+}
+
+.text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- AI working indicators (task-board-replay-safe.css 947-973) ---- */
+
+.agent-working-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--cai-accent-soft);
+  color: var(--cai-accent-strong);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--cai-radius-chip);
+  animation: agent-working-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes agent-working-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes agent-avatar-pulse-wave {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.06); }
+  70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0), 0 0 0 1px rgba(0, 0, 0, 0.06); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0), 0 0 0 1px rgba(0, 0, 0, 0.06); }
+}
+
+.agent-avatar-working {
+  animation: agent-avatar-pulse-wave 1.5s infinite;
+  border-color: var(--cai-success);
+}
+
+/* ---- Progress strip (index.blade.php handleAgentProgress 6009-6057) ---- */
+
+.agent-progress {
+  margin-top: 10px;
+  padding: 8px;
+  background: var(--cai-surface-subtle);
+  border: 1px solid #c7d2fe;
+  border-radius: var(--cai-radius-sm);
+  font-size: 12px;
+}
+
+.agent-progress__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--cai-accent-strong);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.agent-progress__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-progress__pct {
+  flex-shrink: 0;
+  background: var(--cai-accent-soft);
+  color: var(--cai-accent-strong);
+  border-radius: var(--cai-radius-chip);
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.agent-progress__track { height: 4px; border-radius: 4px; background: #e2e8f0; overflow: hidden; }
+
+.agent-progress__bar {
+  height: 100%;
+  width: var(--progress, 0%);
+  background-color: var(--cai-accent);
+  background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+  background-size: 1rem 1rem;
+  animation: agent-progress-stripes 1s linear infinite;
+  transition: width 0.4s ease;
+}
+
+@keyframes agent-progress-stripes {
+  from { background-position: 1rem 0; }
+  to { background-position: 0 0; }
+}
+
+.agent-progress--completed .agent-progress__row { color: var(--cai-success-strong); }
+.agent-progress--completed .agent-progress__bar { background-color: var(--cai-success); animation: none; background-image: none; }
+.agent-progress--failed { border-color: #fecaca; }
+.agent-progress--failed .agent-progress__row { color: var(--cai-danger); margin-bottom: 0; }
+
+/* ---- Drag placeholder and dragged clone (index.blade.php 5209-5269) ---- */
+
+.kanban-ghost {
+  border: 2px dashed var(--cai-text-ghost) !important;
+  background: var(--cai-surface-subtle) !important;
+  box-shadow: none !important;
+}
+.kanban-ghost:hover { transform: none; }
+.kanban-ghost * {
+  color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.kanban-ghost i,
+.kanban-ghost svg,
+.kanban-ghost img { opacity: 0 !important; }
+.kanban-ghost .kanban-card__title,
+.kanban-ghost .chip,
+.kanban-ghost .card-phase,
+.kanban-ghost .card-steps,
+.kanban-ghost .card-comment-badge,
+.kanban-ghost .agent-working-badge,
+.kanban-ghost .subtask-link,
+.kanban-ghost .kanban-card__parent a {
+  background-color: #e2e8f0 !important;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%) !important;
+  background-size: 200% 100% !important;
+  animation: ghost-shimmer 1.5s infinite linear !important;
+  border-radius: 6px !important;
+  width: fit-content;
+  max-width: 100%;
+}
+.kanban-ghost .kanban-card__parent,
+.kanban-ghost .kanban-card__subtasks,
+.kanban-ghost .kanban-card__edge-top,
+.kanban-ghost .kanban-card__edge-bottom,
+.kanban-ghost .agent-progress { background: transparent !important; }
+
+@keyframes ghost-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/*
+ * Sortable's own fallback element (appended to body) stays invisible: the floating clone below
+ * follows the pointer instead. In ContentTrail a `transform: ... !important` on it pinned it in
+ * place, which is why ContentTrail added the cursor clone.
+ */
+body > .kanban-drag { opacity: 0 !important; }
+
+/*
+ * Floating card that travels with a drag, a person's or an agent's (index.blade.php 4483-4521,
+ * inline styles moved here). render/dragClone.ts toggles the states.
+ */
+.kanban-card.kanban-cursor-clone {
+  pointer-events: none;
+  margin: 0;
+  transform-origin: top left;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: scale(0.5) rotate(4deg);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.kanban-card.kanban-cursor-clone.is-visible { opacity: 0.7; transform: scale(0.7) rotate(2deg); }
+.kanban-card.kanban-cursor-clone.is-leaving { opacity: 0; transform: scale(0.5) rotate(5deg); }
+.kanban-cursor-clone--pointer { position: fixed; z-index: 99999; }
+
+body.cai-dragging,
+body.cai-dragging * { cursor: grabbing !important; }
+
+/* Human move waiting for the orchestrator's answer */
+.kanban-card.is-pending { opacity: 0.7; cursor: progress; }
+.kanban-card.is-pending::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--cai-accent-soft);
+  border-top-color: var(--cai-accent);
+  animation: card-pending-spin 0.8s linear infinite;
+}
+@keyframes card-pending-spin { to { transform: rotate(360deg); } }
+
+/* Move refused by the orchestrator: the card slides back and flashes */
+.kanban-card.is-rejected {
+  box-shadow: 0 0 0 2px var(--cai-danger) !important;
+  animation: card-reject 0.4s ease;
+}
+@keyframes card-reject {
+  0%, 100% { translate: 0; }
+  25% { translate: -4px 0; }
+  75% { translate: 4px 0; }
+}
+
+/* Card leaving the board (animateAiTrashTask 827-834) */
+.kanban-card--leaving {
+  transition: transform 0.3s ease, opacity 0.3s ease !important;
+  transform: scale(0.8) !important;
+  opacity: 0 !important;
+}
+
+/* New card pop (animateAiCreateSubtask 713-720) */
+.kanban-card--pop { transform: scale(1.05); }
+
+/* ---- Reduced motion (new; ContentTrail only guarded the working pulse) ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-working-badge,
+  .agent-avatar-working,
+  .agent-progress__bar,
+  .card-steps__dot,
+  .kanban-ghost .kanban-card__title,
+  .kanban-ghost .chip { animation: none !important; }
+  .kanban-card,
+  .subtask-link,
+  .agent-progress__bar { transition: none; }
+  .kanban-card:hover { transform: none; }
+  .kanban-card.is-rejected { animation: none; }
+  .kanban-card.kanban-cursor-clone { transition: none; }
+  .kanban-card.is-pending::after { animation-duration: 2.4s; }
+  .quick-add-trigger,
+  .quick-add-trigger *,
+  .quick-add-trigger.active,
+  .quick-add-trigger.active * { transition: none !important; }
+}
+
+.cai-reduced-motion .agent-working-badge,
+.cai-reduced-motion .agent-avatar-working,
+.cai-reduced-motion .agent-progress__bar,
+.cai-reduced-motion .card-steps__dot { animation: none !important; }
+.cai-reduced-motion .quick-add-trigger,
+.cai-reduced-motion .quick-add-trigger *,
+.cai-reduced-motion .kanban-column-archive { transition: none !important; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* A stopped Agent Hub task's unfinished card: the mark, and the one action that carries it on. */
+.chip--stopped { --chip-color: #fffbeb; --chip-text: #92400e; background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.kanban-card__stopped { margin: -2px 0 12px; }
+.kanban-card__continue {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--cai-accent);
+  background: var(--cai-surface); color: var(--cai-accent);
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.kanban-card__continue:hover:not(:disabled) { background: var(--cai-accent); color: #fff; }
+.kanban-card__continue:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+.kanban-card__continue:disabled { opacity: 0.6; cursor: progress; }

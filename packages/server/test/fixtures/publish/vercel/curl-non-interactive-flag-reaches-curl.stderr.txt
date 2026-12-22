@@ -1,0 +1,7 @@
+Vercel CLI 65.0.0
+Retrieving project…
+> You require a deployment protection bypass token to access this deployment... Generating one now...
+> Successfully generated deployment protection bypass token for project prj_PVYjKiDHjbGljkPFBxCAuANrrjHL
+
+curl: option --non-interactive: is unknown
+curl: try 'curl --help' or 'curl --manual' for more information

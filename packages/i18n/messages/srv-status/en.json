@@ -1,0 +1,20 @@
+{
+  "srv_status_not_found": "This monitoring target is no longer available.",
+  "srv_status_token_required": "Enter a new access token when connecting or changing the endpoint.",
+  "srv_status_limit": "You can monitor up to 12 targets at once. Pause another target first.",
+  "srv_status_task_title": "Add application measurements",
+  "srv_status_task_acceptance": "Authenticated application measurements work in the deployed runtime without exposing request details or secrets.",
+  "srv_status_activity_command": "Running a command",
+  "srv_status_activity_read": "Reading files",
+  "srv_status_activity_search": "Searching files",
+  "srv_status_activity_web": "Searching the web",
+  "srv_status_activity_web_read": "Reading a web page",
+  "srv_status_activity_edit": "Editing files",
+  "srv_status_activity_wait": "Waiting for a result",
+  "srv_status_activity_image": "Creating an image",
+  "srv_status_activity_image_save": "Saving an image",
+  "srv_status_activity_subagent": "Subagent: {role}",
+  "srv_status_activity_subagent_default": "Running a subagent",
+  "srv_status_activity_using": "Using a tool: {tool}",
+  "srv_status_activity_running": "Running: {command}"
+}

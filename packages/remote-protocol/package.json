@@ -1,0 +1,15 @@
+{
+  "name": "@orqestria/remote-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end encrypted Remote Control protocol, WebCrypto handshake, multiplexed RPC/SSE framing and stateless WebSocket relay",
+  "exports": {
+    ".": "./src/index.ts",
+    "./relay": "./src/relay.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

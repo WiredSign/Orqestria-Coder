@@ -1,0 +1,2 @@
+Vercel CLI 65.0.0
+> Success! Project orqestria-spike added (example-team) [724ms]

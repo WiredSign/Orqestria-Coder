@@ -1,0 +1,2 @@
+Vercel CLI 65.0.0
+Error: Too many requests - try again in 30 seconds, more info: https://vercel.com/docs/limits (429)

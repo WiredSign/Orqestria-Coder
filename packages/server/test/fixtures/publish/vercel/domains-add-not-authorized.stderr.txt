@@ -1,0 +1,2 @@
+Vercel CLI 65.0.0
+Adding domain orqestria-spike-s1.example.com to project orqestria-spike

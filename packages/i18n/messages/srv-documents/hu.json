@@ -1,0 +1,13 @@
+{
+  "srv_documents_invalid": "A dokumentumkérés érvénytelen fájlt, értéket vagy méretet tartalmaz.",
+  "srv_documents_compile": "Nem sikerült lefordítani a dokumentumot: {details}",
+  "srv_documents_timeout": "A dokumentumművelet leállt vagy túllépte az időkorlátot.",
+  "srv_documents_unavailable": "A PDF Studio nem érhető el. Ellenőrizd az integrációt és a csomagolt erőforrásait.",
+  "srv_documents_preview": "Nem sikerült elkészíteni a PDF előnézetét: {details}",
+  "srv_documents_access": "Ez a futás nem férhet hozzá ehhez a dokumentumhoz, vagy nem módosíthatja.",
+  "srv_documents_revision": "Megváltozott a dokumentum revíziója. Szerkesztés vagy átadás előtt nézd meg a legfrissebbet.",
+  "srv_documents_review": "A végleges átadás előtt nézd meg e revízió minden oldalát, és rögzítsd a tartalmi és vizuális ellenőrzést.",
+  "srv_documents_checks": "A kötelező dokumentumellenőrzések nem sikerültek. Javítsd a dokumentumot, vagy kifejezetten vázlatként add át.",
+  "srv_documents_busy": "A PDF Studio foglalt. Várd meg a folyamatban lévő művelet végét, majd próbáld újra.",
+  "srv_documents_settings": "A PDF Studio beállítását az Integrációknál módosítsd."
+}

@@ -1,0 +1,26 @@
+{
+  "envs": [
+    {
+      "key": "SPIKE_VAR",
+      "type": "sensitive",
+      "visibility": "secret",
+      "target": [
+        "preview"
+      ],
+      "configurationId": null,
+      "createdAt": 1792565150535,
+      "updatedAt": 1792565150535
+    },
+    {
+      "key": "SPIKE_VAR",
+      "type": "sensitive",
+      "visibility": "secret",
+      "target": [
+        "production"
+      ],
+      "configurationId": null,
+      "createdAt": 1792565138935,
+      "updatedAt": 1792565138935
+    }
+  ]
+}

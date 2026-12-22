@@ -1,0 +1,142 @@
+/*
+ * Design tokens extracted from ContentTrail (see ai-dev-spec/CONTENTTRAIL-AUDIT.md, extraction step 2).
+ *
+ * Origin legend:
+ *   [ct] first-party ContentTrail values (inline styles in task-board/card.blade.php,
+ *        task-board/index.blade.php, task-board-replay-safe.css, sidebar.blade.php).
+ *   [wa] values taken from the Webadmin theme (Themesdesign). These are plain values
+ *        re-declared here, not copied theme files; still pending licence decision D2.
+ */
+:root {
+  /* Typography */
+  --cai-font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; /* [wa] */
+  --cai-font-nav: "Montserrat", var(--cai-font-sans); /* [wa] sidebar menu items */
+  --cai-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; /* [ct] cursor mark */
+
+  /* Surfaces */
+  --cai-page-bg: #f8f9fb; /* [wa] --bs-body-bg */
+  --cai-surface: #ffffff; /* [ct] */
+  --cai-surface-muted: #f1f5f9; /* [ct] parent/subtask strip */
+  --cai-surface-subtle: #f8fafc; /* [ct] selector button, ghost */
+  --cai-column-bg: rgba(255, 255, 255, 0.6); /* [ct] */
+  --cai-sidebar-bg: #ffffff; /* [wa] */
+  --cai-sidebar-border: #eff0f2; /* [wa] */
+  --cai-sidebar-active-bg: #f3f5f9; /* [wa] */
+
+  /* Text (slate scale) [ct] */
+  --cai-text-strong: #1e293b;
+  --cai-text: #475569;
+  --cai-text-muted: #5d6b80; /* a11y: ContentTrail #64748b fell to 4.1–4.3:1 on tinted panels */
+  --cai-text-faint: #5d6b80; /* a11y: was #94a3b8 (2.6:1); meets 4.5:1 on white and on every tinted panel */
+  --cai-text-ghost: #cbd5e1;
+  --cai-nav-text: #6b7280; /* [wa] --bs-sidebar-menu-item-color #7b8190, darkened for 4.5:1 contrast */
+  --cai-nav-text-active: #2e3032; /* [wa] */
+
+  /* Lines */
+  --cai-border: rgba(0, 0, 0, 0.06); /* [ct] */
+  --cai-border-soft: rgba(0, 0, 0, 0.05); /* [ct] card */
+  --cai-border-hover: rgba(0, 0, 0, 0.1); /* [ct] */
+  --cai-input-border: #e2e8f0; /* [ct] */
+
+  /* Brand and accents [ct] */
+  --cai-accent: #6366f1;
+  --cai-accent-strong: #4f46e5;
+  --cai-accent-soft: #eef2ff;
+  --cai-accent-violet: #8b5cf6;
+  --cai-accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --cai-ai-gradient: linear-gradient(135deg, #a855f7, #d946ef);
+  --cai-cursor-gradient-from: #3b82f6;
+  --cai-cursor-gradient-to: #8b5cf6;
+  /* [ct] "Create content" button, sidebar.blade.php 257: 135deg #6366f1 → #ef5f5f. a11y: both stops 11% darker,
+     since white 14px text fell to 3.7:1 under the label; now at least 4.5:1 wherever the label sits. */
+  --cai-cta-gradient: linear-gradient(135deg, #585bd6, #d55555);
+  --cai-cta-shadow: 0 4px 14px rgba(99, 102, 241, 0.35); /* [ct] */
+  --cai-cta-shadow-hover: 0 6px 20px rgba(99, 102, 241, 0.45); /* [ct] */
+  --cai-dark-button: #0f172a; /* [ct] "New Task" button */
+  --cai-success: #22c55e;
+  --cai-success-strong: #10b981;
+  --cai-warning: #f59e0b;
+  --cai-danger: #ef4444;
+
+  /* Work item types (task/subtask from ContentTrail; epic/bug/spike mapped onto CT hues) */
+  --cai-type-task: #6366f1;
+  --cai-type-subtask: #0ea5e9;
+  --cai-type-epic: #8b5cf6;
+  --cai-type-bug: #e11d48;
+  --cai-type-spike: #f59e0b;
+
+  /* Priorities [ct] */
+  --cai-priority-low: #94a3b8;
+  --cai-priority-medium: #3b82f6;
+  --cai-priority-high: #f97316;
+  --cai-priority-urgent: #ef4444;
+
+  /* Radii [ct] */
+  --cai-radius-chip: 6px;
+  --cai-radius-sm: 8px;
+  --cai-radius-md: 10px;
+  --cai-radius-card: 12px;
+  --cai-radius-column: 16px;
+  --cai-radius-pill: 20px;
+
+  /* Shadows [ct] */
+  --cai-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.03);
+  --cai-shadow-card-hover: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --cai-shadow-drag: 0 20px 40px rgba(0, 0, 0, 0.2);
+  --cai-shadow-ghost-clone: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --cai-shadow-menu: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --cai-shadow-avatar-ring: 0 0 0 1px rgba(0, 0, 0, 0.06);
+
+  /* Motion [ct] */
+  --cai-ease-sortable: cubic-bezier(0.25, 1, 0.5, 1);
+  --cai-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout [wa] */
+  --cai-sidebar-width: 270px;
+  --cai-sidebar-collapsed-width: 70px;
+  --cai-topbar-height: 75px;
+
+  /* Workflows canvas (docs/superpowers/specs/2026-10-19-workflows-mockup.html) */
+  --cai-kind-document: var(--cai-accent); /* indigo */
+  --cai-kind-change: #059669; /* emerald */
+  --cai-kind-check: #d97706; /* amber */
+  --cai-kind-plan: var(--cai-accent-violet);
+  --cai-kind-knowledge: #0d9488; /* teal */
+  --cai-kind-automatic: #b8c0d4; /* the dashed edge of an automatic step */
+  --cai-canvas-bg: #f6f7fb;
+  --cai-canvas-top: #f4f5fc;
+  --cai-canvas-dot: rgba(122, 132, 178, 0.34); /* the fine grid */
+  --cai-canvas-dot-major: rgba(108, 118, 170, 0.6); /* every fourth dot */
+  --cai-canvas-glow-start: rgba(129, 140, 248, 0.12); /* light blue, top left */
+  --cai-canvas-glow-end: rgba(167, 139, 250, 0.17); /* lavender, top right */
+  --cai-edge: #b3bcef;
+  --cai-edge-auto: #c3c9dc;
+  --cai-edge-head: #9aa6ec;
+  --cai-glass: rgba(255, 255, 255, 0.88);
+  --cai-shadow-node: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 28px -14px rgba(30, 41, 99, 0.28);
+  --cai-shadow-node-hover: 0 2px 4px rgba(15, 23, 42, 0.06), 0 16px 34px -16px rgba(30, 41, 99, 0.38);
+  --cai-shadow-glass: 0 4px 16px -8px rgba(30, 41, 99, 0.2);
+  --cai-radius-end: 30px; /* the round side of the Start and Done cards */
+  --cai-chip-skill-bg: #f5f3ff;
+  --cai-chip-skill-text: #6d28d9;
+  --cai-chip-reads-bg: #f0fdfa;
+  --cai-chip-reads-text: #0f766e;
+  --cai-chip-saves-bg: #ecfeff;
+  --cai-chip-saves-text: #0e7490;
+  --cai-gate-bg: #fffbeb;
+  --cai-gate-text: #b45309;
+  --cai-gate-border: #fde68a;
+  --cai-ready-bg: #ecfdf5;
+  --cai-ready-text: #047857;
+  --cai-problem-bg: #fef2f2;
+  --cai-problem-border: #fecaca;
+  --cai-danger-strong: #b91c1c;
+
+  /* Knowledge steps: a document that looks outdated (Knowledge Base page), one the review handed on (task) */
+  --cai-outdated-bg: var(--cai-problem-bg);
+  --cai-outdated-border: var(--cai-problem-border);
+  --cai-outdated-text: #991b1b;
+  --cai-outdated-by: #7f1d1d;
+  --cai-review-tag-bg: #ccfbf1;
+  --cai-review-tag-text: #115e59;
+}

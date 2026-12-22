@@ -1,0 +1,12 @@
+{
+  "specialist_team_discovery_title": "Cégfelmérés és ötletkutatás",
+  "specialist_team_discovery_description": "Térképezd fel a céged működését, tárd fel az ügyféligényeket, és ellenőrizd az ötleteket bizonyítékokkal.",
+  "specialist_team_opensource_title": "Nyílt forráskódú rendszerek",
+  "specialist_team_opensource_description": "Vizsgáld meg a biztonságot, a karbantartást és a licencfeltételeket, majd tervezz fenntartható bővítéseket.",
+  "specialist_team_frontend_title": "Frontend és designrendszerek",
+  "specialist_team_frontend_description": "Építs akadálymentes komponenseket, következetes designrendszereket és megbízható, keretrendszerhez illő felületeket.",
+  "specialist_team_ai_title": "AI-automatizálás és költségkontroll",
+  "specialist_team_ai_description": "Válassz megfelelő API-kat, szabj költségkeretet, és építs mérhető, helyreállítható AI-folyamatokat.",
+  "specialist_team_recovery_title": "Mentés és helyreállítás",
+  "specialist_team_recovery_description": "Védd a kritikus adatokat, és igazold, hogy a szolgáltatások a vállalt időn belül visszaállíthatók."
+}

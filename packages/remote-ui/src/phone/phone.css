@@ -1,0 +1,850 @@
+/* Phone shell: pairing, sign-in and the install guide (the app itself is styled by ../styles.css). */
+html, body, #phone-root {
+  margin: 0;
+  min-height: 100dvh;
+  background: #ffffff;
+  color: #18181b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.phone-gate {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  --phone-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --phone-ink: #0f172a;
+}
+
+/* The Orqestria Legal sign-in layout on a plain white page: no card box around it. */
+.phone-gate__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.phone-gate__brand {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+/* The start screen's mark (packages/ui/assets/splash.css): a soft glow, and while signing in it breathes
+   and a thin light runs around it. */
+.phone-gate__orb {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 8px;
+}
+.phone-gate__orb img { position: relative; display: block; width: 112px; height: 112px; }
+.phone-gate__orb::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #f472b6, #a855f7, #6366f1, #38bdf8, #f472b6);
+  filter: blur(26px);
+  opacity: 0.22;
+}
+.phone-gate__orb::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 62%, rgb(168 85 247 / 75%) 92%, transparent 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.phone-gate.is-busy .phone-gate__orb::after { opacity: 1; }
+
+.phone-gate__name {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+
+.phone-gate__product {
+  font: 600 15px/1.2 var(--phone-display);
+  letter-spacing: 0.01em;
+  color: #64748b;
+}
+
+.phone-gate__title {
+  margin: 0;
+  font: 700 23px/1.2 var(--phone-display);
+  letter-spacing: -0.025em;
+  color: var(--phone-ink);
+}
+
+.phone-gate__brand + .phone-gate__title {
+  margin: 28px 0 10px;
+  font-size: 30px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.phone-gate__card h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--phone-ink);
+}
+
+.phone-gate__msg {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #3f3f46;
+}
+
+.phone-gate__msg.is-error {
+  color: #b91c1c;
+}
+
+.phone-gate__hint {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.phone-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--phone-ink, #0f172a);
+  color: #ffffff;
+  font: 600 15px/1.25 var(--phone-display, inherit);
+  cursor: pointer;
+}
+
+.phone-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.phone-button--light {
+  background: #ffffff;
+  color: var(--phone-ink, #18181b);
+  border: 1px solid #e2e8f0;
+}
+
+.phone-gate .phone-gate__login {
+  min-height: 60px;
+  padding: 12px 16px;
+  gap: 12px;
+  border-radius: 18px;
+  font: 700 17px/1.25 var(--phone-display);
+  white-space: normal;
+}
+
+.phone-gate__login:disabled,
+.phone-gate__login[aria-busy="true"] {
+  opacity: 0.92;
+}
+
+.phone-gate__fingerprint {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.phone-gate__checkmark {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: #43de98;
+}
+
+.phone-add-app {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--phone-ink, #18181b);
+  font: 600 14px/1.3 var(--phone-display, inherit);
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.phone-add-app img {
+  flex: none;
+  border-radius: 7px;
+}
+
+.phone-add-app__plus {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  color: #6d5dfc;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phone-gate.is-busy .phone-gate__orb { animation: phone-breathe 2.4s ease-in-out infinite; }
+  .phone-gate.is-busy .phone-gate__orb::before { animation: phone-glow 2.4s ease-in-out infinite; }
+  .phone-gate.is-busy .phone-gate__orb::after { animation: phone-spin 1.4s linear infinite; }
+  @keyframes phone-breathe { 50% { transform: scale(1.05); } }
+  @keyframes phone-glow { 50% { opacity: 0.6; } }
+  @keyframes phone-spin { to { transform: rotate(360deg); } }
+  .phone-gate__login[aria-busy="true"] .phone-gate__fingerprint { animation: phone-identify 1s ease-in-out infinite alternate; }
+  .phone-gate__checkmark { animation: phone-confirm 0.26s cubic-bezier(0.2, 0.8, 0.2, 1.25) both; }
+  @keyframes phone-identify { to { opacity: 0.65; transform: scale(0.9); } }
+  @keyframes phone-confirm { from { opacity: 0; transform: scale(0.55); } }
+}
+
+.phone-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #d4d4d8;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.phone-code {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.phone-code__label,
+.phone-code__hint {
+  font-size: 13px;
+  color: #71717a;
+}
+
+.phone-code__digits {
+  display: inline-flex;
+  gap: 12px;
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.phone-code__group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.phone-install-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  gap: 8px;
+  width: 100%;
+}
+
+.phone-install-actions .phone-button--light {
+  width: 48px;
+  padding: 0;
+  border: 0;
+  background: #eef0ff;
+  color: #4f46e5;
+}
+
+@media (max-width: 380px) {
+  .phone-install-actions .phone-add-app__plus { display: none; }
+}
+
+.phone-install {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.phone-install h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.phone-install__switch {
+  display: flex;
+  gap: 8px;
+}
+
+.phone-install__switch button {
+  flex: 1;
+  min-height: 40px;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  background: #ffffff;
+  font: inherit;
+}
+
+.phone-install__switch button[aria-pressed="true"] {
+  background: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
+}
+
+.phone-install__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phone-install__steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.phone-install__steps small {
+  display: block;
+  color: #71717a;
+}
+
+.phone-install__mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e4e4e7;
+  text-align: center;
+  line-height: 24px;
+  font-size: 13px;
+}
+
+.phone-install-dialog {
+  width: min(92vw, 380px);
+  padding: 20px;
+  border: 0;
+  border-radius: 16px;
+}
+
+.phone-install__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.phone-install__fallback {
+  font-size: 13px;
+  color: #71717a;
+}
+
+.phone-more {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phone-more h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.phone-devices__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- The phone's frame, after Orqestria Legal's mobile frame (nav.ts) ---- */
+.rui-shell[data-platform="phone"] {
+  --m-head: calc(54px + env(safe-area-inset-top, 0px));
+  --m-bar-h: 62px;
+  --m-bar-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  --m-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --m-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --m-glass: rgba(255, 255, 255, 0.74);
+  --m-glass-strong: rgba(255, 255, 255, 0.9);
+  --m-glass-border: rgba(255, 255, 255, 0.7);
+  --m-glass-shadow: 0 12px 32px -10px rgba(46, 24, 110, 0.28), 0 2px 6px rgba(46, 24, 110, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --m-ink: #1d1b2e;
+  --m-ink-soft: #7a7790;
+  --m-active: #5b3fd6;
+  box-sizing: border-box;
+  height: 100dvh;
+  min-height: 0;
+  padding-top: var(--m-head);
+  padding-bottom: calc(var(--m-bar-h) + var(--m-bar-bottom) + 10px);
+  background: linear-gradient(180deg, #f6f3fd 0%, #ffffff 40%);
+}
+/* The page scrolls inside the frame; in the hub only the messages scroll and the composer stays above the bar. */
+.rui-shell[data-platform="phone"] .rui-pane { min-height: 0; padding-top: 8px; }
+.rui-shell[data-platform="phone"] .rui-pane--hub { overflow: hidden; }
+.rui-shell[data-platform="phone"] .rui-pane--hub .rui-messages { min-height: 0; }
+
+.rui-m-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rui-m-icon--fill { fill: currentColor; stroke: none; }
+
+/* header: the project's name, centred */
+.rui-m-head {
+  position: fixed;
+  z-index: 1200;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--m-head);
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, rgba(243, 239, 252, 0.86) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.rui-m-head__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--m-ink);
+  font: 700 17px/1.2 var(--phone-display, -apple-system, sans-serif);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.rui-m-head__place[hidden] { display: none; }
+.rui-m-head__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rui-m-head__chevron { width: 18px; height: 18px; color: var(--m-ink-soft); flex: none; }
+
+/* bottom glass bar */
+.rui-m-bar {
+  position: fixed;
+  z-index: 1400;
+  left: 12px;
+  right: 12px;
+  bottom: var(--m-bar-bottom);
+  height: var(--m-bar-h);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  border: 1px solid var(--m-glass-border);
+  border-radius: calc(var(--m-bar-h) / 2);
+  background: var(--m-glass);
+  box-shadow: var(--m-glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+.rui-m-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--m-ink-soft);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease, transform 0.28s var(--m-spring);
+}
+.rui-m-tab__icon { position: relative; display: grid; place-items: center; }
+.rui-m-tab__icon > svg { grid-area: 1 / 1; }
+.rui-m-tab__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 10px var(--phone-display, -apple-system, sans-serif); letter-spacing: -0.01em; }
+.rui-m-tab[aria-current="page"], .rui-m-more[data-active], .rui-m-more[aria-expanded="true"] { color: var(--m-active); }
+.rui-m-tab[aria-current="page"] .rui-m-tab__label, .rui-m-more[data-active] .rui-m-tab__label { font-weight: 700; }
+
+/* the "…" turns into a × while its sheet is open */
+.rui-m-more .rui-m-tab__icon > svg { transition: transform 0.4s var(--m-spring), opacity 0.2s ease; }
+.rui-m-more .rui-m-tab__icon > svg:nth-child(2) { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+.rui-m-more[aria-expanded="true"] .rui-m-tab__icon > svg:nth-child(2) { opacity: 1; transform: none; }
+.rui-m-more[aria-expanded="true"] .rui-m-tab__icon > svg:first-child { opacity: 0; transform: rotate(90deg) scale(0.6); }
+.rui-m-more__dot { position: absolute; top: -2px; right: -4px; width: 8px; height: 8px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 2px var(--m-glass-strong); }
+.rui-m-more__dot[hidden] { display: none; }
+
+.rui-m-badge { position: absolute; top: -5px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #e5484d; color: #fff; font: 700 10.5px/18px var(--phone-display, -apple-system, sans-serif); text-align: center; box-shadow: 0 0 0 2px var(--m-glass-strong); }
+.rui-m-badge[hidden] { display: none; }
+
+/* the active area: a short line under its label that springs to the new place */
+.rui-m-lens {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 16px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--m-active);
+  opacity: 0;
+  transform: translateX(calc(var(--x, 0px) + var(--w, 0px) / 2 - 8px)) scaleX(0);
+  transition: transform 0.42s var(--m-spring), opacity 0.2s ease;
+  pointer-events: none;
+}
+.rui-m-bar[data-has-active] .rui-m-lens { opacity: 1; transform: translateX(calc(var(--x, 0px) + var(--w, 0px) / 2 - 8px)) scaleX(1); }
+
+/* the raised main button: the desktop's call to action, in its gradient */
+.rui-m-main-wrap { position: relative; flex: none; margin: -22px 4px 0; }
+.rui-m-main {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 3px solid var(--m-glass-strong);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b5bd6 0%, #8b5cf6 50%, #c0577a 100%);
+  color: #fff;
+  box-shadow: 0 10px 24px -6px rgba(124, 58, 237, 0.55), 0 2px 6px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s var(--m-spring);
+}
+.rui-m-main .rui-m-icon { width: 27px; height: 27px; stroke-width: 2; }
+.rui-m-main__ring { position: absolute; inset: -7px; border: 2px solid rgba(139, 92, 246, 0.4); border-radius: 50%; pointer-events: none; }
+.rui-m-main-pick {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--m-glass-strong);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--m-active);
+  box-shadow: 0 2px 6px rgba(46, 24, 110, 0.18);
+  cursor: pointer;
+}
+/* a bigger target than it looks */
+.rui-m-main-pick::before { content: ''; position: absolute; inset: -9px; }
+.rui-m-main-pick .rui-m-icon { width: 16px; height: 16px; stroke-width: 2.4; transition: transform 0.3s var(--m-spring); }
+.rui-m-main-pick[aria-expanded="true"] .rui-m-icon { transform: rotate(180deg); }
+
+.rui-m-tab:active, .rui-m-tile:active, .rui-m-row:active { transform: scale(0.92); transition-duration: 0.08s; }
+.rui-m-main:active { transform: scale(0.88); transition-duration: 0.08s; }
+
+/* sheets */
+.rui-m-scrim {
+  position: fixed;
+  z-index: 1300;
+  inset: 0;
+  background: rgba(24, 14, 60, 0.16);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.34s var(--m-ease);
+}
+.rui-m-scrim[data-open] { opacity: 1; }
+.rui-m-scrim[hidden], .rui-m-sheet[hidden] { display: none; }
+.rui-m-sheet {
+  position: fixed;
+  z-index: 1350;
+  left: 10px;
+  right: 10px;
+  bottom: calc(var(--m-bar-bottom) + var(--m-bar-h) + 10px);
+  max-height: min(72dvh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 8px 14px 16px;
+  border: 1px solid var(--m-glass-border);
+  border-radius: 30px;
+  background: var(--m-glass-strong);
+  color: var(--m-ink);
+  box-shadow: 0 24px 60px -16px rgba(46, 24, 110, 0.4), var(--m-glass-shadow);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  opacity: 0;
+  transform: translateY(14px) scale(0.6);
+  transform-origin: 50% calc(100% + 40px);
+  transition: transform 0.4s var(--m-ease), opacity 0.28s ease;
+}
+.rui-m-sheet[data-sheet="more"] { transform-origin: calc(100% - 20px) calc(100% + 40px); }
+.rui-m-sheet[data-open] { opacity: 1; transform: translateY(var(--pull, 0px)) scale(1); }
+.rui-m-grabber { display: block; width: 38px; height: 5px; margin: 2px auto 12px; border-radius: 3px; background: var(--m-ink-soft); opacity: 0.35; }
+.rui-m-sheet__title { margin: 0 6px 6px; font: 700 12px var(--phone-display, -apple-system, sans-serif); letter-spacing: 0.06em; text-transform: uppercase; color: var(--m-ink-soft); }
+
+.rui-m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 6px; }
+.rui-m-tile {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--m-ink);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.28s var(--m-spring);
+}
+.rui-m-tile__icon {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(124, 92, 255, 0.14), rgba(124, 92, 255, 0.06));
+  color: var(--m-active);
+}
+.rui-m-tile__icon .rui-m-badge { top: -4px; right: -6px; }
+.rui-m-tile__label { max-width: 100%; text-align: center; overflow-wrap: anywhere; font: 600 11px/1.25 var(--phone-display, -apple-system, sans-serif); }
+
+.rui-m-row {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--m-ink);
+  font: 600 16px var(--phone-display, -apple-system, sans-serif);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.28s var(--m-spring), background-color 0.2s ease;
+}
+.rui-m-row[aria-current="true"], .rui-m-row[aria-checked="true"] { background: rgba(124, 92, 255, 0.1); }
+.rui-m-row__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rui-m-row__plain { width: 36px; height: 36px; display: grid; place-items: center; color: var(--m-ink-soft); }
+.rui-m-check { width: 20px; height: 20px; color: var(--m-active); stroke-width: 2.2; }
+.rui-m-folder {
+  flex: none;
+  width: 36px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px 8px 8px 8px;
+  background: linear-gradient(160deg, #b9a6ff, #8b6cf6);
+  color: #fff;
+  font: 800 11px var(--phone-display, -apple-system, sans-serif);
+  letter-spacing: 0.02em;
+}
+
+/* items arrive one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .rui-m-sheet :is(.rui-m-tile, .rui-m-row) { opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease, transform 0.36s var(--m-ease); }
+  .rui-m-sheet[data-open] :is(.rui-m-tile, .rui-m-row) { opacity: 1; transform: none; }
+  .rui-m-sheet[data-open] :is(.rui-m-tile, .rui-m-row):nth-of-type(2) { transition-delay: 0.03s; }
+  .rui-m-sheet[data-open] :is(.rui-m-tile, .rui-m-row):nth-of-type(3) { transition-delay: 0.06s; }
+  .rui-m-sheet[data-open] :is(.rui-m-tile, .rui-m-row):nth-of-type(n+4) { transition-delay: 0.09s; }
+  .rui-m-main__ring { animation: phone-ring 2.8s ease-in-out infinite; }
+  @keyframes phone-ring { 50% { transform: scale(1.06); opacity: 0.5; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rui-m-sheet, .rui-m-scrim, .rui-m-lens { transition: none; }
+}
+
+/* ---- The phone chat, after Orqestria Legal's chat ---- */
+@property --rui-input-angle { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.rui-shell[data-platform="phone"] .rui-pane--hub { gap: 10px; padding: 6px 14px 10px; }
+
+/* conversations: soft pills */
+.rui-shell[data-platform="phone"] .rui-conv-strip { gap: 6px; padding: 2px 2px 6px; scrollbar-width: none; }
+.rui-shell[data-platform="phone"] .rui-conv-strip::-webkit-scrollbar { display: none; }
+.rui-shell[data-platform="phone"] .rui-chip {
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid #e9e3fb;
+  background: rgba(255, 255, 255, 0.85);
+  color: #4b4763;
+  font: 600 13px var(--phone-display);
+  box-shadow: 0 1px 2px rgba(46, 24, 110, 0.05);
+}
+.rui-shell[data-platform="phone"] .rui-chip:first-child { color: #5b3fd6; border-style: dashed; }
+.rui-shell[data-platform="phone"] .rui-chip.is-active { background: rgba(124, 92, 255, 0.12); border-color: rgba(124, 92, 255, 0.35); color: #4c2fc4; }
+
+/* messages */
+.rui-shell[data-platform="phone"] .rui-messages { gap: 18px; padding: 4px 2px 8px; overscroll-behavior: contain; }
+.rui-shell[data-platform="phone"] .rui-msg-row__avatar { margin-top: 2px; background: #fff; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2); }
+.rui-shell[data-platform="phone"] .rui-msg {
+  max-width: 82%;
+  padding: 13px 15px;
+  font: 400 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: anywhere;
+}
+.rui-shell[data-platform="phone"] .rui-msg--user { background: #f4f4f5; color: #18181b; border: 1px solid #e4e4e7; border-radius: 20px 20px 6px 20px; }
+.rui-shell[data-platform="phone"] .rui-msg--assistant { background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 6px 20px 20px 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
+
+/* empty chat: the mark and a question */
+.rui-shell[data-platform="phone"] .rui-chat-empty { gap: 10px; }
+.rui-chat-empty__mark { width: 64px; height: 64px; filter: drop-shadow(0 10px 22px rgba(139, 92, 246, 0.35)); }
+.rui-shell[data-platform="phone"] .rui-chat-empty h2 { font: 700 21px/1.25 var(--phone-display); color: #1d1b2e; letter-spacing: -0.01em; }
+.rui-shell[data-platform="phone"] .rui-chat-empty .rui-muted { max-width: 280px; font-size: 14px; line-height: 1.45; }
+
+/* composer: a rounded glass box with a slowly turning colour glow */
+.rui-shell[data-platform="phone"] .rui-composer {
+  position: relative;
+  isolation: isolate;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  transition: transform 0.3s ease;
+}
+.rui-shell[data-platform="phone"] .rui-composer::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -2;
+  border-radius: 27px;
+  opacity: 0.28;
+  filter: blur(4px);
+  background: conic-gradient(from var(--rui-input-angle), #a855f7, #ec4899, #f43f5e, #8b5cf6, #3b82f6, #06b6d4, #a855f7);
+  transition: opacity 0.3s ease, filter 0.3s ease, inset 0.3s ease;
+}
+.rui-shell[data-platform="phone"] .rui-composer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+.rui-shell[data-platform="phone"] .rui-composer.is-focused::before { opacity: 0.6; filter: blur(6px); inset: -2px; }
+.rui-shell[data-platform="phone"] .rui-composer textarea {
+  min-height: 44px;
+  max-height: 160px;
+  margin: 8px 8px 0;
+  padding: 10px 10px 4px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 16px; /* 16px keeps iOS from zooming in */
+  line-height: 1.5;
+}
+.rui-shell[data-platform="phone"] .rui-composer textarea::placeholder { color: #94a3b8; }
+.rui-shell[data-platform="phone"] .rui-composer__bar { padding: 0 10px 10px; }
+.rui-shell[data-platform="phone"] .rui-send { width: 42px; height: 42px; background: linear-gradient(135deg, #5b5bd6, #8b5cf6 55%, #c0577a); opacity: 0.4; }
+.rui-shell[data-platform="phone"] .rui-send.is-active { opacity: 1; box-shadow: 0 6px 16px -4px rgba(139, 92, 246, 0.6); }
+.rui-shell[data-platform="phone"] .rui-send.is-active:active { transform: scale(0.9); }
+@media (prefers-reduced-motion: no-preference) {
+  .rui-shell[data-platform="phone"] .rui-composer { animation: rui-input-spin 6s linear infinite; }
+  .rui-shell[data-platform="phone"] .rui-composer.is-focused { transform: translateY(-2px); animation-duration: 3s; }
+  @keyframes rui-input-spin { to { --rui-input-angle: 360deg; } }
+}
+
+/* The desktop's pages in the More sheet (desktopMenu.ts): its groups under the phone's own tiles. */
+.rui-m-sheet[data-sheet="more"] { max-height: min(78dvh, 640px); overflow-y: auto; overscroll-behavior: contain; }
+.rui-m-sheet__group { margin: 18px 4px 6px; color: #8a8aa3; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.rui-m-tile__icon .bx { font-size: 24px; color: #5b5bd6; }
+.rui-m-sheet[data-sheet="more"] .rui-m-tile__label { hyphens: auto; overflow-wrap: normal; }
+
+/* The brand screen inside the app's shell (connecting, offline: brand.ts) takes the whole page. */
+.rui-shell[data-platform="phone"]:has(> .phone-gate) { padding: 0; }
+
+/* The agents' live browsers (browserView.ts): a pill under the header, a card with the picture when tapped. Look only. */
+.rui-m-browser {
+  position: fixed;
+  z-index: 1300;
+  left: 12px;
+  right: 12px;
+  /* Under the header, where it covers neither the composer nor the bar. */
+  top: calc(var(--m-head) + 6px);
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.rui-m-browser[hidden], .rui-m-browser [hidden] { display: none; }
+.rui-m-browser__pill, .rui-m-browser__card {
+  pointer-events: auto;
+  border: 1px solid var(--m-glass-border);
+  background: var(--m-glass-strong);
+  box-shadow: var(--m-glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  color: var(--m-ink);
+}
+.rui-m-browser__pill {
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font: 600 13px/1.2 var(--phone-display);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rui-m-browser__card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px 12px;
+  border-radius: 22px;
+}
+.rui-m-browser__head { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.rui-m-browser__close { min-width: 36px; min-height: 36px; border: 0; background: none; color: var(--m-ink-soft); font-size: 22px; }
+.rui-m-browser__agents { display: flex; gap: 6px; overflow-x: auto; margin: 4px 0 8px; }
+.rui-m-browser__agent {
+  flex: none;
+  max-width: 70%;
+  padding: 5px 10px;
+  border: 1px solid var(--m-glass-border);
+  border-radius: 999px;
+  background: none;
+  color: var(--m-ink-soft);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rui-m-browser__agent[aria-pressed="true"] { color: var(--m-active); border-color: var(--m-active); }
+.rui-m-browser__expand { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.rui-m-browser__image { display: block; width: 100%; max-height: 52dvh; object-fit: contain; border-radius: 12px; background: #fff; }
+.rui-m-browser__full {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(15, 23, 42, 0.97);
+  color: #fff;
+  pointer-events: auto;
+}
+.rui-m-browser__full .rui-m-browser__close { color: #fff; }
+.rui-m-browser__full-image { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+.rui-m-browser__note { margin: 6px 0 0; color: var(--m-ink-soft); font-size: 13px; }
+.rui-m-browser__note:empty { display: none; }
+/* Open over the whole screen, the card's layer rises above the bar too. */
+.rui-m-browser:has(.rui-m-browser__full:not([hidden])) { z-index: 2000; }

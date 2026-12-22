@@ -1,0 +1,14 @@
+{
+  "srv_intake_missing": "Dieses Projektgespräch ist nicht verfügbar.",
+  "srv_intake_busy": "Dieses Gespräch wird gerade verarbeitet oder wurde bereits abgeschlossen.",
+  "srv_intake_invalid": "Cortex konnte keinen gültigen Projektvorschlag erstellen. Deine Nachricht wurde gespeichert; versuche es erneut.",
+  "srv_intake_unavailable": "Verbinde einen KI-Anbieter, um dein Projekt mit Cortex zu besprechen.",
+  "srv_intake_timeout": "Cortex wurde nicht rechtzeitig fertig. Dein Gespräch wurde gespeichert.",
+  "srv_intake_uncertain": "Die Erstellung wurde gestartet, aber das Ergebnis ist unklar. Prüfe die Projektliste und den Zielordner, bevor du ein weiteres Projekt startest.",
+  "srv_intake_file_limit": "Ein Gespräch kann höchstens {max} Dateien enthalten. Füge die übrigen im Hub hinzu, sobald das Projekt besteht.",
+  "srv_intake_limit": "Dieses Gespräch hat die Größenbegrenzung erreicht. Prüfe den Vorschlag oder starte ein neues Gespräch.",
+  "srv_intake_startup_title": "Vereinbarte erste Version umsetzen",
+  "srv_intake_startup_scope": "Arbeite nach der folgenden freigegebenen Projektbeschreibung und Planung. Zerlege die Arbeit in überprüfbare Umsetzungsschritte einschließlich der gewünschten Umgebungseinrichtung. Kläre blockierende Fragen vor abhängigen Änderungen.",
+  "srv_intake_operations_scope": "Prüfe die gewählte Laufzeit und Fehlerbehandlung und dokumentiere die Wiederherstellung. Der Host wendet die bestätigte lokale Fehlerbehandlung beim Erstellen des Projekts an; lies ihren tatsächlichen Status und teste das gewünschte Verhalten. Die Auswahl für Produktivbetrieb und Sicherheit bleibt Vorbereitung mit den bestehenden Einrichtungs- und Freigabeabläufen. Unentschieden bedeutet nicht aktivieren; ausgeschaltet bleibt ausgeschaltet. Halte die bestehenden Berechtigungsgrenzen ein.",
+  "srv_intake_acceptance": "Weise den wichtigsten Nutzerablauf und die vereinbarten Erfolgskriterien nach; unterscheide eingerichtete, getestete und noch offene Betriebsfunktionen."
+}

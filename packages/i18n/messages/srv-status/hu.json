@@ -1,0 +1,20 @@
+{
+  "srv_status_not_found": "Ez a mérési cél már nem érhető el.",
+  "srv_status_token_required": "Csatlakozáskor vagy a végpont módosításakor adj meg új hozzáférési tokent.",
+  "srv_status_limit": "Egyszerre legfeljebb 12 célt figyelhetsz. Előbb szüneteltess egy másik célt.",
+  "srv_status_task_title": "Alkalmazásmérés beépítése",
+  "srv_status_task_acceptance": "A hitelesített alkalmazásmérés működik a telepített környezetben, kérésrészletek és titkok felfedése nélkül.",
+  "srv_status_activity_command": "Parancs futtatása",
+  "srv_status_activity_read": "Fájlok olvasása",
+  "srv_status_activity_search": "Keresés a fájlokban",
+  "srv_status_activity_web": "Keresés az interneten",
+  "srv_status_activity_web_read": "Weboldal olvasása",
+  "srv_status_activity_edit": "Fájlok szerkesztése",
+  "srv_status_activity_wait": "Várakozás az eredményre",
+  "srv_status_activity_image": "Kép készítése",
+  "srv_status_activity_image_save": "Kép mentése",
+  "srv_status_activity_subagent": "Al-ágens: {role}",
+  "srv_status_activity_subagent_default": "Al-ágens futtatása",
+  "srv_status_activity_using": "Eszköz használata: {tool}",
+  "srv_status_activity_running": "Futtatás: {command}"
+}

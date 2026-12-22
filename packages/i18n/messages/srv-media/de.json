@@ -1,0 +1,9 @@
+{
+  "srv_media_invalid": "Die Medieneinstellungen oder die Anfrage sind ungültig.",
+  "srv_media_test_failed": "Der Gemini-Verbindungstest ist fehlgeschlagen. Prüfe Schlüssel, Modellzugriff und Netzwerk und versuche es erneut.",
+  "srv_media_missing": "Verbinde Gemini unter Integrationen oder in der Verbindungskarte, bevor du eine Sprachaufnahme erstellst.",
+  "srv_media_changed": "Die Verbindung wurde während dieser Anfrage geändert. Aktualisiere vor dem Fortfahren ihren Status.",
+  "srv_media_generation_failed": "Gemini hat kein gültiges Audio zurückgegeben. Prüfe Kontingent und Modellzugriff. Die Anfrage wurde nicht automatisch wiederholt.",
+  "srv_media_readonly": "Dieser Lauf darf keine Medien erzeugen oder speichern.",
+  "srv_media_storage": "Die Medienverbindung konnte nicht gelesen oder gespeichert werden. Bestehende Einstellungen wurden beibehalten."
+}

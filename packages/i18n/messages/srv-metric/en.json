@@ -1,0 +1,13 @@
+{
+  "srv_metric_report_summary": "Metric loop ({command}): {baseline} → {best}, {kept} of {tries} tries kept. Stopped: {stop}.",
+  "srv_metric_report_baseline_failed": "Metric loop not run: {command} printed no number for the baseline, so the task was built once without measuring.",
+  "srv_metric_status_keep": "kept",
+  "srv_metric_status_discard": "reverted",
+  "srv_metric_status_crash": "measurement failed, reverted",
+  "srv_metric_status_judge": "changed the measurement, reverted",
+  "srv_metric_status_no_change": "no change",
+  "srv_metric_stop_max_tries": "all tries used",
+  "srv_metric_stop_time": "time budget used",
+  "srv_metric_stop_allowance": "the run's budget of agent runs is running low",
+  "srv_metric_stop_no_progress": "several tries in a row did not help"
+}

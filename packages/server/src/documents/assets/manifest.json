@@ -1,0 +1,100 @@
+{
+  "fonts": [
+    {
+      "file": "SourceSans3-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/TTF/SourceSans3-Regular.ttf",
+      "sha256": "4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f"
+    },
+    {
+      "file": "SourceSans3-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/TTF/SourceSans3-Bold.ttf",
+      "sha256": "9214b9d95e4231c609802815c2646c98174e2102d0d37f88978a7f8e71006e6a"
+    },
+    {
+      "file": "SourceSans3-It.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/TTF/SourceSans3-It.ttf",
+      "sha256": "192afd78f0f54a3c69eaf02d43f4d9a821e9d6110e41d3d25d61a7385cd580e4"
+    },
+    {
+      "file": "SourceSans3-Semibold.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/TTF/SourceSans3-Semibold.ttf",
+      "sha256": "a3f4f8dcf343a8f24dc61951de93f3ba1558b15cd250ba24af8a40e957081b7d"
+    },
+    {
+      "file": "LibertinusSerif-Regular.otf",
+      "url": "https://raw.githubusercontent.com/typst/typst-assets/94dcb990edb36311ef85162baa26e4a8205e0bf0/files/fonts/LibertinusSerif-Regular.otf",
+      "sha256": "fcf06307a77367394fcb0ccb241e59eea70dba3d732be309647611224679c733"
+    },
+    {
+      "file": "LibertinusSerif-Bold.otf",
+      "url": "https://raw.githubusercontent.com/typst/typst-assets/94dcb990edb36311ef85162baa26e4a8205e0bf0/files/fonts/LibertinusSerif-Bold.otf",
+      "sha256": "0264914210ed51b3231ebc92ce529e9f2e166ba9eebf0cd4a579558690a27b64"
+    },
+    {
+      "file": "LibertinusSerif-Italic.otf",
+      "url": "https://raw.githubusercontent.com/typst/typst-assets/94dcb990edb36311ef85162baa26e4a8205e0bf0/files/fonts/LibertinusSerif-Italic.otf",
+      "sha256": "9a393d63d6e05f620d3dc0190dfd35a8ede58c0808cf0fc9de7fcb9c723e4c24"
+    },
+    {
+      "file": "DejaVuSansMono.ttf",
+      "url": "https://raw.githubusercontent.com/typst/typst-assets/94dcb990edb36311ef85162baa26e4a8205e0bf0/files/fonts/DejaVuSansMono.ttf",
+      "sha256": "b4a6c3e4faab8773f4ff761d56451646409f29abedd68f05d38c2df667d3c582"
+    },
+    {
+      "file": "NewCMMath-Regular.otf",
+      "url": "https://raw.githubusercontent.com/typst/typst-assets/94dcb990edb36311ef85162baa26e4a8205e0bf0/files/fonts/NewCMMath-Regular.otf",
+      "sha256": "d66ac1cc91c55c24d3636ae2df1238076debdff51841f9893fc5419cc2df3df7"
+    }
+  ],
+  "packages": [
+    {
+      "name": "cetz",
+      "version": "0.3.4",
+      "url": "https://packages.typst.org/preview/cetz-0.3.4.tar.gz",
+      "sha256": "4f4b5a8d311d519e749940a766fe50521e40c041129e1c91af0c42e61f307514"
+    },
+    {
+      "name": "lilaq",
+      "version": "0.3.0",
+      "url": "https://packages.typst.org/preview/lilaq-0.3.0.tar.gz",
+      "sha256": "0c203c6e99d4072b5e954323785774e8e0c45200b87b07e0d53cb22a0876ca9c"
+    },
+    {
+      "name": "fletcher",
+      "version": "0.5.7",
+      "url": "https://packages.typst.org/preview/fletcher-0.5.7.tar.gz",
+      "sha256": "e1db0e39ccf7680005f166bda40ed6bd9dbcc1ee4ec465cf68238e11c0bc6994"
+    },
+    {
+      "name": "oxifmt",
+      "version": "0.2.1",
+      "url": "https://packages.typst.org/preview/oxifmt-0.2.1.tar.gz",
+      "sha256": "16fac2923032c59727de01e84d42cac45e8790da28df56effca49f4de41b09d9"
+    },
+    {
+      "name": "zero",
+      "version": "0.3.3",
+      "url": "https://packages.typst.org/preview/zero-0.3.3.tar.gz",
+      "sha256": "de8d081c9f47d0d4b9087f5cc3cb9323fe3966dc33a034655da996775c7e5096"
+    },
+    {
+      "name": "tiptoe",
+      "version": "0.3.0",
+      "url": "https://packages.typst.org/preview/tiptoe-0.3.0.tar.gz",
+      "sha256": "e5e0c0eeea18ef16bc2e75f35d93b5d3209065bb0c00cc20630f1976a321b5e0"
+    },
+    {
+      "name": "suiji",
+      "version": "0.3.0",
+      "url": "https://packages.typst.org/preview/suiji-0.3.0.tar.gz",
+      "sha256": "f91d2e18723e686e43c5ca0344ae1d9cd59529dd19996bfcf62e4cdc9249d954"
+    }
+  ],
+  "licenses": [
+    {
+      "file": "NewCM-GUST-LICENSE.txt",
+      "url": "https://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt",
+      "sha256": "49ea6cb9257bbee0a3979c48a774cd221550ac1c20c95549efe45fc99cc18050"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "srv_dynamic_hub_scope_required": "Dynamic benötigt beobachtbare Abnahmekriterien und höchstens zwei Ebenen aus Epic und Aufgaben.",
+  "srv_dynamic_hub_roadmap_unavailable": "Die Roadmap ist nicht verfügbar. Dein Vorschlag konnte nicht gespeichert werden.",
+  "srv_dynamic_hub_outside_reserve": "Diese Arbeit passt nicht in die verbleibende Reserve oder dient keinem ursprünglichen Abnahmekriterium. Sie wartet als Vorschlag auf deine Entscheidung.",
+  "srv_dynamic_hub_business_waiting": "Die fachliche Prüfung benötigt noch Belege oder deine Bestätigung.",
+  "srv_dynamic_hub_business_question": "Entspricht das fertige Ergebnis den vereinbarten Projektzielen?",
+  "srv_dynamic_hub_business_yes": "Erfüllt die Ziele",
+  "srv_dynamic_hub_business_no": "Noch nicht",
+  "srv_dynamic_hub_business_incomplete": "Die fachliche Prüfung konnte nicht jedes vereinbarte Ergebnis belegen. Die Aufgabe bleibt offen.",
+  "srv_dynamic_hub_business_budget": "Im ursprünglichen Ausführungsbudget ist keine Kapazität für die fachliche Prüfung übrig.",
+  "srv_dynamic_hub_reserve_added": "„{title}“ wurde aus der ursprünglichen Reserve angelegt, um Abnahmekriterium {criterion} zu belegen.",
+  "srv_dynamic_hub_independent_reviewer": "Unabhängiger Prüfer",
+  "srv_dynamic_hub_business_person_proof": "Die menschliche Prüfung hat bestätigt, dass das gelieferte Ergebnis dieses vereinbarte Kriterium erfüllt: {outcome}",
+  "srv_dynamic_hub_business_missing": "Für diese zugesagten Ergebnisse gibt es noch keinen Beleg: {outcomes}."
+}

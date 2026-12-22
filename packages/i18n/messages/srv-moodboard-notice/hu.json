@@ -1,0 +1,12 @@
+{
+  "srv_moodboard_notice_search_completed": "{project}: {count} ellenőrzött designkép hozzáadva.",
+  "srv_moodboard_notice_search_partial": "{project}: {count} / {requestedCount} kért designkép hozzáadva. Csak az ellenőrizhető képeket tartottuk meg.",
+  "srv_moodboard_notice_distill_completed": "{project}: elkészült a stílusösszefoglalód, átnézheted.",
+  "srv_moodboard_notice_search_failed": "{project}: a designkeresés nem fejeződött be.",
+  "srv_moodboard_notice_distill_failed": "{project}: a stílusösszefoglalás nem fejeződött be.",
+  "srv_moodboard_notice_stale": "{project}: megváltoztak a design alapadatai. Újrapróbálkozás előtt nézd át a kijelölt mintákat.",
+  "srv_moodboard_notice_search_title": "Elkészültek a designinspirációk",
+  "srv_moodboard_notice_distill_title": "Elkészült a stílusösszefoglaló",
+  "srv_moodboard_notice_failed_title": "A designfeladat figyelmet igényel",
+  "srv_moodboard_notice_stale_title": "Megváltoztak a design alapadatai"
+}

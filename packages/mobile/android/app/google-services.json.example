@@ -1,0 +1,19 @@
+{
+  "_comment": "Copy your Firebase Console google-services.json for com.orqestria.remote to packages/mobile/android/app/google-services.json before building release AAB.",
+  "project_info": {
+    "project_id": "orqestria-remote",
+    "storage_bucket": "orqestria-remote.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+        "android_client_info": {
+          "package_name": "com.orqestria.remote"
+        }
+      },
+      "api_key": [{ "current_key": "REPLACE_WITH_FIREBASE_ANDROID_API_KEY" }]
+    }
+  ],
+  "configuration_version": "1"
+}

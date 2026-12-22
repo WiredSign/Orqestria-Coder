@@ -1,0 +1,385 @@
+{
+  "roadmap_no_project": "Open a project to see its Roadmap.",
+  "roadmap_loading": "Loading the Roadmap…",
+  "roadmap_load_failed": "Couldn't load the Roadmap: {error}",
+  "roadmap_goal_label": "What are we building?",
+  "roadmap_goal_empty": "Describe the goal in one or two sentences.",
+  "roadmap_goal_field": "The project's goal",
+  "roadmap_goal_suggestion": "From the project brief: {text}",
+  "roadmap_goal_use_suggestion": "Use this",
+  "roadmap_audience_button": "Who is it for?",
+  "roadmap_release_goal_button": "Goal of the first version",
+  "roadmap_save": "Save",
+  "roadmap_cancel": "Cancel",
+  "roadmap_strip_unmeasured": "First version · not measured yet",
+  "roadmap_saving": "Saving…",
+  "roadmap_saved": "Saved",
+  "roadmap_save_retrying": "Couldn't save. Retrying.",
+  "roadmap_save_failed": "Couldn't save.",
+  "roadmap_retry": "Try again",
+  "roadmap_conflict": "This changed in the meantime.",
+  "roadmap_conflict_keep_mine": "Save mine",
+  "roadmap_conflict_discard_mine": "Discard mine",
+  "roadmap_add_here": "+ Add here",
+  "roadmap_add_placeholder": "What would you like here?",
+  "roadmap_add_submit": "Add",
+  "roadmap_add_main": "+ New main part",
+  "roadmap_add_main_placeholder": "Name of the main part",
+  "roadmap_add_child": "Add a part under {title}",
+  "roadmap_title_required": "Give this part a name.",
+  "roadmap_title_field": "Name of the part",
+  "roadmap_toggle": "Show or hide what is under {title}",
+  "roadmap_chip_idea": "Idea",
+  "roadmap_chip_planned": "Planned",
+  "roadmap_menu": "Actions: {title}",
+  "roadmap_empty_group": "What would you like in this part?",
+  "roadmap_empty_plan": "No parts yet. Start with a main part.",
+  "roadmap_depth_limit": "Four levels is the most: add it beside this part, or write a note.",
+  "roadmap_add_beside": "Add beside it",
+  "roadmap_write_note": "Write a note",
+  "roadmap_note_placeholder": "Your note",
+  "roadmap_menu_details": "Details",
+  "roadmap_menu_commit": "Add to the plan",
+  "roadmap_menu_keep_as_note": "Keep as a note",
+  "roadmap_menu_move": "Move…",
+  "roadmap_menu_archive": "Archive",
+  "roadmap_archiving": "Archiving…",
+  "roadmap_archive_title": "Archive “{title}”?",
+  "roadmap_archive_body": "You can restore it under Archived parts at the bottom of the page.",
+  "roadmap_archive_with_children": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} more part goes to the archive with it.",
+        "countPlural=other": "{count} more parts go to the archive with it."
+      }
+    }
+  ],
+  "roadmap_archive_committed": "This part is in the plan: archiving it changes the plan.",
+  "roadmap_archived_heading": "Archived parts",
+  "roadmap_restore": "Restore",
+  "roadmap_archived_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} part",
+        "countPlural=other": "{count} parts"
+      }
+    }
+  ],
+  "roadmap_move_title": "Move “{title}”",
+  "roadmap_move_where": "Where should it go?",
+  "roadmap_move_top": "Main parts (top level)",
+  "roadmap_move_position": "Position",
+  "roadmap_move_first": "First",
+  "roadmap_move_after": "After “{title}”",
+  "roadmap_move_self": "The part itself, or a part under it.",
+  "roadmap_move_too_deep": "It would be deeper than four levels.",
+  "roadmap_move_submit": "Move",
+  "roadmap_description": "Description",
+  "roadmap_notes": "Notes",
+  "roadmap_add_note": "Add a note",
+  "roadmap_note_edit": "Edit the note",
+  "roadmap_note_archive": "Archive the note",
+  "roadmap_no_notes": "No notes yet.",
+  "roadmap_close_details": "Close details",
+  "roadmap_leftovers_branches": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} branch not merged",
+        "countPlural=other": "{count} branches not merged"
+      }
+    }
+  ],
+  "roadmap_leftovers_places": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "uncommitted changes in {count} place",
+        "countPlural=other": "uncommitted changes in {count} places"
+      }
+    }
+  ],
+  "roadmap_leftovers_branches_heading": "Branches not merged",
+  "roadmap_leftovers_places_heading": "Uncommitted changes",
+  "roadmap_leftovers_no_work_item": "no work item",
+  "roadmap_leftovers_by": "by {who}",
+  "roadmap_leftovers_last_commit": "last commit {when}",
+  "roadmap_leftovers_changed": "last change {when}",
+  "roadmap_leftovers_files": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} file",
+        "countPlural=other": "{count} files"
+      }
+    }
+  ],
+  "roadmap_leftovers_files_more": "{count}+ files",
+  "roadmap_leftovers_project_folder": "the project folder",
+  "roadmap_leftovers_work_item": "Work item",
+  "roadmap_leftovers_conversation": "Conversation",
+  "roadmap_owner_orqestria": "an Orqestria agent",
+  "roadmap_owner_person_or_tool": "not an Orqestria agent (you or another tool)",
+  "roadmap_owner_unknown": "unknown",
+  "roadmap_reason_done": "work item done",
+  "roadmap_reason_cancelled": "work item cancelled",
+  "roadmap_reason_failed": "work item failed",
+  "roadmap_reason_archived": "work item archived",
+  "roadmap_reason_blocked": "work item blocked",
+  "roadmap_reason_no_work_item": "not Orqestria work",
+  "roadmap_reason_other": "left over",
+  "roadmap_proposal_by": "Proposed by {agent}",
+  "roadmap_proposal_accept": "Add",
+  "roadmap_proposal_dismiss": "Dismiss",
+  "roadmap_criteria_title": "Done when…",
+  "roadmap_criteria_empty": "Nothing to check yet. Write what must be true for this part to count as done.",
+  "roadmap_criterion_add": "+ Criterion",
+  "roadmap_criterion_placeholder": "What must be true? For example: a saved note is still there after a reload.",
+  "roadmap_criterion_edit": "Edit the criterion",
+  "roadmap_criterion_archive": "Remove the criterion",
+  "roadmap_links_title": "Linked work",
+  "roadmap_links_empty": "No work linked yet.",
+  "roadmap_unlink": "Unlink",
+  "roadmap_thumbs": "Pictures from the latest try-out of {title}",
+  "roadmap_thumb_open": "Open picture {n} of {title}",
+  "roadmap_compose_start": "Put the plan together",
+  "roadmap_compose_hint": "An agent reads your conversations, the board and the code and drafts the plan. You review it before anything changes.",
+  "roadmap_compose_refresh": "Update the plan from the conversations",
+  "roadmap_compose_running": "Putting the plan together… You can leave this page; it updates when the draft is ready.",
+  "roadmap_compose_ready": "The draft plan is ready.",
+  "roadmap_compose_review": "Review it",
+  "roadmap_ai_failed_no_cli": "No agent is ready to help: install Claude Code or Codex and sign in.",
+  "roadmap_ai_failed": "The agent could not finish this time.",
+  "roadmap_ai_failed_invalid": "The agent's answer could not be used.",
+  "roadmap_ai_retry": "Try again",
+  "roadmap_ai_dismiss": "Discard",
+  "roadmap_ai_apply": "Insert",
+  "roadmap_ai_apply_failed": "Could not insert: {error}",
+  "roadmap_ai_stale": "The plan changed since this was drafted.",
+  "roadmap_ai_refresh": "Refresh the proposal",
+  "roadmap_review_title": "Draft plan",
+  "roadmap_review_intro": "Tick what goes into the plan. Nothing changes until you insert it.",
+  "roadmap_review_plan_texts": "Also take the proposed goal, audience and first-version goal where yours are still empty",
+  "roadmap_review_questions": "Questions from the agent",
+  "roadmap_review_answer": "Your answer",
+  "roadmap_review_recompose": "Again, with my answers",
+  "roadmap_review_edit": "Change",
+  "roadmap_review_include": "Include {title}",
+  "roadmap_review_empty": "The agent found nothing to add.",
+  "roadmap_review_later": "Later",
+  "roadmap_origin_asked": "you asked",
+  "roadmap_origin_built": "found in the code",
+  "roadmap_origin_suggested": "suggestion",
+  "roadmap_menu_elaborate": "Help me work it out",
+  "roadmap_elaborate_running": "Working it out… The proposal appears here.",
+  "roadmap_elaborate_title": "Proposal for {title}",
+  "roadmap_elaborate_description": "Use as the description",
+  "roadmap_elaborate_criteria": "Add as criteria",
+  "roadmap_elaborate_children": "Parts under it",
+  "roadmap_elaborate_similar": "A similar part is already in the plan: {title}. Put the new parts there",
+  "roadmap_strip_percent": "First version · {percent}% verified",
+  "roadmap_strip_counts": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "input verified"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{verified} / {count} criterion proven",
+        "countPlural=other": "{verified} / {count} criteria proven"
+      }
+    }
+  ],
+  "roadmap_strip_unassessed": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} part not assessed yet",
+        "countPlural=other": "{count} parts not assessed yet"
+      }
+    }
+  ],
+  "roadmap_strip_lost": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "input reasons"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} proof stopped counting: {reasons}",
+        "countPlural=other": "{count} proofs stopped counting: {reasons}"
+      }
+    }
+  ],
+  "roadmap_lost_changed": "the code or criterion changed",
+  "roadmap_lost_failed": "a check failed again",
+  "roadmap_how": "How do we count?",
+  "roadmap_how_formula": "A part is done when every criterion in its \"Done when…\" list is proven. The percentage is the weight of the proven criteria over the weight of all criteria of the parts in the plan, rounded down. Groups add up their parts; they never average them. Ideas and notes never count.",
+  "roadmap_how_evidence": "Proof is a check the runtime ran on the default branch after the merge (in a browser, against the app's API, one named test, or a command run in the project), or your own \"I tried it, it works\". A screenshot, a review or an agent's word never counts, and a criterion edited after it was proven needs proof again.",
+  "roadmap_how_version": "These numbers are for version {version} of the plan.",
+  "roadmap_how_unassessed": "Parts in the plan without criteria yet; while they have none, the first version stays under 100%:",
+  "roadmap_checking": "Checking… the page updates when it is done.",
+  "roadmap_check_now": "Check now",
+  "roadmap_check_last": "Last check: {passed} proven, {failed} failed, {notRun} not run",
+  "roadmap_chip_unassessed": "Not assessed",
+  "roadmap_chip_awaiting": "Waiting for a check",
+  "roadmap_chip_verified": "✓ Verified",
+  "roadmap_chip_confirmed": "✓✓ You tried it",
+  "roadmap_row_counts": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "input verified"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{verified} of {count} criterion proven",
+        "countPlural=other": "{verified} of {count} criteria proven"
+      }
+    }
+  ],
+  "roadmap_menu_check": "Check now",
+  "roadmap_menu_confirm": "I tried it, it works",
+  "roadmap_criterion_verified": "Proven by a check on the default branch, {when}",
+  "roadmap_criterion_confirmed": "You confirmed it, {when}",
+  "roadmap_criterion_waiting": "Passed in the task; it counts after the merge",
+  "roadmap_criterion_failed": "Could not prove it: {reason}",
+  "roadmap_criterion_changed": "The code or criterion changed since it was proven",
+  "roadmap_weight": "Weight {weight}",
+  "roadmap_weight_label": "Weight",
+  "roadmap_weight_reason": "Why does it weigh more or less?",
+  "roadmap_criterion_effect": "{verified}/{count} → {verified}/{next} ({before}% → {after}%)",
+  "roadmap_criterion_not_run": "Not run: {reason}",
+  "roadmap_menu_make": "Make it",
+  "roadmap_make_open_title": "Already being built: {title}",
+  "roadmap_make_open_body": "This part has open work. Open it, or ask the Hub for a new task anyway.",
+  "roadmap_make_open_it": "Open it",
+  "roadmap_make_new_anyway": "Ask for a new one anyway",
+  "roadmap_make_busy": "Starting…",
+  "roadmap_chip_working": "In progress",
+  "roadmap_agent_working": "{agent} is working on it",
+  "roadmap_chip_waiting_blocked": "Waits for you: stuck",
+  "roadmap_chip_waiting_approval": "Waits for you: a decision",
+  "roadmap_chip_waiting_hub": "Waits for you: in the Hub",
+  "roadmap_chip_waiting_unmerged": "Waits for you: not merged",
+  "roadmap_lost_bug": "a bug was reported on it",
+  "roadmap_criterion_bug": "A bug is open on this part; it counts again once the bug is fixed and a check passes",
+  "roadmap_work_item_label": "Roadmap",
+  "roadmap_work_item_open": "Open {path} on the Roadmap",
+  "roadmap_undo": "Undo",
+  "roadmap_undo_added": "Added.",
+  "roadmap_undo_moved": "Moved.",
+  "roadmap_undo_archived": "Archived.",
+  "roadmap_undone": "Undone.",
+  "roadmap_drag_handle": "Drag to move",
+  "roadmap_leftovers_ahead": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} commit ahead",
+        "countPlural=other": "{count} commits ahead"
+      }
+    }
+  ],
+  "roadmap_confirm_title": "Confirm “{title}”?",
+  "roadmap_confirm_body": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "You are confirming that you tried the {count} criterion in this part and the parts under it, and it works. It will be marked as personally confirmed.",
+        "countPlural=other": "You are confirming that you tried all {count} criteria in this part and the parts under it, and they work. Each will be marked as personally confirmed."
+      }
+    }
+  ],
+  "roadmap_confirm_busy": "Confirming…",
+  "roadmap_link_existing": "Link existing work",
+  "roadmap_link_loading": "Loading work…",
+  "roadmap_link_none": "There is no other work to link in this project.",
+  "roadmap_link_choose": "Work to link",
+  "roadmap_link_submit": "Link",
+  "roadmap_link_failed": "Could not link the work: {error}",
+  "roadmap_maintenance_title": "The code was merged, but the Roadmap update needs attention.",
+  "roadmap_maintenance_help": "Open the task to review what changed, then ask the Hub for a follow-up task that reconciles the Roadmap with the merged code.",
+  "roadmap_maintenance_open": "Open task: {title}",
+  "roadmap_leftovers_unmapped": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} file outside the Roadmap",
+        "countPlural=other": "{count} files outside the Roadmap"
+      }
+    }
+  ],
+  "roadmap_leftovers_unmapped_heading": "Files outside the Roadmap",
+  "roadmap_leftovers_unmapped_hint": "They changed on the main branch since the Roadmap began, and no part of the Roadmap covers them. The next task that touches them gives them a place.",
+  "roadmap_leftovers_unmapped_more": "and {count} more",
+  "roadmap_idea_accept_all": "Add all as ideas",
+  "roadmap_strip_complete_next": "Every criterion of this release is proven · Ask the project lead in the Hub to propose the next release, or add ideas below."
+}

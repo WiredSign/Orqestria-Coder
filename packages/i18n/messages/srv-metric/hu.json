@@ -1,0 +1,13 @@
+{
+  "srv_metric_report_summary": "Mérőszámos ciklus ({command}): {baseline} → {best}, {tries} kísérletből {kept} maradt meg. Leállás oka: {stop}.",
+  "srv_metric_report_baseline_failed": "A mérőszámos ciklus nem futott: a(z) {command} nem írt ki számot a kiinduló méréshez, ezért a feladat egyszer, mérés nélkül készült el.",
+  "srv_metric_status_keep": "megtartva",
+  "srv_metric_status_discard": "visszavonva",
+  "srv_metric_status_crash": "a mérés nem futott le, visszavonva",
+  "srv_metric_status_judge": "a mérést módosította, visszavonva",
+  "srv_metric_status_no_change": "nem változott semmi",
+  "srv_metric_stop_max_tries": "elfogytak a kísérletek",
+  "srv_metric_stop_time": "lejárt az időkeret",
+  "srv_metric_stop_allowance": "fogy a futási keret",
+  "srv_metric_stop_no_progress": "több kísérlet egymás után nem javított"
+}

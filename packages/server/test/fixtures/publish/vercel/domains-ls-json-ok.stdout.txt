@@ -1,0 +1,25 @@
+{
+  "domains": [
+    {
+      "name": "orqestria.com",
+      "registrar": "Third Party",
+      "nameservers": "external",
+      "expiresAt": null,
+      "createdAt": 1792684811624,
+      "creator": "example-team"
+    },
+    {
+      "name": "orqestria-spike-s1-7q3x.com",
+      "registrar": "Third Party",
+      "nameservers": "external",
+      "expiresAt": null,
+      "createdAt": 1792684545339,
+      "creator": "example-team"
+    }
+  ],
+  "pagination": {
+    "count": 2,
+    "next": null,
+    "prev": 1792684811624
+  }
+}

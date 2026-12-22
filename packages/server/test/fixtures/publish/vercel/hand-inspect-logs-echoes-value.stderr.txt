@@ -1,0 +1,7 @@
+Vercel CLI 65.0.0
+Fetching deployment "dpl_GPDEz9Mww2LbF1SwpUrESmG4P7qY" in example-team
+2026-10-21T06:46:55.761Z  Running build in Washington, D.C., USA (East) – iad1
+2026-10-21T06:46:56.769Z  Running "vercel build"
+2026-10-21T06:46:57.743Z  API_KEY is s3cr3t-build-value
+2026-10-21T06:47:37.784Z  Error: [STATIC_BUILD_NO_OUT_DIR] No Output Directory named "public" found after the Build completed. Update vercel.json#outputDirectory to ensure the correct output directory is generated.
+status	● Error

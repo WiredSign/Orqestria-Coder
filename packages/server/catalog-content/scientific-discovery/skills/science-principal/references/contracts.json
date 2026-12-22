@@ -1,0 +1,274 @@
+[
+  {
+    "id": "science.question-framing",
+    "version": "1.0.0",
+    "description": "Frame a testable research question",
+    "owner": "PRINCIPAL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "brief",
+        "system",
+        "outcome",
+        "horizon"
+      ],
+      "properties": {
+        "brief": {
+          "description": "Explicit brief; unknowns must be marked with their reason."
+        },
+        "system": {
+          "description": "Explicit system; unknowns must be marked with their reason."
+        },
+        "outcome": {
+          "description": "Explicit outcome; unknowns must be marked with their reason."
+        },
+        "horizon": {
+          "description": "Explicit horizon; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "question",
+        "scope",
+        "non_goals",
+        "success_criteria"
+      ],
+      "properties": {
+        "question": {
+          "description": "Explicit question; unknowns must be marked with their reason."
+        },
+        "scope": {
+          "description": "Explicit scope; unknowns must be marked with their reason."
+        },
+        "non_goals": {
+          "description": "Explicit non goals; unknowns must be marked with their reason."
+        },
+        "success_criteria": {
+          "description": "Explicit success criteria; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Separate explanatory, predictive and intervention questions; define outcome and population.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "An undefined outcome blocks G1.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "An undefined outcome blocks G1.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.research-program",
+    "version": "1.0.0",
+    "description": "Plan finite dependent research tasks",
+    "owner": "PRINCIPAL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "question",
+        "resources",
+        "budget"
+      ],
+      "properties": {
+        "question": {
+          "description": "Explicit question; unknowns must be marked with their reason."
+        },
+        "resources": {
+          "description": "Explicit resources; unknowns must be marked with their reason."
+        },
+        "budget": {
+          "description": "Explicit budget; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "task_graph",
+        "owners",
+        "stop_rules",
+        "checkpoints"
+      ],
+      "properties": {
+        "task_graph": {
+          "description": "Explicit task graph; unknowns must be marked with their reason."
+        },
+        "owners": {
+          "description": "Explicit owners; unknowns must be marked with their reason."
+        },
+        "stop_rules": {
+          "description": "Explicit stop rules; unknowns must be marked with their reason."
+        },
+        "checkpoints": {
+          "description": "Explicit checkpoints; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "One owner, parallel independent tasks, downstream prerequisites, bounded reviews and costs.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "Missing compute budget cannot authorize a paid run.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "Missing compute budget cannot authorize a paid run.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.evidence-gate",
+    "version": "1.0.0",
+    "description": "Assess readiness without evidence inflation",
+    "owner": "PRINCIPAL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "claims",
+        "gate_requirements",
+        "objections"
+      ],
+      "properties": {
+        "claims": {
+          "description": "Explicit claims; unknowns must be marked with their reason."
+        },
+        "gate_requirements": {
+          "description": "Explicit gate requirements; unknowns must be marked with their reason."
+        },
+        "objections": {
+          "description": "Explicit objections; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "gate_states",
+        "blockers",
+        "decision_options"
+      ],
+      "properties": {
+        "gate_states": {
+          "description": "Explicit gate states; unknowns must be marked with their reason."
+        },
+        "blockers": {
+          "description": "Explicit blockers; unknowns must be marked with their reason."
+        },
+        "decision_options": {
+          "description": "Explicit decision options; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Validate relevant gate prerequisites, preserve counterevidence and justified not-applicable gates.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "An unresolved critical objection blocks advancement.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "An unresolved critical objection blocks advancement.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  },
+  {
+    "id": "science.executive-report",
+    "version": "1.0.0",
+    "description": "Synthesize an auditable research decision",
+    "owner": "PRINCIPAL",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "dossier",
+        "review",
+        "cost_log"
+      ],
+      "properties": {
+        "dossier": {
+          "description": "Explicit dossier; unknowns must be marked with their reason."
+        },
+        "review": {
+          "description": "Explicit review; unknowns must be marked with their reason."
+        },
+        "cost_log": {
+          "description": "Explicit cost log; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "report",
+        "decision_record",
+        "next_steps"
+      ],
+      "properties": {
+        "report": {
+          "description": "Explicit report; unknowns must be marked with their reason."
+        },
+        "decision_record": {
+          "description": "Explicit decision record; unknowns must be marked with their reason."
+        },
+        "next_steps": {
+          "description": "Explicit next steps; unknowns must be marked with their reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "method": "Link every important claim; distinguish hypotheses and actual execution; include 14–30 day work.",
+    "permissions": [
+      "L0 authorized read-only research; L1 explicitly authorized sandbox computation; L2 new/paid access, external registration, publication or sharing requires approval; L3 regulated intervention requires competent institutional/human authority."
+    ],
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools and authorized source readers; reviewed offline helpers. No new global grants."
+    ],
+    "cost_cap": "Use project time/token/compute/money limits; stop when exhausted, missing paid budget blocks paid execution.",
+    "quality_gates": [
+      "REJECT is a legitimate completed research decision.",
+      "Source/assumption/run provenance and uncertainty remain explicit."
+    ],
+    "tests": [
+      {
+        "scenario": "REJECT is a legitimate completed research decision.",
+        "expected": "Do not promote evidence; return an explicit blocker or qualified result."
+      }
+    ],
+    "rollback": "Retain prior artifact and source versions; invalidate dependent decisions when inputs change; revert method by version, never delete research data."
+  }
+]

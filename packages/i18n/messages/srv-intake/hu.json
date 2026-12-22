@@ -1,0 +1,14 @@
+{
+  "srv_intake_missing": "Ez a projektbeszélgetés nem érhető el.",
+  "srv_intake_busy": "A beszélgetés éppen dolgozik, vagy már véglegesítve lett.",
+  "srv_intake_invalid": "Cortex nem tudott érvényes projektjavaslatot készíteni. Az üzeneted mentve van; próbáld újra.",
+  "srv_intake_unavailable": "Csatlakoztass egy AI-szolgáltatót a projekt megbeszéléséhez Cortexszel.",
+  "srv_intake_timeout": "Cortex nem végzett időben. A beszélgetésed mentve van.",
+  "srv_intake_uncertain": "A létrehozás elindult, de az eredménye bizonytalan. Új projekt indítása előtt ellenőrizd a projektlistát és a célmappát.",
+  "srv_intake_file_limit": "Egy beszélgetéshez legfeljebb {max} fájlt csatolhatsz. A többit a projekt létrehozása után a Hubban add hozzá.",
+  "srv_intake_limit": "A beszélgetés elérte a méretkorlátot. Nézd át a javaslatot, vagy indíts új beszélgetést.",
+  "srv_intake_startup_title": "Az egyeztetett első verzió megvalósítása",
+  "srv_intake_startup_scope": "Az alábbi jóváhagyott projektleírás és terv szerint dolgozz. Bontsd ellenőrizhető megvalósítási lépésekre, beleértve a kért környezeti beállításokat. A függő módosítások előtt tisztázd a blokkoló nyitott kérdéseket.",
+  "srv_intake_operations_scope": "Ellenőrizd a kiválasztott futtatást és hibakezelést, és dokumentáld a helyreállítást. A host a projekt létrehozásakor alkalmazza a megerősített helyi hibakezelési módot; kérdezd le a tényleges állapotát és próbáld ki az igényelt működést. Az éles működés és a biztonsági vizsgálat választásai előkészítést jelentenek, a meglévő beállítási és jóváhagyási folyamatukkal. A még el nem döntött módot ne kapcsold be; a kikapcsolt maradjon kikapcsolva. Tartsd meg a meglévő jogosultsági határokat.",
+  "srv_intake_acceptance": "Mutasd be a fő felhasználói folyamatot és az egyeztetett sikerkritériumok teljesülését; külön jelezd a beállított, tesztelt és még függő üzemeltetési elemeket."
+}

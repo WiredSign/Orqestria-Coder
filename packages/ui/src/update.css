@@ -1,0 +1,115 @@
+/* A newer Orqestria: the bar above every page (app/updateBanner.ts) and the System page's card (app/systemUpdates.ts). */
+
+.cai-update-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 12px 0 16px;
+  padding: 5px 6px 5px 16px;
+  border: 1px solid var(--cai-border);
+  border-radius: 12px;
+  background: var(--cai-accent-soft);
+  font-size: 13px;
+}
+.cai-update-banner__text { font-weight: 600; }
+.cai-update-banner a { color: var(--cai-accent-strong); }
+.cai-update-banner__actions { display: flex; gap: 6px; margin-left: auto; }
+.cai-update-banner .cai-button { height: 30px; padding: 0 12px; border-radius: 8px; }
+/* The update itself wears the New task gradient (sidebar.css .cai-cta__button). */
+.cai-update-banner__primary { border: 0; background: var(--cai-cta-gradient); color: #fff; box-shadow: var(--cai-cta-shadow); transition: transform 0.2s, box-shadow 0.2s; }
+.cai-update-banner__primary:hover { transform: translateY(-1px); box-shadow: var(--cai-cta-shadow-hover); }
+.cai-update-banner__primary:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .cai-update-banner__primary { transition: none; }
+  .cai-update-banner__primary:hover { transform: none; }
+}
+
+/*
+ * The signed Mac app updating itself (app/updateBanner.ts `progress`): a ring that turns while it
+ * downloads and checks, a gradient line filling along the bottom edge, then a check that pops in
+ * with Restart now. data-phase says which.
+ */
+.cai-update-banner[data-phase] { position: relative; overflow: hidden; min-height: 42px; padding-block: 5px; }
+.cai-update-banner__icon { display: none; }
+.cai-update-banner[data-phase] .cai-update-banner__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: -4px;
+  border-radius: 50%;
+  color: #fff;
+  font: 700 11px/1 system-ui, sans-serif;
+}
+.cai-update-banner[data-phase='downloading'] .cai-update-banner__icon,
+.cai-update-banner[data-phase='verifying'] .cai-update-banner__icon,
+.cai-update-banner[data-phase='restarting'] .cai-update-banner__icon {
+  background: conic-gradient(from 0deg, transparent 0 55%, var(--cai-accent-violet) 85%, var(--cai-accent));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2.5px));
+  animation: cai-update-spin 0.9s linear infinite;
+}
+.cai-update-banner[data-phase='ready'] .cai-update-banner__icon {
+  background: var(--cai-cta-gradient);
+  box-shadow: 0 0 0 4px rgb(99 102 241 / 14%);
+  animation: cai-update-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cai-update-banner[data-phase='ready'] .cai-update-banner__icon::before { content: '✓'; } /* i18n-ignore: a glyph */
+.cai-update-banner[data-phase='failed'] .cai-update-banner__icon { background: var(--cai-warning); }
+.cai-update-banner[data-phase='failed'] .cai-update-banner__icon::before { content: '!'; } /* i18n-ignore: a glyph */
+.cai-update-banner[data-phase='ready'] {
+  border-color: rgb(139 92 246 / 35%);
+  background:
+    radial-gradient(circle at 0% 50%, rgb(139 92 246 / 14%), transparent 45%),
+    radial-gradient(circle at 100% 50%, rgb(213 85 85 / 10%), transparent 40%),
+    var(--cai-accent-soft);
+  box-shadow: 0 8px 24px -18px rgb(88 91 214 / 70%);
+}
+.cai-update-banner__detail { color: var(--cai-text-muted); }
+.cai-update-banner__percent { font: 600 12px/1 var(--cai-font-mono); font-variant-numeric: tabular-nums; color: var(--cai-accent-strong); }
+.cai-update-banner__progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: rgb(99 102 241 / 12%);
+}
+.cai-update-banner__fill {
+  position: relative;
+  display: block;
+  width: var(--cai-update-progress, 0%);
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0 3px 3px 0;
+  background: var(--cai-cta-gradient);
+  transition: width 0.3s ease-out;
+}
+/* A light running along the filled part, so a slow download still looks alive. */
+.cai-update-banner__fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 70%), transparent);
+  transform: translateX(-100%);
+  animation: cai-update-shine 1.6s ease-in-out infinite;
+}
+.cai-update-banner__progress.is-indeterminate .cai-update-banner__fill {
+  width: 32%;
+  border-radius: 3px;
+  animation: cai-update-sweep 1.3s ease-in-out infinite;
+}
+@keyframes cai-update-spin { to { transform: rotate(360deg); } }
+@keyframes cai-update-pop { from { transform: scale(0.3); opacity: 0; } }
+@keyframes cai-update-shine { to { transform: translateX(100%); } }
+@keyframes cai-update-sweep { from { transform: translateX(-100%); } to { transform: translateX(320%); } }
+@media (prefers-reduced-motion: reduce) {
+  .cai-update-banner[data-phase] .cai-update-banner__icon,
+  .cai-update-banner__fill,
+  .cai-update-banner__fill::after,
+  .cai-update-banner__progress.is-indeterminate .cai-update-banner__fill { animation: none; transition: none; }
+  .cai-update-banner__progress.is-indeterminate .cai-update-banner__fill { width: 100%; opacity: 0.5; }
+}
+
+.sys-updates p { margin: 0 0 6px; }
+.sys-updates__actions { display: flex; gap: 8px; margin-top: 10px; }

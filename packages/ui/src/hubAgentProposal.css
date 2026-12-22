@@ -1,0 +1,85 @@
+/*
+ * An agent Cortex proposed in the Agent Hub (hubAgentProposal.ts): a small version of the agent
+ * editor's profile header, the persona and skills under it, and its actions.
+ */
+.hub-agent { margin-top: 10px; box-sizing: border-box; width: var(--hub-card-width, 640px); max-width: 100%; border: 1px solid var(--cai-input-border); border-radius: 16px; background: var(--cai-surface); overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
+.hub-agent__band { position: relative; height: 52px; background: linear-gradient(120deg, var(--cai-accent) 0%, var(--cai-accent-violet) 55%, #d946ef 100%); }
+/* In line with the name: padding + portrait + gap. */
+.hub-agent__kicker { position: absolute; left: calc(16px + 80px + 14px); bottom: 8px; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 11.5px; font-weight: 600; }
+/* A card with no portrait (a workflow, a launch recipe): a slim band, its label in line with the text. */
+.hub-agent:not(:has(.hub-agent__portrait)) .hub-agent__band { height: 36px; }
+.hub-agent:not(:has(.hub-agent__portrait)) .hub-agent__kicker { left: 16px; bottom: 7px; }
+/* Positioned like the band, and after it, so the portrait it lifts into the band is drawn over the band. */
+.hub-agent__id { position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 0 16px; }
+.hub-agent__portrait { flex: none; width: 80px; height: 80px; margin-top: -32px; }
+.hub-agent__portrait .avatar { width: 80px; height: 80px; border-radius: 20px; border: 4px solid #fff; font-size: 28px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); }
+.hub-agent__portrait .avatar img { border-radius: 16px; }
+.hub-agent__title { flex: 1; min-width: 0; padding-top: 8px; }
+.hub-agent__name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; min-height: 26px; }
+.hub-agent__name { font-size: 18px; line-height: 26px; color: var(--cai-text-strong); overflow-wrap: anywhere; }
+.hub-agent__chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--cai-surface-muted); color: var(--cai-text); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.hub-agent__role { margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--cai-accent-strong); overflow-wrap: anywhere; }
+
+.hub-agent__section { padding: 10px 16px 0; font-size: 12.5px; }
+.hub-agent__label { margin-bottom: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cai-text-faint); }
+.hub-agent__section p { margin: 0 0 2px; color: var(--cai-text); line-height: 1.45; }
+.hub-agent__skills { display: flex; flex-wrap: wrap; gap: 6px; }
+.hub-agent__skill, .hub-agent__mcp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--cai-surface-muted);
+  color: var(--cai-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.hub-agent__skill[aria-pressed='true'], .hub-agent__mcp[aria-pressed='true'] { background: var(--cai-accent-soft); color: var(--cai-accent-strong); font-weight: 600; }
+.hub-agent__skill:hover:not(:disabled), .hub-agent__mcp:hover { border-color: var(--cai-border-hover); }
+.hub-agent__skill:disabled { background: transparent; border: 1px dashed var(--cai-input-border); color: var(--cai-text-faint); text-decoration: line-through; cursor: default; }
+.hub-agent__skill:focus-visible, .hub-agent__mcp:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 1px; }
+
+.hub-agent__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding: 12px 16px; border-top: 1px solid var(--cai-border-soft); }
+.hub-agent__dismiss.cai-button { border-color: transparent; background: transparent; color: var(--cai-text-muted); }
+
+/* Created: the header in small, and a line that says so. */
+.hub-agent.is-created .hub-agent__id { padding: 12px 16px; }
+.hub-agent.is-created .hub-agent__portrait { width: 44px; height: 44px; margin-top: 0; }
+.hub-agent.is-created .hub-agent__portrait .avatar { width: 44px; height: 44px; border-radius: 12px; border-width: 2px; font-size: 16px; box-shadow: none; }
+.hub-agent.is-created .hub-agent__portrait .avatar img { border-radius: 10px; }
+.hub-agent.is-created .hub-agent__title { padding-top: 0; }
+.hub-agent.is-created .hub-agent__name { font-size: 15px; }
+.hub-agent__done { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid #dcfce7; background: #f0fdf4; color: #166534; font-size: 13px; }
+.hub-agent__done i { font-size: 18px; }
+.hub-agent__done .hub-agent__open { margin-left: auto; }
+
+/* A launch recipe: who suggests it and the page it opens; the commands folded under the details. */
+.hub-launch-recipe__lead { margin: 4px 16px 0; font-size: 13px; line-height: 1.5; color: var(--cai-text); }
+.hub-launch-recipe__page { display: flex; align-items: center; gap: 6px; margin: 8px 16px 0; font-size: 12.5px; color: var(--cai-text-muted); overflow-wrap: anywhere; }
+.hub-launch-recipe__page i { flex: none; color: var(--cai-text-faint); }
+.hub-launch-recipe__details { margin: 10px 16px 0; font-size: 12.5px; }
+.hub-launch-recipe__details summary { width: fit-content; cursor: pointer; color: var(--cai-text-muted); font-weight: 500; }
+.hub-launch-recipe__details summary:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; border-radius: 4px; }
+.hub-launch-recipe__details .hub-agent__section { padding: 8px 0 0; }
+.hub-launch-recipe__details .hub-agent__section p { font-family: var(--cai-font-mono); font-size: 11.5px; overflow-wrap: anywhere; }
+.hub-launch-recipe__chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; }
+.hub-launch-recipe__chips .hub-agent__chip { max-width: 100%; white-space: normal; height: auto; min-height: 24px; overflow-wrap: anywhere; }
+
+/* Dismissed: one quiet line. */
+/* The learning card (hubLearnProposal.ts): its kicker and kind pills share one wrapping row, its text one padded column. */
+.hub-agent.hub-learn-proposal:not(.is-dismissed) .hub-agent__band { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; height: auto; min-height: 36px; padding: 7px 16px; }
+.hub-agent.hub-learn-proposal .hub-agent__kicker { position: static; }
+.hub-learn-proposal__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 16px; font-size: 13px; line-height: 1.5; color: var(--cai-text); overflow-wrap: anywhere; }
+.hub-learn-proposal__body > * { margin: 0; }
+.hub-learn-proposal__body .hub-agent__name { font-size: 15px; font-weight: 600; line-height: 1.4; }
+.hub-learn-proposal__body .hub-settings-proposal__lead { margin: 0; color: var(--cai-text-muted); }
+.hub-learn-proposal__body pre { font-family: var(--cai-font-mono); font-size: 11.5px; }
+.hub-agent.is-dismissed { display: inline-flex; align-items: center; gap: 6px; max-width: none; padding: 6px 12px; border-style: dashed; box-shadow: none; color: var(--cai-text-faint); font-size: 12.5px; }
+
+@media (max-width: 640px) {
+  .hub-agent__chip { white-space: normal; height: auto; padding: 3px 10px; }
+}

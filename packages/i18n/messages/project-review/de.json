@@ -1,0 +1,80 @@
+{
+  "project_review_title": "Projekt-Review",
+  "project_review_never": "Die Projektleitung hat das ganze Projekt noch nicht durchgesehen.",
+  "project_review_running": "Die Projektleitung sieht gerade das ganze Projekt durch…",
+  "project_review_failed": "Das letzte Review wurde nicht fertig: {reason}",
+  "project_review_on_track": "Auf Kurs",
+  "project_review_at_risk": "Gefährdet",
+  "project_review_off_track": "Vom Kurs abgekommen",
+  "project_review_reviewed_at": "Durchgesehen: {when}",
+  "project_review_now": "Jetzt durchsehen",
+  "project_review_auto": "Selbstständig durchsehen",
+  "project_review_no_findings": "Nichts gefunden, was dem Ziel im Weg steht.",
+  "project_review_resolved": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} frühere Feststellung ist gelöst.",
+        "countPlural=other": "{count} frühere Feststellungen sind gelöst."
+      }
+    }
+  ],
+  "project_review_acts": "Was sicher ist, behebt sie selbst, zum Rest fragt sie.",
+  "project_review_reports": "Sie berichtet nur: Nichts startet, bevor du es sagst.",
+  "project_review_blocks_goal": "Blockiert das Ziel",
+  "project_review_hurts_goal": "Schwächt das Ziel",
+  "project_review_question": "Frage an dich",
+  "project_review_assumption": "Annahme, noch nicht belegt",
+  "project_review_fix": "Beheben",
+  "project_review_fix_label": "Beheben: {title}",
+  "project_review_roadmap": "Zur Roadmap",
+  "project_review_roadmap_label": "Zur Roadmap: {title}",
+  "project_review_dismiss": "Kein Problem",
+  "project_review_dismiss_label": "Kein Problem: {title}",
+  "project_review_answer_label": "{answer} (Antwort auf: {title})",
+  "project_review_in_work": "In Arbeit",
+  "project_review_on_roadmap": "Auf der Roadmap",
+  "project_review_open_task": "Aufgabe öffnen",
+  "project_review_open_task_label": "Aufgabe öffnen: {title}",
+  "project_review_ideas": "Die Ideen des Teams, bewertet",
+  "project_review_idea_build": "Bauen",
+  "project_review_idea_recommended": "Empfohlen",
+  "project_review_idea_ask": "Du entscheidest",
+  "project_review_idea_later": "Später",
+  "project_review_idea_reject": "Nein",
+  "project_review_idea_from": "Idee von {agent}",
+  "project_review_idea_value": "Nutzen {value}/5",
+  "project_review_effort_small": "kleiner Aufwand",
+  "project_review_effort_medium": "mittlerer Aufwand",
+  "project_review_effort_large": "großer Aufwand",
+  "project_review_idea_against": "Dagegen: {text}",
+  "project_review_idea_do": "Bauen lassen",
+  "project_review_idea_do_label": "Bauen lassen: {title}",
+  "project_review_idea_no": "Nein, danke",
+  "project_review_idea_no_label": "Nein, danke: {title}",
+  "project_review_ideas_more": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Idee für später oder abgelehnt",
+        "countPlural=other": "{count} Ideen für später oder abgelehnt"
+      }
+    }
+  ],
+  "project_review_journeys": "Durchgespielte Wege",
+  "project_review_journey_passed": "funktioniert",
+  "project_review_journey_failed": "scheitert",
+  "project_review_journey_not_run": "nicht geprüft"
+}

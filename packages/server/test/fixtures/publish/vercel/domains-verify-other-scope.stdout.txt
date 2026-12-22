@@ -1,0 +1,53 @@
+{
+  "status": "action_required",
+  "reason": "scope_not_accessible",
+  "message": "orqestria-spike-s1.example.com exists on Vercel but is not accessible under example-team. Retry under the owning team before evaluating its DNS or project status.",
+  "userActionRequired": true,
+  "hint": "Use next[] to find the team that owns the domain, then retry in that scope.",
+  "next": [
+    {
+      "command": "vercel teams ls --non-interactive",
+      "when": "List teams to find the scope that owns the domain"
+    },
+    {
+      "command": "vercel domains verify orqestria-spike-s1.example.com --scope <team> --non-interactive",
+      "when": "Replace <team> with the owning team and retry"
+    }
+  ],
+  "domain": "orqestria-spike-s1.example.com",
+  "domainStatus": "scope-resolution-required",
+  "configurationStatus": "scope-resolution-required",
+  "ok": false,
+  "issues": [
+    {
+      "domainStatus": "scope-resolution-required",
+      "reason": "scope_not_accessible",
+      "message": "orqestria-spike-s1.example.com exists on Vercel but is not accessible under example-team. Retry under the owning team before evaluating its DNS or project status.",
+      "userActionRequired": true,
+      "hint": "Use next[] to find the team that owns the domain, then retry in that scope."
+    }
+  ],
+  "misconfigured": true,
+  "configuredBy": null,
+  "serviceType": "external",
+  "ipStatus": null,
+  "dnssecEnabled": null,
+  "acceptedChallenges": [],
+  "current": {
+    "nameservers": [
+      "hera.ns.cloudflare.com",
+      "elliott.ns.cloudflare.com"
+    ],
+    "cnames": [],
+    "aValues": []
+  },
+  "recommended": {
+    "ipv4": [],
+    "cname": [],
+    "records": [],
+    "nameservers": []
+  },
+  "conflicts": [],
+  "domainOwnership": "other-scope",
+  "project": null
+}

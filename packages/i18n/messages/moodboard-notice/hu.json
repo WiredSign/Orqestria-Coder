@@ -1,0 +1,9 @@
+{
+  "moodboard_notice_dismiss": "Értesítés bezárása",
+  "moodboard_notice_search_completed": "{project}: {count} ellenőrzött designkép hozzáadva.",
+  "moodboard_notice_search_partial": "{project}: {count} / {requestedCount} kért designkép hozzáadva. Csak az ellenőrizhető képeket tartottuk meg.",
+  "moodboard_notice_distill_completed": "{project}: elkészült a stílusösszefoglalód, átnézheted.",
+  "moodboard_notice_search_failed": "{project}: a designkeresés nem fejeződött be.",
+  "moodboard_notice_distill_failed": "{project}: a stílusösszefoglalás nem fejeződött be.",
+  "moodboard_notice_stale": "{project}: megváltoztak a design alapadatai. Újrapróbálkozás előtt nézd át a kijelölt mintákat."
+}

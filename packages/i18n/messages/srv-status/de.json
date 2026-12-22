@@ -1,0 +1,20 @@
+{
+  "srv_status_not_found": "Dieses Überwachungsziel ist nicht mehr verfügbar.",
+  "srv_status_token_required": "Gib beim Verbinden oder Ändern des Endpunkts einen neuen Zugriffstoken ein.",
+  "srv_status_limit": "Du kannst bis zu 12 Ziele gleichzeitig überwachen. Pausiere zuerst ein anderes Ziel.",
+  "srv_status_task_title": "Anwendungsmessungen hinzufügen",
+  "srv_status_task_acceptance": "Authentifizierte Anwendungsmessungen funktionieren in der bereitgestellten Laufzeit, ohne Anfragedetails oder Geheimnisse offenzulegen.",
+  "srv_status_activity_command": "Befehl wird ausgeführt",
+  "srv_status_activity_read": "Dateien werden gelesen",
+  "srv_status_activity_search": "Dateien werden durchsucht",
+  "srv_status_activity_web": "Web wird durchsucht",
+  "srv_status_activity_web_read": "Webseite wird gelesen",
+  "srv_status_activity_edit": "Dateien werden bearbeitet",
+  "srv_status_activity_wait": "Warten auf ein Ergebnis",
+  "srv_status_activity_image": "Bild wird erstellt",
+  "srv_status_activity_image_save": "Bild wird gespeichert",
+  "srv_status_activity_subagent": "Sub-Agent: {role}",
+  "srv_status_activity_subagent_default": "Sub-Agent wird ausgeführt",
+  "srv_status_activity_using": "Tool wird verwendet: {tool}",
+  "srv_status_activity_running": "Wird ausgeführt: {command}"
+}

@@ -1,0 +1,7 @@
+{
+  "srv_repository_directory_invalid": "Die Katalogsuche ist ungültig. Prüfe die Repository-Kennung und die Filter.",
+  "srv_repository_directory_unavailable": "Der Repository-Katalog ist nicht verfügbar, und die mitgelieferte Referenz konnte nicht gelesen werden. Versuche es später erneut.",
+  "srv_repository_directory_archived": "Dieses Repository ist archiviert und kann nicht als Grundlage für ein neues Projekt dienen.",
+  "srv_repository_directory_team_missing": "Für das veröffentlichte Repository ist kein Teampaket verfügbar. Wähle eine andere Grundlage oder aktualisiere den Katalog.",
+  "srv_repository_directory_preview_expired": "Diese Projektvorschau ist nicht mehr aktuell. Öffne das Repository erneut, bevor du das Projekt erstellst."
+}

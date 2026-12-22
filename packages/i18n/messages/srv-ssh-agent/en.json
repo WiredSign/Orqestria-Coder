@@ -1,0 +1,12 @@
+{
+  "srv_ssh_agent_unauthorized": "This agent’s server access has expired or ended. Start a new task to continue.",
+  "srv_ssh_agent_forbidden": "This agent run is not allowed to access this server, plan or operation.",
+  "srv_ssh_agent_invalid": "The server operation request is incomplete or invalid.",
+  "srv_ssh_agent_failed": "The server operation could not be completed. Check its status before trying again.",
+  "srv_ssh_agent_bridge_unavailable": "Server tools are available only in an agent run started by Orqestria.",
+  "srv_ssh_agent_bridge_busy": "Too many server requests are still running. Read their status before starting another.",
+  "srv_ssh_agent_bridge_incomplete": "The server request did not return a complete answer. Check the existing plan or run before trying again.",
+  "srv_ssh_agent_bridge_setup": "Orqestria could not prepare the private server connection for this Antigravity run. Check local file permissions, then try again.",
+  "srv_ssh_agent_external_unavailable": "These assigned external tools could not be loaded for this Antigravity run: {servers}. Check their connection and tool permissions. Other available tools remain usable.",
+  "srv_ssh_agent_preview_address": "Set the preview URL to localhost and the selected development server port, then try again."
+}

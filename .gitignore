@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+coverage/
+.scratch/
+
+# Browser test output (baselines in packages/e2e/baseline are committed)
+packages/e2e/report/
+release/
+
+# Working folders of multi-agent (teamwork) runs
+.agents/

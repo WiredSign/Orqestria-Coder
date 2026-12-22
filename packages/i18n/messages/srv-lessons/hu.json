@@ -1,0 +1,97 @@
+{
+  "srv_lessons_doc_title": "Tanulságok: {name}",
+  "srv_lessons_intro": "Szabályok, amelyeket {name} abból írt, ahogy a leírásaiból induló munka sikerült ebben a projektben. {name} a következő ilyen leírásnál megkapja őket. Bármelyik sort átírhatod vagy törölheted, a te változatod marad.",
+  "srv_lessons_heading_task_spec": "Feladat-specifikációk",
+  "srv_lessons_heading_document": "Dokumentumok",
+  "srv_lessons_heading_finding": "Review-megállapítások",
+  "srv_lessons_example": "Példa: {text}",
+  "srv_lessons_trend": [
+    {
+      "declarations": [
+        "input average",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Jelzések az utolsó feladatban: {average}.",
+        "countPlural=other": "Jelzések az utolsó {count} feladatban: átlagosan {average}."
+      }
+    }
+  ],
+  "srv_lessons_trend_before": "Előtte: {average}.",
+  "srv_lessons_note": "{agent} {count} szabályt tanult ebből a feladatból.",
+  "srv_lessons_repo_doc_title": "Modul- és repószabályok",
+  "srv_lessons_repo_intro": "Kritikus és súlyos kód-review megállapításokból leszűrt szabályok, amelyeket egy későbbi körben kijavítottak és igazoltak. Az érintett modulban dolgozó ágensek már az 1. körben megkapják őket. Bármelyik sort átírhatod vagy törölheted, a te változatod marad.",
+  "srv_lessons_repo_general_heading": "Teljes repó",
+  "srv_lessons_repo_evidence": "Igazolva: {item}{commit}",
+  "srv_lessons_repo_note": "{count} modulszabályt szűrtünk le az igazolt review-javításokból.",
+  "srv_lessons_repo_task_note": "A csapat {count} projektszabályt jegyzett meg ebből a feladatból.",
+  "srv_lessons_skill_drafted_note": "Újrahasznosítható skill-vázlat készült („{name}”) a(z) „{title}” igazolt elhárításából.",
+  "srv_lessons_skill_revised_note": "Javítási javaslat készült a(z) „{name}” skillhez a(z) „{title}” igazolt elhárításából. Ha megbízhatónak jelölöd, ebben a projektben ez lép a skill helyére.",
+  "srv_lessons_proposal_not_found": "Ebben az üzenetben nincs rád váró tanulási javaslat",
+  "srv_lessons_proposal_conflict": "A tanulási javaslat megváltozott a megnyitás óta. Nézd át az aktuális szöveget, majd alkalmazd újra.",
+  "srv_lessons_proposal_invalid": "A tanulási javaslat hiányos vagy érvénytelen: {reason}",
+  "srv_lessons_skill_executable_forbidden": "A tanult skillek kizárólag Markdown-utasításokat tartalmazhatnak, hookokat vagy futtatható szkripteket nem.",
+  "srv_lessons_skill_promote_conflict": "Csak az Orqestriában írt vagy tanult, projekthez kötött skill emelhető át a Skill-könyvtárba.",
+  "srv_lessons_archive_doc_title": "Archivált gépi tanult szabályok",
+  "srv_lessons_archive_intro": "Olyan gépi tanult szabályok, amelyeket a futási mérések alapján automatikusan nyugdíjaztunk, mert rontották vagy nem javították az első körös sikert. A kézzel írt szabályokat a rendszer soha nem archiválja.",
+  "srv_lessons_archive_entry": "- {scope}{rule} *(hatás: {uplift}, futások: {runs})*",
+  "srv_lessons_limits_doc_title": "A környezet ismert korlátai",
+  "srv_lessons_limits_intro": "Amit a review-k szerint ez a gép, vagy a projekt hozzáférése, nem tud. A csapat megkapja ezt a listát, így ezek köré tervez, és nem fut beléjük újra. Töröld a sort, ha megjavítottad: a következő review újra megnézi. Átírhatod a sorokat, és írhatsz sajátot is.",
+  "srv_lessons_limits_heading_environment": "Ez a gép",
+  "srv_lessons_limits_heading_access": "Hozzáférés",
+  "srv_lessons_limits_seen": [
+    {
+      "declarations": [
+        "input count",
+        "input date",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "1 futásban jött elő, legutóbb: {date}.",
+        "countPlural=other": "{count} futásban jött elő, legutóbb: {date}."
+      }
+    }
+  ],
+  "srv_lessons_limits_kept": "Azt kérted, maradjon: a csapat körülötte dolgozik.",
+  "srv_lessons_limits_trend": [
+    {
+      "declarations": [
+        "input count",
+        "input share",
+        "input stops",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Az utolsó review-zott futás: a környezetből vagy hiányzó hozzáférésből eredő megállapítások aránya {share}; emiatt megállt futások: {stops}.",
+        "countPlural=other": "Az utolsó {count} review-zott futás: a környezetből vagy hiányzó hozzáférésből eredő megállapítások aránya {share}; emiatt megállt futások: {stops}."
+      }
+    }
+  ],
+  "srv_lessons_limits_trend_before": [
+    {
+      "declarations": [
+        "input count",
+        "input share",
+        "input stops",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Az előtte lévő futás: {share}; megállt: {stops}.",
+        "countPlural=other": "Az előttük lévő {count} futás: {share}; megállt: {stops}."
+      }
+    }
+  ]
+}

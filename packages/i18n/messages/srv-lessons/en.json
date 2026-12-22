@@ -1,0 +1,140 @@
+{
+  "srv_lessons_doc_title": "Lessons: {name}",
+  "srv_lessons_intro": "Rules {name} wrote from how the work built on its briefs went in this project. {name} gets them the next time it writes such a brief. Change or delete any line: your version stays.",
+  "srv_lessons_heading_task_spec": "Task specifications",
+  "srv_lessons_heading_document": "Documents",
+  "srv_lessons_heading_finding": "Review findings",
+  "srv_lessons_example": "Example: {text}",
+  "srv_lessons_trend": [
+    {
+      "declarations": [
+        "input average",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Signals in the last task: {average}.",
+        "countPlural=other": "Signals in the last {count} tasks: {average} on average."
+      }
+    }
+  ],
+  "srv_lessons_trend_before": "Before them: {average}.",
+  "srv_lessons_note": [
+    {
+      "declarations": [
+        "input agent",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{agent} learned 1 rule from this task.",
+        "countPlural=other": "{agent} learned {count} rules from this task."
+      }
+    }
+  ],
+  "srv_lessons_repo_doc_title": "Module & repository rules",
+  "srv_lessons_repo_intro": "Rules distilled from critical and major code review findings that were fixed and verified in a later round. Agents working in the affected module receive them in round 1. Change or delete any line: your version stays.",
+  "srv_lessons_repo_general_heading": "Repository-wide",
+  "srv_lessons_repo_evidence": "Verified in {item}{commit}",
+  "srv_lessons_repo_note": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Distilled 1 module rule from verified review fixes.",
+        "countPlural=other": "Distilled {count} module rules from verified review fixes."
+      }
+    }
+  ],
+  "srv_lessons_repo_task_note": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Remembered 1 project rule from this task.",
+        "countPlural=other": "Remembered {count} project rules from this task."
+      }
+    }
+  ],
+  "srv_lessons_skill_drafted_note": "Drafted reusable skill “{name}” from the verified recovery in “{title}”.",
+  "srv_lessons_skill_revised_note": "Proposed an improvement to the skill “{name}” from the verified recovery in “{title}”. Once you trust it, it replaces the skill in this project.",
+  "srv_lessons_proposal_not_found": "This message has no learning proposal waiting for you",
+  "srv_lessons_proposal_conflict": "The learning proposal changed since you opened it. Review the current text and apply again.",
+  "srv_lessons_proposal_invalid": "The learning proposal is incomplete or invalid: {reason}",
+  "srv_lessons_skill_executable_forbidden": "Learned skills are Markdown instructions only and cannot declare hooks or executable scripts.",
+  "srv_lessons_skill_promote_conflict": "Only a project-scoped skill written or learned in Orqestria can be promoted to the skill library.",
+  "srv_lessons_archive_doc_title": "Archived machine-learned rules",
+  "srv_lessons_archive_intro": "Machine-learned rules retired automatically after empirical run telemetry showed negative or zero lift. Human-written rules are never archived automatically.",
+  "srv_lessons_archive_entry": "- {scope}{rule} *(uplift: {uplift}, runs: {runs})*",
+  "srv_lessons_limits_doc_title": "Known limits of this environment",
+  "srv_lessons_limits_intro": "What reviews found this computer, or the access this project has, cannot do. The team gets this list, so it plans around these limits instead of running into them again. Delete a line when you fixed it: the next review looks at it afresh. You can reword a line or add your own.",
+  "srv_lessons_limits_heading_environment": "This computer",
+  "srv_lessons_limits_heading_access": "Access",
+  "srv_lessons_limits_seen": [
+    {
+      "declarations": [
+        "input count",
+        "input date",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Came up in 1 run, last on {date}.",
+        "countPlural=other": "Came up in {count} runs, last on {date}."
+      }
+    }
+  ],
+  "srv_lessons_limits_kept": "You said to keep it: the team works around it.",
+  "srv_lessons_limits_trend": [
+    {
+      "declarations": [
+        "input count",
+        "input share",
+        "input stops",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Last reviewed run: {share} of the findings came from the environment or missing access; runs stopped by them: {stops}.",
+        "countPlural=other": "Last {count} reviewed runs: {share} of the findings came from the environment or missing access; runs stopped by them: {stops}."
+      }
+    }
+  ],
+  "srv_lessons_limits_trend_before": [
+    {
+      "declarations": [
+        "input count",
+        "input share",
+        "input stops",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "The run before: {share}; stopped: {stops}.",
+        "countPlural=other": "The {count} runs before them: {share}; stopped: {stops}."
+      }
+    }
+  ]
+}

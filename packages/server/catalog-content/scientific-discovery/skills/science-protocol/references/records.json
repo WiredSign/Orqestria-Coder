@@ -1,0 +1,463 @@
+{
+  "version": "1.0.0",
+  "note": "Artifact contracts; use existing project storage. Null/UNKNOWN with reason is explicit missingness, never evidence. Actual authorization and source verification are external to these schemas.",
+  "schemas": {
+    "project": {
+      "type": "object",
+      "required": [
+        "project_id",
+        "owner",
+        "question",
+        "domain",
+        "population",
+        "outcome",
+        "horizon",
+        "budget",
+        "permissions",
+        "stop_rule",
+        "checkpoint",
+        "version"
+      ],
+      "properties": {
+        "project_id": {
+          "description": "project id; include provenance or explicit unknown reason."
+        },
+        "owner": {
+          "description": "owner; include provenance or explicit unknown reason."
+        },
+        "question": {
+          "description": "question; include provenance or explicit unknown reason."
+        },
+        "domain": {
+          "description": "domain; include provenance or explicit unknown reason."
+        },
+        "population": {
+          "description": "population; include provenance or explicit unknown reason."
+        },
+        "outcome": {
+          "description": "outcome; include provenance or explicit unknown reason."
+        },
+        "horizon": {
+          "description": "horizon; include provenance or explicit unknown reason."
+        },
+        "budget": {
+          "description": "budget; include provenance or explicit unknown reason."
+        },
+        "permissions": {
+          "description": "permissions; include provenance or explicit unknown reason."
+        },
+        "stop_rule": {
+          "description": "stop rule; include provenance or explicit unknown reason."
+        },
+        "checkpoint": {
+          "description": "checkpoint; include provenance or explicit unknown reason."
+        },
+        "version": {
+          "description": "version; include provenance or explicit unknown reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "project_id",
+        "identifier",
+        "title",
+        "authors",
+        "date",
+        "publication_status",
+        "study_design",
+        "population",
+        "sample",
+        "method",
+        "effect_size",
+        "uncertainty",
+        "variables",
+        "bias",
+        "limitations",
+        "status",
+        "root_id",
+        "access",
+        "identity_verified",
+        "retrieved_at",
+        "owner"
+      ],
+      "properties": {
+        "id": {
+          "description": "id; include provenance or explicit unknown reason."
+        },
+        "project_id": {
+          "description": "project id; include provenance or explicit unknown reason."
+        },
+        "identifier": {
+          "description": "identifier; include provenance or explicit unknown reason."
+        },
+        "title": {
+          "description": "title; include provenance or explicit unknown reason."
+        },
+        "authors": {
+          "description": "authors; include provenance or explicit unknown reason."
+        },
+        "date": {
+          "description": "date; include provenance or explicit unknown reason."
+        },
+        "publication_status": {
+          "description": "publication status; include provenance or explicit unknown reason."
+        },
+        "study_design": {
+          "description": "study design; include provenance or explicit unknown reason."
+        },
+        "population": {
+          "description": "population; include provenance or explicit unknown reason."
+        },
+        "sample": {
+          "description": "sample; include provenance or explicit unknown reason."
+        },
+        "method": {
+          "description": "method; include provenance or explicit unknown reason."
+        },
+        "effect_size": {
+          "description": "effect size; include provenance or explicit unknown reason."
+        },
+        "uncertainty": {
+          "description": "uncertainty; include provenance or explicit unknown reason."
+        },
+        "variables": {
+          "description": "variables; include provenance or explicit unknown reason."
+        },
+        "bias": {
+          "description": "bias; include provenance or explicit unknown reason."
+        },
+        "limitations": {
+          "description": "limitations; include provenance or explicit unknown reason."
+        },
+        "status": {
+          "description": "status; include provenance or explicit unknown reason."
+        },
+        "root_id": {
+          "description": "root id; include provenance or explicit unknown reason."
+        },
+        "access": {
+          "description": "access; include provenance or explicit unknown reason."
+        },
+        "identity_verified": {
+          "description": "identity verified; include provenance or explicit unknown reason."
+        },
+        "retrieved_at": {
+          "description": "retrieved at; include provenance or explicit unknown reason."
+        },
+        "owner": {
+          "description": "owner; include provenance or explicit unknown reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": [
+        "id",
+        "project_id",
+        "statement",
+        "mechanism",
+        "variables",
+        "dag",
+        "estimand",
+        "assumptions",
+        "prediction",
+        "falsifier",
+        "alternatives",
+        "evidence_ids",
+        "uncertainty",
+        "owner",
+        "status",
+        "next_test"
+      ],
+      "properties": {
+        "id": {
+          "description": "id; include provenance or explicit unknown reason."
+        },
+        "project_id": {
+          "description": "project id; include provenance or explicit unknown reason."
+        },
+        "statement": {
+          "description": "statement; include provenance or explicit unknown reason."
+        },
+        "mechanism": {
+          "description": "mechanism; include provenance or explicit unknown reason."
+        },
+        "variables": {
+          "description": "variables; include provenance or explicit unknown reason."
+        },
+        "dag": {
+          "description": "dag; include provenance or explicit unknown reason."
+        },
+        "estimand": {
+          "description": "estimand; include provenance or explicit unknown reason."
+        },
+        "assumptions": {
+          "description": "assumptions; include provenance or explicit unknown reason."
+        },
+        "prediction": {
+          "description": "prediction; include provenance or explicit unknown reason."
+        },
+        "falsifier": {
+          "description": "falsifier; include provenance or explicit unknown reason."
+        },
+        "alternatives": {
+          "description": "alternatives; include provenance or explicit unknown reason."
+        },
+        "evidence_ids": {
+          "description": "evidence ids; include provenance or explicit unknown reason."
+        },
+        "uncertainty": {
+          "description": "uncertainty; include provenance or explicit unknown reason."
+        },
+        "owner": {
+          "description": "owner; include provenance or explicit unknown reason."
+        },
+        "status": {
+          "description": "status; include provenance or explicit unknown reason."
+        },
+        "next_test": {
+          "description": "next test; include provenance or explicit unknown reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "project_id",
+        "model_id",
+        "model_status",
+        "code_sha256",
+        "data_sha256",
+        "output_sha256",
+        "environment",
+        "command",
+        "parameters",
+        "seed",
+        "started_at",
+        "ended_at",
+        "exit_code",
+        "status",
+        "runner",
+        "scope",
+        "tolerance",
+        "limitations"
+      ],
+      "properties": {
+        "project_id": {
+          "description": "project id; include provenance or explicit unknown reason."
+        },
+        "model_id": {
+          "description": "model id; include provenance or explicit unknown reason."
+        },
+        "model_status": {
+          "description": "model status; include provenance or explicit unknown reason."
+        },
+        "code_sha256": {
+          "description": "code sha256; include provenance or explicit unknown reason."
+        },
+        "data_sha256": {
+          "description": "data sha256; include provenance or explicit unknown reason."
+        },
+        "output_sha256": {
+          "description": "output sha256; include provenance or explicit unknown reason."
+        },
+        "environment": {
+          "description": "environment; include provenance or explicit unknown reason."
+        },
+        "command": {
+          "description": "command; include provenance or explicit unknown reason."
+        },
+        "parameters": {
+          "description": "parameters; include provenance or explicit unknown reason."
+        },
+        "seed": {
+          "description": "seed; include provenance or explicit unknown reason."
+        },
+        "started_at": {
+          "description": "started at; include provenance or explicit unknown reason."
+        },
+        "ended_at": {
+          "description": "ended at; include provenance or explicit unknown reason."
+        },
+        "exit_code": {
+          "description": "exit code; include provenance or explicit unknown reason."
+        },
+        "status": {
+          "description": "status; include provenance or explicit unknown reason."
+        },
+        "runner": {
+          "description": "runner; include provenance or explicit unknown reason."
+        },
+        "scope": {
+          "description": "scope; include provenance or explicit unknown reason."
+        },
+        "tolerance": {
+          "description": "tolerance; include provenance or explicit unknown reason."
+        },
+        "limitations": {
+          "description": "limitations; include provenance or explicit unknown reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "study": {
+      "type": "object",
+      "required": [
+        "id",
+        "project_id",
+        "estimand",
+        "primary_outcome",
+        "sampling",
+        "controls",
+        "randomization",
+        "blinding",
+        "precision_assumptions",
+        "missingness",
+        "multiplicity",
+        "analysis_plan",
+        "stop_rule",
+        "sensitivity",
+        "ethics",
+        "license",
+        "preregistration_status"
+      ],
+      "properties": {
+        "id": {
+          "description": "id; include provenance or explicit unknown reason."
+        },
+        "project_id": {
+          "description": "project id; include provenance or explicit unknown reason."
+        },
+        "estimand": {
+          "description": "estimand; include provenance or explicit unknown reason."
+        },
+        "primary_outcome": {
+          "description": "primary outcome; include provenance or explicit unknown reason."
+        },
+        "sampling": {
+          "description": "sampling; include provenance or explicit unknown reason."
+        },
+        "controls": {
+          "description": "controls; include provenance or explicit unknown reason."
+        },
+        "randomization": {
+          "description": "randomization; include provenance or explicit unknown reason."
+        },
+        "blinding": {
+          "description": "blinding; include provenance or explicit unknown reason."
+        },
+        "precision_assumptions": {
+          "description": "precision assumptions; include provenance or explicit unknown reason."
+        },
+        "missingness": {
+          "description": "missingness; include provenance or explicit unknown reason."
+        },
+        "multiplicity": {
+          "description": "multiplicity; include provenance or explicit unknown reason."
+        },
+        "analysis_plan": {
+          "description": "analysis plan; include provenance or explicit unknown reason."
+        },
+        "stop_rule": {
+          "description": "stop rule; include provenance or explicit unknown reason."
+        },
+        "sensitivity": {
+          "description": "sensitivity; include provenance or explicit unknown reason."
+        },
+        "ethics": {
+          "description": "ethics; include provenance or explicit unknown reason."
+        },
+        "license": {
+          "description": "license; include provenance or explicit unknown reason."
+        },
+        "preregistration_status": {
+          "description": "preregistration status; include provenance or explicit unknown reason."
+        }
+      },
+      "additionalProperties": true
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "id",
+        "project_id",
+        "version",
+        "question",
+        "claims",
+        "sources",
+        "alternatives",
+        "critical_objections",
+        "status",
+        "approval_ref",
+        "review_due",
+        "next_test",
+        "cost"
+      ],
+      "properties": {
+        "id": {
+          "description": "id; include provenance or explicit unknown reason."
+        },
+        "project_id": {
+          "description": "project id; include provenance or explicit unknown reason."
+        },
+        "version": {
+          "description": "version; include provenance or explicit unknown reason."
+        },
+        "question": {
+          "description": "question; include provenance or explicit unknown reason."
+        },
+        "claims": {
+          "description": "claims; include provenance or explicit unknown reason."
+        },
+        "sources": {
+          "description": "sources; include provenance or explicit unknown reason."
+        },
+        "alternatives": {
+          "description": "alternatives; include provenance or explicit unknown reason."
+        },
+        "critical_objections": {
+          "description": "critical objections; include provenance or explicit unknown reason."
+        },
+        "status": {
+          "description": "status; include provenance or explicit unknown reason."
+        },
+        "approval_ref": {
+          "description": "approval ref; include provenance or explicit unknown reason."
+        },
+        "review_due": {
+          "description": "review due; include provenance or explicit unknown reason."
+        },
+        "next_test": {
+          "description": "next test; include provenance or explicit unknown reason."
+        },
+        "cost": {
+          "description": "cost; include provenance or explicit unknown reason."
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "hypothesis_status": [
+    "UNTESTED",
+    "EXPLORATORY",
+    "PARTIALLY_SUPPORTED",
+    "SUPPORTED_WITH_LIMITATIONS",
+    "CONTRADICTED",
+    "FALSIFIED_IN_TEST",
+    "REQUIRES_REPLICATION"
+  ],
+  "model_status": [
+    "CONCEPTUAL",
+    "IMPLEMENTED",
+    "VERIFIED",
+    "CALIBRATED",
+    "VALIDATED_FOR_SCOPE",
+    "EMPIRICALLY_TESTED"
+  ]
+}

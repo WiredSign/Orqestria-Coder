@@ -1,0 +1,8 @@
+{
+  "srv_dynamic_invalid_settings": "The Dynamic settings are invalid. Check the supported fields and limits.",
+  "srv_dynamic_revision_conflict": "The Dynamic settings changed. Reload them before saving.",
+  "srv_dynamic_use_settings_route": "Change Dynamic settings through the dedicated workflow settings action.",
+  "srv_dynamic_project_inactive": "Dynamic settings can only be changed in an active project.",
+  "srv_dynamic_unauthorized": "This Dynamic configuration session is no longer authorized.",
+  "srv_dynamic_failed": "The Dynamic configuration request failed. No successful change was confirmed."
+}

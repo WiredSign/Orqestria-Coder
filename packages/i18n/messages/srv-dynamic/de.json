@@ -1,0 +1,8 @@
+{
+  "srv_dynamic_invalid_settings": "Die Dynamic-Einstellungen sind ungültig. Prüfe die unterstützten Felder und Grenzen.",
+  "srv_dynamic_revision_conflict": "Die Dynamic-Einstellungen haben sich geändert. Lade sie vor dem Speichern neu.",
+  "srv_dynamic_use_settings_route": "Ändere Dynamic-Einstellungen über die dafür vorgesehene Workflow-Aktion.",
+  "srv_dynamic_project_inactive": "Dynamic-Einstellungen lassen sich nur in einem aktiven Projekt ändern.",
+  "srv_dynamic_unauthorized": "Diese Dynamic-Konfigurationssitzung ist nicht mehr berechtigt.",
+  "srv_dynamic_failed": "Die Dynamic-Konfigurationsanfrage ist fehlgeschlagen. Eine erfolgreiche Änderung wurde nicht bestätigt."
+}

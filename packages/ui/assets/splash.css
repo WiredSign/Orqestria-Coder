@@ -1,0 +1,61 @@
+/*
+ * The start screen: the Orqestria mark breathing, a light running around it, the wordmark below, on
+ * the Agent Hub's background. The app page (app/index.html) shows it until its first page is drawn;
+ * the Mac app (packages/mac/assets/splash.html) shows the same while the runtime starts, so the two
+ * hand over without a flash. Plain CSS in the public folder: it must draw before the app's bundle loads.
+ */
+.cai-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  background:
+    radial-gradient(circle at 92% -8%, rgb(224 231 255 / 75%), transparent 42%),
+    radial-gradient(circle at 4% 104%, rgb(250 232 255 / 75%), transparent 40%),
+    #f9f8ff;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.cai-splash.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.cai-splash__orb {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  animation: cai-splash-breathe 2.4s ease-in-out infinite;
+}
+.cai-splash__orb img { position: relative; display: block; width: 96px; height: 96px; }
+/* A soft glow in the mark's colours, brighter as it breathes in. */
+.cai-splash__orb::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #f472b6, #a855f7, #6366f1, #38bdf8, #f472b6);
+  filter: blur(26px);
+  opacity: 0.35;
+  animation: cai-splash-glow 2.4s ease-in-out infinite;
+}
+/* A thin light running around the mark. */
+.cai-splash__orb::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 62%, rgb(168 85 247 / 75%) 92%, transparent 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  animation: cai-splash-spin 1.4s linear infinite;
+}
+.cai-splash__name { display: block; width: auto; height: 28px; }
+
+@keyframes cai-splash-breathe { 50% { transform: scale(1.05); } }
+@keyframes cai-splash-glow { 50% { opacity: 0.7; } }
+@keyframes cai-splash-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cai-splash, .cai-splash__orb, .cai-splash__orb::before, .cai-splash__orb::after { animation: none; transition: none; }
+}

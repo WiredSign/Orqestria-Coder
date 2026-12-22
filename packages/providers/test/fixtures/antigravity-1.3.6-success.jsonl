@@ -1,0 +1,5 @@
+{"event":"init","conversation_id":"conversation-redacted","init":{"model":"gemini-3.8-flash-low","cwd":"<cwd>","tools":"60 tools (list removed)","permission_mode":"request-review","expanded_commands":[{"name":"plan","type":"system"}]}}
+{"event":"step_update","step_update":{"conversation_id":"conversation-redacted","step_index":0,"state":"DONE","step_type":"user_input"}}
+{"event":"step_update","step_update":{"conversation_id":"conversation-redacted","step_index":1,"state":"ACTIVE","step_type":"agent_response","text_delta":"OK"}}
+{"event":"step_update","step_update":{"conversation_id":"conversation-redacted","step_index":1,"state":"DONE","step_type":"agent_response","text_delta":"\n","duration_seconds":1.901682,"usage":{"input_tokens":17512,"output_tokens":1,"thinking_tokens":0,"cache_read_tokens":0,"total_tokens":17513}}}
+{"event":"result","result":{"conversation_id":"conversation-redacted","status":"SUCCESS","response":"OK\n","duration_seconds":2.09055,"num_turns":1,"usage":{"input_tokens":17512,"output_tokens":1,"thinking_tokens":0,"cache_read_tokens":0,"total_tokens":17513}}}

@@ -1,0 +1,9 @@
+{
+  "srv_schedule_read_only": "Dieser Agent-Durchlauf kann wiederkehrende Aufgaben nur ansehen.",
+  "srv_schedule_failed": "Die Aktion für die wiederkehrende Aufgabe ist fehlgeschlagen. Lies ihren aktuellen Stand, bevor du es erneut versuchst.",
+  "srv_schedule_invalid": "Prüfe die Zeitplanfelder: gültige Startzeit, positive ganze Intervalle und ein Workflow sind erforderlich.",
+  "srv_schedule_archived": "Diese geplante Vorlage ist archiviert.",
+  "srv_schedule_not_found": "Geplante Vorlage in diesem Projekt nicht gefunden.",
+  "srv_schedule_lead_required": "Wähle einen Zuständigen, bevor du feste Reviewer auswählst.",
+  "srv_schedule_agent_unavailable": "Ein zugewiesener Agent ist in diesem Projekt inaktiv oder nicht verfügbar. Wähle einen aktiven Projektagenten."
+}

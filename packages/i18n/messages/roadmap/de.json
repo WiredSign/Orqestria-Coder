@@ -1,0 +1,385 @@
+{
+  "roadmap_no_project": "Öffne ein Projekt, um seine Roadmap zu sehen.",
+  "roadmap_loading": "Roadmap wird geladen…",
+  "roadmap_load_failed": "Die Roadmap konnte nicht geladen werden: {error}",
+  "roadmap_goal_label": "Was bauen wir?",
+  "roadmap_goal_empty": "Beschreib das Ziel in ein, zwei Sätzen.",
+  "roadmap_goal_field": "Das Ziel des Projekts",
+  "roadmap_goal_suggestion": "Aus der Projektbeschreibung: {text}",
+  "roadmap_goal_use_suggestion": "Übernehmen",
+  "roadmap_audience_button": "Für wen ist es?",
+  "roadmap_release_goal_button": "Ziel der ersten Version",
+  "roadmap_save": "Speichern",
+  "roadmap_cancel": "Abbrechen",
+  "roadmap_strip_unmeasured": "Erste Version · noch nicht gemessen",
+  "roadmap_saving": "Wird gespeichert…",
+  "roadmap_saved": "Gespeichert",
+  "roadmap_save_retrying": "Speichern fehlgeschlagen. Neuer Versuch.",
+  "roadmap_save_failed": "Speichern fehlgeschlagen.",
+  "roadmap_retry": "Erneut versuchen",
+  "roadmap_conflict": "Das hat sich inzwischen geändert.",
+  "roadmap_conflict_keep_mine": "Meins speichern",
+  "roadmap_conflict_discard_mine": "Meins verwerfen",
+  "roadmap_add_here": "+ Hier hinzufügen",
+  "roadmap_add_placeholder": "Was möchtest du hier?",
+  "roadmap_add_submit": "Hinzufügen",
+  "roadmap_add_main": "+ Neuer Hauptteil",
+  "roadmap_add_main_placeholder": "Name des Hauptteils",
+  "roadmap_add_child": "Teil unter {title} hinzufügen",
+  "roadmap_title_required": "Gib diesem Teil einen Namen.",
+  "roadmap_title_field": "Name des Teils",
+  "roadmap_toggle": "Unterteile zeigen oder verbergen: {title}",
+  "roadmap_chip_idea": "Idee",
+  "roadmap_chip_planned": "Geplant",
+  "roadmap_menu": "Aktionen: {title}",
+  "roadmap_empty_group": "Was möchtest du in diesem Teil?",
+  "roadmap_empty_plan": "Noch keine Teile. Fang mit einem Hauptteil an.",
+  "roadmap_depth_limit": "Vier Ebenen sind das Maximum: Füg es daneben hinzu oder schreib eine Notiz.",
+  "roadmap_add_beside": "Daneben hinzufügen",
+  "roadmap_write_note": "Notiz schreiben",
+  "roadmap_note_placeholder": "Deine Notiz",
+  "roadmap_menu_details": "Details",
+  "roadmap_menu_commit": "In den Plan aufnehmen",
+  "roadmap_menu_keep_as_note": "Als Notiz behalten",
+  "roadmap_menu_move": "Verschieben…",
+  "roadmap_menu_archive": "Archivieren",
+  "roadmap_archiving": "Wird archiviert…",
+  "roadmap_archive_title": "„{title}“ archivieren?",
+  "roadmap_archive_body": "Du kannst es unten auf der Seite unter „Archivierte Teile“ wiederherstellen.",
+  "roadmap_archive_with_children": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} weiterer Teil kommt mit ins Archiv.",
+        "countPlural=other": "{count} weitere Teile kommen mit ins Archiv."
+      }
+    }
+  ],
+  "roadmap_archive_committed": "Dieser Teil ist im Plan: Ihn zu archivieren ändert den Plan.",
+  "roadmap_archived_heading": "Archivierte Teile",
+  "roadmap_restore": "Wiederherstellen",
+  "roadmap_archived_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Teil",
+        "countPlural=other": "{count} Teile"
+      }
+    }
+  ],
+  "roadmap_move_title": "„{title}“ verschieben",
+  "roadmap_move_where": "Wohin soll es?",
+  "roadmap_move_top": "Hauptteile (oberste Ebene)",
+  "roadmap_move_position": "Position",
+  "roadmap_move_first": "Zuerst",
+  "roadmap_move_after": "Nach „{title}“",
+  "roadmap_move_self": "Der Teil selbst oder ein Teil darunter.",
+  "roadmap_move_too_deep": "Es wäre tiefer als vier Ebenen.",
+  "roadmap_move_submit": "Verschieben",
+  "roadmap_description": "Beschreibung",
+  "roadmap_notes": "Notizen",
+  "roadmap_add_note": "Notiz hinzufügen",
+  "roadmap_note_edit": "Notiz bearbeiten",
+  "roadmap_note_archive": "Notiz archivieren",
+  "roadmap_no_notes": "Noch keine Notizen.",
+  "roadmap_close_details": "Details schließen",
+  "roadmap_leftovers_branches": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Branch nicht gemergt",
+        "countPlural=other": "{count} Branches nicht gemergt"
+      }
+    }
+  ],
+  "roadmap_leftovers_places": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "nicht committete Änderungen an {count} Ort",
+        "countPlural=other": "nicht committete Änderungen an {count} Orten"
+      }
+    }
+  ],
+  "roadmap_leftovers_branches_heading": "Nicht gemergte Branches",
+  "roadmap_leftovers_places_heading": "Nicht committete Änderungen",
+  "roadmap_leftovers_no_work_item": "kein Arbeitselement",
+  "roadmap_leftovers_by": "von {who}",
+  "roadmap_leftovers_last_commit": "letzter Commit {when}",
+  "roadmap_leftovers_changed": "letzte Änderung {when}",
+  "roadmap_leftovers_files": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Datei",
+        "countPlural=other": "{count} Dateien"
+      }
+    }
+  ],
+  "roadmap_leftovers_files_more": "{count}+ Dateien",
+  "roadmap_leftovers_project_folder": "der Projektordner",
+  "roadmap_leftovers_work_item": "Arbeitselement",
+  "roadmap_leftovers_conversation": "Unterhaltung",
+  "roadmap_owner_orqestria": "ein Orqestria-Agent",
+  "roadmap_owner_person_or_tool": "kein Orqestria-Agent (du oder ein anderes Werkzeug)",
+  "roadmap_owner_unknown": "unbekannt",
+  "roadmap_reason_done": "Arbeitselement erledigt",
+  "roadmap_reason_cancelled": "Arbeitselement abgebrochen",
+  "roadmap_reason_failed": "Arbeitselement fehlgeschlagen",
+  "roadmap_reason_archived": "Arbeitselement archiviert",
+  "roadmap_reason_blocked": "Arbeitselement blockiert",
+  "roadmap_reason_no_work_item": "keine Orqestria-Arbeit",
+  "roadmap_reason_other": "übrig geblieben",
+  "roadmap_proposal_by": "Vorgeschlagen von {agent}",
+  "roadmap_proposal_accept": "Aufnehmen",
+  "roadmap_proposal_dismiss": "Verwerfen",
+  "roadmap_criteria_title": "Fertig, wenn …",
+  "roadmap_criteria_empty": "Noch nichts zu prüfen. Schreib, was stimmen muss, damit dieser Teil als fertig gilt.",
+  "roadmap_criterion_add": "+ Bedingung",
+  "roadmap_criterion_placeholder": "Was muss stimmen? Zum Beispiel: Eine gespeicherte Notiz ist nach dem Neuladen noch da.",
+  "roadmap_criterion_edit": "Bedingung bearbeiten",
+  "roadmap_criterion_archive": "Bedingung entfernen",
+  "roadmap_links_title": "Verknüpfte Aufgaben",
+  "roadmap_links_empty": "Noch keine Aufgabe verknüpft.",
+  "roadmap_unlink": "Lösen",
+  "roadmap_thumbs": "Bilder vom letzten Ausprobieren von {title}",
+  "roadmap_thumb_open": "Bild {n} von {title} öffnen",
+  "roadmap_compose_start": "Plan zusammenstellen",
+  "roadmap_compose_hint": "Ein Agent liest deine Gespräche, das Board und den Code und entwirft den Plan. Du siehst ihn durch, bevor sich etwas ändert.",
+  "roadmap_compose_refresh": "Plan aus den Gesprächen aktualisieren",
+  "roadmap_compose_running": "Ich stelle den Plan zusammen … Du kannst die Seite verlassen; sie aktualisiert sich, wenn der Entwurf fertig ist.",
+  "roadmap_compose_ready": "Der Planentwurf ist fertig.",
+  "roadmap_compose_review": "Durchsehen",
+  "roadmap_ai_failed_no_cli": "Gerade kann kein Agent helfen: Installiere Claude Code oder Codex und melde dich an.",
+  "roadmap_ai_failed": "Der Agent konnte es diesmal nicht abschließen.",
+  "roadmap_ai_failed_invalid": "Die Antwort des Agenten ließ sich nicht verwenden.",
+  "roadmap_ai_retry": "Nochmal",
+  "roadmap_ai_dismiss": "Verwerfen",
+  "roadmap_ai_apply": "Einfügen",
+  "roadmap_ai_apply_failed": "Einfügen fehlgeschlagen: {error}",
+  "roadmap_ai_stale": "Der Plan hat sich geändert, seit das entworfen wurde.",
+  "roadmap_ai_refresh": "Vorschlag aktualisieren",
+  "roadmap_review_title": "Planentwurf",
+  "roadmap_review_intro": "Hake an, was in den Plan kommt. Bis du es einfügst, ändert sich nichts.",
+  "roadmap_review_plan_texts": "Auch das vorgeschlagene Ziel, die Zielgruppe und das Ziel der ersten Version übernehmen, wo deine noch leer sind",
+  "roadmap_review_questions": "Fragen des Agenten",
+  "roadmap_review_answer": "Deine Antwort",
+  "roadmap_review_recompose": "Nochmal, mit meinen Antworten",
+  "roadmap_review_edit": "Ändern",
+  "roadmap_review_include": "{title} übernehmen",
+  "roadmap_review_empty": "Der Agent hat nichts zum Hinzufügen gefunden.",
+  "roadmap_review_later": "Später",
+  "roadmap_origin_asked": "gewünscht",
+  "roadmap_origin_built": "im Code gefunden",
+  "roadmap_origin_suggested": "Vorschlag",
+  "roadmap_menu_elaborate": "Hilf mir, es auszuarbeiten",
+  "roadmap_elaborate_running": "Ich arbeite es aus … Der Vorschlag erscheint hier.",
+  "roadmap_elaborate_title": "Vorschlag für {title}",
+  "roadmap_elaborate_description": "Als Beschreibung übernehmen",
+  "roadmap_elaborate_criteria": "Als Bedingungen übernehmen",
+  "roadmap_elaborate_children": "Teile darunter",
+  "roadmap_elaborate_similar": "Ein ähnlicher Teil ist schon im Plan: {title}. Die neuen Teile dorthin legen",
+  "roadmap_strip_percent": "Erste Version · {percent} % geprüft",
+  "roadmap_strip_counts": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "input verified"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{verified} / {count} Bedingung belegt",
+        "countPlural=other": "{verified} / {count} Bedingungen belegt"
+      }
+    }
+  ],
+  "roadmap_strip_unassessed": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Teil noch nicht bewertet",
+        "countPlural=other": "{count} Teile noch nicht bewertet"
+      }
+    }
+  ],
+  "roadmap_strip_lost": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "input reasons"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Beleg zählt nicht mehr: {reasons}",
+        "countPlural=other": "{count} Belege zählen nicht mehr: {reasons}"
+      }
+    }
+  ],
+  "roadmap_lost_changed": "der Code oder die Bedingung hat sich geändert",
+  "roadmap_lost_failed": "eine erneute Prüfung ist fehlgeschlagen",
+  "roadmap_how": "Wie zählen wir?",
+  "roadmap_how_formula": "Ein Teil ist fertig, wenn jede Bedingung in seiner Liste „Fertig, wenn …“ belegt ist. Der Prozentsatz ist das Gewicht der belegten Bedingungen im Verhältnis zum Gewicht aller Bedingungen der Teile im Plan, abgerundet. Gruppen zählen ihre Teile zusammen, sie bilden nie einen Durchschnitt. Ideen und Notizen zählen nie.",
+  "roadmap_how_evidence": "Ein Beleg ist eine Prüfung, die die Laufzeit nach dem Merge auf dem Default-Branch ausgeführt hat (im Browser, gegen die API der App, ein benannter Test oder ein im Projekt ausgeführter Befehl), oder dein eigenes „Ausprobiert, es funktioniert“. Ein Screenshot, ein Review oder das Wort eines Agenten zählt nie, und eine nach dem Beleg geänderte Bedingung braucht einen neuen Beleg.",
+  "roadmap_how_version": "Diese Zahlen gelten für Version {version} des Plans.",
+  "roadmap_how_unassessed": "Teile im Plan ohne Bedingungen; solange sie keine haben, bleibt die erste Version unter 100 %:",
+  "roadmap_checking": "Ich prüfe … die Seite aktualisiert sich, wenn es fertig ist.",
+  "roadmap_check_now": "Jetzt prüfen",
+  "roadmap_check_last": "Letzte Prüfung: {passed} belegt, {failed} fehlgeschlagen, {notRun} nicht gelaufen",
+  "roadmap_chip_unassessed": "Nicht bewertet",
+  "roadmap_chip_awaiting": "Wartet auf Prüfung",
+  "roadmap_chip_verified": "✓ Geprüft",
+  "roadmap_chip_confirmed": "✓✓ Von dir getestet",
+  "roadmap_row_counts": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural",
+        "input verified"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{verified} von {count} Bedingung belegt",
+        "countPlural=other": "{verified} von {count} Bedingungen belegt"
+      }
+    }
+  ],
+  "roadmap_menu_check": "Jetzt prüfen",
+  "roadmap_menu_confirm": "Ausprobiert, es funktioniert",
+  "roadmap_criterion_verified": "Durch eine Prüfung auf dem Default-Branch belegt, {when}",
+  "roadmap_criterion_confirmed": "Von dir bestätigt, {when}",
+  "roadmap_criterion_waiting": "In der Aufgabe bestanden; zählt nach dem Merge",
+  "roadmap_criterion_failed": "Konnte nicht belegt werden: {reason}",
+  "roadmap_criterion_changed": "Der Code oder die Bedingung hat sich seit dem Nachweis geändert",
+  "roadmap_weight": "Gewicht {weight}",
+  "roadmap_weight_label": "Gewicht",
+  "roadmap_weight_reason": "Warum zählt sie mehr oder weniger?",
+  "roadmap_criterion_effect": "{verified}/{count} → {verified}/{next} ({before} % → {after} %)",
+  "roadmap_criterion_not_run": "Nicht gelaufen: {reason}",
+  "roadmap_menu_make": "Umsetzen lassen",
+  "roadmap_make_open_title": "Wird schon gebaut: {title}",
+  "roadmap_make_open_body": "Für diesen Teil gibt es offene Arbeit. Öffne sie oder bitte den Hub trotzdem um eine neue Aufgabe.",
+  "roadmap_make_open_it": "Öffnen",
+  "roadmap_make_new_anyway": "Trotzdem neu anfordern",
+  "roadmap_make_busy": "Starte …",
+  "roadmap_chip_working": "In Arbeit",
+  "roadmap_agent_working": "{agent} arbeitet daran",
+  "roadmap_chip_waiting_blocked": "Wartet auf dich: hängt fest",
+  "roadmap_chip_waiting_approval": "Wartet auf dich: eine Entscheidung",
+  "roadmap_chip_waiting_hub": "Wartet auf dich: im Hub",
+  "roadmap_chip_waiting_unmerged": "Wartet auf dich: nicht gemergt",
+  "roadmap_lost_bug": "ein Fehler wurde gemeldet",
+  "roadmap_criterion_bug": "Für diesen Teil ist ein Fehler offen; er zählt wieder, wenn der Fehler behoben ist und eine Prüfung besteht",
+  "roadmap_work_item_label": "Roadmap",
+  "roadmap_work_item_open": "{path} in der Roadmap öffnen",
+  "roadmap_undo": "Rückgängig",
+  "roadmap_undo_added": "Hinzugefügt.",
+  "roadmap_undo_moved": "Verschoben.",
+  "roadmap_undo_archived": "Archiviert.",
+  "roadmap_undone": "Rückgängig gemacht.",
+  "roadmap_drag_handle": "Zum Verschieben ziehen",
+  "roadmap_leftovers_ahead": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Commit voraus",
+        "countPlural=other": "{count} Commits voraus"
+      }
+    }
+  ],
+  "roadmap_confirm_title": "„{title}“ bestätigen?",
+  "roadmap_confirm_body": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Du bestätigst, dass du das {count} Kriterium dieses Teils und seiner Unterteile ausprobiert hast und es funktioniert. Es wird als persönlich bestätigt markiert.",
+        "countPlural=other": "Du bestätigst, dass du alle {count} Kriterien dieses Teils und seiner Unterteile ausprobiert hast und sie funktionieren. Jedes wird als persönlich bestätigt markiert."
+      }
+    }
+  ],
+  "roadmap_confirm_busy": "Wird bestätigt…",
+  "roadmap_link_existing": "Vorhandene Arbeit verknüpfen",
+  "roadmap_link_loading": "Arbeit wird geladen…",
+  "roadmap_link_none": "In diesem Projekt gibt es keine weitere Arbeit zum Verknüpfen.",
+  "roadmap_link_choose": "Zu verknüpfende Arbeit",
+  "roadmap_link_submit": "Verknüpfen",
+  "roadmap_link_failed": "Die Arbeit konnte nicht verknüpft werden: {error}",
+  "roadmap_maintenance_title": "Der Code wurde gemergt, aber die Roadmap-Aktualisierung braucht noch deine Aufmerksamkeit.",
+  "roadmap_maintenance_help": "Öffne die Aufgabe und prüfe die Änderung. Bitte dann im Hub um eine Folgeaufgabe, die die Roadmap mit dem gemergten Code abgleicht.",
+  "roadmap_maintenance_open": "Aufgabe öffnen: {title}",
+  "roadmap_leftovers_unmapped": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Datei außerhalb der Roadmap",
+        "countPlural=other": "{count} Dateien außerhalb der Roadmap"
+      }
+    }
+  ],
+  "roadmap_leftovers_unmapped_heading": "Dateien außerhalb der Roadmap",
+  "roadmap_leftovers_unmapped_hint": "Sie haben sich seit dem Start der Roadmap auf dem Hauptbranch geändert, und kein Teil der Roadmap deckt sie ab. Die nächste Aufgabe, die sie berührt, gibt ihnen einen Platz.",
+  "roadmap_leftovers_unmapped_more": "und {count} weitere",
+  "roadmap_idea_accept_all": "Alle als Ideen aufnehmen",
+  "roadmap_strip_complete_next": "Jedes Kriterium dieser Version ist nachgewiesen · Bitte die Projektleitung im Hub um Vorschläge für die nächste Version oder füge unten neue Ideen hinzu."
+}

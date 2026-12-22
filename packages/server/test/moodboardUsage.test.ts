@@ -1,0 +1,32 @@
+import { afterEach, expect, it } from 'vitest';
+import { openDatabase, type Db } from '../src/db.ts';
+import { EventStore } from '../src/events.ts';
+import { ProviderMonitor } from '../src/providerMonitor.ts';
+import { SettingsStore } from '../src/settings.ts';
+let db: Db | undefined;
+let monitor: ProviderMonitor | undefined;
+afterEach(() => { monitor?.stop(); db?.close(); });
+it('counts finished moodboard attempts once alongside ordinary executions, preserving unknown usage', () => {
+  db = openDatabase(':memory:');
+  const events = new EventStore(db);
+  monitor = new ProviderMonitor({ db, events, settings: new SettingsStore(db, events), now: () => Date.parse('2026-10-26T12:00:00Z') });
+  db.prepare("INSERT INTO projects(id,name,repo_path,default_branch,priority,settings,status,created_at,updated_at) VALUES('p','p','/fixture','main',0,'{}','active','2026-10-26','2026-10-26')").run();
+  db.prepare("INSERT INTO agents(id,name,role,provider,created_at,updated_at) VALUES('a','Designer','Designer','codex','2026-10-26','2026-10-26')").run();
+  db.prepare("INSERT INTO moodboard_jobs(id,project_id,request_id,fingerprint,kind,status,agent_id,actor,input,created_at,updated_at) VALUES('j','p','request','hash','distill','completed','a','human','{}','2026-10-26','2026-10-26')").run();
+  const insert = db.prepare('INSERT INTO moodboard_job_attempts(id,job_id,provider,model,state,usage,duration_ms,created_at,finished_at) VALUES (?,?,?,?,?,?,?,?,?)');
+  insert.run('first','j','codex','model','failed',JSON.stringify({inputTokens:12,outputTokens:3,cacheReadTokens:2,costUsd:0.1}),1500,'2026-10-26T10:00:00Z','2026-10-26T10:00:01.500Z');
+  insert.run('second','j','codex','model','succeeded',JSON.stringify({inputTokens:40,outputTokens:10,cacheReadTokens:5,costUsd:0.2}),2500,'2026-10-26T10:01:00Z','2026-10-26T10:01:02.500Z');
+  insert.run('cancelled','j','codex','model','cancelled','null',1000,'2026-10-26T10:02:00Z','2026-10-26T10:02:01Z');
+  insert.run('running','j','codex','model','running',null,0,'2026-10-26T10:03:00Z',null);
+  insert.run('old','j','codex','model','succeeded',JSON.stringify({inputTokens:999}),1000,'2025-01-01T10:03:00Z','2025-01-01T10:03:01Z');
+  db.prepare("INSERT INTO work_items(id,project_id,type,title,priority,state,created_at,updated_at) VALUES('w','p','task','Task','medium','ready','2026-10-26','2026-10-26')").run();
+  db.prepare("INSERT INTO runs(id,project_id,work_item_id,template,phases,state,created_at,updated_at) VALUES('r','p','w','task','[]','completed','2026-10-26','2026-10-26')").run();
+  db.prepare("INSERT INTO phase_attempts(id,run_id,phase,attempt,state,created_at,updated_at) VALUES('pa','r','design',1,'complete','2026-10-26','2026-10-26')").run();
+  db.prepare("INSERT INTO executions(id,project_id,run_id,attempt_id,agent_id,role,provider,model,mode,step_key,state,usage,started_at,finished_at) VALUES('e','p','r','pa','a','lead','codex','model','read_only','design','succeeded',?,'2026-10-26T11:00:00Z','2026-10-26T11:00:02Z')")
+    .run(JSON.stringify({inputTokens:8,outputTokens:7,cacheReadTokens:3,costUsd:0.3}));
+  const rows = monitor.usage(1);
+  expect(rows).toHaveLength(1);
+  expect(rows[0]).toMatchObject({ provider:'codex',day:'2026-10-26',runs:4,succeeded:2,failed:1,reported:3,inputTokens:60,outputTokens:20,cacheReadTokens:10 });
+  expect(rows[0]!.costUsd).toBeCloseTo(0.6);
+  expect(rows[0]!.durationMs).toBeCloseTo(7000, 0);
+});

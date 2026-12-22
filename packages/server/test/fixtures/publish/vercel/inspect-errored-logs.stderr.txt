@@ -1,0 +1,14 @@
+Vercel CLI 65.0.0
+Fetching deployment "dpl_7kemFpQZY94Q5pg5tbLwoLETDhxY" in example-team
+2026-10-21T06:46:55.761Z  Running build in Washington, D.C., USA (East) – iad1
+2026-10-21T06:46:55.762Z  Build machine configuration: 2 cores, 8 GB
+2026-10-21T06:46:55.779Z  Retrieving list of deployment files...
+2026-10-21T06:46:55.913Z  Previous build caches not available.
+2026-10-21T06:46:56.134Z  Downloading 3 deployment files...
+2026-10-21T06:46:56.769Z  Running "vercel build"
+2026-10-21T06:46:56.785Z  Vercel CLI 64.5.0
+2026-10-21T06:46:57.743Z  building slowly
+2026-10-21T06:47:37.746Z  done
+2026-10-21T06:47:37.784Z  Error: [STATIC_BUILD_NO_OUT_DIR] No Output Directory named "public" found after the Build completed. Update vercel.json#outputDirectory to ensure the correct output directory is generated.
+2026-10-21T06:47:37.784Z  Learn More: https://vercel.link/missing-public-directory
+status	● Error

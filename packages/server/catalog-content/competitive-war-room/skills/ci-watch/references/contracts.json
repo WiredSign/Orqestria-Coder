@@ -1,0 +1,171 @@
+[
+  {
+    "id": "ci.entity-resolution",
+    "version": "1.0.0",
+    "description": "Resolve competitor entities without false merges",
+    "owner": "WATCH",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "names",
+        "domains",
+        "identifiers",
+        "source_refs"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "entities",
+        "aliases",
+        "unresolved_matches"
+      ]
+    },
+    "method": "Use official domain and registry/product identifiers; keep parent/subsidiary/product relations and dates distinct. Record match evidence and confidence; unresolved names remain separate.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "Two companies sharing a name but different domains/registrations do not merge."
+    ],
+    "tests": [
+      {
+        "scenario": "Two companies sharing a name but different domains/registrations do not merge.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.competitor-map",
+    "version": "1.0.0",
+    "description": "Map market alternatives and strategic groups",
+    "owner": "WATCH",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "entities",
+        "buyer_job",
+        "region",
+        "segment"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "landscape",
+        "forces",
+        "groups",
+        "substitutes"
+      ]
+    },
+    "method": "Include direct, indirect, entrant, platform, open-source, manual and do-nothing alternatives. Map Porter forces and axes that distinguish buyer choices, with evidence per placement.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "A spreadsheet workaround is retained as a substitute even without vendor revenue."
+    ],
+    "tests": [
+      {
+        "scenario": "A spreadsheet workaround is retained as a substitute even without vendor revenue.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.job-signal",
+    "version": "1.0.0",
+    "description": "Interpret public hiring without roadmap inflation",
+    "owner": "WATCH",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "job_posts",
+        "dates",
+        "entities"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "hiring_observations",
+        "capability_hypotheses",
+        "alternatives"
+      ]
+    },
+    "method": "Deduplicate reposts; analyze role family, seniority and geography at aggregate level. Separate advertised role, hire and capacity; test expansion versus replacement/outsourcing explanations.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "Three AI job adverts do not confirm an in-house model launch."
+    ],
+    "tests": [
+      {
+        "scenario": "Three AI job adverts do not confirm an in-house model launch.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.filing-extractor",
+    "version": "1.0.0",
+    "description": "Extract dated financial and strategic statements",
+    "owner": "WATCH",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "filing",
+        "form",
+        "period",
+        "entity"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "claims",
+        "numeric_facts",
+        "page_refs",
+        "limitations"
+      ]
+    },
+    "method": "Record reporting scope, units, fiscal period, filed/amended date and page/table/section. Separate audited numbers, management claims and calculated results. Reconcile restatements rather than silently mixing periods.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "Revenue in thousands is not interpreted as raw currency units."
+    ],
+    "tests": [
+      {
+        "scenario": "Revenue in thousands is not interpreted as raw currency units.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  }
+]

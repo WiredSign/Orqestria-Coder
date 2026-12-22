@@ -1,0 +1,12 @@
+{
+  "srv_application_invalid_page": "Ungültige Seitenparameter.",
+  "srv_application_snapshot_changed": "Die Daten haben sich geändert. Beginne erneut auf der ersten Seite.",
+  "srv_application_failed": "Die Anwendungsaktion konnte nicht abgeschlossen werden.",
+  "srv_application_registration_conflict": "Anwendungsaktionen müssen eindeutig und vor dem Serverstart registriert werden.",
+  "srv_application_sentry_issue_not_found": "Sentry-Problem nicht gefunden",
+  "srv_application_proposal_changed": "Dieser Vorschlag hat sich geändert oder ist nicht mehr verfügbar. Fordere einen neuen Vorschlag an.",
+  "srv_application_agent_not_exclusive": "Hier kannst du nur einen aktiven Agenten ändern, der ausschließlich für dieses Projekt erstellt wurde.",
+  "srv_application_proposal_skill_invalid": "Ein ausgewählter Skill ist nicht verfügbar, nicht vertrauenswürdig oder gehört zu einem anderen Projekt.",
+  "srv_application_ticket_acknowledgement": "Prüfe die genaue Ticketänderung in einem aktualisierten Client, bevor du diesen Vorschlag anwendest.",
+  "srv_application_ticket_reopen_unsupported": "Dieses Ticket ist durch eine abgeschlossene Aufgabe gelöst. Du kannst es mit diesem Vorschlag nicht wieder öffnen."
+}

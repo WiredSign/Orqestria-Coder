@@ -1,0 +1,19 @@
+{
+  "id": "prj_PVYjKiDHjbGljkPFBxCAuANrrjHL",
+  "name": "orqestria-spike",
+  "owner": {
+    "name": "example-team's projects",
+    "slug": "example-team"
+  },
+  "createdAt": 1792565064460,
+  "rootDirectory": null,
+  "nodeVersion": "24.x",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": null,
+  "installCommand": null,
+  "sandbox": {
+    "region": "iad1",
+    "failoverRegions": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "moodboard_notice_dismiss": "Dismiss notification",
+  "moodboard_notice_search_completed": "{project}: {count} verified design images added.",
+  "moodboard_notice_search_partial": "{project}: {count} of {requestedCount} requested design images added. Only images we could verify were kept.",
+  "moodboard_notice_distill_completed": "{project}: your style summary is ready to review.",
+  "moodboard_notice_search_failed": "{project}: the design search could not finish.",
+  "moodboard_notice_distill_failed": "{project}: the style summary could not finish.",
+  "moodboard_notice_stale": "{project}: the design inputs changed. Review the selection before trying again."
+}

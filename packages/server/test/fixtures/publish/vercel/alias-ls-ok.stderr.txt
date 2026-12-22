@@ -1,0 +1,3 @@
+Vercel CLI 65.0.0
+Fetching aliases under example-team
+> aliases found under example-team [2s]

@@ -1,0 +1,13 @@
+{
+  "srv_knowledge_source_invalid": "A tudásforrás nem érhető el, vagy nem ehhez a projekthez tartozik.",
+  "srv_knowledge_repository_owned": "Ezt a dokumentumot a repóban lévő forrásában szerkeszd, majd frissítsd a tudásbázis pillanatfelvételét.",
+  "srv_knowledge_decision_invalid": "Ez a döntés nem válthatja fel a kiválasztott korábbit. Ellenőrizd a projektet, a hatókört, a változatot és a jóváhagyót.",
+  "srv_knowledge_read_required": "A kötelező forrásrészek teljes olvasása még hiányzik. Az ágensnek el kell olvasnia őket a munka vagy a bírálat lezárása előtt.",
+  "srv_knowledge_missing_source": "{title}: hiányzó regisztrált forrás: {files}",
+  "srv_knowledge_changed_source": "{title}: a forrás vagy a dokumentum megváltozott; ellenőrzés szükséges.",
+  "srv_knowledge_pending": "{title}: {count} javaslat vár döntésre.",
+  "srv_knowledge_source_read_pending": "A forrásverziók teljes elolvasása nem igazolt; a forrás ellenőrzése még függőben van.",
+  "srv_knowledge_updated_source_read_pending": "Az új forrásverziók teljes elolvasása nem igazolt; a forrás ellenőrzése még függőben van.",
+  "srv_knowledge_agent_managed_document": "A kezelt tudásdokumentum frissítéséhez használd a hozzá tartozó munkafolyamatot.",
+  "srv_knowledge_code_drift_reason": "A hivatkozott kód megváltozott ({files}); nézd át, hogy a dokumentum még összhangban van-e a repóval."
+}

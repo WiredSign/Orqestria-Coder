@@ -1,0 +1,125 @@
+[
+  {
+    "id": "ci.scenario-builder",
+    "version": "1.0.0",
+    "description": "Build coherent alternative futures",
+    "owner": "SCENARIO",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "verified_signals",
+        "drivers",
+        "exposure"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "scenarios",
+        "assumptions",
+        "counterevidence"
+      ]
+    },
+    "method": "Choose2–4 distinct mechanisms from PESTLE/forces, trace second-order effects and plausible reactions, and state invalidation conditions. Do not force precise probabilities without resolvable events.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "Three renamed versions of the same driver are not distinct scenarios."
+    ],
+    "tests": [
+      {
+        "scenario": "Three renamed versions of the same driver are not distinct scenarios.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.early-warning",
+    "version": "1.0.0",
+    "description": "Define measurable scenario signposts",
+    "owner": "SCENARIO",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "scenarios",
+        "sources",
+        "horizons"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "triggers",
+        "thresholds",
+        "review_dates"
+      ]
+    },
+    "method": "Each trigger links a source/metric/threshold/horizon to a specific decision and owner. Separate forecast and observed trigger. Resolve binary forecasts against preregistered dates/outcomes before scoring.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "An unresolved forecast is excluded from Brier calculation."
+    ],
+    "tests": [
+      {
+        "scenario": "An unresolved forecast is excluded from Brier calculation.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.response-options",
+    "version": "1.0.0",
+    "description": "Prepare reversible strategic responses",
+    "owner": "SCENARIO",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "impact",
+        "exposure",
+        "scenarios"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "options",
+        "cost_risk",
+        "approvals"
+      ]
+    },
+    "method": "Compare no action, reversible probe and larger commitment by cost/time/downside/option value. Use evidence-backed SWOT/TOWS and wargaming, no coordination of rival prices or private plans.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "Recommendation to change pricing remains a proposal requiring L3 approval."
+    ],
+    "tests": [
+      {
+        "scenario": "Recommendation to change pricing remains a proposal requiring L3 approval.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  }
+]

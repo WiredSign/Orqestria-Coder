@@ -1,0 +1,6 @@
+{
+  "status_app_endpoint_invalid": "Gib einen öffentlichen HTTPS-Endpunkt ohne Zugangsdaten, Abfrageparameter oder Fragment ein.",
+  "status_app_response_invalid": "Die Anwendung hat eine ungültige oder abgelaufene Messung zurückgegeben.",
+  "status_app_connection_failed": "Die Anwendungsmessung war innerhalb von 10 Sekunden nicht erreichbar.",
+  "status_app_token_invalid": "Verwende ein zufälliges Token mit 32–512 Buchstaben, Ziffern, Bindestrichen oder Unterstrichen."
+}

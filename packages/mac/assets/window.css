@@ -1,0 +1,6 @@
+/* The window has no title bar (src/main.ts): the start screen moves it by any of it. */
+html { -webkit-app-region: drag; }
+
+/* While the app restarts into an update (assets/splash.js): what happens, under the wordmark. */
+.cai-splash__caption { margin: -14px 0 0; font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; color: #625d75; letter-spacing: 0.01em; }
+.cai-splash__caption[hidden] { display: none; }

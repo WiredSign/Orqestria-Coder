@@ -1,0 +1,25 @@
+{
+  "contextName": "example-team",
+  "deployments": [
+    {
+      "url": "orqestria-spike-5embd3lbb-example-team.vercel.app",
+      "name": "orqestria-spike",
+      "state": "BUILDING",
+      "target": null,
+      "createdAt": 1792565301362,
+      "ready": null,
+      "creator": {
+        "uid": "user_example",
+        "username": "example-team"
+      },
+      "meta": {
+        "orqestriaStep": "run-1:vercel.upload:1"
+      }
+    }
+  ],
+  "pagination": {
+    "count": 1,
+    "next": null,
+    "prev": 1792565301362
+  }
+}

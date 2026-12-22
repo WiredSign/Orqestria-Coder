@@ -1,0 +1,8 @@
+{
+  "srv_external_forbidden": "Ez a kapcsolat nem fér hozzá ehhez a projekthez vagy művelethez.",
+  "srv_external_uncertain": "A kérés már el lett fogadva, de a végső eredménye nem lett rögzítve. Új kérés beadása előtt ellenőrizd a projekt állapotát.",
+  "srv_external_cli_usage": "Használat: orqestria agent tools | call TOOL --input FILE | watch --project ID [--after N] | mcp. Add meg az ORQESTRIA_AGENT_URL és ORQESTRIA_AGENT_TOKEN változókat, vagy a --url és --token-file kapcsolókat. Standard bemenethez: --input -.",
+  "srv_external_cli_config_error": "Adj meg érvényes HTTP(S) MCP-végpontot és kapcsolódási tokent. Titkosítatlan HTTP csak localhosthoz használható.",
+  "srv_external_cli_http_error": "A kapcsolat HTTP {status} választ adott. Ellenőrizd a végpontot, a tokent és azt, hogy fut-e az Orqestria.",
+  "srv_external_cli_failed": "A kapcsolódás sikertelen. Ellenőrizd, hogy fut-e az Orqestria és elérhető-e az URL."
+}

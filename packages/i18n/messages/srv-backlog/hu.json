@@ -1,0 +1,5 @@
+{
+  "srv_backlog_selection_failed": "A projektfelelős nem tudta értékelni a backlogot. Nem indult el feladat; az értékelés a próbálkozási korláton belül újraindul.",
+  "srv_backlog_selection_invalid": "A projektfelelős nem adott érvényes backlogdöntést. Nem indult el feladat.",
+  "srv_backlog_selection_changed": "A projekt vagy a backlog megváltozott az értékelés közben. A korábbi választást elvetettük."
+}

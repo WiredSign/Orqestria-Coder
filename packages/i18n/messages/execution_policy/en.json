@@ -1,0 +1,21 @@
+{
+  "execution_policy_verification_unavailable": "Required verification could not be completed: {reason}. The task is blocked until this check can run successfully.",
+  "execution_policy_database_retained": "Database {name} has been retained. Deleting or resetting it requires separate human approval naming the target, purpose and verified recovery method. Local launch does not offer this approval; arrange the approved maintenance explicitly.",
+  "execution_policy_database_incomplete": "Database copy {name} was not completed and has been retained for inspection. It cannot be reused or reset automatically. Check it and arrange any destructive maintenance with separate human approval and a recovery method.",
+  "execution_policy_tests_unsafe": "Tests were not run because {command} may reset or delete database data. Use a safe check or obtain specific human approval for the database operation.",
+  "execution_policy_tests_unavailable": "The test command {command} could not start. Install the required program or configure another meaningful check, then retry.",
+  "execution_policy_tests_timed_out": "The tests did not finish: {command} was stopped after {minutes} minutes, and no test failed. Set a test command that finishes in that time, or one for the affected tests only, then retry.",
+  "execution_policy_tests_stood_in": "The tests were not run: they cannot run here, and the project lead let an independent reviewer verify the criteria instead. How: {verification}",
+  "execution_policy_launch_unsafe": "This command may delete or reset database data. Local launch requires a safe command; destructive maintenance needs separate human approval naming the target, purpose and recovery method.",
+  "execution_policy_launch_data_retained": "Launch data in {path} has been retained. Review these files before cleanup; deleting database data requires separate human approval, a stated purpose and a verified recovery method.",
+  "execution_policy_tests_standard_selected": "No affected-tests command is set for this project (settings.testCommandAffected), so the standard test command was selected.",
+  "execution_policy_tests_named": "The developer named the tests its change touches, and Orqestria ran them instead of the whole suite: {covers}",
+  "execution_policy_integration_existing": "An earlier integration workspace remains at {path}. Review and preserve its contents before retrying; it will not be deleted automatically.",
+  "execution_policy_integration_database_retained": "Integration data at {path} has been retained because it contains a database. Cleanup requires separate human approval with a stated purpose and a verified recovery method.",
+  "execution_policy_integration_unverified": "Not merged automatically: {target} has changed since this work began, and no test command checks the two together. Set a test command in the board settings, or review the combined change and integrate it yourself.",
+  "execution_policy_verification_repeat_effect": "Final verification would repeat a check that can change external state. Inspect the earlier result and decide how to verify the updated code without repeating the effect.",
+  "execution_policy_verification_source_changed": "Source changed since its recorded checkpoint or during verification, or could not be compared completely. Review and checkpoint the change before running verification again.",
+  "execution_policy_verification_reused": "The successful check from report {artifact} is retained: its source and criterion are unchanged. The check was not run again.",
+  "execution_policy_tests_inherited": "The commit this work started from ({base}) fails this check the same way ({command}), so the failure is not this change’s. The work goes on: reviews verify the criteria, and a separate task repairs the default branch.",
+  "execution_policy_tests_inherited_once": "The commit this work started from ({base}) fails this check the same way ({command}). If making it pass is not part of this task, change nothing for it: the next identical result is taken as the default branch’s, and a separate task repairs it."
+}

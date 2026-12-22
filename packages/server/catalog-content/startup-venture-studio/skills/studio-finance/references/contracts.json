@@ -1,0 +1,119 @@
+[
+  {
+    "id": "finance.market-size",
+    "version": "1.0.0",
+    "purpose": "Calculate auditable TAM/SAM/SOM",
+    "owner": "FINANCE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "segment",
+        "entity_counts",
+        "price_units",
+        "capacity"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "market_model",
+        "assumptions",
+        "bounds"
+      ]
+    },
+    "method": "Count non-overlapping eligible paying entities. TAM describes total scope; SAM applies geography/product/access; SOM uses horizon, channel acquisition and delivery constraints. Record provenance, date and units for each multiplier; top-down estimates only sanity-check. Unknown reach prevents asserting a share-based SOM.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Each number has an allowed provenance tag.",
+      "Annual run rate is not first-year recognized revenue."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "Five onboardings/month from zero cap year-one additions at sixty, not one percent of a large market."
+    ]
+  },
+  {
+    "id": "finance.unit-economics",
+    "version": "1.0.0",
+    "purpose": "Evaluate contribution and acquisition recovery",
+    "owner": "FINANCE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "price",
+        "variable_costs",
+        "fixed_costs",
+        "CAC",
+        "cohort_data"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "contribution",
+        "break_even",
+        "payback",
+        "cohort_limits"
+      ]
+    },
+    "method": "Define period/currency/customer unit. Separate incremental delivery/support/payment costs from fixed operations. Compute positive contribution before volume break-even. CAC includes compatible acquisition costs/new payers. LTV requires suitable actual cohort retention; otherwise report conditional scenarios. Use offline arithmetic helper if permitted.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Negative contribution has no finite positive volume break-even.",
+      "WTP statements and LOIs are not measured revenue."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "100 price minus 40 delivery minus10 support yields50 contribution; 5000 fixed needs100 active customers."
+    ]
+  },
+  {
+    "id": "finance.scenarios",
+    "version": "1.0.0",
+    "purpose": "Stress cash and model viability",
+    "owner": "FINANCE",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "input_register",
+        "cash",
+        "burn",
+        "scenario_assumptions"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "pessimistic_base_optimistic",
+        "sensitivity",
+        "reverse_stress",
+        "runway"
+      ]
+    },
+    "method": "Show all scenario changes explicitly with provenance. Vary price, conversion, churn, CAC and margin without inventing correlations. Reverse-test the point where contribution/cash/capacity fails. Net burn is cash out minus in; unrestricted cash divided by positive static burn is conditional runway. Zero/negative burn is not infinite safety. Use real comparable base rates only.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "No divide-by-zero, false precision or invented retention.",
+      "Scenario results are CALCULATED from stated assumptions, not MEASURED."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "At zero net burn report runway not defined under static burn, not infinity."
+    ]
+  }
+]

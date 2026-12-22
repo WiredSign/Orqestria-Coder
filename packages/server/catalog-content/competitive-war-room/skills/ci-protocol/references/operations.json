@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ci.kiq-designer",
+    "skill": "ci-sentinel",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.source-registry",
+    "skill": "ci-sentinel",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.alert-triage",
+    "skill": "ci-sentinel",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.executive-brief",
+    "skill": "ci-sentinel",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.entity-resolution",
+    "skill": "ci-watch",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.competitor-map",
+    "skill": "ci-watch",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.job-signal",
+    "skill": "ci-watch",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.filing-extractor",
+    "skill": "ci-watch",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.price-snapshot",
+    "skill": "ci-offer",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.price-diff",
+    "skill": "ci-offer",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.offer-matrix",
+    "skill": "ci-offer",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.ad-messaging",
+    "skill": "ci-offer",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.changelog-diff",
+    "skill": "ci-product-radar",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.review-gap",
+    "skill": "ci-product-radar",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.capability-matrix",
+    "skill": "ci-product-radar",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.scenario-builder",
+    "skill": "ci-scenario",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.early-warning",
+    "skill": "ci-scenario",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.response-options",
+    "skill": "ci-scenario",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.ach-review",
+    "skill": "ci-challenge",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ci.source-audit",
+    "skill": "ci-challenge",
+    "version": "1.0.0"
+  }
+]

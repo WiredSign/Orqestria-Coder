@@ -1,0 +1,47 @@
+/* Phase attempts and blind reviews (the work item modal's Activity tab), and small app chrome. */
+
+.attempt {
+  border: 1px solid var(--cai-border);
+  border-radius: var(--cai-radius-md);
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.attempt__head { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+.attempt__state { font-size: 11px; color: var(--cai-text-muted); font-weight: 600; }
+.attempt__outcome { color: var(--cai-text-muted); margin-top: 4px; }
+.review { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--cai-border); }
+.review__verdict { font-weight: 600; }
+.review__verdict--approved { color: #047857; } /* a11y: emerald-700, 5.5:1 (was #10b981, 2.5:1) */
+.review__verdict--changes_requested, .review__verdict--rejected, .review__verdict--invalid { color: #c2410c; }
+.review ul { margin: 4px 0 0 18px; padding: 0; color: var(--cai-text); }
+
+.cai-runtime-recovery { color: var(--cai-text-muted); font-size: 13px; }
+
+.cai-empty-state {
+  margin: 60px auto;
+  max-width: 460px;
+  text-align: center;
+  color: var(--cai-text-muted);
+}
+.cai-empty-state h2 { color: var(--cai-text-strong); font-size: 18px; }
+
+dialog.cai-dialog {
+  border: 0;
+  border-radius: 14px;
+  padding: 22px;
+  width: min(480px, calc(100vw - 32px));
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  font-family: var(--cai-font-sans);
+}
+dialog.cai-dialog::backdrop { background: rgba(15, 23, 42, 0.35); }
+.cai-dialog h2 { margin: 0 0 14px; font-size: 17px; }
+.cai-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+.cai-field input, .cai-field select, .cai-field textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 10px;
+  border: 1px solid var(--cai-input-border);
+  border-radius: var(--cai-radius-sm);
+}
+.cai-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.cai-error { color: #b91c1c; font-size: 13px; min-height: 18px; }

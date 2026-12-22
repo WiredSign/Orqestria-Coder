@@ -1,0 +1,51 @@
+{
+  "contextName": "example-team",
+  "deployments": [
+    {
+      "url": "orqestria-spike-qgnk6tu1f-example-team.vercel.app",
+      "name": "orqestria-spike",
+      "state": "READY",
+      "target": null,
+      "createdAt": 1792565894200,
+      "ready": 1792565894200,
+      "creator": {
+        "uid": "user_example",
+        "username": "example-team"
+      },
+      "meta": {
+        "actor": "orqestria"
+      }
+    },
+    {
+      "url": "orqestria-spike-qgdcaj5ll-example-team.vercel.app",
+      "name": "orqestria-spike",
+      "state": "READY",
+      "target": null,
+      "createdAt": 1792565807169,
+      "ready": 1792565807169,
+      "creator": {
+        "uid": "user_example",
+        "username": "example-team"
+      },
+      "meta": {}
+    },
+    {
+      "url": "orqestria-spike-lcc67ktds-example-team.vercel.app",
+      "name": "orqestria-spike",
+      "state": "READY",
+      "target": "production",
+      "createdAt": 1792565424432,
+      "ready": 1792565424432,
+      "creator": {
+        "uid": "user_example",
+        "username": "example-team"
+      },
+      "meta": {}
+    }
+  ],
+  "pagination": {
+    "count": 3,
+    "next": 1792565424432,
+    "prev": 1792565894200
+  }
+}

@@ -1,0 +1,41 @@
+Vercel CLI 65.0.0
+Fetching deployment "dpl_BvRt6YC8EfN6FNdB8KDcGXcsLDJe" in example-team
+> Fetched deployment "orqestria-spike-lcc67ktds-example-team.vercel.app" in example-team [911ms]
+
+  General
+
+    id		dpl_BvRt6YC8EfN6FNdB8KDcGXcsLDJe
+    name	orqestria-spike
+    target	production
+    status	● Ready
+    url		https://orqestria-spike-lcc67ktds-example-team.vercel.app
+    created	Wed Oct 21 2026 08:50:24 GMT+0200 (Central European Summer Time) [10m ago]
+
+
+  Build Machine
+
+    requested build machine basic
+    actual assigned cores   unavailable
+    selection type          fixed
+    selection source        plan-default
+
+
+  Duration
+
+    build duration	unavailable
+    post-build duration	unavailable
+    billable duration	unavailable
+    CPU Minutes Usage	unavailable
+
+
+  Aliases
+
+    ╶ https://orqestria-spike.vercel.app
+    ╶ https://orqestria-spike-example-team.vercel.app
+    
+
+  Builds
+
+    ╶ .        [0ms]
+    
+

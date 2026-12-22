@@ -1,0 +1,80 @@
+[
+  {
+    "id": "launch.gtm-plan",
+    "version": "1.0.0",
+    "purpose": "Plan reachable acquisition and learning",
+    "owner": "LAUNCH",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "ICP",
+        "offer",
+        "model",
+        "budget_scope"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "positioning",
+        "beachhead",
+        "channel_hypotheses",
+        "sales_playbook",
+        "30_60_90_plan"
+      ]
+    },
+    "method": "Choose a beachhead with an actual access hypothesis. Map buyer awareness to message and sales-led/product-led fit using contract value, complexity and activation. Compare channels by access/cost/testability. Specify AARRR metrics with compatible cohorts and a real growth loop if supported. Separate proposed budget from approved spend.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Every channel has owner, metric, bounded experiment and stop condition.",
+      "Public research does not grant CRM access or outreach permission."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "A large total audience with no reachable channel fails GTM readiness."
+    ]
+  },
+  {
+    "id": "launch.smoke-test-design",
+    "version": "1.0.0",
+    "purpose": "Prepare an honest demand test",
+    "owner": "LAUNCH",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "offer",
+        "channel",
+        "approval_scope"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "experiment_protocol",
+        "draft_assets",
+        "measurement",
+        "approval_request"
+      ]
+    },
+    "method": "Draft a landing/message test with honest availability, no false claims or fabricated testimonials. Define audience, control if meaningful, sample and intent/payment distinctions. Preregister metrics, duration, budget and stopping. LOI, paid pilot, preorder and payment have different evidence values. Submit external publication/contact/spend/collection separately for human approval.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "A draft page is not a launched test; planned conversions are not traction.",
+      "Ad longevity proves neither conversion nor profit."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "No approval means assets remain drafts even when the headline tests well."
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "srv_media_invalid": "The media settings or request are invalid.",
+  "srv_media_test_failed": "The Gemini connection test failed. Check the key, model access and network, then try again.",
+  "srv_media_missing": "Connect Gemini in Integrations or the connection card before generating narration.",
+  "srv_media_changed": "The connection changed during this request. Refresh its status before continuing.",
+  "srv_media_generation_failed": "Gemini did not return valid audio. Check quota and model access. The request was not retried automatically.",
+  "srv_media_readonly": "This run cannot generate or save media.",
+  "srv_media_storage": "The media connection settings could not be read or saved. Existing settings were preserved."
+}

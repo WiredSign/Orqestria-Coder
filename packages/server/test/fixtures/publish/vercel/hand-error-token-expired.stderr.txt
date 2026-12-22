@@ -1,0 +1,2 @@
+Vercel CLI 65.0.0
+Error: The specified token is not valid. Use `vercel login` to generate a new token.

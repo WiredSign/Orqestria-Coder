@@ -1,0 +1,117 @@
+[
+  {
+    "id": "science.question-framing",
+    "skill": "science-principal",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.research-program",
+    "skill": "science-principal",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.evidence-gate",
+    "skill": "science-principal",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.executive-report",
+    "skill": "science-principal",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.search-protocol",
+    "skill": "science-scholar",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.citation-graph",
+    "skill": "science-scholar",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.contradiction-map",
+    "skill": "science-scholar",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.risk-of-bias",
+    "skill": "science-scholar",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.evidence-synthesis",
+    "skill": "science-scholar",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.causal-dag",
+    "skill": "science-causal",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.identifiability",
+    "skill": "science-causal",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.mechanism-builder",
+    "skill": "science-causal",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.model-selection",
+    "skill": "science-modeler",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.simulation",
+    "skill": "science-modeler",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.sensitivity",
+    "skill": "science-modeler",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.sim2real",
+    "skill": "science-modeler",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.study-design",
+    "skill": "science-stats",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.power-precision",
+    "skill": "science-stats",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.preregistration",
+    "skill": "science-stats",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.reporting-router",
+    "skill": "science-stats",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.reproduction",
+    "skill": "science-replicate",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.falsification",
+    "skill": "science-replicate",
+    "version": "1.0.0"
+  },
+  {
+    "id": "science.red-team",
+    "skill": "science-replicate",
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "srv_schedule_read_only": "Ez az agentfutás csak megtekintheti az ismétlődő feladatokat.",
+  "srv_schedule_failed": "Az ismétlődő feladat művelete nem sikerült. Újrapróbálás előtt kérdezd le az aktuális állapotát.",
+  "srv_schedule_invalid": "Ellenőrizd az ütemezés mezőit: érvényes kezdési időpont, pozitív egész időközök és munkafolyamat szükséges.",
+  "srv_schedule_archived": "Ez az időzített sablon archiválva van.",
+  "srv_schedule_not_found": "Az időzített sablon nem található ebben a projektben.",
+  "srv_schedule_lead_required": "A rögzített ellenőrök kiválasztása előtt válassz felelőst.",
+  "srv_schedule_agent_unavailable": "Egy kijelölt agent inaktív vagy nem érhető el a projektben. Válassz aktív projektagentet."
+}

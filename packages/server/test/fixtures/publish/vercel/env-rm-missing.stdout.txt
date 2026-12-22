@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "reason": "env_not_found",
+  "message": "Environment Variable SPIKE_NOPE was not found."
+}

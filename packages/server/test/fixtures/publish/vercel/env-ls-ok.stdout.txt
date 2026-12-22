@@ -1,0 +1,5 @@
+
+ name               value     type      environments        created    
+ SPIKE_VAR          Hidden    Secret    Preview             3s ago     
+ SPIKE_VAR          Hidden    Secret    Production          14s ago    
+

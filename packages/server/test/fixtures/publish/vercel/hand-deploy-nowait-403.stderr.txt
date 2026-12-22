@@ -1,0 +1,7 @@
+Vercel CLI 65.0.0
+Deploying orqestria-spike
+Uploading [--------------------] (0.0B/92B)
+Uploading [====================] (92.0B/92B)
+  Inspect         https://vercel.com/example-team/orqestria-spike/GPDEz9Mww2LbF1SwpUrESmG4P7qY
+  Preview         https://orqestria-spike-5embd3lbb-example-team.vercel.app
+Error: You do not have permission to access this resource. (403)

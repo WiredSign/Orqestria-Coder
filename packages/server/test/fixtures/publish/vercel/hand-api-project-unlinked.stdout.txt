@@ -1,0 +1,16 @@
+{
+  "accountId": "team_exampleExampleExample00",
+  "id": "prj_PVYjKiDHjbGljkPFBxCAuANrrjHL",
+  "name": "orqestria-spike",
+  "framework": null,
+  "nodeVersion": "24.x",
+  "hasDeployments": true,
+  "latestDeployments": [],
+  "targets": {},
+  "ssoProtection": {
+    "deploymentType": "all_except_custom_domains"
+  },
+  "passwordProtection": null,
+  "createdAt": 1792565064460,
+  "updatedAt": 1792565424432
+}

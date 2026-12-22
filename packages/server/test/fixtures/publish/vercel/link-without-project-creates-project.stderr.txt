@@ -1,0 +1,23 @@
+Vercel CLI 65.0.0
+Loading teams…
+
+  Directory       /work/project
+
+Searching for existing projects…
+
+  No framework detected. Default Project Settings:
+  Build Command: `npm run vercel-build` or `npm run build`
+  Development Command: None
+  Install Command: `yarn install`, `pnpm install`, `npm install`, or `bun install`
+  Output Directory: `public` if it exists, or `.`
+
+✓ Created         example-team/ok
+> Connecting GitHub repository: https://github.com/example-org/example-repo
+Error: Failed to link example-org/example-repo. You need to add a Login Connection to your GitHub account first. (400)
+Visit https://vercel.com/docs/accounts/create-an-account#login-methods-and-connections for more information.
+
+Retrieving project…
+> Downloading a fresh `VERCEL_OIDC_TOKEN` for ok
+Downloading
+
+✓ Created         .env.local file and added it to .gitignore

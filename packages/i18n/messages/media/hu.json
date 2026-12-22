@@ -1,0 +1,20 @@
+{
+  "media_flow_summary": "Videók készítése Flow-val a böngésződben.",
+  "media_flow_music_summary": "Zene készítése Flow Music-kal a böngésződben.",
+
+  "media_key_label": "Gemini API-kulcs",
+  "media_enabled": "Engedélyezve",
+  "media_test_save": "Tesztelés és mentés",
+  "media_test": "Kapcsolat tesztelése",
+  "media_retry": "Újra",
+  "media_checking": "Kapcsolat ellenőrzése…",
+  "media_unavailable": "A kapcsolat állapota nem érhető el",
+  "media_connected": "Csatlakoztatva · modellhozzáférés ellenőrizve",
+  "media_disconnected": "Nincs csatlakoztatva",
+  "media_request_failed": "Nem sikerült frissíteni a kapcsolatot. Ellenőrizd a kapcsolatot és a hitelesítési adatokat, majd próbáld újra.",
+  "media_gemini_description": "Készíts narrációt Geminivel a videóidhoz.",
+  "media_flow_description": "Engedélyezd az ügynököknek a Flow videó használatát a böngésződben. Ha szükséges, jelentkezz be a Google-fiókodba a böngészőben.",
+  "media_flow_music_description": "Engedélyezd az ügynököknek a Flow Music használatát a böngésződben. Ha szükséges, jelentkezz be a Google-fiókodba a böngészőben.",
+  "media_key_private": "A kulcsod közvetlenül a projekt biztonságos beállításaiba kerül. Soha nem küldjük el chatüzenetként.",
+  "media_get_key": "API-kulcs létrehozása a Google AI Studióban"
+}

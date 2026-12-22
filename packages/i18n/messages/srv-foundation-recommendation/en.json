@@ -1,0 +1,13 @@
+{
+  "srv_foundation_recommendation_invalid": "Describe the project you want to build (up to 16,000 characters).",
+  "srv_foundation_recommendation_licence": "Activate a valid Orqestria licence before requesting a recommendation.",
+  "srv_foundation_recommendation_no_cli": "No signed-in AI provider is available. Connect a provider and try again.",
+  "srv_foundation_recommendation_failed": "The recommendation could not be completed. Try again; no repository has been selected.",
+  "srv_foundation_recommendation_output": "The model did not return a valid catalog recommendation. Try again or choose a foundation yourself.",
+  "srv_foundation_recommendation_cancelled": "The recommendation was cancelled.",
+  "srv_foundation_recommendation_timeout": "The recommendation took too long. Try again or choose a foundation yourself.",
+  "srv_foundation_recommendation_expert_disabled": "{name} is turned off. Enable this agent to receive a joint recommendation.",
+  "srv_foundation_recommendation_expert_changed": "{name} changed while the recommendation was being prepared. Try again with the current agent settings.",
+  "srv_foundation_recommendation_expert_unavailable": "{name} cannot run with the configured providers and models. Check this agent’s model settings and provider connections.",
+  "srv_foundation_recommendation_expert_failed": "{name} did not complete a valid review. No joint recommendation was made; try again or choose a foundation yourself."
+}

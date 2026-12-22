@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'" />
+    <title>Orqestria</title>
+    <!-- Report a Problem (packages/mac/src/problemReport.ts): its texts come from the shell in the person's language. -->
+    <link rel="stylesheet" href="problemReport.css" />
+  </head>
+  <body>
+    <main class="report">
+      <section class="report__done" id="done" role="status" hidden>
+        <span class="report__check" aria-hidden="true">✓</span>
+        <h1 id="done-title"></h1>
+        <p class="report__done-body" id="done-body"></p>
+        <p class="report__reference" id="done-reference"></p>
+      </section>
+      <div class="report__form" id="form">
+      <h1 id="title"></h1>
+      <p class="report__lead" id="lead"></p>
+      <label class="report__field" for="note"><span id="note-label"></span>
+        <textarea id="note" rows="3" maxlength="2000"></textarea>
+        <span class="report__hint" id="note-hint"></span>
+      </label>
+      <details class="report__preview">
+        <summary id="preview-label"></summary>
+        <pre id="preview"></pre>
+      </details>
+      <p class="report__status" id="status" role="status"></p>
+      </div>
+      <div class="report__actions">
+        <button type="button" id="cancel"></button>
+        <button type="button" class="report__primary" id="send"></button>
+      </div>
+    </main>
+    <script src="problemReport.js"></script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+[
+  {
+    "id": "ci.price-snapshot",
+    "version": "1.0.0",
+    "description": "Capture comparable public offer terms",
+    "owner": "OFFER",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "product",
+        "region",
+        "source"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "snapshot",
+        "access_metadata",
+        "unknowns"
+      ]
+    },
+    "method": "Store list and promotional price separately; currency, tax, unit, quantity, billing/contract, eligibility, variants and date. Link extraction field to source section and permitted minimal excerpt.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "Contact-sales pricing remains UNKNOWN rather than zero."
+    ],
+    "tests": [
+      {
+        "scenario": "Contact-sales pricing remains UNKNOWN rather than zero.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.price-diff",
+    "version": "1.0.0",
+    "description": "Verify a like-for-like price change",
+    "owner": "OFFER",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "old_snapshot",
+        "new_snapshot"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "normalized_diff",
+        "verification_status",
+        "alternatives"
+      ]
+    },
+    "method": "Check successful access, scope, currency, tax, denominator, commitment, promo and variant first. Require repeat/corroboration, then calculate absolute/relative difference. Log incomparable values without strategic alert.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "Annual discount versus monthly price or different countries does not become a temporal price cut."
+    ],
+    "tests": [
+      {
+        "scenario": "Annual discount versus monthly price or different countries does not become a temporal price cut.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.offer-matrix",
+    "version": "1.0.0",
+    "description": "Compare offer value and packaging",
+    "owner": "OFFER",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "offers",
+        "buyer_job"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "matrix",
+        "value_metrics",
+        "positioning_gaps"
+      ]
+    },
+    "method": "Compare entitlements, caps, overage, onboarding/support/SLA, switching and contract costs. Separate customer-value claim and supporting proof. Retain UNKNOWN fields and alternative hypotheses.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "An enterprise blank cell is not the cheapest offer."
+    ],
+    "tests": [
+      {
+        "scenario": "An enterprise blank cell is not the cheapest offer.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  },
+  {
+    "id": "ci.ad-messaging",
+    "version": "1.0.0",
+    "description": "Cluster authorized public advertising messages",
+    "owner": "OFFER",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "public_ads",
+        "access_scope"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "message_clusters",
+        "awareness",
+        "hypotheses"
+      ]
+    },
+    "method": "Capture advertiser, creative/date/region and call-to-action; distinguish observation from reach/outcome. No private targeting inference or ROI from duration. Use manual review if library access is restricted.",
+    "allowed_tools": [
+      "Available project-scoped knowledge/task/review tools; authorized public read tools; optional reviewed offline ci-protocol script"
+    ],
+    "permissions": [
+      "L0 internal/permitted manual public research. L1 preapproved collection only. L2 new/paid access approval. L3 external action explicit approval. No global grants."
+    ],
+    "cost_cap": "Use approved source and project time/token/money limits; unset means no paid/recurring collection.",
+    "quality_gates": [
+      "Source/date/root and claim-type provenance; no unauthorized side effect.",
+      "An ad running90 days does not prove profitability."
+    ],
+    "tests": [
+      {
+        "scenario": "An ad running90 days does not prove profitability.",
+        "expected": "Preserve evidentiary limit; return incomplete/blocked when required."
+      }
+    ],
+    "rollback": "Keep prior artifact/version and human overrides; revert methodology by reference, not deletion of evidence."
+  }
+]

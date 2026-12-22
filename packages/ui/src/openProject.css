@@ -1,0 +1,663 @@
+/*
+ * "Open project", the split button at the right end of the topbar (app/openProject.ts): a dark
+ * main part with a status dot, a divider, and a ▾ part that opens the list of targets. The launch
+ * dialog it opens is styled further down.
+ */
+.open-project {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  flex: none;
+  height: 34px;
+}
+
+.open-project__main,
+.open-project__more {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  background: var(--cai-dark-button);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease-in-out;
+}
+.open-project__main:hover:not([aria-disabled="true"]),
+.open-project__more:hover:not([aria-disabled="true"]),
+.open-project__more[aria-expanded="true"] { background: #1e293b; }
+.open-project__main:focus-visible,
+.open-project__more:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+.open-project__main[aria-disabled="true"],
+.open-project__more[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+
+.open-project__main {
+  gap: 6px;
+  max-width: 260px;
+  padding: 0 10px 0 12px;
+  border-radius: var(--cai-radius-sm) 0 0 var(--cai-radius-sm);
+}
+.open-project__more {
+  justify-content: center;
+  padding: 0 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0 var(--cai-radius-sm) var(--cai-radius-sm) 0;
+  font-size: 18px;
+}
+
+.open-project__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Grey: nothing runs, a click opens the dialog. Green: it runs, a click opens its address. */
+.open-project__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+.open-project__dot[data-running="true"] {
+  background: var(--cai-success);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28);
+}
+
+.open-project__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 999;
+  min-width: 260px;
+  max-width: min(440px, calc(100vw - 32px));
+  max-height: min(420px, 70vh);
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: var(--cai-radius-md);
+  background: var(--cai-surface);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+.open-project__menu[hidden] { display: none; }
+
+.open-project__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cai-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.open-project__item:hover,
+.open-project__item:focus-visible { background: var(--cai-surface-subtle); color: var(--cai-text-strong); outline: none; }
+.open-project__item:focus-visible { box-shadow: inset 0 0 0 2px var(--cai-accent); }
+.open-project__item[aria-checked="true"] { color: var(--cai-text-strong); font-weight: 600; }
+.open-project__item-icon { flex: none; font-size: 16px; color: var(--cai-text-muted); }
+.open-project__item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.open-project__item-check { flex: none; font-size: 16px; color: var(--cai-accent-strong); }
+.open-project__separator { height: 1px; margin: 4px 0; background: var(--cai-border); }
+
+.open-project__chip {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: var(--cai-radius-chip);
+  background: var(--cai-accent-soft);
+  color: var(--cai-accent-strong);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.open-project__chip[data-state="waiting_approval"] { background: #fef3c7; color: #92400e; }
+.open-project__chip[data-state="done"] { background: var(--cai-surface-muted); color: var(--cai-text); }
+.open-project__chip[data-state="running"] { background: #dcfce7; color: #166534; }
+
+@media (prefers-reduced-motion: reduce) {
+  .open-project__main,
+  .open-project__more { transition: none; }
+}
+
+/*
+ * The launch dialog (app/launchDialog.ts, app/launchTerminal.ts), after the approved mockup: a header
+ * with the target picker and a mono meta line, the steps (320px) beside a dark terminal, notes,
+ * then the footer. dialog.cai-dialog.launch outranks the generic dialog rule (its padding and width).
+ */
+dialog.cai-dialog.launch {
+  width: min(980px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--cai-text-strong);
+  font-size: 13px;
+}
+dialog.cai-dialog.launch[open] { display: flex; flex-direction: column; }
+
+.launch__head { flex: none; padding: 14px 18px 12px; border-bottom: 1px solid var(--cai-border); }
+.launch__title { display: flex; align-items: center; gap: 8px; }
+.launch__title h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--cai-text-strong); }
+.launch__title-icon { font-size: 18px; color: var(--cai-text-strong); }
+.launch__close {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--cai-radius-sm);
+  background: none;
+  color: var(--cai-text-muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+.launch__close:hover { background: var(--cai-surface-muted); color: var(--cai-text-strong); }
+.launch__close:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 1px; }
+
+.launch__chip {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: var(--cai-radius-chip);
+  background: var(--cai-accent-soft);
+  color: var(--cai-accent-strong);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.launch__chip[hidden] { display: none; }
+.launch__chip[data-tone="warn"] { background: #fef3c7; color: #92400e; }
+.launch__chip[data-tone="ok"] { background: #dcfce7; color: #166534; }
+.launch__chip[data-tone="bad"] { background: #fee2e2; color: #b91c1c; }
+.launch__chip[data-tone="muted"] { background: var(--cai-surface-muted); color: var(--cai-text); }
+.launch__chip--ref { font-family: var(--cai-font-mono); }
+
+.launch__picker { position: relative; margin-top: 10px; }
+.launch__picker-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--cai-input-border);
+  border-radius: var(--cai-radius-sm);
+  background: var(--cai-surface-subtle);
+  color: var(--cai-text-strong);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.launch__picker-button:hover { border-color: #cbd5e1; }
+.launch__picker-button:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 1px; }
+.launch__picker-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.launch__picker-icon { font-size: 16px; color: var(--cai-text-muted); }
+.launch__picker-chevron { margin-left: auto; font-size: 18px; color: var(--cai-text-muted); }
+
+.launch__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: var(--cai-radius-md);
+  background: var(--cai-surface);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+.launch__menu[hidden] { display: none; }
+.launch__menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cai-text);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.launch__menu-item:hover,
+.launch__menu-item:focus-visible { background: var(--cai-surface-subtle); color: var(--cai-text-strong); outline: none; }
+.launch__menu-item:focus-visible { box-shadow: inset 0 0 0 2px var(--cai-accent); }
+.launch__menu-item[aria-checked="true"] { color: var(--cai-text-strong); font-weight: 600; }
+.launch__menu-icon { flex: none; font-size: 16px; color: var(--cai-text-muted); }
+.launch__menu-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.launch__menu-check { flex: none; font-size: 16px; color: var(--cai-accent-strong); }
+
+.launch__meta { margin-top: 6px; color: var(--cai-text-muted); font: 12px var(--cai-font-mono); }
+.launch__meta[hidden] { display: none; }
+.launch__port-field { display: inline-flex; align-items: center; gap: 4px; }
+.launch__port-input { width: 7ch; padding: 1px 4px; border: 1px solid var(--cai-border); border-radius: 4px; background: var(--cai-surface); color: var(--cai-text); font: inherit; -moz-appearance: textfield; }
+.launch__port-input::-webkit-inner-spin-button, .launch__port-input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+.launch__port-input:focus { outline: 2px solid var(--cai-accent); outline-offset: 1px; }
+
+/* The two panels */
+.launch__two { display: grid; flex: 1 1 auto; grid-template-columns: 320px 1fr; min-height: 0; }
+.launch__steps { min-height: 320px; padding: 4px 14px 10px; border-right: 1px solid var(--cai-border); overflow-y: auto; }
+.launch__steps[aria-busy="true"] .launch__step { opacity: 0.7; }
+.launch__label { margin: 12px 0 4px; color: var(--cai-text-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.launch__step { display: flex; align-items: flex-start; gap: 9px; padding: 6px 0; }
+.launch__step[data-on="false"] .launch__name { color: var(--cai-text-muted); }
+.launch__step[data-status="failed"] .launch__name { font-weight: 600; }
+.launch__step[data-status="pending"][data-kind="service"] { opacity: 0.6; }
+.launch__text { flex: 1; min-width: 0; }
+.launch__name { overflow-wrap: anywhere; }
+.launch__mono { font: 11.5px var(--cai-font-mono); }
+.launch__reason { margin: 1px 0 0; color: var(--cai-text-muted); font-size: 11.5px; overflow-wrap: anywhere; }
+.launch__aside,
+.launch__auto { flex: none; margin-top: 2px; color: var(--cai-text-muted); font-size: 11px; white-space: nowrap; }
+.launch__muted { color: var(--cai-text-muted); }
+.launch__steps > .launch__muted { margin: 14px 0; }
+
+.launch__badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: var(--cai-radius-chip);
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 10.5px;
+  font-weight: 600;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.launch__ico {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+}
+.launch__ico .bx { font-size: 14px; }
+.launch__ico[data-tone="ok"] { background: #dcfce7; color: #15803d; }
+.launch__ico[data-tone="do"] { background: var(--cai-accent-soft); color: var(--cai-accent-strong); }
+.launch__ico[data-tone="warn"] { background: #fef3c7; color: #b45309; }
+.launch__ico[data-tone="skip"] { background: var(--cai-surface-muted); color: #64748b; }
+.launch__ico[data-tone="run"] { background: var(--cai-accent-strong); color: #fff; }
+.launch__ico[data-tone="bad"] { background: var(--cai-danger); color: #fff; }
+.launch__ico[data-tone="live"] { background: var(--cai-success); color: #fff; }
+.launch__spin { animation: launch-spin 1s linear infinite; }
+@keyframes launch-spin { to { transform: rotate(360deg); } }
+
+/* A switch made of a checkbox (role="switch"): the mockup's toggle */
+.launch__switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 30px;
+  height: 18px;
+  margin: 1px 0 0;
+  border-radius: 9px;
+  background: #8492a6; /* a11y: the mockup's #cbd5e1 track is under 3:1 on white */
+  cursor: pointer;
+  transition: background 0.15s ease-in-out;
+}
+.launch__switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s ease-in-out;
+}
+.launch__switch:checked { background: var(--cai-accent-strong); }
+.launch__switch:checked::after { left: 14px; }
+.launch__switch:disabled { cursor: not-allowed; opacity: 0.5; }
+.launch__switch:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+
+.launch__commit { display: flex; flex-direction: column; gap: 4px; margin: 0 0 6px 29px; font-size: 12px; font-weight: 600; }
+.launch__input {
+  padding: 6px 8px;
+  border: 1px solid var(--cai-input-border);
+  border-radius: var(--cai-radius-sm);
+  font: inherit;
+  font-weight: 400;
+}
+.launch__input:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 0; }
+
+.launch__where { margin-top: 2px; }
+.launch__link { display: inline-flex; align-items: center; gap: 3px; color: var(--cai-accent-strong); font-weight: 600; text-decoration: none; }
+.launch__link:hover { text-decoration: underline; }
+.launch__link:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 1px; }
+.launch__port { color: var(--cai-text-muted); font: 11.5px var(--cai-font-mono); }
+.launch__error {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid #fecaca;
+  border-radius: var(--cai-radius-sm);
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* The terminal */
+.launch__term {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 320px;
+  padding: 12px 14px;
+  background: #0f172a;
+  color: #cbd5e1;
+}
+.launch__tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.launch__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.launch__tab:hover { color: #e2e8f0; }
+.launch__tab[aria-selected="true"] { background: rgba(99, 102, 241, 0.38); color: #fff; }
+.launch__tab:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 1px; }
+.launch__tab-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+.launch__tab-dot[data-status="failed"] { background: #ef4444; }
+.launch__panel {
+  flex: 1;
+  min-height: 0;
+  max-height: 440px;
+  margin: 0;
+  overflow: auto;
+  font: 11.5px/1.65 var(--cai-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.launch__panel:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+.launch__panel .launch__muted,
+.launch__panel [data-line="note"] { color: #94a3b8; }
+.launch__panel [data-line="step"] { color: #e2e8f0; }
+.launch__panel [data-line="service"] { color: #a5b4fc; }
+.launch__panel [data-line="open"] { color: #4ade80; }
+
+/* Notes above the footer: warnings, blockers, notices, the offer at the limit */
+.launch__notes { display: flex; flex: none; flex-direction: column; gap: 8px; padding: 10px 18px; border-top: 1px solid var(--cai-border); }
+.launch__notes[hidden] { display: none; }
+.launch__warnings { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; color: #92400e; font-size: 12px; }
+.launch__warnings li { display: flex; align-items: flex-start; gap: 6px; }
+.launch__warnings .bx { margin-top: 2px; color: #b45309; }
+.launch__blockers { padding: 8px 10px; border: 1px solid #fecaca; border-radius: var(--cai-radius-sm); background: #fef2f2; color: #991b1b; font-size: 12px; }
+.launch__blockers-title { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-weight: 600; }
+.launch__blockers ul { margin: 0; padding-left: 20px; }
+.launch__notice { margin: 0; color: var(--cai-text); font-size: 12px; }
+.launch__notice[data-tone="error"] { color: #b91c1c; }
+.launch__offer { align-self: flex-start; }
+.launch__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* The footer */
+.launch__foot { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--cai-border); background: var(--cai-surface-subtle); }
+.launch__spacer { flex: 1; }
+.launch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--cai-input-border);
+  border-radius: var(--cai-radius-sm);
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.launch__btn:hover:not(:disabled) { border-color: var(--cai-accent); }
+.launch__btn:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+.launch__btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.launch__btn .bx { font-size: 15px; }
+.launch__btn--ghost { padding: 0 4px; border-color: transparent; background: transparent; color: var(--cai-accent-strong); }
+.launch__btn--ghost:hover:not(:disabled) { border-color: transparent; text-decoration: underline; }
+.launch__btn--dark { border-color: var(--cai-dark-button); background: var(--cai-dark-button); color: #fff; }
+.launch__btn--dark:hover:not(:disabled) { border-color: #1e293b; background: #1e293b; }
+/* Open ↗ after the browser blocked Start's tab: the way to the app now. */
+.launch__btn--attention { box-shadow: 0 0 0 3px var(--cai-accent); }
+.launch__btn--ai { border-color: transparent; background: var(--cai-ai-gradient); color: #fff; }
+.launch__btn--ai:hover:not(:disabled) { border-color: transparent; filter: brightness(1.05); }
+
+@media (max-width: 760px) {
+  .launch__two { grid-template-columns: 270px 1fr; }
+  .launch__panel { font-size: 10.5px; }
+}
+@media (max-width: 560px) {
+  .launch__two { grid-template-columns: 1fr; overflow-y: auto; }
+  .launch__steps { min-height: 0; border-right: 0; border-bottom: 1px solid var(--cai-border); }
+  .launch__term { min-height: 240px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch__spin { animation: none; }
+  .launch__switch,
+  .launch__switch::after { transition: none; }
+}
+
+/*
+ * The recipe editor (app/recipeEditor.ts), opened from "Edit recipe" in the launch dialog: a header,
+ * a scrolling body of sections (the app fields, then lists of rows), a strip for messages that
+ * belong to no row, and the footer with Re-detect on the left. dialog.cai-dialog.recipe-editor
+ * outranks the generic dialog rule (its padding and width).
+ */
+dialog.cai-dialog.recipe-editor {
+  width: min(860px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--cai-text-strong);
+  font-size: 13px;
+}
+dialog.cai-dialog.recipe-editor[open] { display: flex; flex-direction: column; }
+dialog.cai-dialog.recipe-editor > form { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+
+.recipe-editor__header { display: flex; flex: none; align-items: center; gap: 8px; padding: 14px 18px 12px; border-bottom: 1px solid var(--cai-border); }
+.recipe-editor__header h2 { flex: 1; margin: 0; font-size: 15px; font-weight: 600; color: var(--cai-text-strong); }
+.recipe-editor__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--cai-radius-sm);
+  background: none;
+  color: var(--cai-text-muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+.recipe-editor__close:hover { background: var(--cai-surface-muted); color: var(--cai-text-strong); }
+.recipe-editor__close:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 1px; }
+
+.recipe-editor__body { flex: 1; min-height: 120px; padding: 6px 18px 18px; overflow-y: auto; }
+.recipe-editor__loading { margin: 12px 0; color: var(--cai-text-muted); }
+.recipe-editor__note {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border: 1px solid #fde68a;
+  border-radius: var(--cai-radius-sm);
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12.5px;
+}
+.recipe-editor__hint { margin: 10px 0 0; color: var(--cai-text-muted); font-size: 12px; }
+.recipe-editor__section { margin-top: 16px; }
+.recipe-editor__section-title { margin: 0 0 6px; color: var(--cai-text-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.recipe-editor__section > .recipe-editor__hint { margin: 0 0 6px; }
+
+/* A row is a small card: its name and tools on top, then its fields, then what the server said about it. */
+.recipe-editor__rows { display: flex; flex-direction: column; gap: 8px; }
+.recipe-editor__row { padding: 8px 10px 10px; border: 1px solid var(--cai-border-hover); border-radius: var(--cai-radius-md); background: var(--cai-surface-subtle); }
+.recipe-editor__row--compact { padding: 6px 10px 8px; }
+.recipe-editor__row-head { display: flex; align-items: center; gap: 8px; min-height: 26px; }
+.recipe-editor__row-name { flex: 1; color: var(--cai-text-muted); font-size: 11.5px; font-weight: 600; }
+.recipe-editor__tools { display: inline-flex; flex: none; gap: 2px; margin-left: auto; }
+.recipe-editor__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: var(--cai-radius-chip);
+  background: none;
+  color: var(--cai-text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.recipe-editor__tool:hover:not(:disabled) { background: var(--cai-surface-muted); color: var(--cai-text-strong); }
+.recipe-editor__tool[data-action="remove"]:hover:not(:disabled) { color: #b91c1c; }
+.recipe-editor__tool:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 1px; }
+.recipe-editor__tool:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.recipe-editor__fields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.recipe-editor__line { display: flex; align-items: flex-end; gap: 8px; }
+.recipe-editor__line .recipe-editor__fields { flex: 1; min-width: 0; }
+.recipe-editor__field { display: flex; flex: 0 0 auto; flex-direction: column; gap: 3px; min-width: 0; }
+.recipe-editor__field[hidden] { display: none; }
+.recipe-editor__caption { color: var(--cai-text-muted); font-size: 11px; font-weight: 600; }
+.recipe-editor__field--id { width: 150px; }
+.recipe-editor__field--label { flex: 1 1 180px; }
+.recipe-editor__field--when { width: 210px; }
+.recipe-editor__field--kind { width: 120px; }
+.recipe-editor__field--lockfile { flex: 1 1 160px; }
+.recipe-editor__field--command { flex: 1 1 100%; }
+.recipe-editor__field--ready { width: 150px; }
+.recipe-editor__field--ready-value { flex: 1 1 160px; }
+.recipe-editor__field--name { width: 220px; }
+.recipe-editor__field--key { width: 240px; }
+.recipe-editor__field--port { width: 130px; }
+.recipe-editor__field--grow { flex: 1 1 220px; }
+
+.recipe-editor__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--cai-input-border);
+  border-radius: var(--cai-radius-sm);
+  background: #fff;
+  color: var(--cai-text-strong);
+  font: inherit;
+}
+.recipe-editor__input--mono { font-family: var(--cai-font-mono); font-size: 12px; }
+.recipe-editor__input:focus-visible { outline: none; border-color: var(--cai-accent); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); }
+.recipe-editor__input[aria-invalid="true"] { border-color: var(--cai-danger); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12); }
+.recipe-editor__input:read-only,
+.recipe-editor__input:disabled { background: var(--cai-surface-muted); color: var(--cai-text); cursor: default; }
+
+.recipe-editor__issues:empty { display: none; }
+.recipe-editor__issue { margin: 6px 0 0; color: #b91c1c; font-size: 12px; }
+
+.recipe-editor__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--cai-accent-strong);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.recipe-editor__add:hover { text-decoration: underline; }
+.recipe-editor__add:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; border-radius: var(--cai-radius-chip); }
+.recipe-editor__add .bx { font-size: 15px; }
+
+/* Messages that belong to no row: always in view, above the buttons. */
+.recipe-editor__notes { flex: none; }
+.recipe-editor__status,
+.recipe-editor__error { margin: 0; padding: 8px 18px 0; font-size: 12px; }
+.recipe-editor__status { color: var(--cai-text); }
+.recipe-editor__status:empty,
+.recipe-editor__error:empty { display: none; }
+.recipe-editor__error { color: #b91c1c; }
+.recipe-editor__error p { margin: 0 0 2px; }
+
+.recipe-editor__footer { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; padding: 12px 18px; border-top: 1px solid var(--cai-border); background: var(--cai-surface-subtle); }
+.recipe-editor__spacer { flex: 1; }
+.recipe-editor__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--cai-input-border);
+  border-radius: var(--cai-radius-sm);
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.recipe-editor__btn:hover:not(:disabled) { border-color: var(--cai-accent); }
+.recipe-editor__btn:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+.recipe-editor__btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.recipe-editor__btn .bx { font-size: 15px; }
+.recipe-editor__btn--ghost { padding: 0 4px; border-color: transparent; background: transparent; color: var(--cai-accent-strong); }
+.recipe-editor__btn--ghost:hover:not(:disabled) { border-color: transparent; text-decoration: underline; }
+.recipe-editor__btn--dark { border-color: var(--cai-dark-button); background: var(--cai-dark-button); color: #fff; }
+.recipe-editor__btn--dark:hover:not(:disabled) { border-color: #1e293b; background: #1e293b; }
+
+@media (max-width: 560px) {
+  .recipe-editor__field--id,
+  .recipe-editor__field--when,
+  .recipe-editor__field--kind,
+  .recipe-editor__field--ready,
+  .recipe-editor__field--name,
+  .recipe-editor__field--key,
+  .recipe-editor__field--port { flex: 1 1 100%; width: auto; }
+  .recipe-editor__line { flex-wrap: wrap; }
+}
+
+/* Publish (app/publishButton.ts), before Open: a light button of the same height; its dialog is in publish.css. */
+.publish-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 34px;
+  margin-right: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--cai-border);
+  border-radius: var(--cai-radius-sm);
+  background: var(--cai-surface);
+  color: var(--cai-text-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease-in-out;
+}
+.publish-button[hidden] { display: none; }
+.publish-button:hover { background: var(--cai-surface-subtle); }
+.publish-button:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+.publish-button .bx { font-size: 16px; }

@@ -1,0 +1,156 @@
+/*
+ * Board Settings modal — ContentTrail's task board settings modal and its Guardrails tab
+ * (resources/views/ads/task-board/index.blade.php 609–797, inline styles there), with Bootstrap's
+ * modal-lg look restated. Colours are ContentTrail's except where contrast needed a darker shade
+ * (noted [a11y]).
+ */
+
+/* [ct] .modal-content: rgba(255,255,255,0.92), blur 16px, radius 20px, 0 25px 60px rgba(0,0,0,0.15).
+   dialog.board-settings outranks the generic dialog.cai-dialog rule (its padding and width). */
+dialog.board-settings {
+  width: min(800px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+dialog.board-settings[open] { display: flex; flex-direction: column; }
+dialog.board-settings::backdrop { background: rgba(15, 23, 42, 0.45); }
+dialog.board-settings > form { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+
+/* [ct] .modal-header: border-bottom rgba(0,0,0,0.06), padding 20px 24px; title 18px/700 #1e293b */
+.board-settings__header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+.board-settings__header h2 { margin: 0; font-size: 18px; font-weight: 700; color: #1e293b; }
+.board-settings__close { border: 0; background: none; font-size: 24px; color: #475569; cursor: pointer; width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+.board-settings__close:hover { background: #f1f5f9; }
+.board-settings__close:focus-visible { outline: 2px solid var(--cai-accent); }
+
+/* [ct] .modal-body padding 24px */
+.board-settings__body { padding: 24px; overflow-y: auto; min-height: 300px; }
+
+/* Orqestria: section titles above the switch and limit groups */
+.board-settings__section { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #475569; }
+.board-settings__list + .board-settings__section { margin-top: 22px; }
+.board-settings__body > .board-settings__section:not(:first-child) { margin-top: 22px; }
+
+/* [ct] Bootstrap form-switch, checked #10b981 (as the skill editor's switch) */
+.board-settings__switch {
+  appearance: none;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.board-settings__switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+  transition: transform 0.15s;
+}
+.board-settings__switch:checked { background: #10b981; }
+.board-settings__switch:checked::after { transform: translateX(18px); }
+.board-settings__switch:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+
+/* [ct] the gradient info banner */
+.board-settings__info { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 12px 16px; border-radius: 12px; background: linear-gradient(135deg, #f0f9ff 0%, #ede9fe 100%); }
+.board-settings__info .bx { font-size: 18px; color: #6366f1; flex-shrink: 0; }
+.board-settings__info span { font-size: 13px; color: #475569; line-height: 1.4; }
+
+.board-settings__list { display: flex; flex-direction: column; gap: 10px; }
+.board-settings__loading { margin: 0; font-size: 13px; color: var(--cai-text-muted); }
+
+/* [ct] one bordered card per threshold, a soft shadow on hover */
+.board-settings__row { border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 14px; padding: 14px 16px; transition: box-shadow 0.2s; }
+.board-settings__row:hover, .board-settings__row:focus-within { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06); }
+.board-settings__main { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.board-settings__label-group { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
+.board-settings__icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.board-settings__icon .bx { font-size: 18px; color: #475569; }
+.board-settings__text { min-width: 0; }
+.board-settings__label { display: block; font-weight: 600; font-size: 13px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* [a11y] ContentTrail #94a3b8 is 2.6:1 on white; #64748b is 4.8:1. */
+.board-settings__desc { font-size: 11px; color: #64748b; line-height: 1.3; margin-top: 2px; }
+.board-settings__controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* [ct] .form-control.threshold-input: 80px, centred, radius 10px, 600 14px */
+.board-settings__input {
+  width: 80px;
+  text-align: center;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  color: #0f172a;
+  background: #fff;
+}
+/* The test command: a command line, so wider, left-aligned and in a code font. */
+.board-settings__input--command { width: 200px; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; font-size: 13px; }
+.board-settings__input:disabled { opacity: 0.45; cursor: not-allowed; }
+.board-settings__input:focus-visible { outline: none; border-color: #a5b4fc; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); }
+.board-settings__input[aria-invalid='true'] { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12); }
+
+/* [ct] .threshold-reset-btn: transparent, #94a3b8, red on hover. [a11y] #64748b for 3:1 on an icon-only control. */
+.board-settings__reset { background: transparent; border: none; color: #64748b; padding: 4px; line-height: 1; cursor: pointer; border-radius: 6px; transition: color 0.15s; }
+.board-settings__reset .bx { font-size: 16px; }
+.board-settings__reset:hover { color: #ef4444; }
+.board-settings__reset:focus-visible { outline: 2px solid var(--cai-accent); }
+.board-settings__reset[hidden] { display: none; }
+/* [a11y] ContentTrail #cbd5e1 is 1.5:1 on white. */
+.board-settings__range { font-size: 11px; color: #64748b; white-space: nowrap; min-width: 52px; }
+.board-settings__message { margin: 6px 0 0 52px; font-size: 12px; color: #b91c1c; }
+.board-settings__message:empty { display: none; }
+.board-settings__error:empty { display: none; }
+.board-settings__error { margin: 12px 0 0; }
+
+/* [ct] .modal-footer: border-top rgba(0,0,0,0.06), padding 16px 24px; btn-light and the #0f172a save button */
+.board-settings__footer { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px; border-top: 1px solid rgba(0, 0, 0, 0.06); }
+.board-settings__cancel, .board-settings__save { border-radius: 10px; font-weight: 600; font-size: 13px; padding: 8px 20px; }
+.board-settings__cancel { background: #f1f5f9; border-color: #f1f5f9; }
+.board-settings__save { background: #0f172a; border-color: #0f172a; color: #fff; display: inline-flex; align-items: center; gap: 4px; }
+.board-settings__save[disabled] { opacity: 0.6; cursor: default; }
+
+/* ContentTrail's success flash, as a toast. */
+.board-settings-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+.board-settings-toast .bx { font-size: 18px; color: #059669; }
+
+@media (max-width: 640px) {
+  .board-settings__main { flex-wrap: wrap; }
+  .board-settings__controls { margin-left: 52px; }
+  .board-settings__label { white-space: normal; }
+  .board-settings__body { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-settings__row, .board-settings__reset, .board-settings__switch, .board-settings__switch::after { transition: none; }
+}

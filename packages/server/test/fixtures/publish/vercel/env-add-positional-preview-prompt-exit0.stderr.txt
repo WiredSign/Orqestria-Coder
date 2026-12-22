@@ -1,0 +1,7 @@
+Vercel CLI 65.0.0
+! The environment argument is deprecated. Use --environment.
+Retrieving project…
+> Removed trailing newline from stdin input
+  Leave empty to apply to all Preview branches.
+? Git branch?[15G
+[?25h

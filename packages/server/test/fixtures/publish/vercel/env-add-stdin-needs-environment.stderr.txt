@@ -1,0 +1,2 @@
+Vercel CLI 65.0.0
+Error: Can't read the value from stdin without a name and --environment. Usage: `vercel env add <name> --environment <environment> --git-branch <git-branch> < <file>`

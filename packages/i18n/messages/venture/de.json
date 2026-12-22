@@ -1,0 +1,8 @@
+{
+  "venture_name": "Startup Venture Studio",
+  "venture_description": "Sechs GPT-Spezialisten verwandeln Ideen oder Forschungsergebnisse in belegbare Geschäftsentscheidungen und genehmigte MVP-Übergaben. VENTURE ist der einzige geschäftliche Projektverantwortliche; DISCOVERY, PRODUCT, MODEL, LAUNCH und FINANCE arbeiten über neunzehn definierte Operationen zusammen.",
+  "venture_readme": "Enthalten sind sechs Rollenskills, ein gemeinsames Protokoll, drei wiederverwendete Skills für Kundenforschung, Experimente und Preisgestaltung, neunzehn Operationsverträge, Vorlagen, ein Offline-Rechner und Datensatzprüfer sowie ein lesender Forschungsworkflow mit Freigaben. Wähle nach dem Import VENTURE in den bestehenden Projekteinstellungen als Leitung; die Installation vergibt keine Leitung oder Werkzeugrechte und startet keine Experimente oder Ausgaben. Nutze Wissensbasis und Board für die Datensätze; eigene Dashboard-Tabs und eine neue Zustandsmaschine sind nicht enthalten. Prüfe importierte Skripte vor der Nutzung. Bestehende Installationen und eigene Änderungen bleiben erhalten und werden nicht automatisch aktualisiert.",
+  "venture_requirements": "Du brauchst Orqestria mit Katalog-v1-Import und eigenen Forschungsworkflows sowie berechtigten Codex/GPT-Zugang. Python 3 ist optional für den Offline-Rechner. Quellen, unabhängige Reviewer und externe Aktionen brauchen den üblichen Zugang beziehungsweise die Freigabe.",
+  "venture_workflow_name": "Venture Studio Forschung",
+  "venture_workflow_description": "Lesende Untersuchung und Geschäftsentscheidung, jeweils mit menschlicher Freigabe. Kein automatischer Build, Kampagnenstart oder Austausch des Standardworkflows."
+}

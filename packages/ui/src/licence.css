@@ -1,0 +1,116 @@
+/* The licence key: the window that covers Orqestria without a valid key (app/licenceWindow.ts), the
+   bar three days before the end (app/licenceBanner.ts, which wears the update bar's look) and the
+   System page's card (app/licenceCard.ts). */
+
+/* The window: one quiet column around the one thing that matters, the code. */
+dialog.cai-dialog.cai-licence {
+  width: min(452px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 30px 30px 22px;
+  border-radius: 20px;
+  border: 0;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+dialog.cai-licence::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(6px); }
+.cai-licence__mark { display: block; width: 44px; height: 44px; margin: 0 0 16px; }
+.cai-licence__title { margin: 0 0 6px; font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; color: var(--cai-text-strong); }
+.cai-licence__lead { margin: 0 0 18px; font-size: 14.5px; line-height: 1.5; color: var(--cai-text); }
+.cai-licence__error { margin: 0 0 10px; color: var(--cai-danger-strong); font-size: 13px; line-height: 1.45; }
+.cai-licence__error:empty { display: none; }
+
+/* The one call to action wears the New task gradient (sidebar.css .cai-cta__button). */
+.cai-licence__actions { display: flex; gap: 8px; margin: 14px 0 0; }
+.cai-licence__actions--stack { flex-direction: column; }
+.cai-licence__activate {
+  flex: 1;
+  height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cai-cta-gradient);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--cai-cta-shadow);
+}
+.cai-licence__activate:disabled { opacity: 0.7; cursor: progress; }
+.cai-licence__activate:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 3px; }
+.cai-licence__actions--stack .cai-button:not(.cai-licence__activate) { height: 42px; border-radius: 12px; }
+.cai-licence__cancel { height: 46px; border-radius: 12px; }
+.cai-licence__link { margin: 14px 0 0; padding: 0; border: 0; background: none; color: var(--cai-accent-strong); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.cai-licence__terms { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--cai-text-muted); }
+.cai-licence__reports { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--cai-text-muted); text-align: left; cursor: pointer; }
+.cai-licence__reports input { margin: 3px 0 0; flex: none; }
+.cai-licence__reports strong { display: block; color: var(--cai-text); font-weight: 600; }
+.cai-licence__terms a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* A code already on two Macs: each Mac, and moving the licence to this one. */
+.cai-licence__devices:empty { display: none; }
+.cai-licence__devices { display: grid; gap: 8px; margin: 0 0 4px; }
+.cai-licence__device { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--cai-border); border-radius: 12px; font-size: 13.5px; }
+.cai-licence__device strong { display: block; font-weight: 600; }
+.cai-licence__device span { color: var(--cai-text-muted); font-size: 12.5px; }
+
+.cai-licence__offer-update { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--cai-accent-soft); font-size: 13px; }
+
+/* Below the line, for anyone without a code: what is sold, and Buy. */
+.cai-licence__divider { display: flex; align-items: center; gap: 12px; margin: 22px 0 14px; color: var(--cai-text-muted); font-size: 12.5px; }
+.cai-licence__divider::before, .cai-licence__divider::after { content: ""; flex: 1; border-top: 1px solid var(--cai-border); }
+.cai-licence__plan { display: flex; flex-direction: column; gap: 12px; }
+.cai-licence__plan h3 { margin: 0 0 2px; font-size: 14.5px; font-weight: 600; color: var(--cai-text-strong); }
+.cai-licence__plan p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--cai-text-muted); }
+.cai-licence__prices { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px !important; color: var(--cai-text) !important; font-size: 13.5px !important; font-weight: 600; }
+.cai-licence__buy { flex: none; height: 38px; padding: 0 16px; border-radius: 10px; }
+
+/* Accepted: the one moment that moves. */
+.cai-licence__done-mark {
+  width: 52px;
+  height: 52px;
+  margin: 0 0 16px;
+  border-radius: 50%;
+  background: var(--cai-cta-gradient);
+  position: relative;
+  animation: cai-licence-pop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+.cai-licence__done-mark::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 13px;
+  width: 12px;
+  height: 22px;
+  border: solid #fff;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+@keyframes cai-licence-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cai-licence__done-mark { animation: none; } }
+@media (max-width: 480px) {
+  dialog.cai-dialog.cai-licence { padding: 24px 20px 18px; }
+}
+
+.sys-licence p { margin: 0 0 6px; }
+.sys-licence__actions { display: flex; gap: 8px; margin-top: 10px; }
+
+/* The activation code: ORQ – then three boxes of four (app/codeBoxes.ts). */
+.cai-code { display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; }
+.cai-code__prefix, .cai-code__dash { font: 600 16px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--cai-text-muted); }
+.cai-code__box {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 48px;
+  box-sizing: border-box;
+  border: 1px solid var(--cai-border);
+  border-radius: 12px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font: 600 20px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--cai-surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cai-code__box:focus { outline: none; border-color: var(--cai-accent); box-shadow: 0 0 0 3px var(--cai-accent-soft); }
+@media (prefers-reduced-motion: reduce) { .cai-code__box { transition: none; } }

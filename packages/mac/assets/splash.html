@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'" />
+    <title>Orqestria</title>
+    <!-- The app page's own start screen (packages/ui/assets/splash.css), copied here by scripts/build.ts. -->
+    <link rel="stylesheet" href="splash.css" />
+    <link rel="stylesheet" href="window.css" />
+  </head>
+  <body>
+    <div class="cai-splash" id="cai-splash" role="status">
+      <div class="cai-splash__orb"><img src="brand/orqestria-splash.png" width="96" height="96" alt="" /></div>
+      <img class="cai-splash__name" src="brand/orqestria-name.png" width="133" height="28" alt="Orqestria" />
+      <p class="cai-splash__caption" id="cai-splash-caption" hidden></p>
+    </div>
+    <script src="splash.js"></script>
+  </body>
+</html>

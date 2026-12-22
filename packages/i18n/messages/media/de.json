@@ -1,0 +1,20 @@
+{
+  "media_flow_summary": "Erstelle Videos mit Flow in deinem Browser.",
+  "media_flow_music_summary": "Erstelle Musik mit Flow Music in deinem Browser.",
+
+  "media_key_label": "Gemini-API-Schlüssel",
+  "media_enabled": "Aktiviert",
+  "media_test_save": "Testen und speichern",
+  "media_test": "Verbindung testen",
+  "media_retry": "Erneut versuchen",
+  "media_checking": "Verbindung wird geprüft…",
+  "media_unavailable": "Verbindungsstatus nicht verfügbar",
+  "media_connected": "Verbunden · Modellzugriff geprüft",
+  "media_disconnected": "Nicht verbunden",
+  "media_request_failed": "Die Verbindung konnte nicht aktualisiert werden. Prüfe deine Verbindung und Zugangsdaten und versuche es erneut.",
+  "media_gemini_description": "Erstelle mit Gemini Sprechertext als Audio für deine Videos.",
+  "media_flow_description": "Erlaube Agenten, Flow Video in deinem Browser zu nutzen. Melde dich bei Bedarf im Browser bei Google an.",
+  "media_flow_music_description": "Erlaube Agenten, Flow Music in deinem Browser zu nutzen. Melde dich bei Bedarf im Browser bei Google an.",
+  "media_key_private": "Dein Schlüssel wird direkt in den sicheren Projekteinstellungen gespeichert. Er wird niemals als Chatnachricht gesendet.",
+  "media_get_key": "API-Schlüssel in Google AI Studio erstellen"
+}

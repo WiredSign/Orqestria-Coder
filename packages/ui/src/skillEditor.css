@@ -1,0 +1,225 @@
+/*
+ * Skill editor and the shared rich editor — ContentTrail's skill modal styles
+ * (resources/views/agents/index.blade.php 576–803: Quill toolbar and container, Slack-style agent
+ * chips, the dashed "Add agent" button, the picker panel), with Bootstrap's modal look restated.
+ * Colours are ContentTrail's except where contrast needed the next shade (noted).
+ */
+
+/* [ct] .modal-content: border-radius 20px, no border, 0 25px 80px rgba(0,0,0,0.18); modal-lg.
+   dialog.skill-modal outranks the generic dialog.cai-dialog rule (its 22px padding and width). */
+dialog.skill-modal {
+  width: min(800px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.18);
+  overflow: auto;
+}
+dialog.skill-modal::backdrop { background: rgba(15, 23, 42, 0.45); }
+.skill-modal__header { display: flex; align-items: center; justify-content: space-between; padding: 24px 24px 0; }
+.skill-modal__header h2 { margin: 0; font-size: 20px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+.skill-modal__icon { color: #6366f1; font-size: 20px; }
+.skill-modal__close { border: 0; background: none; font-size: 26px; color: #475569; cursor: pointer; width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+.skill-modal__close:hover { background: #f1f5f9; }
+.skill-modal__close:focus-visible { outline: 2px solid var(--cai-accent); }
+.skill-modal__body { padding: 24px; }
+.skill-modal__group { margin-bottom: 16px; }
+.skill-modal__group--last { margin-bottom: 24px; }
+.skill-modal__label { display: block; font-weight: 700; font-size: 14px; color: #0f172a; margin-bottom: 8px; }
+.skill-modal__label--icon { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 0; }
+.skill-modal__optional { color: var(--cai-text-muted); font-weight: 400; }
+/* [ct] .form-control with border-radius 10px */
+.skill-modal__input {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  color: #0f172a;
+}
+.skill-modal__input::placeholder { color: #94a3b8; }
+.skill-modal__input:focus-visible { outline: none; border-color: #a5b4fc; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); }
+.skill-modal__input[readonly] { background: #f8fafc; color: #475569; }
+.skill-modal__agents-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+/* [ct] badge bg-light text-muted border */
+.skill-modal__count { font-size: 12px; font-weight: 600; color: var(--cai-text-muted); background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 999px; padding: 3px 10px; }
+.skill-modal__help { margin: 0 0 8px; font-size: 13px; color: var(--cai-text-muted); }
+.skill-modal__hint { margin-top: 8px; font-size: 12.5px; color: var(--cai-text-muted); display: flex; align-items: center; gap: 4px; }
+.skill-modal__footer { display: flex; justify-content: flex-end; gap: 8px; padding: 0 24px 24px; }
+.skill-modal__cancel, .skill-modal__save { border-radius: 10px; padding: 10px 20px; font-size: 14px; }
+.skill-modal__cancel { background: #f1f5f9; border-color: #f1f5f9; }
+/* [ct] Bootstrap form-switch, checked #10b981 */
+.skill-modal__switch-row { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; color: #0f172a; cursor: pointer; }
+.skill-modal__switch {
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex: 0 0 auto;
+  margin: 0;
+}
+.skill-modal__switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.skill-modal__switch:checked { background: #10b981; }
+.skill-modal__switch:checked::after { transform: translateX(16px); }
+.skill-modal__switch:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .skill-modal__switch, .skill-modal__switch::after { transition: none; } }
+
+/* [ct] Slack-style agent chips */
+.skill-agent-chips { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-bottom: 8px; }
+.skill-agent-chips:empty { display: none; }
+.skill-agent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  max-width: 100%;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s, background 0.15s;
+}
+.skill-agent-chip:hover { border-color: #cbd5e1; }
+.skill-avatar.avatar { width: 32px; height: 32px; font-size: 13px; border-width: 0; flex: 0 0 auto; }
+.skill-avatar--chip.avatar { width: 28px; height: 28px; font-size: 11px; }
+.skill-agent-chip__text { display: flex; flex-direction: column; line-height: 1.2; padding-right: 2px; overflow: hidden; }
+.skill-agent-chip__name { font-size: 13px; font-weight: 700; color: #1e293b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skill-agent-chip__role { font-size: 11px; color: var(--cai-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skill-agent-chip__remove {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: #64748b; /* a11y: #94a3b8 in ContentTrail */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+  padding: 0;
+  margin-left: 2px;
+}
+.skill-agent-chip__remove:hover { background: rgba(220, 38, 38, 0.1); color: #dc2626; }
+.skill-agent-chips-empty { color: var(--cai-text-muted); font-size: 13px; font-style: italic; margin-bottom: 8px; }
+/* [ct] .skill-add-button */
+.skill-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(91, 91, 214, 0.45);
+  background: transparent;
+  color: #5b5bd6;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.skill-add-button:hover, .skill-add-button:focus-visible { background: rgba(91, 91, 214, 0.08); border-color: #5b5bd6; outline: none; }
+.skill-add-button i { font-size: 16px; }
+/* [ct] .skill-picker-panel: mt-3 p-3 bg-light rounded-3 border */
+.skill-picker-panel { margin-top: 12px; padding: 12px; background: #f8f9fa; border: 1px solid #e2e8f0; border-radius: 12px; }
+.skill-picker__search-wrap { position: relative; margin-bottom: 8px; }
+.skill-picker__search-wrap i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--cai-text-muted); }
+.skill-picker__search { width: 100%; height: 34px; border: 0; border-radius: 8px; padding: 0 10px 0 32px; font: inherit; font-size: 13px; background: #fff; }
+.skill-picker__search:focus-visible { outline: 2px solid var(--cai-accent); }
+.skill-picker__list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+.skill-picker-agent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  margin: 0;
+}
+.skill-picker-agent[hidden] { display: none; }
+.skill-picker-agent:hover { border-color: rgba(91, 91, 214, 0.45); }
+.skill-picker-agent__input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.skill-picker-agent:has(.skill-picker-agent__input:focus-visible) { outline: 2px solid var(--cai-accent); outline-offset: 1px; }
+.skill-picker-agent:has(.skill-picker-agent__input:checked) { border-color: #5b5bd6; background: rgba(91, 91, 214, 0.06); }
+.skill-picker-agent__body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; overflow: hidden; }
+.skill-picker-agent__name { font-size: 14px; font-weight: 700; color: #1e293b; }
+.skill-picker-agent__role { font-size: 12px; color: #5b5bd6; font-weight: 600; }
+/* An agent that cannot be picked here (agentPicker `unavailable`): dimmed, the reason in place of the role. */
+.skill-picker-agent.is-unavailable { cursor: default; background: #f8fafc; }
+.skill-picker-agent.is-unavailable:hover { border-color: #e2e8f0; }
+.skill-picker-agent.is-unavailable .skill-picker-agent__name { color: #64748b; }
+.skill-picker-agent.is-unavailable .skill-picker-agent__role { color: #9a3412; font-weight: 500; }
+.skill-picker-agent__check {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 16px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.skill-picker-agent:has(.skill-picker-agent__input:checked) .skill-picker-agent__check { background: #5b5bd6; border-color: #5b5bd6; color: #fff; }
+.skill-picker__footer { display: flex; justify-content: flex-end; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e2e8f0; }
+
+/* ---- Shared rich editor: [ct] "Clean Quill Editor Styling" ---- */
+.rich-editor { position: relative; }
+.rich-editor__modes { display: inline-flex; background: #eef2f7; border-radius: 8px; padding: 2px; }
+.rich-editor > .rich-editor__modes { margin-bottom: 6px; }
+.skill-modal__editor-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.skill-modal__editor-head .skill-modal__label { margin-bottom: 0; }
+.rich-editor__mode { border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 600; color: var(--cai-text-muted); padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+.rich-editor__mode[aria-pressed="true"] { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+.rich-editor__mode:focus-visible { outline: 2px solid var(--cai-accent); }
+.rich-editor .ql-toolbar.ql-snow {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px 8px 0 0;
+  background: #f8fafc;
+  padding: 8px;
+  font-family: var(--cai-font-sans);
+}
+.rich-editor .ql-container.ql-snow {
+  border: 1px solid #e2e8f0;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: #fff;
+  font-size: 14px;
+  font-family: var(--cai-font-sans);
+}
+.rich-editor .ql-editor { min-height: inherit; line-height: 1.6; color: #0f172a; }
+.rich-editor .ql-editor.ql-blank::before { color: #64748b; font-style: italic; }
+.rich-editor__quill { display: flex; flex-direction: column; }
+.rich-editor__source {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  font-family: var(--cai-font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #0f172a;
+  resize: vertical;
+}
+.rich-editor__source:focus-visible { outline: none; border-color: #a5b4fc; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); }
+.rich-editor__source[hidden], .rich-editor__visual[hidden] { display: none; }
+.rich-editor__note { margin: 6px 0 0; font-size: 12.5px; color: #92400e; }
+.rich-editor.is-readonly .ql-toolbar { opacity: 0.55; pointer-events: none; }
+.rich-editor.is-readonly .ql-container, .rich-editor.is-readonly .rich-editor__source { background: #f8fafc; }

@@ -1,0 +1,21 @@
+Vercel CLI 65.0.0
+Loading teams…
+
+  Directory       /work/project
+
+Searching for existing projects…
+
+  No framework detected. Default Project Settings:
+  Build Command: `npm run vercel-build` or `npm run build`
+  Development Command: None
+  Install Command: `yarn install`, `pnpm install`, `npm install`, or `bun install`
+  Output Directory: `public` if it exists, or `.`
+
+✓ Created         example-team/nolink
+Deploying example-team/nolink
+  Inspect         https://vercel.com/example-team/nolink/BuDrFSLRRiLA4dwctpaBWk4EB2ao
+  Production      https://nolink-7a8ehufh9-example-team.vercel.app
+Building…
+[2K[1A[2K[G  Production      https://nolink-7a8ehufh9-example-team.vercel.app
+Completing…
+▲ Aliased         https://nolink-sable.vercel.app

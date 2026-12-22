@@ -1,0 +1,57 @@
+{
+  "srv_project_review_finding_unknown": "Diese Feststellung gibt es nicht mehr",
+  "srv_project_review_idea_unknown": "Diese Idee gibt es nicht mehr",
+  "srv_project_review_option_unknown": "Wähle eine der angebotenen Antworten",
+  "srv_project_review_needs_answer": "Hier ist sich die Projektleitung nicht sicher. Beantworte zuerst ihre Frage.",
+  "srv_project_review_closed": "Das ist bereits abgeschlossen oder in Arbeit",
+  "srv_project_review_interrupted": "Das Review wurde vor dem Ende gestoppt",
+  "srv_project_review_timeout": "Das Review hat zu lange gedauert",
+  "srv_project_review_failed_run": "Der Lauf der Projektleitung ist fehlgeschlagen",
+  "srv_project_review_unusable": "Die Antwort der Projektleitung war auch beim zweiten Versuch nicht brauchbar",
+  "srv_project_review_no_cli": "Keines der KI-Werkzeuge der Projektleitung kann gerade laufen",
+  "srv_project_review_power_off": "Orqestria ist ausgeschaltet",
+  "srv_project_review_paused": "Das Projekt ist pausiert",
+  "srv_project_review_no_lead": "Wähle zuerst eine Projektleitung",
+  "srv_project_review_no_goal": "Beschreibe zuerst das Ziel des Projekts: Es gibt nichts, woran es gemessen werden kann",
+  "srv_project_review_no_code": "Das Projekt hat noch keinen committeten Code",
+  "srv_project_review_journey_unusable": "Dieser Weg ließ sich nicht automatisch prüfen",
+  "srv_project_review_journey_failed": "Dieser Weg ist am laufenden Produkt zweimal gescheitert: {reason}",
+  "srv_project_review_journey_consequence": "Wer das Produkt nutzt, kommt derzeit nicht zu diesem Ergebnis.",
+  "srv_project_review_task_opening": "Das Projekt-Review hat das gefunden, und es soll behoben werden: {title}",
+  "srv_project_review_task_consequence": "Was daraus folgt: {text}",
+  "srv_project_review_task_decision": "Die Frage war: {question}\nMeine Entscheidung: {choice}",
+  "srv_project_review_task_evidence": "Wo es zu sehen ist:",
+  "srv_project_review_task_done": "Fertig, wenn das Problem im laufenden Produkt nicht mehr besteht und eine Prüfung das belegt.",
+  "srv_project_review_task_done_journey": "Fertig, wenn dieser Weg im laufenden Produkt bis zum Ende funktioniert: {title}",
+  "srv_project_review_notice_title": "Projekt-Review: {project}",
+  "srv_project_review_notice_blocking": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} neues Problem steht dem Ziel im Weg.",
+        "countPlural=other": "{count} neue Probleme stehen dem Ziel im Weg."
+      }
+    }
+  ],
+  "srv_project_review_notice_asks": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Frage wartet auf deine Antwort.",
+        "countPlural=other": "{count} Fragen warten auf deine Antwort."
+      }
+    }
+  ]
+}

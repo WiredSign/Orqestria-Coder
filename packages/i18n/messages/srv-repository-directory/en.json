@@ -1,0 +1,7 @@
+{
+  "srv_repository_directory_invalid": "The catalog search is invalid. Check the repository identifier and filters.",
+  "srv_repository_directory_unavailable": "The repository catalog is unavailable, and its bundled reference could not be read. Try again later.",
+  "srv_repository_directory_archived": "This repository is archived and cannot be used to start a new project.",
+  "srv_repository_directory_team_missing": "The published repository has no available team package. Try another foundation or refresh the catalog.",
+  "srv_repository_directory_preview_expired": "This project preview is no longer current. Open the repository again before creating the project."
+}

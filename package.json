@@ -1,0 +1,39 @@
+{
+  "name": "orqestria",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Orqestria: a local workspace where Claude Code, Codex and Antigravity agents plan, build, review and document software together",
+  "type": "module",
+  "bin": {
+    "orqestria": "bin/orqestria.mjs"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "npm start -w @orqestria/server",
+    "dev": "node --disable-warning=ExperimentalWarning scripts/dev.ts",
+    "dev:ui": "npm run dev -w @orqestria/ui",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "bench": "node --disable-warning=ExperimentalWarning scripts/goldenBench.ts",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tsconfig.scripts.json",
+    "orqestria": "node bin/orqestria.mjs",
+    "doctor": "node bin/orqestria.mjs doctor",
+    "test:browser": "npm run test:browser -w @orqestria/e2e",
+    "release": "node --disable-warning=ExperimentalWarning scripts/release.ts",
+    "publish-release": "node --disable-warning=ExperimentalWarning scripts/publish.ts",
+    "licence": "node --disable-warning=ExperimentalWarning scripts/licence.ts",
+    "acceptance": "node --disable-warning=ExperimentalWarning scripts/acceptance.ts",
+    "metrics": "node --disable-warning=ExperimentalWarning scripts/runMetrics.ts",
+    "replay": "node --disable-warning=ExperimentalWarning scripts/replayBaseline.ts",
+    "brand": "node --disable-warning=ExperimentalWarning scripts/brand.ts",
+    "postinstall": "node --disable-warning=ExperimentalWarning packages/i18n/src/build.ts --silent"
+  },
+  "devDependencies": {
+    "rolldown": "1.2.14"
+  }
+}

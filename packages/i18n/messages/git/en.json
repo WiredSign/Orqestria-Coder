@@ -1,0 +1,390 @@
+{
+  "git_commit_button": "Commit",
+  "git_commit_waiting": "Select uncommitted changes to commit them",
+  "git_commit_ready": "Commit the selected uncommitted changes",
+  "git_expand_all": "Expand all",
+  "git_collapse_all": "Collapse all",
+  "git_column_graph": "Graph",
+  "git_column_description": "Description",
+  "git_column_who": "Who",
+  "git_column_tokens": "Tokens",
+  "git_column_date": "Date",
+  "git_column_commit": "Commit",
+  "git_rows_label": "Commits and uncommitted changes",
+  "git_panel_label": "Selected row",
+  "git_no_project_title": "Choose a project",
+  "git_no_project_text": "Pick a project in the sidebar to see its commits and what is still uncommitted.",
+  "git_load_failed": "The Git page could not load",
+  "git_try_again": "Try again",
+  "git_load_more": "Load more",
+  "git_no_commits_title": "No commits yet",
+  "git_no_commits_text": "Commits show here once the agents or you commit work in this project.",
+  "git_agent_working": "{agent} is working",
+  "git_run_in_progress": "In progress",
+  "git_run_waiting_approval": "Waiting for approval",
+  "git_run_paused": "Paused",
+  "git_run_blocked": "Blocked",
+  "git_not_available": "n/a",
+  "git_tokens_none": "No token counts reported",
+  "git_tokens_split": "{input} in, {output} out",
+  "git_tokens_split_partial": [
+    {
+      "declarations": [
+        "input count",
+        "input input",
+        "input output",
+        "input reported",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{input} in, {output} out · reported by {reported} of {count} run",
+        "countPlural=other": "{input} in, {output} out · reported by {reported} of {count} runs"
+      }
+    }
+  ],
+  "git_merge_no_agent": "A merge runs no agent",
+  "git_task": "Task",
+  "git_wip_checkout": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Uncommitted changes in the project folder · {count} file",
+        "countPlural=other": "Uncommitted changes in the project folder · {count} files"
+      }
+    }
+  ],
+  "git_wip_worktree": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Uncommitted changes · {count} file",
+        "countPlural=other": "Uncommitted changes · {count} files"
+      }
+    }
+  ],
+  "git_forgotten": "forgotten",
+  "git_forgotten_hint": "Nobody is working on this task any more. Commit the changes, or they may be lost.",
+  "git_held_open": "Other work is interleaved here, so this development stays open",
+  "git_integrated": "integrated",
+  "git_commit_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} commit",
+        "countPlural=other": "{count} commits"
+      }
+    }
+  ],
+  "git_uncommitted_file_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} uncommitted file",
+        "countPlural=other": "{count} uncommitted files"
+      }
+    }
+  ],
+  "git_foreign": "made in another Orqestria",
+  "git_tokens_runs_reported": [
+    {
+      "declarations": [
+        "input count",
+        "input reported",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{reported} of {count} run reported",
+        "countPlural=other": "{reported} of {count} runs reported"
+      }
+    }
+  ],
+  "git_tokens_breakdown": "{input} in · {output} out · {cacheRead} cache read · {cacheWrite} cache write",
+  "git_card_cost": "Reported cost: {cost}",
+  "git_card_open_chat": "Open this chat in the Agent Hub",
+  "git_card_agents": "Who worked on it",
+  "git_card_no_agents": "No agent has worked on it yet.",
+  "git_card_in_commit": "in this commit",
+  "git_card_this_commit": "This commit",
+  "git_card_integrated_by": "Integrated by Orqestria",
+  "git_card_by_person": "Made by a person, not by an agent",
+  "git_card_made_outside": "Made outside Orqestria",
+  "git_card_foreign": "Made in another Orqestria",
+  "git_card_total": "Total tokens",
+  "git_card_tokens": "Tokens",
+  "git_card_chat_tokens": "Planning in chat",
+  "git_card_chat_tokens_shared": "Planning in chat (shared)",
+  "git_card_chat_shared_hint": "The chat produced more than one development; its replies count on the card of each.",
+  "git_card_cache_note": "The CLIs count cached tokens differently, so compare token figures within one CLI only.",
+  "git_card_knowledge": "Knowledge Base",
+  "git_card_wrote": "Wrote or updated",
+  "git_card_built_on": "Built on",
+  "git_card_no_documents": "No documents yet.",
+  "git_card_doc_version": "version {version}",
+  "git_card_doc_stale": "built on an older version",
+  "git_card_open_task": "Open task",
+  "git_card_author": "Author",
+  "git_card_co_authors": "Co-authors",
+  "git_card_date": "Date",
+  "git_card_commit": "Commit",
+  "git_files_label": "Changed files",
+  "git_files_none": "No files changed.",
+  "git_files_choose": "Choose a file to see its changes.",
+  "git_diff_empty": "No line changes to show in this file.",
+  "git_status_added": "Added",
+  "git_status_modified": "Modified",
+  "git_status_deleted": "Deleted",
+  "git_status_renamed": "Renamed",
+  "git_status_copied": "Copied",
+  "git_status_type_changed": "Type changed",
+  "git_status_conflict": "Conflict",
+  "git_status_untracked": "New file",
+  "git_development_commits": "Commits of this development",
+  "git_panel_failed": "The details could not be loaded: {message}",
+  "git_link_searching": "Looking further back in the history…",
+  "git_link_no_commits": "This development has no commits yet.",
+  "git_link_development_not_recent": "This development has no commits in the recent history.",
+  "git_link_commit_not_recent": "This commit is not in the recent history.",
+  "git_link_commit_invalid": "This link does not name a commit.",
+  "git_hover_agents": "Agents: {names}",
+  "git_hover_tokens": "Tokens: {tokens}",
+  "git_hover_chat": "Chat: {title}",
+  "git_hover_author": "Author: {names}",
+  "git_hover_documents": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} document",
+        "countPlural=other": "{count} documents"
+      }
+    }
+  ],
+  "git_tokens_cost_reported": [
+    {
+      "declarations": [
+        "input count",
+        "input reported",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{reported} of {count} run reported a cost",
+        "countPlural=other": "{reported} of {count} runs reported a cost"
+      }
+    }
+  ],
+  "git_card_merged_by": "Merged by Orqestria",
+  "git_card_failed": "The card of this development could not be loaded: {message}",
+  "git_commit_files_legend": "Files to commit",
+  "git_commit_select_all": "Select all",
+  "git_commit_message_label": "Commit message",
+  "git_commit_submit": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Commit {count} file",
+        "countPlural=other": "Commit {count} files"
+      }
+    }
+  ],
+  "git_committing": "Committing…",
+  "git_commit_locked_run": "{activity}. Cancel the task's run to commit these changes yourself.",
+  "git_commit_locked_merge": "A merge is in progress here; the agents resolve it.",
+  "git_commit_locked_merge_checkout": "A merge is in progress in the project folder. Commit once it is finished.",
+  "git_commit_locked_incomplete": "The list of changes is too long to show completely; commit from a terminal.",
+  "git_commit_too_many": "At most {max} files can be committed at once here. Select fewer, or commit from a terminal.",
+  "git_commit_new_files": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} new file appeared — not selected",
+        "countPlural=other": "{count} new files appeared — not selected"
+      }
+    }
+  ],
+  "git_commit_new_badge": "new",
+  "git_commit_changed_files": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} file changed since you looked — not selected",
+        "countPlural=other": "{count} files changed since you looked — not selected"
+      }
+    }
+  ],
+  "git_commit_changed_badge": "changed",
+  "git_development_open": "Open {title}",
+  "git_development_close": "Close {title}",
+  "git_document_open": "Open {title}",
+  "git_documents_more": "{names} and {count} more",
+  "git_branches_label": "Branches",
+  "git_branches_all": "All branches",
+  "git_branches_prefix": "Branch: ",
+  "git_search_placeholder": "Search commits",
+  "git_search_clear": "Clear the search",
+  "git_search_previous": "Previous match",
+  "git_search_next": "Next match",
+  "git_search_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} match",
+        "countPlural=other": "{count} matches"
+      }
+    }
+  ],
+  "git_search_none": "No matches",
+  "git_search_loaded_only": "Searching the loaded commits — load more to search further",
+  "git_wip_checkout_heading": [
+    {
+      "declarations": [
+        "input count",
+        "input branch",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Project folder · {branch} · {count} file",
+        "countPlural=other": "Project folder · {branch} · {count} files"
+      }
+    }
+  ],
+  "git_detached": "detached HEAD",
+  "git_card_open_agent": "Open the profile of {name}",
+  "git_pull_button": "Pull",
+  "git_pulling": "Pulling…",
+  "git_pull_no_upstream": "This branch has no upstream configured",
+  "git_pull_ready": "Pull from {upstream} (fast-forward only)",
+  "git_pull_behind": [
+    {
+      "declarations": [
+        "input count",
+        "input upstream",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} commit behind {upstream} — pull (fast-forward only)",
+        "countPlural=other": "{count} commits behind {upstream} — pull (fast-forward only)"
+      }
+    }
+  ],
+  "git_push_button": "Push",
+  "git_pushing": "Pushing…",
+  "git_push_no_upstream": "This branch has no upstream configured",
+  "git_push_up_to_date": "Nothing to push to {upstream}",
+  "git_push_ahead": [
+    {
+      "declarations": [
+        "input count",
+        "input upstream",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Push {count} commit to {upstream}",
+        "countPlural=other": "Push {count} commits to {upstream}"
+      }
+    }
+  ],
+  "git_live": "Live",
+  "git_merge_action": "Merge",
+  "git_merge_pending": "Merging…",
+  "git_merge_action_title": "Merge this task branch into {branch}",
+  "git_merge_completed": "Merged into {branch}.",
+  "git_merge_nothing": "This task branch is already included in {branch}.",
+  "git_merge_conflict": "Merge conflicts prevented integration. The task branch is preserved.",
+  "git_merge_tests_failed": "Checks failed. The task branch has not been merged.",
+  "git_merge_checkout_dirty": "The project checkout has uncommitted changes. Save them before merging.",
+  "git_status_title": "Changes status",
+  "git_status_unmerged": "Unmerged branches",
+  "git_status_unmerged_hint": "Not yet merged into the default branch.",
+  "git_status_files": "Modified files",
+  "git_status_files_hint": "Their changes have not been recorded in the version history yet.",
+  "git_status_attention": "Blocked changes",
+  "git_status_attention_count": "Needs attention: {count}",
+  "git_status_no_attention": "No blocked changes",
+  "git_status_open_attention": "View blocked change",
+  "git_status_open": "Open Version Control",
+  "git_status_unavailable": "Changes status could not be loaded.",
+  "git_status_incomplete": "Some data could not be read. Counts may be incomplete.",
+  "git_status_unknown": "Unknown",
+  "git_status_at_least": "At least {count}",
+  "git_status_counts_label": "Changes status: {branches} unmerged, {attention} needing attention",
+  "git_merge_resolve": "Resolve with agent",
+  "git_merge_resolve_pending": "Starting resolution…",
+  "git_merge_resolution_started": "Agent conflict resolution has started. Follow its progress in the task.",
+  "git_leftover": "left over",
+  "git_leftover_hint": "This task was stopped or finished, and these changes never went in. Commit what is still useful, or discard them: a copy stays in git.",
+  "git_discard_button": "Discard",
+  "git_discard_title": "Discard these changes?",
+  "git_discard_body": "This task's uncommitted changes ({count} files) leave its folder. A copy stays in git, so they can be brought back.",
+  "git_discarding": "Discarding…"
+}

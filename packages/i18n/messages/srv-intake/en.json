@@ -1,0 +1,14 @@
+{
+  "srv_intake_missing": "This project discussion is not available.",
+  "srv_intake_busy": "This discussion is busy or has already been finalized.",
+  "srv_intake_invalid": "Cortex could not prepare a valid project suggestion. Your message was saved; try again.",
+  "srv_intake_unavailable": "Connect an AI provider to discuss your project with Cortex.",
+  "srv_intake_timeout": "Cortex did not finish in time. Your discussion was saved.",
+  "srv_intake_uncertain": "Creation was started but its outcome is uncertain. Check the project list and destination folder before starting another project.",
+  "srv_intake_file_limit": "A discussion can carry at most {max} files. Attach the rest in the Hub once the project exists.",
+  "srv_intake_limit": "This discussion has reached its size limit. Review the proposal or start another discussion.",
+  "srv_intake_startup_title": "Implement the agreed first version",
+  "srv_intake_startup_scope": "Follow the approved project brief and plan below. Break the work into verifiable implementation steps, including requested environment setup. Resolve blocking open questions before dependent changes.",
+  "srv_intake_operations_scope": "Verify the selected runtime and debugging behavior with recovery steps. The host applies a confirmed local debugging choice during project creation; inspect its actual status and test the requested behavior. Production and security choices are preparation work and need their existing configuration and approval flows. Undecided means do not activate; off means keep disabled. Preserve existing permission boundaries.",
+  "srv_intake_acceptance": "Demonstrate the primary user journey and the agreed success criteria; report configured, tested and still pending operations separately."
+}

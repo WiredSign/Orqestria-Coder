@@ -1,0 +1,4 @@
+Vercel CLI 65.0.0
+Retrieving project…
+? Remove "SPIKE_VAR" from Production in Project orqestria-spike? (y/N)[72G
+[?25h

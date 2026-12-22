@@ -1,0 +1,1 @@
+{"name":"www.orqestria-spike-s1-7q3x.com","apexName":"orqestria-spike-s1-7q3x.com","projectId":"prj_PVYjKiDHjbGljkPFBxCAuANrrjHL","redirect":"orqestria-spike-s1-7q3x.com","redirectStatusCode":308,"gitBranch":null,"customEnvironmentId":null,"updatedAt":1792684566368,"createdAt":1792684546509,"verified":true}

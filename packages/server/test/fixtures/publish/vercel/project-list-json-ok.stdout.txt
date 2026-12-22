@@ -1,0 +1,20 @@
+{
+  "projects": [
+    {
+      "name": "orqestria-spike",
+      "id": "prj_PVYjKiDHjbGljkPFBxCAuANrrjHL",
+      "latestProductionUrl": "--",
+      "updatedAt": 1792565064561,
+      "nodeVersion": "24.x",
+      "deprecated": false,
+      "paused": false
+    }
+  ],
+  "pagination": {
+    "count": 1,
+    "next": null,
+    "prev": 1792565064561
+  },
+  "contextName": "example-team",
+  "elapsed": "858ms"
+}

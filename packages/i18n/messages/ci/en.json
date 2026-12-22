@@ -1,0 +1,8 @@
+{
+  "ci_name": "Competitive War Room",
+  "ci_description": "Six GPT specialists work as one source-critical competitive intelligence team led by SENTINEL: WATCH, OFFER, PRODUCT RADAR, SCENARIO and CHALLENGE contribute twenty defined operations.",
+  "ci_readme": "Includes seven CI skills, two reused research/pricing skills, source and alert contracts, offline price/dedup/cooldown/calibration tools, templates and a gated research–challenge–decision workflow. Select SENTINEL as project lead after import. Monitoring configuration starts paused; actual source/scheduler/notification bindings require setup and approval. No global tool grants, autonomous spend or new dashboard. Imported scripts require trust review; user overrides remain preserved.",
+  "ci_requirements": "Catalog-v1 and custom workflows; authorized Codex/GPT models. Optional Python3 for offline helpers. Existing reviewer auto-allocation supports a different GPT agent; same-provider workflow-pinned reviewers are restricted. CHALLENGE is a separate business review step. Continuous monitoring requires approved source access and an existing scheduler binding.",
+  "ci_workflow_name": "War Room intelligence review",
+  "ci_workflow_description": "Read-only research, independent challenge and executive decision with human approval gates."
+}

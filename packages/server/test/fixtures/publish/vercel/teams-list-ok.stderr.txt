@@ -1,0 +1,5 @@
+Vercel CLI 65.0.0
+Fetching teams
+Fetching user information
+  id                   Team name             Plan      
+✔ example-team     example-team's projects     hobby     

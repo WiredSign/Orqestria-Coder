@@ -1,0 +1,76 @@
+{
+  "srv_workflow_not_found": "A munkafolyamat nem található",
+  "srv_workflow_changed_elsewhere": "Ez a munkafolyamat máshol megváltozott; töltsd be újra",
+  "srv_workflow_archived_unchangeable": "Ez a munkafolyamat archiválva van, ezért nem módosítható",
+  "srv_workflow_has_problems": "Ebben a munkafolyamatban problémák vannak",
+  "srv_workflow_reset_built_in_only": "Csak beépített munkafolyamat állítható vissza",
+  "srv_workflow_built_in_not_archivable": "Beépített munkafolyamat nem archiválható",
+  "srv_workflow_archive_default": [
+    {
+      "declarations": [
+        "input types",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Ez a munkafolyamat az alapértelmezett ehhez a munkatípushoz: {types}; előbb tegyél meg egy másik munkafolyamatot alapértelmezettnek",
+        "countPlural=other": "Ez a munkafolyamat az alapértelmezett ezekhez a munkatípusokhoz: {types}; előbb tegyél meg egy másik munkafolyamatot alapértelmezettnek"
+      }
+    }
+  ],
+  "srv_workflow_unknown": "Nincs ilyen munkafolyamat: {key}",
+  "srv_workflow_archived_pick_another": "„{name}” munkafolyamat archiválva van; válassz egy másikat",
+  "srv_workflow_change_before_start": "A munkafolyamat csak a munka indulása előtt módosítható (jelenlegi állapot: {state})",
+  "srv_workflow_layout_too_many": "Legfeljebb 30 kártya lehet",
+  "srv_workflow_unknown_provider": "Ismeretlen szolgáltató: {provider}",
+  "srv_workflow_unknown_level": "Ismeretlen modellszint: {level}",
+  "srv_workflow_level_model_required": "Adj meg egy modellnevet ehhez: {provider}, {level} szint",
+  "srv_workflow_level_light": "könnyű",
+  "srv_workflow_level_balanced": "kiegyensúlyozott",
+  "srv_workflow_level_strong": "erős",
+  "srv_workflow_type_epic": "Epik",
+  "srv_workflow_type_task": "Feladat",
+  "srv_workflow_type_subtask": "Részfeladat",
+  "srv_workflow_type_bug": "Hiba",
+  "srv_workflow_type_spike": "Spike",
+  "srv_workflow_state_backlog": "Backlog",
+  "srv_workflow_state_ready": "Indítható",
+  "srv_workflow_state_running": "Folyamatban",
+  "srv_workflow_state_validating": "Ellenőrzés",
+  "srv_workflow_state_done": "Kész",
+  "srv_workflow_state_blocked": "Elakadt",
+  "srv_workflow_state_waiting_approval": "Jóváhagyásra vár",
+  "srv_workflow_state_paused": "Szüneteltetve",
+  "srv_workflow_state_failed": "Sikertelen",
+  "srv_workflow_state_cancelled": "Megszakítva",
+  "srv_workflow_lead_missing": "„{step}” felelőse nem létező ügynök. Válassz másik ügynököt, vagy hagyd a felelőst Automatikus beállításon.",
+  "srv_workflow_lead_inactive": "„{step}” felelőse, {agent}, inaktív. Aktiváld az ügynököt, válassz másikat, vagy hagyd a felelőst Automatikus beállításon.",
+  "srv_workflow_reviewer_same_provider": "{reviewer} nem lehet reviewer itt: „{step}”, mert ugyanazt a szolgáltatót használja, mint a felelős, {lead}. Válassz reviewert egy másik szolgáltatótól.",
+  "srv_workflow_too_many_reviewers": "„{step}” lépésnek {chosen} kiválasztott reviewere van, de a reviewerek száma {count}. Emeld meg a számot, vagy távolíts el {extra} reviewert.",
+  "srv_workflow_reviewer_count_range": "„{step}” reviewereinek száma {value}, de {min} és {max} közötti egész számnak kell lennie.",
+  "srv_workflow_revision_rounds_range": "„{step}” átdolgozási köreinek száma {value}, de {min} és {max} közötti egész számnak kell lennie, vagy hagyd a táblabeállításra.",
+  "srv_workflow_fix_attempts_range": "„{step}” javítási próbálkozásainak száma {value}, de {min} és {max} közötti egész számnak kell lennie, vagy hagyd a táblabeállításra.",
+  "srv_workflow_instructions_too_long": "„{step}” utasításai {length} karakter hosszúak, de legfeljebb {max} karakter lehetnek.",
+  "srv_workflow_budget_range": "A keret {value} ügynökfutás, de {min} és {max} közötti egész számnak kell lennie.",
+  "srv_workflow_unknown_model": "„{step}” modellje, {model}, nem szerepel az ismert modellek között itt: {provider}. Lehet, hogy így is működik; ha nem, {agent} saját modellje a tartalék.",
+  "srv_workflow_skill_unusable": "„{step}” lépésnél {count} skill hiányzik vagy már nem használható, ezért a lépés futásakor kimarad.",
+  "srv_workflow_empty": "Adj hozzá legalább egy lépést a Start és a Kész közé.",
+  "srv_workflow_unknown_step": "Az Orqestria nem ismeri ennek a lépésnek a típusát: {type} ({number}. lépés).",
+  "srv_workflow_automatic_step": "„{step}” automatikus lépés: az Orqestria akkor adja hozzá, amikor szükség van rá, ezért nem helyezhető el a munkafolyamatban.",
+  "srv_workflow_duplicate_step": "„{step}” többször szerepel. Egy lépéstípus csak egyszer használható egy munkafolyamatban.",
+  "srv_workflow_planning_not_last": "„{step}” hozza létre a következő munkaelemeket, ezért az utolsó lépésnek kell lennie.",
+  "srv_workflow_knowledge_review_not_first": "„{step}” legyen az első lépés, hogy minden későbbi lépés használhassa, amit talál.",
+  "srv_workflow_knowledge_update_not_last": "„{step}” legyen az utolsó lépés, hogy mindent lásson, amit a munka elkészített.",
+  "srv_workflow_knowledge_update_with_planning": "„{update}” és „{planning}” nem lehet egy munkafolyamatban: mindkettőnek az utolsó lépésnek kell lennie.",
+  "srv_workflow_tests_without_code": "„{step}” előtt kell lennie ezek egyikének: {codeSteps}, hogy legyen mit tesztelni.",
+  "srv_workflow_on_fail_target": "Ha „{step}” sikertelen, a futás csak a legutóbbi kódlépéshez térhet vissza, vagy a munkafolyamat egy korábbi lépéséhez ezek közül: {codeSteps}.",
+  "srv_workflow_projects_without_tests": "„{step}” semmilyen tesztet nem futtat {count} projektnél, mert ott nincs futtatható automatikus teszt: {projects}.",
+  "srv_workflow_affected_fallback": "„{step}” csak az érintett teszteket futtatja, de {count} projektnek nincs parancsa az érintett tesztekhez, ezért ott az összes teszt lefut: {projects}.",
+  "srv_workflow_automatic_type_mismatch": "„{step}” automatikus lépés beállításai egy másik lépés beállításaiként vannak megjelölve: „{other}”. Egy automatikus lépésnek csak saját beállításai lehetnek.",
+  "srv_workflow_no_default": "Ennek a munkatípusnak nincs alapértelmezett munkafolyamata: {type}. Tedd ezt a munkafolyamatot alapértelmezetté ehhez: {type}, vagy hagyj meg egy másik munkafolyamatot alapértelmezettnek.",
+  "srv_workflow_description_too_long": "A leírás {length} karakter hosszú, de legfeljebb {max} karakter lehet."
+}
+

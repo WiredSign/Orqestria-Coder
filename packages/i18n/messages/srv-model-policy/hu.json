@@ -1,0 +1,4 @@
+{
+  "srv_model_policy_catalog_unavailable": "A(z) {provider} jelenleg nem tudja ellenőrizni, mely modellekhez férsz hozzá. Válaszd az automatikus módot vagy egy modellszintet, illetve csatlakozz újra és frissítsd a modelllistát. A korábbi választásod megmaradt.",
+  "srv_model_policy_unsupported": "A(z) „{model}” modell nem szerepel a csatlakoztatott szolgáltató aktuális listáján. Válaszd az automatikus módot vagy egy felsorolt modellt: {alternatives}."
+}

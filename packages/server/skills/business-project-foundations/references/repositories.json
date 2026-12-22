@@ -1,0 +1,2015 @@
+{
+  "format": "orqestria.business-foundations-reference",
+  "version": 1,
+  "researchedAt": "2026-10-25",
+  "scope": "Official repository metadata, README, license and selected manifests/documentation. Capability and fit descriptions are editorial assessments; no deployment, security audit or legal opinion was performed. Popularity counts are intentionally omitted.",
+  "use": "Dated discovery reference. Read only the relevant category records, follow the live catalogue and verify current official evidence before recommending or adapting a revision. This is not a safety audit or legal opinion.",
+  "collections": {
+    "en": "https://orqestria.com/en/catalog/collections",
+    "hu": "https://orqestria.com/hu/catalog/collections",
+    "de": "https://orqestria.com/de/catalog/collections"
+  },
+  "categories": {
+    "crm": {
+      "en": "https://orqestria.com/en/catalog/collections/crm",
+      "hu": "https://orqestria.com/hu/catalog/collections/crm",
+      "de": "https://orqestria.com/de/catalog/collections/crm"
+    },
+    "erp": {
+      "en": "https://orqestria.com/en/catalog/collections/erp",
+      "hu": "https://orqestria.com/hu/catalog/collections/erp",
+      "de": "https://orqestria.com/de/catalog/collections/erp"
+    },
+    "portals": {
+      "en": "https://orqestria.com/en/catalog/collections/portals",
+      "hu": "https://orqestria.com/hu/catalog/collections/portals",
+      "de": "https://orqestria.com/de/catalog/collections/portals"
+    },
+    "field-service": {
+      "en": "https://orqestria.com/en/catalog/collections/field-service",
+      "hu": "https://orqestria.com/hu/catalog/collections/field-service",
+      "de": "https://orqestria.com/de/catalog/collections/field-service"
+    },
+    "inventory": {
+      "en": "https://orqestria.com/en/catalog/collections/inventory",
+      "hu": "https://orqestria.com/hu/catalog/collections/inventory",
+      "de": "https://orqestria.com/de/catalog/collections/inventory"
+    },
+    "project-management": {
+      "en": "https://orqestria.com/en/catalog/collections/project-management",
+      "hu": "https://orqestria.com/hu/catalog/collections/project-management",
+      "de": "https://orqestria.com/de/catalog/collections/project-management"
+    },
+    "support": {
+      "en": "https://orqestria.com/en/catalog/collections/support",
+      "hu": "https://orqestria.com/hu/catalog/collections/support",
+      "de": "https://orqestria.com/de/catalog/collections/support"
+    },
+    "hr": {
+      "en": "https://orqestria.com/en/catalog/collections/hr",
+      "hu": "https://orqestria.com/hu/catalog/collections/hr",
+      "de": "https://orqestria.com/de/catalog/collections/hr"
+    },
+    "recruitment": {
+      "en": "https://orqestria.com/en/catalog/collections/recruitment",
+      "hu": "https://orqestria.com/hu/catalog/collections/recruitment",
+      "de": "https://orqestria.com/de/catalog/collections/recruitment"
+    },
+    "documents": {
+      "en": "https://orqestria.com/en/catalog/collections/documents",
+      "hu": "https://orqestria.com/hu/catalog/collections/documents",
+      "de": "https://orqestria.com/de/catalog/collections/documents"
+    },
+    "learning": {
+      "en": "https://orqestria.com/en/catalog/collections/learning",
+      "hu": "https://orqestria.com/hu/catalog/collections/learning",
+      "de": "https://orqestria.com/de/catalog/collections/learning"
+    },
+    "app-builders": {
+      "en": "https://orqestria.com/en/catalog/collections/app-builders",
+      "hu": "https://orqestria.com/hu/catalog/collections/app-builders",
+      "de": "https://orqestria.com/de/catalog/collections/app-builders"
+    },
+    "automation": {
+      "en": "https://orqestria.com/en/catalog/collections/automation",
+      "hu": "https://orqestria.com/hu/catalog/collections/automation",
+      "de": "https://orqestria.com/de/catalog/collections/automation"
+    },
+    "web-starters": {
+      "en": "https://orqestria.com/en/catalog/collections/web-starters",
+      "hu": "https://orqestria.com/hu/catalog/collections/web-starters",
+      "de": "https://orqestria.com/de/catalog/collections/web-starters"
+    },
+    "mobile-starters": {
+      "en": "https://orqestria.com/en/catalog/collections/mobile-starters",
+      "hu": "https://orqestria.com/hu/catalog/collections/mobile-starters",
+      "de": "https://orqestria.com/de/catalog/collections/mobile-starters"
+    },
+    "desktop-starters": {
+      "en": "https://orqestria.com/en/catalog/collections/desktop-starters",
+      "hu": "https://orqestria.com/hu/catalog/collections/desktop-starters",
+      "de": "https://orqestria.com/de/catalog/collections/desktop-starters"
+    }
+  },
+  "repositories": [
+    {
+      "id": "krayin",
+      "name": "Krayin CRM",
+      "repoUrl": "https://github.com/krayin/laravel-crm",
+      "categories": [
+        "crm"
+      ],
+      "stack": [
+        "PHP",
+        "Laravel",
+        "Vue.js",
+        "MySQL / MariaDB"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "A customizable CRM for managing customer relationships, sales work and company-specific records.",
+      "recommendation": "Choose it when a Laravel team needs a sales application it can adapt with modules and custom fields.",
+      "limitations": "Plan the sales process and customizations; the separately advertised SaaS extension is not part of the core.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/krayin",
+        "hu": "https://orqestria.com/hu/catalog/repositories/krayin",
+        "de": "https://orqestria.com/de/catalog/repositories/krayin"
+      },
+      "editionNote": "Core is MIT; the multi-tenant SaaS offering is a separate extension.",
+      "sources": [
+        "https://github.com/krayin/laravel-crm",
+        "https://github.com/krayin/laravel-crm/blob/2.2/README.md",
+        "https://github.com/krayin/laravel-crm/blob/2.2/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "frappe-crm",
+      "name": "Frappe CRM",
+      "repoUrl": "https://github.com/frappe/crm",
+      "categories": [
+        "crm"
+      ],
+      "stack": [
+        "Python",
+        "Frappe Framework",
+        "Vue.js"
+      ],
+      "licenseLabel": "AGPL-3.0",
+      "summary": "A sales CRM that keeps leads, deals, conversations and follow-up activities together.",
+      "recommendation": "Choose it for a focused sales pipeline that can later connect to ERPNext invoicing and accounting.",
+      "limitations": "ERPNext and some communication integrations are additional components; check compatible Frappe branches.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/frappe-crm",
+        "hu": "https://orqestria.com/hu/catalog/repositories/frappe-crm",
+        "de": "https://orqestria.com/de/catalog/repositories/frappe-crm"
+      },
+      "sources": [
+        "https://github.com/frappe/crm",
+        "https://github.com/frappe/crm/blob/develop/README.md",
+        "https://github.com/frappe/crm/blob/develop/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "erpnext",
+      "name": "ERPNext",
+      "repoUrl": "https://github.com/frappe/erpnext",
+      "categories": [
+        "crm",
+        "erp",
+        "portals",
+        "field-service"
+      ],
+      "stack": [
+        "Python",
+        "JavaScript",
+        "Frappe Framework",
+        "MariaDB"
+      ],
+      "licenseLabel": "GPL-3.0",
+      "summary": "An integrated ERP covering accounting, orders, stock, manufacturing, assets and projects.",
+      "recommendation": "Choose it when several business departments need shared records, with customer portals and maintenance visits connected to operations.",
+      "limitations": "An ERP rollout needs configured processes, data migration and local accounting requirements.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/erpnext",
+        "hu": "https://orqestria.com/hu/catalog/repositories/erpnext",
+        "de": "https://orqestria.com/de/catalog/repositories/erpnext"
+      },
+      "editionNote": "Frappe HR and other ecosystem apps have their own repositories and installation requirements.",
+      "sources": [
+        "https://github.com/frappe/erpnext",
+        "https://github.com/frappe/erpnext/blob/develop/README.md",
+        "https://github.com/frappe/erpnext/blob/develop/license.txt",
+        "https://docs.frappe.io/erpnext/maintenance-visit",
+        "https://docs.frappe.io/erpnext/customer-portal"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "dolibarr",
+      "name": "Dolibarr",
+      "repoUrl": "https://github.com/Dolibarr/dolibarr",
+      "categories": [
+        "erp",
+        "field-service"
+      ],
+      "stack": [
+        "PHP",
+        "JavaScript",
+        "MySQL / MariaDB / PostgreSQL"
+      ],
+      "licenseLabel": "GPL-3.0-or-later",
+      "summary": "A modular business suite for customers, quotations, invoices, orders, stock and service work.",
+      "recommendation": "Choose it for a smaller business that wants to enable operational modules gradually.",
+      "limitations": "Check which workflows are in the bundled modules and which require external extensions.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/dolibarr",
+        "hu": "https://orqestria.com/hu/catalog/repositories/dolibarr",
+        "de": "https://orqestria.com/de/catalog/repositories/dolibarr"
+      },
+      "editionNote": "Bundled core modules are covered by the repository license; external modules can have separate terms.",
+      "sources": [
+        "https://github.com/Dolibarr/dolibarr",
+        "https://github.com/Dolibarr/dolibarr/blob/develop/README.md",
+        "https://github.com/Dolibarr/dolibarr/blob/develop/COPYING",
+        "https://wiki.dolibarr.org/index.php/Module_Interventions"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "ofbiz",
+      "name": "Apache OFBiz",
+      "repoUrl": "https://github.com/apache/ofbiz-framework",
+      "categories": [
+        "erp"
+      ],
+      "stack": [
+        "Java",
+        "Gradle"
+      ],
+      "licenseLabel": "Apache-2.0",
+      "summary": "A business application framework with ERP processes and reusable services for operational systems.",
+      "recommendation": "Choose it when a Java team needs a broad foundation for a heavily customized business application.",
+      "limitations": "Expect an implementation project and substantial configuration rather than a small plug-in tool.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/ofbiz",
+        "hu": "https://orqestria.com/hu/catalog/repositories/ofbiz",
+        "de": "https://orqestria.com/de/catalog/repositories/ofbiz"
+      },
+      "sources": [
+        "https://github.com/apache/ofbiz-framework",
+        "https://github.com/apache/ofbiz-framework/blob/trunk/README.md",
+        "https://github.com/apache/ofbiz-framework/blob/trunk/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "inventree",
+      "name": "InvenTree",
+      "repoUrl": "https://github.com/inventree/InvenTree",
+      "categories": [
+        "inventory"
+      ],
+      "stack": [
+        "Python",
+        "Django",
+        "React",
+        "PostgreSQL / MySQL / MariaDB / SQLite"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Inventory software focused on detailed stock control and tracking individual parts.",
+      "recommendation": "Choose it when parts, quantities and stock movements need a dedicated interface plus API and plugin access.",
+      "limitations": "Connect accounting or wider business processes separately when they exceed the inventory scope.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/inventree",
+        "hu": "https://orqestria.com/hu/catalog/repositories/inventree",
+        "de": "https://orqestria.com/de/catalog/repositories/inventree"
+      },
+      "sources": [
+        "https://github.com/inventree/InvenTree",
+        "https://github.com/inventree/InvenTree/blob/master/README.md",
+        "https://github.com/inventree/InvenTree/blob/master/LICENSE",
+        "https://github.com/inventree/InvenTree/blob/master/pyproject.toml",
+        "https://github.com/inventree/InvenTree/blob/master/src/frontend/package.json"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "snipe-it",
+      "name": "Snipe-IT",
+      "repoUrl": "https://github.com/grokability/snipe-it",
+      "categories": [
+        "inventory"
+      ],
+      "stack": [
+        "PHP",
+        "Laravel"
+      ],
+      "licenseLabel": "AGPL-3.0-or-later",
+      "summary": "IT asset management for equipment ownership, purchase records and software licenses.",
+      "recommendation": "Choose it to track who has each laptop or other company asset and maintain its history.",
+      "limitations": "It focuses on IT assets; evaluate a warehouse system for purchasing and fulfillment workflows.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/snipe-it",
+        "hu": "https://orqestria.com/hu/catalog/repositories/snipe-it",
+        "de": "https://orqestria.com/de/catalog/repositories/snipe-it"
+      },
+      "maintenanceNote": "The repository moved from snipe/snipe-it to grokability/snipe-it; the old URL redirects.",
+      "sources": [
+        "https://github.com/grokability/snipe-it",
+        "https://github.com/grokability/snipe-it/blob/master/README.md",
+        "https://github.com/grokability/snipe-it/blob/master/LICENSE",
+        "https://github.com/grokability/snipe-it/blob/master/composer.json"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "openboxes",
+      "name": "OpenBoxes",
+      "repoUrl": "https://github.com/openboxes/openboxes",
+      "categories": [
+        "inventory"
+      ],
+      "stack": [
+        "Groovy",
+        "Grails",
+        "React"
+      ],
+      "licenseLabel": "EPL-1.0",
+      "summary": "A warehouse and supply-chain application developed around stock visibility and logistics.",
+      "recommendation": "Choose it for structured warehouse operations, especially when supply movements and availability are central.",
+      "limitations": "Deployment and customization require familiarity with its Grails application and supporting services.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/openboxes",
+        "hu": "https://orqestria.com/hu/catalog/repositories/openboxes",
+        "de": "https://orqestria.com/de/catalog/repositories/openboxes"
+      },
+      "sources": [
+        "https://github.com/openboxes/openboxes",
+        "https://github.com/openboxes/openboxes/blob/develop/README.md",
+        "https://github.com/openboxes/openboxes/blob/develop/LICENSE.md",
+        "https://github.com/openboxes/openboxes/blob/develop/build.gradle",
+        "https://github.com/openboxes/openboxes/blob/develop/package.json"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "grocy",
+      "name": "Grocy",
+      "repoUrl": "https://github.com/grocy/grocy",
+      "categories": [
+        "inventory"
+      ],
+      "stack": [
+        "PHP",
+        "SQLite",
+        "JavaScript"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "A household stock application for groceries, expiry dates and recurring domestic tasks.",
+      "recommendation": "Choose it as a compact starting point for pantry, consumables or household inventory tracking.",
+      "limitations": "Its primary design is household management, so it is a poor fit for complex warehouse operations.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/grocy",
+        "hu": "https://orqestria.com/hu/catalog/repositories/grocy",
+        "de": "https://orqestria.com/de/catalog/repositories/grocy"
+      },
+      "maintenanceNote": "The maintainer describes Grocy as a hobby project focused on household management.",
+      "sources": [
+        "https://github.com/grocy/grocy",
+        "https://github.com/grocy/grocy/blob/master/README.md",
+        "https://github.com/grocy/grocy/blob/master/LICENSE.md"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "plane",
+      "name": "Plane",
+      "repoUrl": "https://github.com/makeplane/plane",
+      "categories": [
+        "project-management"
+      ],
+      "stack": [
+        "Python",
+        "Django",
+        "TypeScript",
+        "React Router",
+        "Node.js"
+      ],
+      "licenseLabel": "AGPL-3.0",
+      "summary": "Project management with work items, cycles, modules, saved views and project pages.",
+      "recommendation": "Choose it when a product or engineering team needs a shared backlog and structured delivery cycles.",
+      "limitations": "Check the self-hosted edition against required features before planning a rollout.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/plane",
+        "hu": "https://orqestria.com/hu/catalog/repositories/plane",
+        "de": "https://orqestria.com/de/catalog/repositories/plane"
+      },
+      "editionNote": "The repository is the AGPL community codebase; hosted and commercial offerings should be evaluated separately.",
+      "sources": [
+        "https://github.com/makeplane/plane",
+        "https://github.com/makeplane/plane/blob/preview/README.md",
+        "https://github.com/makeplane/plane/blob/preview/LICENSE.txt",
+        "https://developers.plane.so/self-hosting/editions-and-versions"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "wekan",
+      "name": "Wekan",
+      "repoUrl": "https://github.com/wekan/wekan",
+      "categories": [
+        "project-management"
+      ],
+      "stack": [
+        "JavaScript",
+        "Meteor",
+        "Node.js"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "A collaborative Kanban board for visualizing tasks and moving work between stages.",
+      "recommendation": "Choose it when the team mainly needs shared boards and an adaptable visual workflow.",
+      "limitations": "Keep deployments current; the project explicitly supports only the newest version.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/wekan",
+        "hu": "https://orqestria.com/hu/catalog/repositories/wekan",
+        "de": "https://orqestria.com/de/catalog/repositories/wekan"
+      },
+      "maintenanceNote": "README states that only the newest Wekan version is supported.",
+      "sources": [
+        "https://github.com/wekan/wekan",
+        "https://github.com/wekan/wekan/blob/main/README.md",
+        "https://github.com/wekan/wekan/blob/main/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "openproject",
+      "name": "OpenProject",
+      "repoUrl": "https://github.com/opf/openproject",
+      "categories": [
+        "project-management"
+      ],
+      "stack": [
+        "Ruby",
+        "Ruby on Rails"
+      ],
+      "licenseLabel": "GPL-3.0",
+      "summary": "Project and portfolio management for schedules, tasks, teamwork and project reporting.",
+      "recommendation": "Choose it when projects need structured planning and visibility across teams.",
+      "limitations": "Confirm edition availability for advanced features and plan administration of the application stack.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/openproject",
+        "hu": "https://orqestria.com/hu/catalog/repositories/openproject",
+        "de": "https://orqestria.com/de/catalog/repositories/openproject"
+      },
+      "editionNote": "Community Edition is free and self-hosted; Enterprise cloud and on-premises editions add paid features.",
+      "sources": [
+        "https://github.com/opf/openproject",
+        "https://github.com/opf/openproject/blob/dev/README.md",
+        "https://github.com/opf/openproject/blob/dev/LICENSE",
+        "https://github.com/opf/openproject/blob/dev/Gemfile"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "leantime",
+      "name": "Leantime",
+      "repoUrl": "https://github.com/Leantime/leantime",
+      "categories": [
+        "project-management"
+      ],
+      "stack": [
+        "PHP",
+        "MySQL / MariaDB"
+      ],
+      "licenseLabel": "AGPL-3.0 core; plugin licenses vary",
+      "summary": "Project planning that connects day-to-day tasks with goals, timelines and team knowledge.",
+      "recommendation": "Choose it when a team wants task boards and planning context in the same workspace.",
+      "limitations": "Some advertised functionality belongs to plugins; check each needed plugin and its terms.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/leantime",
+        "hu": "https://orqestria.com/hu/catalog/repositories/leantime",
+        "de": "https://orqestria.com/de/catalog/repositories/leantime"
+      },
+      "editionNote": "Core uses AGPLv3; plugins under app/Plugins can have their own licenses, including commercial terms.",
+      "sources": [
+        "https://github.com/Leantime/leantime",
+        "https://github.com/Leantime/leantime/blob/master/README.md",
+        "https://github.com/Leantime/leantime/blob/master/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "kanboard",
+      "name": "Kanboard",
+      "repoUrl": "https://github.com/kanboard/kanboard",
+      "categories": [
+        "project-management"
+      ],
+      "stack": [
+        "PHP"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "A focused Kanban application for tracking work through a visual task board.",
+      "recommendation": "Choose it for a simple, self-hosted task workflow with limited interface complexity.",
+      "limitations": "Do not choose it on the assumption of an active major-feature roadmap.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/kanboard",
+        "hu": "https://orqestria.com/hu/catalog/repositories/kanboard",
+        "de": "https://orqestria.com/de/catalog/repositories/kanboard"
+      },
+      "maintenanceNote": "README explicitly marks maintenance mode: small fixes and community contributions continue, but the author is not building major new features.",
+      "sources": [
+        "https://github.com/kanboard/kanboard",
+        "https://github.com/kanboard/kanboard/blob/main/README.md",
+        "https://github.com/kanboard/kanboard/blob/main/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "zammad",
+      "name": "Zammad",
+      "repoUrl": "https://github.com/zammad/zammad",
+      "categories": [
+        "support"
+      ],
+      "stack": [
+        "Ruby",
+        "Ruby on Rails",
+        "PostgreSQL"
+      ],
+      "licenseLabel": "AGPL-3.0",
+      "summary": "A helpdesk that brings customer conversations from multiple channels into a ticket workflow.",
+      "recommendation": "Choose it when a support team needs a shared case history and consistent handling across channels.",
+      "limitations": "Channel connections, mail delivery and the application's supporting services need configuration.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/zammad",
+        "hu": "https://orqestria.com/hu/catalog/repositories/zammad",
+        "de": "https://orqestria.com/de/catalog/repositories/zammad"
+      },
+      "sources": [
+        "https://github.com/zammad/zammad",
+        "https://github.com/zammad/zammad/blob/develop/README.md",
+        "https://github.com/zammad/zammad/blob/develop/LICENSE",
+        "https://github.com/zammad/zammad/blob/develop/Gemfile"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "freescout",
+      "name": "FreeScout",
+      "repoUrl": "https://github.com/freescout-help-desk/freescout",
+      "categories": [
+        "support"
+      ],
+      "stack": [
+        "PHP",
+        "Laravel",
+        "MySQL / MariaDB / PostgreSQL"
+      ],
+      "licenseLabel": "AGPL-3.0",
+      "summary": "A shared email inbox and helpdesk for handling customer conversations as a team.",
+      "recommendation": "Choose it when collaborative email support is the core requirement and optional modules can add capabilities.",
+      "limitations": "Budget separately for official modules such as workflows, reports, API access or an end-user portal.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/freescout",
+        "hu": "https://orqestria.com/hu/catalog/repositories/freescout",
+        "de": "https://orqestria.com/de/catalog/repositories/freescout"
+      },
+      "editionNote": "Core is free AGPL software; official add-on modules are purchased separately and are also published under AGPL-3.0.",
+      "sources": [
+        "https://github.com/freescout-help-desk/freescout",
+        "https://github.com/freescout-help-desk/freescout/blob/dist/README.md",
+        "https://github.com/freescout-help-desk/freescout/blob/dist/LICENSE",
+        "https://freescout.net/modules/"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "frappe-helpdesk",
+      "name": "Frappe Helpdesk",
+      "repoUrl": "https://github.com/frappe/helpdesk",
+      "categories": [
+        "support"
+      ],
+      "stack": [
+        "Python",
+        "Frappe Framework",
+        "Vue.js"
+      ],
+      "licenseLabel": "AGPL-3.0",
+      "summary": "A ticketing application with agent and customer views, service targets and a knowledge base.",
+      "recommendation": "Choose it for a support workflow that fits into an existing Frappe environment.",
+      "limitations": "Plan email setup, assignment rules and a compatible Frappe installation.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/frappe-helpdesk",
+        "hu": "https://orqestria.com/hu/catalog/repositories/frappe-helpdesk",
+        "de": "https://orqestria.com/de/catalog/repositories/frappe-helpdesk"
+      },
+      "sources": [
+        "https://github.com/frappe/helpdesk",
+        "https://github.com/frappe/helpdesk/blob/develop/README.md",
+        "https://github.com/frappe/helpdesk/blob/develop/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "osticket",
+      "name": "osTicket",
+      "repoUrl": "https://github.com/osTicket/osTicket",
+      "categories": [
+        "support"
+      ],
+      "stack": [
+        "PHP",
+        "MySQL"
+      ],
+      "licenseLabel": "GPL-2.0",
+      "summary": "A web helpdesk for collecting requests and managing support tickets.",
+      "recommendation": "Choose it when a conventional ticket queue and customer support portal are enough.",
+      "limitations": "Treat mail configuration, hosting and upgrades as part of the deployment work.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/osticket",
+        "hu": "https://orqestria.com/hu/catalog/repositories/osticket",
+        "de": "https://orqestria.com/de/catalog/repositories/osticket"
+      },
+      "sources": [
+        "https://github.com/osTicket/osTicket",
+        "https://github.com/osTicket/osTicket/blob/develop/README.md",
+        "https://github.com/osTicket/osTicket/blob/develop/LICENSE.txt"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "glpi",
+      "name": "GLPI",
+      "repoUrl": "https://github.com/glpi-project/glpi",
+      "categories": [
+        "support"
+      ],
+      "stack": [
+        "PHP"
+      ],
+      "licenseLabel": "GPL-3.0",
+      "summary": "An IT service management application combining helpdesk processes with asset and configuration records.",
+      "recommendation": "Choose it when incidents, changes and support work need to be linked to equipment and software assets.",
+      "limitations": "Check plugin compatibility and separate extension terms before expanding beyond the core.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/glpi",
+        "hu": "https://orqestria.com/hu/catalog/repositories/glpi",
+        "de": "https://orqestria.com/de/catalog/repositories/glpi"
+      },
+      "sources": [
+        "https://github.com/glpi-project/glpi",
+        "https://github.com/glpi-project/glpi/blob/12.0/bugfixes/README.md",
+        "https://github.com/glpi-project/glpi/blob/12.0/bugfixes/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "chatwoot",
+      "name": "Chatwoot",
+      "repoUrl": "https://github.com/chatwoot/chatwoot",
+      "categories": [
+        "support"
+      ],
+      "stack": [
+        "Ruby",
+        "Ruby on Rails",
+        "Vue.js"
+      ],
+      "licenseLabel": "MIT community core; commercial Enterprise license",
+      "summary": "A shared customer-support workspace for conversations across email, chat and other channels.",
+      "recommendation": "Choose it when agents need customer context and coordinated replies in one inbox.",
+      "limitations": "Confirm channel setup and required features against the Community and Enterprise split.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/chatwoot",
+        "hu": "https://orqestria.com/hu/catalog/repositories/chatwoot",
+        "de": "https://orqestria.com/de/catalog/repositories/chatwoot"
+      },
+      "editionNote": "Code outside enterprise/ is MIT; enterprise/ requires a valid Enterprise license for production use.",
+      "sources": [
+        "https://github.com/chatwoot/chatwoot",
+        "https://github.com/chatwoot/chatwoot/blob/develop/README.md",
+        "https://github.com/chatwoot/chatwoot/blob/develop/LICENSE",
+        "https://github.com/chatwoot/chatwoot/blob/develop/enterprise/LICENSE",
+        "https://github.com/chatwoot/chatwoot/blob/develop/Gemfile",
+        "https://github.com/chatwoot/chatwoot/blob/develop/package.json"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "frappe-hr",
+      "name": "Frappe HR",
+      "repoUrl": "https://github.com/frappe/hrms",
+      "categories": [
+        "hr",
+        "recruitment"
+      ],
+      "stack": [
+        "Python",
+        "Frappe Framework",
+        "Vue.js"
+      ],
+      "licenseLabel": "GPL-3.0",
+      "summary": "HR and payroll software covering employee records, leave, attendance, expenses and recruitment.",
+      "recommendation": "Choose it when hiring and ongoing employee administration should share one Frappe-based system.",
+      "limitations": "Payroll rules and country-specific requirements need configuration and validation for the intended operation.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/frappe-hr",
+        "hu": "https://orqestria.com/hu/catalog/repositories/frappe-hr",
+        "de": "https://orqestria.com/de/catalog/repositories/frappe-hr"
+      },
+      "sources": [
+        "https://github.com/frappe/hrms",
+        "https://github.com/frappe/hrms/blob/develop/README.md",
+        "https://github.com/frappe/hrms/blob/develop/license.txt",
+        "https://docs.frappe.io/hr/job-applicant"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "kimai",
+      "name": "Kimai",
+      "repoUrl": "https://github.com/kimai/kimai",
+      "categories": [
+        "hr"
+      ],
+      "stack": [
+        "PHP",
+        "Symfony",
+        "MySQL / MariaDB"
+      ],
+      "licenseLabel": "AGPL-3.0-or-later",
+      "summary": "Time tracking for projects and customers, with timesheets, reports and invoicing.",
+      "recommendation": "Choose it when the main need is recording and analyzing billable or internal work time.",
+      "limitations": "It is a time-tracking foundation rather than an applicant-tracking or complete HR suite.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/kimai",
+        "hu": "https://orqestria.com/hu/catalog/repositories/kimai",
+        "de": "https://orqestria.com/de/catalog/repositories/kimai"
+      },
+      "editionNote": "Core is AGPL; the marketplace includes both free and paid plugins.",
+      "sources": [
+        "https://github.com/kimai/kimai",
+        "https://github.com/kimai/kimai/blob/main/README.md",
+        "https://github.com/kimai/kimai/blob/main/LICENSE",
+        "https://github.com/kimai/kimai/blob/main/composer.json"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "horilla",
+      "name": "Horilla HRMS",
+      "repoUrl": "https://github.com/horilla/horilla-hr",
+      "categories": [
+        "hr",
+        "recruitment"
+      ],
+      "stack": [
+        "Python",
+        "Django"
+      ],
+      "licenseLabel": "LGPL-2.1",
+      "summary": "An HR application spanning recruitment, employee administration, attendance, leave and payroll.",
+      "recommendation": "Choose it when a Django-based HR foundation should cover both hiring and the employee lifecycle.",
+      "limitations": "Validate needed modules and payroll behavior against the chosen version and local requirements.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/horilla",
+        "hu": "https://orqestria.com/hu/catalog/repositories/horilla",
+        "de": "https://orqestria.com/de/catalog/repositories/horilla"
+      },
+      "maintenanceNote": "The canonical repository is horilla/horilla-hr. README directs deployments to the 2.0 branch and deprioritizes fixes on old 1.0/master branches.",
+      "sources": [
+        "https://github.com/horilla/horilla-hr",
+        "https://github.com/horilla/horilla-hr/blob/2.0/README.md",
+        "https://github.com/horilla/horilla-hr/blob/2.0/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "orangehrm",
+      "name": "OrangeHRM",
+      "repoUrl": "https://github.com/orangehrm/orangehrm",
+      "categories": [
+        "hr",
+        "recruitment"
+      ],
+      "stack": [
+        "PHP",
+        "Symfony"
+      ],
+      "licenseLabel": "GPL-3.0-or-later",
+      "summary": "An HR starter system for employee administration, leave, time and recruitment workflows.",
+      "recommendation": "Choose it for a self-hosted HR foundation with basic candidate and vacancy management.",
+      "limitations": "Do not assume that the commercial Advanced recruitment and automation features are included.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/orangehrm",
+        "hu": "https://orqestria.com/hu/catalog/repositories/orangehrm",
+        "de": "https://orqestria.com/de/catalog/repositories/orangehrm"
+      },
+      "editionNote": "This repository contains OrangeHRM Starter; OrangeHRM Advanced is a separate commercial offering.",
+      "sources": [
+        "https://github.com/orangehrm/orangehrm",
+        "https://github.com/orangehrm/orangehrm/blob/main/README.md",
+        "https://github.com/orangehrm/orangehrm/blob/main/LICENSE",
+        "https://github.com/orangehrm/orangehrm/blob/main/src/composer.json",
+        "https://orangehrm.com/orangehrm-starter-open-source-software",
+        "https://github.com/orangehrm/orangehrm/tree/main/src/plugins/orangehrmRecruitmentPlugin"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "timeoff-management",
+      "name": "TimeOff.Management",
+      "repoUrl": "https://github.com/timeoff-management/timeoff-management-application",
+      "categories": [
+        "hr"
+      ],
+      "stack": [
+        "JavaScript",
+        "Node.js",
+        "SQLite"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "An absence-management application for leave requests, approvals and team availability.",
+      "recommendation": "Choose it as a focused reference for simple leave-management workflows.",
+      "limitations": "Review and modernize the runtime and dependencies before basing a new production system on it.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/timeoff-management",
+        "hu": "https://orqestria.com/hu/catalog/repositories/timeoff-management",
+        "de": "https://orqestria.com/de/catalog/repositories/timeoff-management"
+      },
+      "maintenanceNote": "The public repository is not archived, but its latest recorded push was 2024-03-06 and the README still references an old Node.js baseline.",
+      "sources": [
+        "https://github.com/timeoff-management/timeoff-management-application",
+        "https://github.com/timeoff-management/timeoff-management-application/blob/master/README.md",
+        "https://github.com/timeoff-management/timeoff-management-application/blob/master/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "paperless-ngx",
+      "name": "Paperless-ngx",
+      "repoUrl": "https://github.com/paperless-ngx/paperless-ngx",
+      "categories": [
+        "documents"
+      ],
+      "stack": [
+        "Python",
+        "Django",
+        "Angular"
+      ],
+      "licenseLabel": "GPL-3.0",
+      "summary": "A searchable document archive that processes scanned paperwork with OCR.",
+      "recommendation": "Choose it when incoming documents need consistent indexing, retrieval and organization.",
+      "limitations": "Plan OCR resources, document intake and backups; it is an archive rather than a complete office suite.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/paperless-ngx",
+        "hu": "https://orqestria.com/hu/catalog/repositories/paperless-ngx",
+        "de": "https://orqestria.com/de/catalog/repositories/paperless-ngx"
+      },
+      "sources": [
+        "https://github.com/paperless-ngx/paperless-ngx",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/dev/README.md",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/dev/LICENSE",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/dev/pyproject.toml",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/dev/src-ui/package.json"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "teedy",
+      "name": "Teedy",
+      "repoUrl": "https://github.com/sismics/docs",
+      "categories": [
+        "documents"
+      ],
+      "stack": [
+        "Java",
+        "Maven",
+        "PostgreSQL",
+        "Tesseract"
+      ],
+      "licenseLabel": "GPL-2.0",
+      "summary": "A document management system with OCR search, metadata, sharing and document workflows.",
+      "recommendation": "Choose it when a small team needs searchable documents with collaborative review and organization.",
+      "limitations": "Use a stable release and a production database rather than the unstable latest development build.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/teedy",
+        "hu": "https://orqestria.com/hu/catalog/repositories/teedy",
+        "de": "https://orqestria.com/de/catalog/repositories/teedy"
+      },
+      "maintenanceNote": "README warns that master/latest builds are unstable and recommends stable releases.",
+      "sources": [
+        "https://github.com/sismics/docs",
+        "https://github.com/sismics/docs/blob/master/README.md",
+        "https://github.com/sismics/docs/blob/master/COPYING"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "docspell",
+      "name": "Docspell",
+      "repoUrl": "https://github.com/eikek/docspell",
+      "categories": [
+        "documents"
+      ],
+      "stack": [
+        "Scala",
+        "Elm",
+        "Tesseract",
+        "OCRmyPDF"
+      ],
+      "licenseLabel": "AGPL-3.0-or-later",
+      "summary": "A document organizer that processes files and helps extract searchable information.",
+      "recommendation": "Choose it for automated document intake and classification of a growing digital archive.",
+      "limitations": "Its processing pipeline relies on external document tools and services that need deployment and maintenance.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/docspell",
+        "hu": "https://orqestria.com/hu/catalog/repositories/docspell",
+        "de": "https://orqestria.com/de/catalog/repositories/docspell"
+      },
+      "sources": [
+        "https://github.com/eikek/docspell",
+        "https://github.com/eikek/docspell/blob/master/README.md",
+        "https://github.com/eikek/docspell/blob/master/LICENSE.txt",
+        "https://github.com/eikek/docspell/blob/master/build.sbt"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "papermerge",
+      "name": "Papermerge OSS",
+      "repoUrl": "https://github.com/papermerge/papermerge-core",
+      "categories": [
+        "documents"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Celery",
+        "Redis"
+      ],
+      "licenseLabel": "Apache-2.0",
+      "summary": "A document archive with OCR, full-text search, metadata and page-level document handling.",
+      "recommendation": "Choose it when scanned documents need versioning, structured fields and flexible organization.",
+      "limitations": "Evaluate the OSS edition itself; its functionality and release schedule differ from Papermerge Cloud.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/papermerge",
+        "hu": "https://orqestria.com/hu/catalog/repositories/papermerge",
+        "de": "https://orqestria.com/de/catalog/repositories/papermerge"
+      },
+      "editionNote": "Papermerge OSS is community-maintained; Papermerge Cloud is a separate codebase and does not share code.",
+      "sources": [
+        "https://github.com/papermerge/papermerge-core",
+        "https://github.com/papermerge/papermerge-core/blob/master/README.md",
+        "https://github.com/papermerge/papermerge-core/blob/master/LICENSE",
+        "https://github.com/papermerge/papermerge-core/blob/master/pyproject.toml"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "repoUrl": "https://github.com/nextcloud/server",
+      "categories": [
+        "portals"
+      ],
+      "stack": [
+        "PHP",
+        "JavaScript"
+      ],
+      "licenseLabel": "AGPL-3.0-or-later",
+      "summary": "A self-hosted file-sharing and collaboration server that can be extended with apps.",
+      "recommendation": "Choose it for a shared file portal where users need controlled access and collaboration.",
+      "limitations": "Select and maintain the required apps separately, and deploy packaged releases instead of a development checkout.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/nextcloud",
+        "hu": "https://orqestria.com/hu/catalog/repositories/nextcloud",
+        "de": "https://orqestria.com/de/catalog/repositories/nextcloud"
+      },
+      "editionNote": "Enterprise support and offerings are available separately; this repository is the Nextcloud server core.",
+      "maintenanceNote": "README advises production users to use release packages rather than the Git development checkout.",
+      "sources": [
+        "https://github.com/nextcloud/server",
+        "https://github.com/nextcloud/server/blob/master/README.md",
+        "https://github.com/nextcloud/server/blob/master/COPYING"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "espocrm",
+      "name": "EspoCRM",
+      "repoUrl": "https://github.com/espocrm/espocrm",
+      "categories": [
+        "portals"
+      ],
+      "stack": [
+        "PHP",
+        "JavaScript / TypeScript",
+        "MySQL / MariaDB / PostgreSQL"
+      ],
+      "licenseLabel": "AGPL-3.0",
+      "summary": "A customizable CRM with customer portals, case handling and configurable business records.",
+      "recommendation": "Choose it when customer self-service should stay connected to CRM contacts and cases.",
+      "limitations": "Advanced reporting and workflow automation are separate extensions rather than assumed core features.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/espocrm",
+        "hu": "https://orqestria.com/hu/catalog/repositories/espocrm",
+        "de": "https://orqestria.com/de/catalog/repositories/espocrm"
+      },
+      "editionNote": "Core is AGPL; official extensions such as Advanced Pack are distributed separately under their own terms.",
+      "maintenanceNote": "README identifies master as development and stable as the latest released line.",
+      "sources": [
+        "https://github.com/espocrm/espocrm",
+        "https://github.com/espocrm/espocrm/blob/master/README.md",
+        "https://github.com/espocrm/espocrm/blob/master/LICENSE.txt",
+        "https://docs.espocrm.com/administration/portal/",
+        "https://docs.espocrm.com/extensions/advanced-pack/overview/"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "projectsend",
+      "name": "ProjectSend",
+      "repoUrl": "https://github.com/projectsend/projectsend",
+      "categories": [
+        "portals"
+      ],
+      "stack": [
+        "PHP"
+      ],
+      "licenseLabel": "GPL-2.0-or-later",
+      "summary": "A client file-delivery portal for sharing documents with selected customers and groups.",
+      "recommendation": "Choose it when the central workflow is sending files through private client areas.",
+      "limitations": "It is focused on file exchange; add other customer-service or business workflows separately.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/projectsend",
+        "hu": "https://orqestria.com/hu/catalog/repositories/projectsend",
+        "de": "https://orqestria.com/de/catalog/repositories/projectsend"
+      },
+      "editionNote": "The open-source repository is GPLv2-or-later; the project also offers alternative commercial licensing and hosted service.",
+      "sources": [
+        "https://github.com/projectsend/projectsend",
+        "https://github.com/projectsend/projectsend/blob/main/README.md",
+        "https://github.com/projectsend/projectsend/blob/main/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "open-self-service",
+      "name": "Open Self Service",
+      "repoUrl": "https://github.com/o2sdev/openselfservice",
+      "categories": [
+        "portals"
+      ],
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "NestJS"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "A composable starting point for a customer self-service portal with reusable frontend building blocks.",
+      "recommendation": "Choose it when you already have business systems and want a tailored portal over their APIs.",
+      "limitations": "It requires connected backends and integration work; planned connectors should not be treated as shipped functionality.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/open-self-service",
+        "hu": "https://orqestria.com/hu/catalog/repositories/open-self-service",
+        "de": "https://orqestria.com/de/catalog/repositories/open-self-service"
+      },
+      "sources": [
+        "https://github.com/o2sdev/openselfservice",
+        "https://github.com/o2sdev/openselfservice/blob/main/README.md",
+        "https://github.com/o2sdev/openselfservice/blob/main/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "openedx",
+      "name": "Open edX",
+      "repoUrl": "https://github.com/openedx/openedx-platform",
+      "categories": [
+        "learning"
+      ],
+      "stack": [
+        "Python",
+        "Django",
+        "JavaScript",
+        "React",
+        "MySQL",
+        "MongoDB"
+      ],
+      "licenseLabel": "AGPL-3.0",
+      "summary": "A learning platform for authoring courses in Studio and delivering them through an LMS.",
+      "recommendation": "Choose it when a course-based learning service needs a substantial, extensible platform.",
+      "limitations": "Production installation is complex; the project recommends Tutor or an experienced service provider.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/openedx",
+        "hu": "https://orqestria.com/hu/catalog/repositories/openedx",
+        "de": "https://orqestria.com/de/catalog/repositories/openedx"
+      },
+      "sources": [
+        "https://github.com/openedx/openedx-platform",
+        "https://github.com/openedx/openedx-platform/blob/master/README.rst",
+        "https://github.com/openedx/openedx-platform/blob/master/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "moodle",
+      "name": "Moodle",
+      "repoUrl": "https://github.com/moodle/moodle",
+      "categories": [
+        "learning"
+      ],
+      "stack": [
+        "PHP"
+      ],
+      "licenseLabel": "GPL-3.0",
+      "summary": "A learning management system for courses, activities, assessment and learner participation.",
+      "recommendation": "Choose it when educators need a configurable course environment and a broad plugin ecosystem.",
+      "limitations": "Select compatible plugins and allocate ongoing administration, backups and upgrades.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/moodle",
+        "hu": "https://orqestria.com/hu/catalog/repositories/moodle",
+        "de": "https://orqestria.com/de/catalog/repositories/moodle"
+      },
+      "sources": [
+        "https://github.com/moodle/moodle",
+        "https://github.com/moodle/moodle/blob/main/README.md",
+        "https://github.com/moodle/moodle/blob/main/COPYING.txt",
+        "https://docs.moodle.org/503/en/Features"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "canvas-lms",
+      "name": "Canvas LMS",
+      "repoUrl": "https://github.com/instructure/canvas-lms",
+      "categories": [
+        "learning"
+      ],
+      "stack": [
+        "Ruby",
+        "Ruby on Rails",
+        "JavaScript"
+      ],
+      "licenseLabel": "AGPL-3.0",
+      "summary": "A learning management platform for courses, assignments, grading and connected educational tools.",
+      "recommendation": "Choose it when an education team needs an extensible LMS and has the capacity to operate its stack.",
+      "limitations": "Validate required integrations against this open-source repository rather than assuming hosted-service feature parity.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/canvas-lms",
+        "hu": "https://orqestria.com/hu/catalog/repositories/canvas-lms",
+        "de": "https://orqestria.com/de/catalog/repositories/canvas-lms"
+      },
+      "sources": [
+        "https://github.com/instructure/canvas-lms",
+        "https://github.com/instructure/canvas-lms/blob/master/README.md",
+        "https://github.com/instructure/canvas-lms/blob/master/LICENSE",
+        "https://github.com/instructure/canvas-lms/blob/master/Gemfile",
+        "https://github.com/instructure/canvas-lms/blob/master/doc/api/assignment_tools.md"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "frappe-learning",
+      "name": "Frappe Learning",
+      "repoUrl": "https://github.com/frappe/lms",
+      "categories": [
+        "learning"
+      ],
+      "stack": [
+        "Python",
+        "Frappe Framework",
+        "Vue.js"
+      ],
+      "licenseLabel": "AGPL-3.0",
+      "summary": "A learning application for structured courses, learner batches, quizzes, assignments and certificates.",
+      "recommendation": "Choose it for focused training delivery, especially alongside other Frappe applications.",
+      "limitations": "Plan the Frappe deployment and any external live-class service integration.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/frappe-learning",
+        "hu": "https://orqestria.com/hu/catalog/repositories/frappe-learning",
+        "de": "https://orqestria.com/de/catalog/repositories/frappe-learning"
+      },
+      "sources": [
+        "https://github.com/frappe/lms",
+        "https://github.com/frappe/lms/blob/develop/README.md",
+        "https://github.com/frappe/lms/blob/develop/license.txt"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "appsmith",
+      "name": "Appsmith",
+      "repoUrl": "https://github.com/appsmithorg/appsmith",
+      "categories": [
+        "app-builders"
+      ],
+      "stack": [
+        "TypeScript",
+        "React",
+        "Java",
+        "Spring Boot"
+      ],
+      "licenseLabel": "Apache-2.0 Community Edition; commercial paid editions",
+      "summary": "A visual builder for internal tools that connect widgets to databases and APIs.",
+      "recommendation": "Choose it to build admin panels, approval screens or operational dashboards over existing data.",
+      "limitations": "Business logic and data connections still need design; advanced governance features depend on the edition.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/appsmith",
+        "hu": "https://orqestria.com/hu/catalog/repositories/appsmith",
+        "de": "https://orqestria.com/de/catalog/repositories/appsmith"
+      },
+      "editionNote": "The repository Community Edition is Apache-2.0; Business and Enterprise capabilities are offered under commercial terms.",
+      "sources": [
+        "https://github.com/appsmithorg/appsmith",
+        "https://github.com/appsmithorg/appsmith/blob/release/README.md",
+        "https://github.com/appsmithorg/appsmith/blob/release/LICENSE",
+        "https://github.com/appsmithorg/appsmith/blob/release/app/client/package.json",
+        "https://github.com/appsmithorg/appsmith/blob/release/app/server/pom.xml",
+        "https://docs.appsmith.com/",
+        "https://www.appsmith.com/terms-and-conditions"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "grist",
+      "name": "Grist",
+      "repoUrl": "https://github.com/gristlabs/grist-core",
+      "categories": [
+        "app-builders"
+      ],
+      "stack": [
+        "TypeScript",
+        "Python",
+        "SQLite"
+      ],
+      "licenseLabel": "Apache-2.0",
+      "summary": "A relational spreadsheet combining linked tables, Python formulas, forms and configurable views.",
+      "recommendation": "Choose it when spreadsheet-driven work needs clearer data relationships and reusable views.",
+      "limitations": "Core and hosted/full editions have different feature sets; verify advanced administration and audit needs.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/grist",
+        "hu": "https://orqestria.com/hu/catalog/repositories/grist",
+        "de": "https://orqestria.com/de/catalog/repositories/grist"
+      },
+      "editionNote": "This is grist-core, the Community Edition. The full edition adds features not included in this repository.",
+      "sources": [
+        "https://github.com/gristlabs/grist-core",
+        "https://github.com/gristlabs/grist-core/blob/main/README.md",
+        "https://github.com/gristlabs/grist-core/blob/main/LICENSE.txt"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "frappe-framework",
+      "name": "Frappe Framework",
+      "repoUrl": "https://github.com/frappe/frappe",
+      "categories": [
+        "app-builders"
+      ],
+      "stack": [
+        "Python",
+        "JavaScript",
+        "MariaDB"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "A full-stack framework for creating business applications from structured data models.",
+      "recommendation": "Choose it when your team needs forms, permissions, reports and APIs around a custom business process.",
+      "limitations": "It is an application framework: the domain model and operational workflows still need to be built.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/frappe-framework",
+        "hu": "https://orqestria.com/hu/catalog/repositories/frappe-framework",
+        "de": "https://orqestria.com/de/catalog/repositories/frappe-framework"
+      },
+      "sources": [
+        "https://github.com/frappe/frappe",
+        "https://github.com/frappe/frappe/blob/develop/README.md",
+        "https://github.com/frappe/frappe/blob/develop/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "baserow",
+      "name": "Baserow",
+      "repoUrl": "https://github.com/baserow/baserow",
+      "categories": [
+        "app-builders"
+      ],
+      "stack": [
+        "Python",
+        "Django",
+        "Vue.js",
+        "PostgreSQL"
+      ],
+      "licenseLabel": "MIT core; commercial Premium and Enterprise licenses",
+      "summary": "A no-code platform for organizing database records and building applications and automations around them.",
+      "recommendation": "Choose it when teams need structured shared data with editable interfaces and connected workflows.",
+      "limitations": "Check the edition for every required feature before designing around paid capabilities.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/baserow",
+        "hu": "https://orqestria.com/hu/catalog/repositories/baserow",
+        "de": "https://orqestria.com/de/catalog/repositories/baserow"
+      },
+      "editionNote": "Core is MIT; premium/ and enterprise/ require their respective subscriptions for production. Documentation has a separate license.",
+      "sources": [
+        "https://github.com/baserow/baserow",
+        "https://github.com/baserow/baserow/blob/develop/README.md",
+        "https://github.com/baserow/baserow/blob/develop/LICENSE",
+        "https://github.com/baserow/baserow/blob/develop/premium/LICENSE",
+        "https://github.com/baserow/baserow/blob/develop/enterprise/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "oca-field-service",
+      "name": "OCA Field Service",
+      "repoUrl": "https://github.com/OCA/field-service",
+      "categories": [
+        "field-service"
+      ],
+      "stack": [
+        "Python",
+        "Odoo"
+      ],
+      "licenseLabel": "AGPL-3.0 repository; per-module licenses vary",
+      "summary": "An Odoo add-on collection for service locations, workers, work orders and related field operations.",
+      "recommendation": "Choose it when an Odoo installation needs field-service processes connected to sales, stock or invoicing.",
+      "limitations": "It requires a compatible Odoo installation and selected modules; availability varies by Odoo version.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/oca-field-service",
+        "hu": "https://orqestria.com/hu/catalog/repositories/oca-field-service",
+        "de": "https://orqestria.com/de/catalog/repositories/oca-field-service"
+      },
+      "editionNote": "Repository license is AGPL-3.0, but each module's __manifest__.py declares its own applicable license.",
+      "sources": [
+        "https://github.com/OCA/field-service",
+        "https://github.com/OCA/field-service/blob/19.0/README.md",
+        "https://github.com/OCA/field-service/blob/19.0/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "oca-maintenance",
+      "name": "OCA Maintenance",
+      "repoUrl": "https://github.com/OCA/maintenance",
+      "categories": [
+        "field-service"
+      ],
+      "stack": [
+        "Python",
+        "Odoo"
+      ],
+      "licenseLabel": "AGPL-3.0 repository; per-module licenses vary",
+      "summary": "An Odoo add-on collection for equipment records, maintenance requests and preventive planning.",
+      "recommendation": "Choose it when maintenance work should connect to an existing Odoo business system.",
+      "limitations": "Select modules for the matching Odoo version; this repository is not a standalone maintenance application.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/oca-maintenance",
+        "hu": "https://orqestria.com/hu/catalog/repositories/oca-maintenance",
+        "de": "https://orqestria.com/de/catalog/repositories/oca-maintenance"
+      },
+      "editionNote": "Repository license is AGPL-3.0; individual module manifests can specify different licenses.",
+      "sources": [
+        "https://github.com/OCA/maintenance",
+        "https://github.com/OCA/maintenance/blob/19.0/README.md",
+        "https://github.com/OCA/maintenance/blob/19.0/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "activepieces",
+      "name": "Activepieces",
+      "repoUrl": "https://github.com/activepieces/activepieces",
+      "categories": [
+        "automation"
+      ],
+      "stack": [
+        "TypeScript"
+      ],
+      "licenseLabel": "MIT community core; commercial Enterprise license",
+      "summary": "A visual automation platform for connecting applications through reusable integration pieces.",
+      "recommendation": "Choose it when a team wants to build automations with a visual editor and extend integrations in TypeScript.",
+      "limitations": "External services may need credentials and paid accounts; Enterprise features require separate licensing.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/activepieces",
+        "hu": "https://orqestria.com/hu/catalog/repositories/activepieces",
+        "de": "https://orqestria.com/de/catalog/repositories/activepieces"
+      },
+      "editionNote": "Most code is MIT; packages/ee and the server EE directory are covered by the Enterprise license.",
+      "sources": [
+        "https://github.com/activepieces/activepieces",
+        "https://github.com/activepieces/activepieces/blob/main/README.md",
+        "https://github.com/activepieces/activepieces/blob/main/LICENSE",
+        "https://github.com/activepieces/activepieces/blob/main/packages/ee/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "node-red",
+      "name": "Node-RED",
+      "repoUrl": "https://github.com/node-red/node-red",
+      "categories": [
+        "automation"
+      ],
+      "stack": [
+        "JavaScript",
+        "Node.js"
+      ],
+      "licenseLabel": "Apache-2.0",
+      "summary": "A flow-based tool for wiring events, APIs and devices into executable automations.",
+      "recommendation": "Choose it when integrations are best expressed as connected nodes with custom JavaScript where needed.",
+      "limitations": "Review selected community nodes and plan how credentials, runtime hosting and updates will be managed.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/node-red",
+        "hu": "https://orqestria.com/hu/catalog/repositories/node-red",
+        "de": "https://orqestria.com/de/catalog/repositories/node-red"
+      },
+      "sources": [
+        "https://github.com/node-red/node-red",
+        "https://github.com/node-red/node-red/blob/main/README.md",
+        "https://github.com/node-red/node-red/blob/main/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "temporal",
+      "name": "Temporal",
+      "repoUrl": "https://github.com/temporalio/temporal",
+      "categories": [
+        "automation"
+      ],
+      "stack": [
+        "Go",
+        "Language-specific SDKs"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "A durable execution server for application workflows that must continue through interruptions and retries.",
+      "recommendation": "Choose it for long-running business processes implemented in code across services.",
+      "limitations": "It requires developers to write workers and workflow logic; it is not a ready-made visual business automation app.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/temporal",
+        "hu": "https://orqestria.com/hu/catalog/repositories/temporal",
+        "de": "https://orqestria.com/de/catalog/repositories/temporal"
+      },
+      "editionNote": "The repository contains the Temporal server; SDKs and managed cloud service are separate components and offerings.",
+      "sources": [
+        "https://github.com/temporalio/temporal",
+        "https://github.com/temporalio/temporal/blob/main/README.md",
+        "https://github.com/temporalio/temporal/blob/main/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "huginn",
+      "name": "Huginn",
+      "repoUrl": "https://github.com/huginn/huginn",
+      "categories": [
+        "automation"
+      ],
+      "stack": [
+        "Ruby",
+        "MySQL / PostgreSQL"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "An event-driven automation system with agents that monitor information and trigger follow-up actions.",
+      "recommendation": "Choose it to assemble custom monitoring and notification flows around web events.",
+      "limitations": "Plan an always-running worker and database; Huginn's event agents are not automatically LLM assistants.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/huginn",
+        "hu": "https://orqestria.com/hu/catalog/repositories/huginn",
+        "de": "https://orqestria.com/de/catalog/repositories/huginn"
+      },
+      "sources": [
+        "https://github.com/huginn/huginn",
+        "https://github.com/huginn/huginn/blob/master/README.md",
+        "https://github.com/huginn/huginn/blob/master/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "airflow",
+      "name": "Apache Airflow",
+      "repoUrl": "https://github.com/apache/airflow",
+      "categories": [
+        "automation"
+      ],
+      "stack": [
+        "Python",
+        "PostgreSQL / MySQL"
+      ],
+      "licenseLabel": "Apache-2.0",
+      "summary": "A workflow orchestrator for scheduling and monitoring tasks with explicit dependencies.",
+      "recommendation": "Choose it for recurring data pipelines and other batch jobs that need visible execution history.",
+      "limitations": "It fits mostly stable, scheduled workflows; production use needs supported infrastructure rather than a test SQLite database.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/airflow",
+        "hu": "https://orqestria.com/hu/catalog/repositories/airflow",
+        "de": "https://orqestria.com/de/catalog/repositories/airflow"
+      },
+      "sources": [
+        "https://github.com/apache/airflow",
+        "https://github.com/apache/airflow/blob/main/README.md",
+        "https://github.com/apache/airflow/blob/main/LICENSE"
+      ],
+      "kind": "application"
+    },
+    {
+      "id": "laravel-react",
+      "name": "Laravel React Starter Kit",
+      "repoUrl": "https://github.com/laravel/react-starter-kit",
+      "categories": [
+        "web-starters"
+      ],
+      "kind": "starter",
+      "stack": [
+        "PHP",
+        "Laravel",
+        "React",
+        "Inertia",
+        "TypeScript"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Official Laravel application foundation with a React interface, Inertia routing and TypeScript.",
+      "recommendation": "Choose it when your team wants Laravel business logic and a React interface in one application. Inertia connects server routes and controllers to React pages, reducing the need to maintain a separate frontend API before building your own workflows.",
+      "limitations": "This is an application foundation, not a ready-made CRM or subscription product; domain logic, tenant isolation and billing need design. The MIT source does not include hosting or third-party services. Check dependencies and authentication settings before production.",
+      "gettingStarted": "Use PHP 8.3 or newer as required by the checked Composer manifest, Composer, Node.js and a database. After cloning, follow the official Laravel starter-kit setup, configure the environment, run migrations and build the frontend; review scripts before running them.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/laravel-react",
+        "hu": "https://orqestria.com/hu/catalog/repositories/laravel-react",
+        "de": "https://orqestria.com/de/catalog/repositories/laravel-react"
+      },
+      "sources": [
+        "https://github.com/laravel/react-starter-kit",
+        "https://github.com/laravel/react-starter-kit/blob/main/README.md",
+        "https://github.com/laravel/react-starter-kit/blob/main/composer.json"
+      ]
+    },
+    {
+      "id": "laravel-vue",
+      "name": "Laravel Vue Starter Kit",
+      "repoUrl": "https://github.com/laravel/vue-starter-kit",
+      "categories": [
+        "web-starters"
+      ],
+      "kind": "starter",
+      "stack": [
+        "PHP",
+        "Laravel",
+        "Vue",
+        "Inertia",
+        "TypeScript"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Official Laravel starter for a Vue and TypeScript interface connected through Inertia.",
+      "recommendation": "We recommend it for a team that wants Vue components while keeping Laravel routing, controllers and validation. It provides a consistent starting structure for forms, authenticated pages and custom business workflows without splitting the product into two independently deployed applications.",
+      "limitations": "Vue and Inertia are architectural choices: it is not a headless backend or a finished business application. You still need your own data model, permissions, tests and production configuration; external services may have separate costs.",
+      "gettingStarted": "Prepare PHP 8.3 or newer, Composer, Node.js and a database according to the checked manifests. Follow the official starter-kit guide after cloning, configure your environment, inspect setup scripts, migrate and build the Vue frontend.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/laravel-vue",
+        "hu": "https://orqestria.com/hu/catalog/repositories/laravel-vue",
+        "de": "https://orqestria.com/de/catalog/repositories/laravel-vue"
+      },
+      "sources": [
+        "https://github.com/laravel/vue-starter-kit",
+        "https://github.com/laravel/vue-starter-kit/blob/main/README.md",
+        "https://github.com/laravel/vue-starter-kit/blob/main/composer.json"
+      ]
+    },
+    {
+      "id": "wave",
+      "name": "Wave",
+      "repoUrl": "https://github.com/thedevdojo/wave",
+      "categories": [
+        "web-starters"
+      ],
+      "kind": "starter",
+      "stack": [
+        "PHP",
+        "Laravel",
+        "Livewire",
+        "Filament"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Laravel SaaS foundation with accounts, subscriptions, roles, an administration area and content features.",
+      "recommendation": "Wave is useful when a paid membership or SaaS service needs account management and subscription workflows early. Its Laravel, Livewire and Filament foundation gives you working application features to adapt before building the product-specific service.",
+      "limitations": "Billing requires payment-provider configuration, webhook handling and your own commercial rules; the repository alone does not provide a payment account. The core is MIT. DevDojo Pro content and other commercial offerings are separate; inspect the chosen themes and dependencies rather than assuming every promoted extra is included.",
+      "gettingStarted": "Prepare the PHP version and extensions declared in composer.json, Composer, Node.js and a database. Follow Wave's manual installation guide, configure the environment and review migrations and seed data before building assets. Connect billing only after deciding the product and payment flow.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/wave",
+        "hu": "https://orqestria.com/hu/catalog/repositories/wave",
+        "de": "https://orqestria.com/de/catalog/repositories/wave"
+      },
+      "sources": [
+        "https://github.com/thedevdojo/wave",
+        "https://github.com/thedevdojo/wave/blob/main/README.md",
+        "https://github.com/thedevdojo/wave/blob/main/LICENSE.md",
+        "https://github.com/thedevdojo/wave/blob/main/composer.json"
+      ]
+    },
+    {
+      "id": "create-t3-app",
+      "name": "Create T3 App",
+      "repoUrl": "https://github.com/t3-oss/create-t3-app",
+      "categories": [
+        "web-starters"
+      ],
+      "kind": "generator",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "tRPC"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Command-line generator for a TypeScript and Next.js application with a selectable set of supporting tools.",
+      "recommendation": "Create T3 App helps a team agree on a typed application stack at the start. You can select tools such as tRPC, a database layer and authentication rather than maintaining an oversized example that includes every possible integration.",
+      "limitations": "The repository contains the generator source. Cloning it does not create the generated application; run the published generator separately after choosing the stack. Included libraries still need product-specific authorization, database design and operational setup. Provider accounts and deployment are separate.",
+      "gettingStarted": "Prepare a compatible Node.js environment and package manager. In a separate target directory, use the documented published create-t3-app command and select the required components. Review the generated manifests and environment settings before installing dependencies or connecting services.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/create-t3-app",
+        "hu": "https://orqestria.com/hu/catalog/repositories/create-t3-app",
+        "de": "https://orqestria.com/de/catalog/repositories/create-t3-app"
+      },
+      "sources": [
+        "https://github.com/t3-oss/create-t3-app",
+        "https://github.com/t3-oss/create-t3-app/blob/main/README.md",
+        "https://github.com/t3-oss/create-t3-app/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "nextjs-saas",
+      "name": "Next.js SaaS Starter",
+      "repoUrl": "https://github.com/nextjs/saas-starter",
+      "categories": [
+        "web-starters"
+      ],
+      "kind": "starter",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "PostgreSQL",
+        "Drizzle",
+        "Stripe"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Small Next.js SaaS starter with authentication, team management, PostgreSQL and Stripe subscription flows.",
+      "recommendation": "It is a focused starting point when your product needs accounts, a team dashboard and subscription billing. The example connects these pieces in an approachable codebase, so your team can follow the complete flow before adding business-specific features.",
+      "limitations": "It is intentionally minimal: advanced permissions, tenant isolation, taxes and product-specific workflows require additional design. Stripe and database services need configuration and may incur costs. Replace example seed data and verify webhooks and access boundaries before production.",
+      "gettingStarted": "Prepare Node.js, pnpm and PostgreSQL. Follow the README's database setup and migrations, review seed data, and configure Stripe test credentials and webhook forwarding before testing checkout. The clone does not run these steps automatically.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/nextjs-saas",
+        "hu": "https://orqestria.com/hu/catalog/repositories/nextjs-saas",
+        "de": "https://orqestria.com/de/catalog/repositories/nextjs-saas"
+      },
+      "sources": [
+        "https://github.com/nextjs/saas-starter",
+        "https://github.com/nextjs/saas-starter/blob/main/README.md",
+        "https://github.com/nextjs/saas-starter/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "nextjs-boilerplate",
+      "name": "Next.js Boilerplate",
+      "repoUrl": "https://github.com/ixartz/Next-js-Boilerplate",
+      "categories": [
+        "web-starters"
+      ],
+      "kind": "starter",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "Drizzle",
+        "Tailwind CSS"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Next.js application foundation with TypeScript, localization, database tooling and a broad testing setup.",
+      "recommendation": "This is a good fit when developer tooling and a multilingual interface matter from the first iteration. It combines application structure, Drizzle data access and test tooling so a team can concentrate on business screens while keeping a consistent development workflow.",
+      "limitations": "The free MIT repository is distinct from the advertised Pro and Plus products; advanced team and billing features are not automatically part of this clone. Authentication uses Clerk and several monitoring or protection integrations need external accounts. Decide which services to retain and review their costs and data handling.",
+      "gettingStarted": "The checked README requires Node.js 24 or newer and npm. Review environment settings and package scripts, then follow its local setup with PGlite; configure Clerk for authentication. For production, choose the database and external services, inspect migration behavior and run the build and tests.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/nextjs-boilerplate",
+        "hu": "https://orqestria.com/hu/catalog/repositories/nextjs-boilerplate",
+        "de": "https://orqestria.com/de/catalog/repositories/nextjs-boilerplate"
+      },
+      "sources": [
+        "https://github.com/ixartz/Next-js-Boilerplate",
+        "https://github.com/ixartz/Next-js-Boilerplate/blob/main/README.md",
+        "https://github.com/ixartz/Next-js-Boilerplate/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "laravel-next",
+      "name": "Laravel Next.js Starter Kit",
+      "repoUrl": "https://github.com/aliziodev/laravel-next-starter-kit",
+      "categories": [
+        "web-starters"
+      ],
+      "kind": "starter",
+      "stack": [
+        "PHP",
+        "Laravel",
+        "Next.js",
+        "React",
+        "Sanctum"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Separate Laravel API and Next.js frontend with Fortify and Sanctum authentication through a same-origin proxy.",
+      "recommendation": "Choose it when Laravel should own the business backend but a separate Next.js application should own the interface. The starter demonstrates cookie sessions, CSRF handling and account screens across that boundary, which are otherwise easy to implement inconsistently.",
+      "limitations": "You must operate both PHP and Node.js. Session cookies, trusted origins, proxy settings and API authorization remain essential deployment responsibilities. This is a community starter rather than an official Laravel kit. Review compatibility and maintenance before adopting its authentication dependencies.",
+      "gettingStarted": "The checked README requires PHP 8.4 or newer, Composer, Node.js 20 or newer and pnpm. Review the clone's setup script, configure both environment files and a database, then follow the documented backend and web/ frontend setup. Test CSRF, session expiry and authorization across the proxy.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/laravel-next",
+        "hu": "https://orqestria.com/hu/catalog/repositories/laravel-next",
+        "de": "https://orqestria.com/de/catalog/repositories/laravel-next"
+      },
+      "sources": [
+        "https://github.com/aliziodev/laravel-next-starter-kit",
+        "https://github.com/aliziodev/laravel-next-starter-kit/blob/main/README.md",
+        "https://github.com/aliziodev/laravel-next-starter-kit/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "ignite",
+      "name": "Ignite",
+      "repoUrl": "https://github.com/infinitered/ignite",
+      "categories": [
+        "mobile-starters"
+      ],
+      "kind": "generator",
+      "stack": [
+        "TypeScript",
+        "React Native",
+        "Expo"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "React Native and Expo project generator with reusable components, navigation, theming and test conventions.",
+      "recommendation": "Ignite is useful when a team wants a consistent mobile application structure rather than assembling every convention independently. Its generator and bundled boilerplate give a starting point for screens, components, localization and development tooling that can be adapted to the product.",
+      "limitations": "This clone contains the Ignite CLI and boilerplate source; creating your app with the published CLI is a separate step. Native builds still need platform tooling, signing and store preparation. The MIT code license does not grant permission to reuse Ignite or Infinite Red trademarks.",
+      "gettingStarted": "Prepare Node.js and the React Native or Expo development environment for your target platforms. Use the documented Ignite CLI to generate the actual app in a separate directory, review the generated code and dependencies, then set up a simulator or device build. iOS builds require Apple's tooling.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/ignite",
+        "hu": "https://orqestria.com/hu/catalog/repositories/ignite",
+        "de": "https://orqestria.com/de/catalog/repositories/ignite"
+      },
+      "sources": [
+        "https://github.com/infinitered/ignite",
+        "https://github.com/infinitered/ignite/blob/master/README.md",
+        "https://github.com/infinitered/ignite/blob/master/LICENSE"
+      ]
+    },
+    {
+      "id": "obytes-react-native",
+      "name": "Obytes React Native Starter",
+      "repoUrl": "https://github.com/obytes/react-native-template-obytes",
+      "categories": [
+        "mobile-starters"
+      ],
+      "kind": "starter",
+      "stack": [
+        "TypeScript",
+        "React Native",
+        "Expo",
+        "Expo Router"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Expo and React Native starter with file-based navigation, data fetching, localization and environment-specific configuration.",
+      "recommendation": "We recommend it when a TypeScript team wants a mobile app with clear conventions for routing, API calls and reusable UI. The starter brings these foundations together, making it easier to spend the next iteration on customer journeys and backend integration.",
+      "limitations": "The sample authentication flow still needs a real backend and a deliberate credential-storage design; it is not a completed identity system. Native modules, permissions and custom development builds require platform setup. Expo services and app-store distribution have their own terms and possible fees.",
+      "gettingStarted": "Use the pnpm version declared by the repository and an Expo-compatible Node.js environment. Follow the starter's documentation, configure app identifiers and environments, review dependencies, then prepare the development client and target-platform tooling before testing on devices.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/obytes-react-native",
+        "hu": "https://orqestria.com/hu/catalog/repositories/obytes-react-native",
+        "de": "https://orqestria.com/de/catalog/repositories/obytes-react-native"
+      },
+      "sources": [
+        "https://github.com/obytes/react-native-template-obytes",
+        "https://github.com/obytes/react-native-template-obytes/blob/master/README.md",
+        "https://github.com/obytes/react-native-template-obytes/blob/master/LICENSE",
+        "https://github.com/obytes/react-native-template-obytes/blob/master/package.json"
+      ]
+    },
+    {
+      "id": "very-good-cli",
+      "name": "Very Good CLI",
+      "repoUrl": "https://github.com/VeryGoodOpenSource/very_good_cli",
+      "categories": [
+        "mobile-starters"
+      ],
+      "kind": "generator",
+      "stack": [
+        "Dart",
+        "Flutter"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Dart command-line generator for Flutter applications, packages, plugins and other Dart projects.",
+      "recommendation": "Very Good CLI is useful when your team wants repeatable project generation with established analysis and testing conventions. Select a Flutter application template for a new mobile product, or a narrower package template when building reusable functionality.",
+      "limitations": "The repository is the CLI source, not a generated mobile app. Choose a template and generate the application separately. Template choices and Flutter or Dart SDK requirements evolve. Native plugins, signing, store releases and any hosted services remain separate project work.",
+      "gettingStarted": "Install compatible Dart and Flutter SDKs, then follow the published Very Good CLI documentation. Generate a flutter_app in a separate directory, review its configuration, fetch dependencies and run its checks. Configure the Android and iOS toolchains for the platforms you will ship.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/very-good-cli",
+        "hu": "https://orqestria.com/hu/catalog/repositories/very-good-cli",
+        "de": "https://orqestria.com/de/catalog/repositories/very-good-cli"
+      },
+      "sources": [
+        "https://github.com/VeryGoodOpenSource/very_good_cli",
+        "https://github.com/VeryGoodOpenSource/very_good_cli/blob/main/README.md",
+        "https://github.com/VeryGoodOpenSource/very_good_cli/blob/main/LICENSE",
+        "https://github.com/VeryGoodOpenSource/very_good_cli/blob/main/pubspec.yaml"
+      ]
+    },
+    {
+      "id": "now-in-android",
+      "name": "Now in Android",
+      "repoUrl": "https://github.com/android/nowinandroid",
+      "categories": [
+        "mobile-starters"
+      ],
+      "kind": "reference",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Gradle"
+      ],
+      "licenseLabel": "Apache-2.0",
+      "summary": "Google's Kotlin and Jetpack Compose reference application demonstrating modular Android architecture.",
+      "recommendation": "Use it to study and selectively adopt Android UI, data and testing patterns. It shows how multiple modules fit together in a working content application, which is valuable when planning a larger native Android product.",
+      "limitations": "This is a reference app about Android news, not a generic business starter. Replace its content, branding and domain model rather than treating it as a finished product. The production backend is not public. Use the demo build variants with local data; the prod variants are not a ready-to-run service.",
+      "gettingStarted": "Import the clone into a compatible stable Android Studio with the required Android SDK and Gradle toolchain. Select the app module and demoDebug variant for local exploration. Study the architecture and modularization guides, then choose the patterns your business app actually needs.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/now-in-android",
+        "hu": "https://orqestria.com/hu/catalog/repositories/now-in-android",
+        "de": "https://orqestria.com/de/catalog/repositories/now-in-android"
+      },
+      "sources": [
+        "https://github.com/android/nowinandroid",
+        "https://github.com/android/nowinandroid/blob/main/README.md",
+        "https://github.com/android/nowinandroid/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "clean-architecture-swiftui",
+      "name": "Clean Architecture SwiftUI",
+      "repoUrl": "https://github.com/nalexn/clean-architecture-swiftui",
+      "categories": [
+        "mobile-starters"
+      ],
+      "kind": "reference",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "Combine",
+        "SwiftData"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "SwiftUI reference app showing separated presentation, business logic and data access with SwiftData persistence.",
+      "recommendation": "It is useful when planning a native Apple-platform app whose interface and data layer should remain independently testable. The countries demo makes navigation, dependency injection and state management concrete enough to adapt thoughtfully to your own product.",
+      "limitations": "This is a countries demo backed by an external API, not a complete business application or authentication starter. Adapting it requires replacing the domain and checking Apple deployment targets, SwiftData requirements and dependency compatibility.",
+      "gettingStarted": "Open the project with a compatible Xcode and Apple SDK on macOS. Review the demo's data API and package dependencies, run its tests and explore navigation and persistence. Build your own domain and authentication flow separately instead of retaining the demo's assumptions.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/clean-architecture-swiftui",
+        "hu": "https://orqestria.com/hu/catalog/repositories/clean-architecture-swiftui",
+        "de": "https://orqestria.com/de/catalog/repositories/clean-architecture-swiftui"
+      },
+      "sources": [
+        "https://github.com/nalexn/clean-architecture-swiftui",
+        "https://github.com/nalexn/clean-architecture-swiftui/blob/master/README.md",
+        "https://github.com/nalexn/clean-architecture-swiftui/blob/master/LICENSE"
+      ]
+    },
+    {
+      "id": "electron-react-boilerplate",
+      "name": "Electron React Boilerplate",
+      "repoUrl": "https://github.com/electron-react-boilerplate/electron-react-boilerplate",
+      "categories": [
+        "desktop-starters"
+      ],
+      "kind": "starter",
+      "stack": [
+        "TypeScript",
+        "Electron",
+        "React",
+        "electron-vite"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Electron and React desktop starter with a development workflow and application packaging.",
+      "recommendation": "Choose it when a React team needs a desktop application with access to local files or operating-system features. The starter connects the Electron processes, interface and packaging workflow, providing a concrete base for a desktop utility or business client.",
+      "limitations": "Electron's bundled runtime affects package size and updates. Review IPC, context isolation and the boundary between local privileges and web content. Signing, notarization, installers and update delivery require platform-specific work and sometimes paid developer accounts; the MIT repository does not supply these services.",
+      "gettingStarted": "The checked README requires Node.js 24 or newer and npm 10 or newer. Inspect package scripts and the separate compiler-tooling notes, then follow the documented development and packaging workflow. Test native dependencies and signed builds on every target operating system.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/electron-react-boilerplate",
+        "hu": "https://orqestria.com/hu/catalog/repositories/electron-react-boilerplate",
+        "de": "https://orqestria.com/de/catalog/repositories/electron-react-boilerplate"
+      },
+      "sources": [
+        "https://github.com/electron-react-boilerplate/electron-react-boilerplate",
+        "https://github.com/electron-react-boilerplate/electron-react-boilerplate/blob/main/README.md",
+        "https://github.com/electron-react-boilerplate/electron-react-boilerplate/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "electron-vite-vue",
+      "name": "Electron Vite Vue",
+      "repoUrl": "https://github.com/electron-vite/electron-vite-vue",
+      "categories": [
+        "desktop-starters"
+      ],
+      "kind": "starter",
+      "stack": [
+        "TypeScript",
+        "Electron",
+        "Vue",
+        "Vite"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Compact Electron, Vue and Vite starter with explicit main, preload and renderer source areas.",
+      "recommendation": "It is a focused base when a Vue team wants to build a desktop interface without starting with a large application framework. The simple structure makes it easier to add windows, local integrations and a product-specific interface deliberately.",
+      "limitations": "The renderer compatibility plugin is not a security boundary. Review preload APIs, IPC and any direct Node.js access before showing untrusted content. This starter does not solve production signing, updates or platform-specific native-module builds; plan and test those separately.",
+      "gettingStarted": "Prepare a Node.js environment compatible with the manifests. Review dependencies and scripts before following the README's npm development setup. Keep main, preload and renderer responsibilities separate, then add packaging, signing and platform tests for your product.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/electron-vite-vue",
+        "hu": "https://orqestria.com/hu/catalog/repositories/electron-vite-vue",
+        "de": "https://orqestria.com/de/catalog/repositories/electron-vite-vue"
+      },
+      "sources": [
+        "https://github.com/electron-vite/electron-vite-vue",
+        "https://github.com/electron-vite/electron-vite-vue/blob/main/README.md",
+        "https://github.com/electron-vite/electron-vite-vue/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "create-tauri-app",
+      "name": "Create Tauri App",
+      "repoUrl": "https://github.com/tauri-apps/create-tauri-app",
+      "categories": [
+        "desktop-starters"
+      ],
+      "kind": "generator",
+      "stack": [
+        "Rust",
+        "Tauri",
+        "TypeScript"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Interactive generator for Tauri applications with a Rust backend and a choice of frontend stacks.",
+      "recommendation": "Create Tauri App is useful when you want a desktop application using a system WebView and narrowly scoped native capabilities. Choose the frontend your team already knows, then design the Rust commands and application permissions around the required business functions.",
+      "limitations": "The clone contains the generator source. Generate your app separately with a published version; the repository's default branch is dev. Rust, operating-system build prerequisites, permissions and signing remain necessary. The source license does not grant unrestricted rights to the Tauri logo, and plugins have their own licenses.",
+      "gettingStarted": "Install Rust and the target platform's Tauri prerequisites, plus the tooling for your selected frontend. Use the documented create-tauri-app command in a separate directory, review the generated permissions and dependencies, and test builds against each platform's WebView.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/create-tauri-app",
+        "hu": "https://orqestria.com/hu/catalog/repositories/create-tauri-app",
+        "de": "https://orqestria.com/de/catalog/repositories/create-tauri-app"
+      },
+      "sources": [
+        "https://github.com/tauri-apps/create-tauri-app",
+        "https://github.com/tauri-apps/create-tauri-app/blob/dev/README.md",
+        "https://github.com/tauri-apps/create-tauri-app/blob/dev/LICENSE_MIT"
+      ]
+    },
+    {
+      "id": "wails",
+      "name": "Wails",
+      "repoUrl": "https://github.com/wailsapp/wails",
+      "categories": [
+        "desktop-starters"
+      ],
+      "kind": "generator",
+      "stack": [
+        "Go",
+        "Wails",
+        "JavaScript"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Go desktop framework and CLI for applications with a web frontend and native system integration.",
+      "recommendation": "Wails is a useful foundation when your team wants Go to own local application logic and a familiar web stack to render the interface. Generated bindings connect frontend code to Go methods, letting you build a desktop client around existing Go capabilities.",
+      "limitations": "The repository is framework and CLI source, not a generated application. Initialize your app separately; the checked documentation distinguishes stable v2 from beta v3. System WebView requirements and behavior differ by operating system. Signing, installer delivery and safe exposure of Go methods still need design.",
+      "gettingStarted": "Install Go, the frontend toolchain and the operating-system prerequisites documented for the chosen Wails version. Select stable v2 or explicitly evaluate v3 beta, install that CLI, then initialize an app in a separate directory. Review generated bindings and run platform builds.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/wails",
+        "hu": "https://orqestria.com/hu/catalog/repositories/wails",
+        "de": "https://orqestria.com/de/catalog/repositories/wails"
+      },
+      "sources": [
+        "https://github.com/wailsapp/wails",
+        "https://github.com/wailsapp/wails/blob/master/README.md",
+        "https://github.com/wailsapp/wails/blob/master/LICENSE"
+      ]
+    },
+    {
+      "id": "avalonia-templates",
+      "name": "Avalonia Templates",
+      "repoUrl": "https://github.com/AvaloniaUI/Avalonia.Templates",
+      "categories": [
+        "desktop-starters"
+      ],
+      "kind": "generator",
+      "stack": [
+        "C#",
+        "F#",
+        "Avalonia",
+        ".NET"
+      ],
+      "licenseLabel": "MIT",
+      "summary": "Official dotnet new templates for Avalonia applications using C# or F#, including MVVM options.",
+      "recommendation": "These templates are useful when a .NET team wants a cross-platform desktop interface with XAML and a familiar language ecosystem. Choose a small application or MVVM structure, then build the domain and UI around the needs of your users.",
+      "limitations": "This repository contains template definitions. Install the published Avalonia.Templates package and generate a separate application before implementing your product. The templates do not include a finished business backend. Platform packaging, native integrations and any additional SDK workloads need separate setup; optional commercial Avalonia offerings are outside this MIT repository.",
+      "gettingStarted": "Prepare a .NET SDK supported by the chosen template release. Install Avalonia.Templates with dotnet new, select an application or MVVM template and generate into a separate directory. Review the target frameworks and dependencies, then build and test on the operating systems you plan to support.",
+      "catalogUrls": {
+        "en": "https://orqestria.com/en/catalog/repositories/avalonia-templates",
+        "hu": "https://orqestria.com/hu/catalog/repositories/avalonia-templates",
+        "de": "https://orqestria.com/de/catalog/repositories/avalonia-templates"
+      },
+      "sources": [
+        "https://github.com/AvaloniaUI/Avalonia.Templates",
+        "https://github.com/AvaloniaUI/Avalonia.Templates/blob/main/README.md",
+        "https://github.com/AvaloniaUI/Avalonia.Templates/blob/main/LICENSE"
+      ]
+    }
+  ]
+}

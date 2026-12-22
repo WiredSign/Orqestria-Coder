@@ -1,0 +1,115 @@
+[
+  {
+    "id": "product.ost",
+    "version": "1.0.0",
+    "purpose": "Map outcomes to needs and alternatives",
+    "owner": "PRODUCT",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "brief",
+        "problem_dossier"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "opportunity_solution_tree",
+        "alternatives",
+        "assumption_map"
+      ]
+    },
+    "method": "Start with a measurable business outcome; map customer opportunities separately from solution nodes. Compare at least three materially different mechanisms when feasible. Mark desirability/usability/feasibility/viability risks, dependencies, safety and adoption cost. Request technical review for uncertain feasibility.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "A solution is never a problem node.",
+      "Alternatives differ in mechanism, not only interface."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "A manual service, workflow change and assistive product can be distinct; three button layouts cannot."
+    ]
+  },
+  {
+    "id": "product.rat",
+    "version": "1.0.0",
+    "purpose": "Design the cheapest decisive assumption test",
+    "owner": "PRODUCT",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "assumption_map",
+        "constraints"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "experiment_record",
+        "measurement_plan",
+        "decision_threshold"
+      ]
+    },
+    "method": "Choose the assumption whose failure invalidates the concept. Compare concierge, disclosed Wizard of Oz, task usability or a smaller evidence check. Reuse product-analytics-experiments where relevant. Preregister sample, metric, success/failure/inconclusive outcomes and guardrails; preserve original thresholds. No sample or budget means draft, not running.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Actual results remain empty until evidence of execution exists.",
+      "Small samples and unplanned segments remain uncertain."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "A five-person usability test cannot establish market conversion or statistical superiority."
+    ]
+  },
+  {
+    "id": "product.mvp-prd",
+    "version": "1.0.0",
+    "purpose": "Prepare a bounded MVP specification",
+    "owner": "PRODUCT",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "supported_hypotheses",
+        "solution_choice",
+        "technical_review"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "vision",
+        "journey",
+        "scope",
+        "out_of_scope",
+        "acceptance",
+        "events",
+        "PRD"
+      ]
+    },
+    "method": "Story-map the entire user path including errors, loading, empty states and access needs. Slice the first outcome, prune features without evidence, and distinguish Kano hypotheses from facts. Link each feature to a job and acceptance observation. Define event numerator/denominator, privacy/security, dependencies and constraints. Unknown feasibility remains a blocker.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Acceptance is observable and linked to requirements.",
+      "Draft PRD is not approved BUILD_HANDOFF."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "A vague make it scalable criterion is replaced with an agreed measurable requirement or marked unresolved."
+    ]
+  }
+]

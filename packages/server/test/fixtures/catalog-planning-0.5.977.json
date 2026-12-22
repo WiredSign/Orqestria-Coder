@@ -1,0 +1,67 @@
+[
+  {
+    "id": "orqestria-project-foundation-crm",
+    "version": "1.0.0+d7aba5916ad99c18bd77849d",
+    "sha256": "3c9400c927e0de970fcfca537f670420dbbbfcc5d79eb5b625ae7bc333e03ccb"
+  },
+  {
+    "id": "orqestria-project-foundation-erp",
+    "version": "1.0.0+2c4169126c299aa46e0820a9",
+    "sha256": "6b155cd02e26d09bd15a7777b3dd9850a554e61c5343acaf1bdcfcfc93c97f7a"
+  },
+  {
+    "id": "orqestria-project-foundation-inventory",
+    "version": "1.0.0+c0ecf59814b2c370683efec5",
+    "sha256": "5de3994f1fcee4920876b080563b893ea4d24c3154ad157a53fce5e8d01af8a0"
+  },
+  {
+    "id": "orqestria-project-foundation-project-management",
+    "version": "1.0.0+520694191ca155fffcdc5d68",
+    "sha256": "cf9f31aee043bbde61a999020f2f569086aacb870e0ec7d48d268ccf63a994a0"
+  },
+  {
+    "id": "orqestria-project-foundation-support",
+    "version": "1.0.0+75da2b345fa851b38b6db58c",
+    "sha256": "882c6465b90f2dc187339625c174f4c7470da7984c9a3ed229f22216971036c4"
+  },
+  {
+    "id": "orqestria-project-foundation-hr",
+    "version": "1.0.0+a40c36676315c7b27b6f61a2",
+    "sha256": "836a078629aef39001038758244ae0c870da4f1b437f8763251ec55cdbcb62c7"
+  },
+  {
+    "id": "orqestria-project-foundation-recruitment",
+    "version": "1.0.0+0f81bfca65b6471237801288",
+    "sha256": "9b2bfb6906f5a4d3e093a104f6cfdb32d66879fb37a2572d66face3abb65e264"
+  },
+  {
+    "id": "orqestria-project-foundation-documents",
+    "version": "1.0.0+5025912d6320a6bf69468524",
+    "sha256": "b63553abf645f5318acca8835e2b4d331be98fe5281419b783b4a81992897a41"
+  },
+  {
+    "id": "orqestria-project-foundation-portals",
+    "version": "1.0.0+dccd2c63b170aeb6ab17cb4d",
+    "sha256": "d04039f880e383765eab77ae21545c6ad60db339aedcda98126c820621fea45e"
+  },
+  {
+    "id": "orqestria-project-foundation-learning",
+    "version": "1.0.0+98b73cf7f54763a28116749f",
+    "sha256": "a97747b98b193d93f59bf114bf268faf3c26cedb87a1ef0d4b9442caab976461"
+  },
+  {
+    "id": "orqestria-project-foundation-app-builders",
+    "version": "1.0.0+599989968c43bf99b87ce6e3",
+    "sha256": "6667047576cae293cadd41f44c247b4b66d67bfdf14390785381f9abd92395a9"
+  },
+  {
+    "id": "orqestria-project-foundation-field-service",
+    "version": "1.0.0+361124129bed74f4339014f3",
+    "sha256": "f02730aa531fa7c96a5a8292840c52fa54e2b33c40bdae9b7129530e9ac969ea"
+  },
+  {
+    "id": "orqestria-project-foundation-automation",
+    "version": "1.0.0+467741b2dda7c21a4cc17dcd",
+    "sha256": "23b41ef2d32a3dce2fc3f37934c35e92f154fe72b4890e0f0fc54e1272bbb3b3"
+  }
+]

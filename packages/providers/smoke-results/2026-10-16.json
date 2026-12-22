@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2026-10-16T00:45:17.601Z",
+  "note": "Smoke tests on the target Mac, 2026-10-16. One tool-less prompt per run (\"Reply with exactly the word OK\"). Session ids and paths redacted. Claude and Antigravity results re-parsed from the first run with the final parsers; Codex failed with the config.toml default model and passed with a pinned model.",
+  "host": {
+    "platform": "darwin",
+    "node": "v24.11.1"
+  },
+  "probes": [
+    {
+      "provider": "claude-code",
+      "installed": true,
+      "version": "2.1.289 (Claude Code)",
+      "auth": {
+        "state": "logged_in",
+        "method": "claude.ai",
+        "plan": "max",
+        "source": "claude auth status --json"
+      }
+    },
+    {
+      "provider": "codex",
+      "installed": true,
+      "version": "codex-cli 0.155.0",
+      "auth": {
+        "state": "logged_in",
+        "method": "ChatGPT",
+        "source": "codex login status"
+      }
+    },
+    {
+      "provider": "antigravity",
+      "installed": true,
+      "version": "1.3.6",
+      "auth": {
+        "state": "logged_in",
+        "source": "agy models (13 models listed)"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "label": "claude-code",
+      "provider": "claude-code",
+      "ok": true,
+      "argv": [
+        "claude",
+        "-p",
+        "Reply with exactly the word OK and nothing else.",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "haiku",
+        "--tools",
+        "",
+        "--permission-prompts",
+        "none",
+        "--no-session-persistence",
+        "--safe-mode"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 4694,
+      "quota": [
+        {
+          "provider": "claude-code",
+          "window": "five_hour",
+          "source": "claude stream-json rate_limit_event",
+          "observedAt": "2026-10-16T00:42:18.878Z",
+          "usedPercent": 3,
+          "resetsAt": "2026-10-16T04:10:00.000Z",
+          "status": "allowed"
+        },
+        {
+          "provider": "claude-code",
+          "window": "seven_day",
+          "source": "claude stream-json rate_limit_event",
+          "observedAt": "2026-10-16T00:42:18.878Z",
+          "usedPercent": 6,
+          "resetsAt": "2026-10-20T13:00:00.000Z"
+        }
+      ],
+      "eventTypes": [
+        "system/init",
+        "assistant",
+        "rate_limit_event",
+        "system/post_turn_summary",
+        "result/success"
+      ],
+      "answer": "OK",
+      "model": "claude-haiku-4-5-20251001",
+      "usage": {
+        "inputTokens": 3818,
+        "outputTokens": 44,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "costUsd": 0.004038
+      },
+      "requestedModel": "haiku"
+    },
+    {
+      "label": "codex (config.toml default model)",
+      "provider": "codex",
+      "ok": false,
+      "argv": [
+        "codex",
+        "exec",
+        "--json",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--cd",
+        "<cwd>",
+        "Reply with exactly the word OK and nothing else."
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "durationMs": 3919,
+      "quota": [],
+      "eventTypes": [
+        "thread.started",
+        "item.completed",
+        "turn.started",
+        "error",
+        "turn.failed"
+      ],
+      "errorClass": "model_unsupported",
+      "stderrTail": "Reading additional input from stdin...",
+      "requestedModel": "gpt-6.1-sol (from ~/.codex/config.toml)"
+    },
+    {
+      "label": "codex (--model gpt-5.6-luna)",
+      "provider": "codex",
+      "ok": true,
+      "argv": [
+        "codex",
+        "exec",
+        "--json",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--model",
+        "gpt-5.6-luna",
+        "-c",
+        "model_reasoning_effort=\"low\"",
+        "--cd",
+        "<cwd>",
+        "Reply with exactly the word OK and nothing else."
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 6020,
+      "quota": [],
+      "eventTypes": [
+        "thread.started",
+        "turn.started",
+        "item.completed",
+        "turn.completed"
+      ],
+      "answer": "OK",
+      "usage": {
+        "inputTokens": 24995,
+        "outputTokens": 5,
+        "cacheReadTokens": 10496
+      },
+      "stderrTail": "Reading additional input from stdin...",
+      "requestedModel": "gpt-5.6-luna"
+    },
+    {
+      "label": "antigravity",
+      "provider": "antigravity",
+      "ok": true,
+      "argv": [
+        "agy",
+        "-p",
+        "Reply with exactly the word OK and nothing else.",
+        "--output-format",
+        "stream-json",
+        "--mode",
+        "plan",
+        "--model",
+        "gemini-3.8-flash-low",
+        "--print-timeout",
+        "120s"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 5520,
+      "quota": [],
+      "eventTypes": [
+        "init",
+        "step_update",
+        "result"
+      ],
+      "answer": "OK",
+      "model": "gemini-3.8-flash-low",
+      "usage": {
+        "inputTokens": 17512,
+        "outputTokens": 1,
+        "cacheReadTokens": 0
+      },
+      "requestedModel": "gemini-3.8-flash-low"
+    }
+  ]
+}

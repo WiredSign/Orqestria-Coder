@@ -1,0 +1,26 @@
+{
+  "name": "@orqestria/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser checks in the installed Google Chrome: accessibility (axe-core), visual regression and ContentTrail design parity",
+  "scripts": {
+    "test:browser": "npm run build -w @orqestria/ui && vitest run",
+    "update-baseline": "npm run build -w @orqestria/ui && vitest run visual --mode baseline",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@orqestria/providers": "0.1.0",
+    "@orqestria/server": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/pngjs": "^6.0.5",
+    "axe-core": "^4.10.3",
+    "pixelmatch": "^7.1.0",
+    "playwright-core": "^1.56.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  }
+}

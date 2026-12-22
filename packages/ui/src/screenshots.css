@@ -1,0 +1,134 @@
+/*
+ * Screenshots of the running app (taskScreenshots.ts): the task modal's Screenshots tab and the
+ * Agent Hub note that brings a task's pictures. Colours, radii and type follow the attachments
+ * panel (attachments.css), ContentTrail's task-board attachment rows.
+ */
+
+/* ---- Task modal: nothing photographed yet */
+.td-shots { display: flex; flex-direction: column; gap: 16px; }
+.td-shots__empty {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 20px; text-align: center;
+  border: 2px dashed #e2e8f0; border-radius: 12px; background: #f8fafc;
+}
+.td-shots__empty-icon { width: 40px; height: 40px; border-radius: 50%; background: #e0e7ff; color: #4f46e5; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.td-shots__empty-title { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: #334155; }
+.td-shots__empty-hint { margin: 0; max-width: 420px; font-size: 12px; color: #64748b; }
+
+/* ---- Task modal: one preview, its pictures in a grid */
+.td-shots__preview { display: flex; flex-direction: column; gap: 10px; }
+.td-shots__head { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+.td-shots__head > i { font-size: 15px; color: #6366f1; }
+.td-shots__count, .td-shots__time { font-weight: 600; text-transform: none; letter-spacing: 0; color: #94a3b8; }
+.td-shots__count::before { content: '·'; margin-right: 6px; }
+.td-shots__time { margin-left: auto; font-weight: 500; }
+.td-shots__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.td-shot {
+  margin: 0; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.td-shot:hover { border-color: #c7d2fe; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.12); }
+.td-shot__open {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; overflow: hidden; cursor: zoom-in;
+  border: 0; border-bottom: 1px solid #e2e8f0; background: #f1f5f9;
+}
+.td-shot__open:focus-visible { outline: 2px solid #6366f1; outline-offset: -2px; }
+/* The top of the page is what shows: a long page is cut at the bottom, a phone screen is shown whole in width. */
+.td-shot__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.3s ease; }
+.td-shot--mobile .td-shot__img { object-fit: contain; }
+.td-shot__img.is-loading { background: linear-gradient(90deg, #f1f5f9, #e2e8f0, #f1f5f9); }
+.td-shot__img.is-broken { opacity: 0.35; }
+.td-shot__open:hover .td-shot__img { transform: scale(1.03); }
+.td-shot__zoom {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(15, 23, 42, 0.35); color: #fff; font-size: 26px; opacity: 0; transition: opacity 0.2s;
+}
+.td-shot__open:hover .td-shot__zoom, .td-shot__open:focus-visible .td-shot__zoom { opacity: 1; }
+.td-shot__caption { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 12px; }
+.td-shot__title { font-size: 13px; font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-shot__meta { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 11px; color: #94a3b8; }
+.td-shot__path {
+  min-width: 0; padding: 1px 6px; border-radius: 4px; background: #f1f5f9; color: #475569;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.td-shot__size { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; margin-left: auto; font-weight: 600; }
+.td-shot__warning { display: flex; align-items: flex-start; gap: 4px; font-size: 11px; color: #b45309; }
+.td-shot__warning i { margin-top: 1px; }
+
+/* ---- Task modal: what could not be taken, the report, earlier previews */
+.td-shots__problems {
+  list-style: none; margin: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;
+  background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; font-size: 12px; color: #92400e;
+}
+.td-shots__problems li { display: flex; align-items: flex-start; gap: 6px; }
+.td-shots__problems i { margin-top: 2px; }
+.td-shots__report > summary, .td-shots__earlier > summary {
+  display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-size: 12px; font-weight: 600; color: #64748b;
+}
+.td-shots__report > summary:hover, .td-shots__earlier > summary:hover { color: #4f46e5; }
+.td-shots__report pre {
+  margin: 8px 0 0; padding: 12px; max-height: 280px; overflow: auto; border-radius: 10px;
+  background: #0f172a; color: #e2e8f0; font-size: 11px; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+}
+.td-shots__earlier { padding-top: 12px; border-top: 1px solid #e2e8f0; }
+.td-shots__earlier > .td-shots__preview { margin-top: 12px; }
+.td-shots__earlier .td-shots__grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+
+/* ---- Agent Hub: the note that brings a task's screenshots */
+.hub-note--files .hub-msg-files,
+.hub-task__shots .hub-msg-files,
+.hub-handoff__shots .hub-msg-files {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 8px; width: 100%; justify-content: start; margin-bottom: 0;
+}
+.hub-note--files .hub-msg-files.is-single,
+.hub-task__shots .hub-msg-files.is-single,
+.hub-handoff__shots .hub-msg-files.is-single {
+  display: flex; justify-content: flex-start;
+}
+.hub-note--files .hub-msg-files:not(.is-single) .hub-msg-image,
+.hub-task__shots .hub-msg-files:not(.is-single) .hub-msg-image,
+.hub-handoff__shots .hub-msg-files:not(.is-single) .hub-msg-image {
+  width: 100%; height: auto; aspect-ratio: 16 / 10;
+}
+.hub-note--files .hub-msg-image,
+.hub-task__shots .hub-msg-image,
+.hub-handoff__shots .hub-msg-image {
+  border: 1px solid #e2e8f0; border-radius: 10px; background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.hub-note--files .hub-msg-image:hover,
+.hub-task__shots .hub-msg-image:hover,
+.hub-handoff__shots .hub-msg-image:hover {
+  border-color: #cbd5e1;
+}
+.hub-note--files .hub-msg-image__img,
+.hub-task__shots .hub-msg-image__img,
+.hub-handoff__shots .hub-msg-image__img {
+  object-position: top center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-shot, .td-shot__img, .td-shot__zoom { transition: none; }
+  .td-shot__open:hover .td-shot__img { transform: none; }
+}
+
+/* ---- System page: the setting switches (screenshots, background hub ideas, agent programs) */
+.sys-shots__head, .sys-ideas__head, .sys-learning__head, .sys-error-reports__head, .sys-clis__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.sys-shots__head h2, .sys-ideas__head h2, .sys-learning__head h2, .sys-error-reports__head h2, .sys-clis__head h2 { flex: 1; margin: 0; }
+.sys-shots .cai-error:empty, .sys-ideas .cai-error:empty, .sys-learning .cai-error:empty, .sys-error-reports .cai-error:empty, .sys-clis .cai-error:empty { display: none; }
+/* A switch whose meaning the card title alone does not say: its words beside it. */
+.sys-switch-text { display: flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer; }
+.sys-clis__list { margin-top: 10px; }
+.sys-clis__list > li { flex-wrap: wrap; }
+.sys-clis__version { font-size: 12px; }
+.sys-clis__line { flex: 1; min-width: 200px; text-align: right; }
+
+/* ---- Knowledge Base: an implementation note's screenshots */
+.kb-doc__image {
+  display: inline-block; max-width: min(100%, 560px); margin: 4px 8px 8px 0; padding: 0; vertical-align: top; cursor: zoom-in;
+  border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; background: #f1f5f9;
+}
+.kb-doc__image:hover { border-color: #c7d2fe; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.12); }
+.kb-doc__image:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+.kb-doc__image-img { display: block; max-width: 100%; max-height: 420px; object-fit: contain; }
+.kb-doc__image-img.is-loading { width: 320px; height: 200px; }

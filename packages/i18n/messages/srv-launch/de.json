@@ -1,0 +1,509 @@
+{
+  "srv_launch_recipe_destructive": "{command} löscht Datenbankdaten oder setzt sie zurück, und so etwas führt Orqestria nie aus",
+  "srv_launch_recipe_orqestria_folder": "{path} liegt in Orqestrias eigenem Ordner: Starte die Anwendung des Projekts so wie ihr eigener Startbefehl, nicht ein dort abgelegtes Programm",
+  "srv_launch_recipe_id_format": "darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten, muss mit einem Buchstaben beginnen und darf höchstens 31 Zeichen lang sein",
+  "srv_launch_recipe_id_reserved": "ist für einen Abschnitt des Rezepts reserviert",
+  "srv_launch_recipe_env_key": "muss ein einfacher Name einer Umgebungsvariable sein",
+  "srv_launch_recipe_single_line": "darf nur eine Zeile sein",
+  "srv_launch_recipe_http_url": "muss eine http://- oder https://-URL ohne Benutzernamen und Passwort sein",
+  "srv_launch_recipe_inside_folder": "muss ein Pfad innerhalb des Projektordners sein",
+  "srv_launch_recipe_device_id": "muss eine Android-App-ID sein, etwa com.example.app",
+  "srv_launch_recipe_device_or_run": "ein Dienst hat entweder run oder device, nicht beides und nicht keins",
+  "srv_launch_recipe_argv": "muss eine argv-Liste wie [\"npm\", \"run\", \"dev\"] sein, kein Shell-String",
+  "srv_launch_recipe_argv_empty": "muss mindestens das auszuführende Programm enthalten",
+  "srv_launch_recipe_no_nul": "darf kein NUL-Zeichen enthalten",
+  "srv_launch_recipe_when_changed": "muss eine Datei im Projektordner nennen, etwa changed:composer.lock",
+  "srv_launch_recipe_regexp": "muss ein gültiger regulärer Ausdruck sein",
+  "srv_launch_recipe_ready_http": "muss ein Pfad auf der Adresse des Dienstes (/up) oder eine http://- oder https://-URL sein, in der nur {placeholder} für den Port stehen darf",
+  "srv_launch_recipe_duplicate_id": "doppelte ID „{id}“",
+  "srv_launch_recipe_more_issues": "{issues} (und {count} weitere)",
+  "srv_launch_recipe_invalid": "Das Startrezept ist ungültig: {issues}",
+  "srv_launch_recipe_invalid_named": "{name} ist ungültig: {issues}",
+  "srv_launch_recipe_invalid_detected": "Das erkannte Rezept ist ungültig: {issues}",
+  "srv_launch_recipe_invalid_default_branch": "Das Rezept des Standard-Branches ist ungültig: {issues}",
+  "srv_launch_recipe_not_json": "{file} ist kein gültiges JSON",
+  "srv_launch_recipe_repo_in_charge": "Für das Rezept ist {file} im Projektordner zuständig, daher wird es dort bearbeitet, nicht hier.",
+  "srv_launch_recipe_empty": "Es gibt kein Rezept zum Speichern: Es ist leer.",
+  "srv_launch_recipe_not_json_issue": "kein gültiges JSON",
+  "srv_launch_recipe_unreadable": "{file} kann nicht gelesen werden ({code})",
+  "srv_launch_recipe_unreadable_issue": "kann nicht gelesen werden",
+  "srv_launch_unknown_error": "unbekannter Fehler",
+  "srv_launch_env_key_invalid": "{key} ist kein gültiger .env-Schlüssel",
+  "srv_launch_path_outside": "{path} ist kein Pfad innerhalb von {root}",
+  "srv_launch_path_link_outside": "{path} führt über einen Link aus {root} heraus",
+  "srv_launch_env_task_is_project": "Der Aufgabenordner ist der Projektordner selbst, daher wird seine .env nicht neu geschrieben",
+  "srv_launch_env_not_ignored": "Git ignoriert die .env im Aufgabenordner nicht, deshalb würde das Schreiben als Änderung erscheinen. Trag .env in die .gitignore ein.",
+  "srv_launch_env_main_missing": "Die .env des Projekts fehlt: {path}",
+  "srv_launch_env_main_unreadable": "Die .env des Projekts kann nicht gelesen werden ({code}): {path}",
+  "srv_launch_env_write_failed": "{path} konnte nicht geschrieben werden ({code})",
+  "srv_launch_dep_exists": "{dir} existiert bereits im Aufgabenordner und wird daher nicht durch einen Klon ersetzt",
+  "srv_launch_dep_not_ignored": "Git ignoriert {dir}/ im Aufgabenordner nicht, deshalb würde das Klonen als Änderungen erscheinen. Trag {dir}/ in die .gitignore ein.",
+  "srv_launch_dep_copy_failed": "{dir} konnte nicht in den Aufgabenordner kopiert werden: {reason}",
+  "srv_launch_dep_copy_slow": "Das Kopieren von {dir} in den Aufgabenordner hat zu lange gedauert",
+  "srv_launch_cp_failed": "cp ist fehlgeschlagen",
+  "srv_launch_git_not_finished": "git ist nicht bis zum Ende gelaufen",
+  "srv_launch_git_exit_code": "git wurde mit Code {code} beendet",
+  "srv_launch_git_branch_failed": "Der aktuelle Branch von {path} konnte nicht gelesen werden: {reason}",
+  "srv_launch_git_status_failed": "Der Git-Status von {path} konnte nicht gelesen werden: {reason}",
+  "srv_launch_git_behind_failed": "Die Commits hinter dem Upstream konnten nicht gezählt werden: {reason}",
+  "srv_launch_git_commit_no_message": "Ein Commit braucht eine Nachricht.",
+  "srv_launch_git_stage_failed": "Die Änderungen konnten nicht vorgemerkt werden: {reason}",
+  "srv_launch_git_nothing_to_commit": "Es gibt nichts zu committen.",
+  "srv_launch_git_staged_check_failed": "Es konnte nicht geprüft werden, was vorgemerkt ist: {reason}",
+  "srv_launch_git_commit_failed": "Der Commit ist fehlgeschlagen: {reason}",
+  "srv_launch_git_stash_failed": "Die Änderungen konnten nicht in den Stash gelegt werden: {reason}",
+  "srv_launch_git_not_a_branch": "„{branch}“ ist kein Branch-Name.",
+  "srv_launch_git_switch_failed": "Der Wechsel zu {branch} ist fehlgeschlagen: {reason}",
+  "srv_launch_git_no_upstream": "{branch} hat keinen Upstream-Branch, von dem gepullt werden kann.",
+  "srv_launch_git_no_upstream_detached": "Dieser Checkout hat keinen Upstream-Branch, von dem gepullt werden kann.",
+  "srv_launch_git_pull_failed": "Der Fast-Forward von {upstream} ist fehlgeschlagen: {reason}",
+  "srv_launch_check_no_command": "Die Migrationsprüfung hat keinen Befehl zum Ausführen.",
+  "srv_launch_check_bad_pattern": "Das Muster der Migrationsprüfung ist kein gültiger regulärer Ausdruck.",
+  "srv_launch_check_timed_out": [
+    {
+      "declarations": [
+        "input command",
+        "input minutes",
+        "local minutesPlural = minutes: plural"
+      ],
+      "selectors": [
+        "minutesPlural"
+      ],
+      "match": {
+        "minutesPlural=one": "Die Migrationsprüfung „{command}“ wurde nicht innerhalb von {minutes} Minute fertig.",
+        "minutesPlural=other": "Die Migrationsprüfung „{command}“ wurde nicht innerhalb von {minutes} Minuten fertig."
+      }
+    }
+  ],
+  "srv_launch_check_not_run": "Die Migrationsprüfung „{command}“ konnte nicht ausgeführt werden.",
+  "srv_launch_check_exit_code": "Die Migrationsprüfung „{command}“ wurde mit Code {code} beendet.",
+  "srv_launch_db_compare_not_a_branch": "„{branch}“ ist kein Branch-Name, mit dem verglichen werden kann.",
+  "srv_launch_db_migrations_failed": "Die Migrationen, die dieser Branch mitbringt, konnten nicht aufgelistet werden (verglichen mit {branch}): {reason}",
+  "srv_launch_db_no_task_id": "Die Aufgabe hat keine ID, nach der ihre Datenbankkopie benannt werden könnte.",
+  "srv_launch_db_name_too_long": "Der Datenbankname „{name}“ ist zu lang für den Namen einer Kopie pro Aufgabe (mit dem Aufgabenteil höchstens {max} Zeichen).",
+  "srv_launch_db_not_a_copy_name": "„{name}“ ist nicht wie eine Kopie pro Aufgabe der Datenbank „{database}“ benannt und bleibt daher unangetastet.",
+  "srv_launch_db_name_unsafe": "Der Datenbankname in den Projekteinstellungen enthält Zeichen, aus denen sich keine Kopie pro Aufgabe machen lässt.",
+  "srv_launch_tool_timed_out": "{tool} hat das Zeitlimit überschritten",
+  "srv_launch_tool_cancelled": "{tool} wurde abgebrochen",
+  "srv_launch_tool_signal": "{tool} wurde durch {signal} beendet",
+  "srv_launch_tool_not_started": "{tool} konnte nicht gestartet werden",
+  "srv_launch_tool_exit_code": "{tool} wurde mit Code {code} beendet",
+  "srv_launch_db_copy_cancelled": "Das Kopieren der Datenbank wurde abgebrochen.",
+  "srv_launch_db_copy_not_absolute": "Die Datenbankkopie braucht einen absoluten Pfad.",
+  "srv_launch_db_sqlite_missing": "Die gemeinsame SQLite-Datenbank wurde unter {path} nicht gefunden.",
+  "srv_launch_db_sqlite_outside": "Die SQLite-Datenbank unter {path} liegt außerhalb des Projektordners, deshalb wird sie nicht kopiert.",
+  "srv_launch_db_copy_exists": "Unter {path} liegt bereits eine Datenbankkopie. Entferne sie, bevor eine neue erstellt wird.",
+  "srv_launch_db_sqlite_copy_failed": "Die SQLite-Datenbank unter {path} konnte nicht kopiert werden: {reason}",
+  "srv_launch_db_drop_no_settings": "Die Datenbankkopie „{name}“ kann nicht entfernt werden, weil die Datenbankeinstellungen des Projekts fehlen. Entferne sie von Hand.",
+  "srv_launch_db_drop_other_kind": "Die Datenbankkopie „{name}“ ist eine {kind}-Datenbank, aber laut den Projekteinstellungen ist es jetzt {current}. Sie bleibt unangetastet.",
+  "srv_launch_db_drop_not_in_launch_folder": "Die Datenbankkopie ist nicht die database.sqlite im Startordner dieser Umgebung, daher wird nichts entfernt.",
+  "srv_launch_db_drop_own_database": "Die Datenbankkopie ist die eigene Datenbank des Projekts, daher wird nichts entfernt.",
+  "srv_launch_step_no_command": "Ein Schritt hat keinen Befehl zum Ausführen",
+  "srv_launch_exit_code": "Exit-Code {code}",
+  "srv_launch_service_no_command": "{id} hat keinen Befehl zum Ausführen",
+  "srv_launch_service_no_port": "{id}: Es gibt keinen Port zum Prüfen",
+  "srv_launch_service_not_ready": "{id} wurde nicht innerhalb von {seconds} s bereit",
+  "srv_launch_service_no_windows": "{id} öffnet ein Fenster, aber auf diesem Computer kann Orqestria die Fenster der gestarteten Programme nicht sehen",
+  "srv_launch_service_no_window": "{id} hat innerhalb von {seconds} s kein Fenster geöffnet",
+  "srv_launch_app_unsupported": "Orqestria kann Programmfenster vorerst nur auf einem Mac sehen und steuern",
+  "srv_launch_app_linux_tools": "Um App-Fenster unter Linux zu sehen und zu steuern, braucht es diese Programme: {programs}. Unter Debian oder Ubuntu: sudo apt install xvfb xdotool x11-apps",
+  "srv_launch_app_helper_missing": "Orqestria kann sein Programm-Hilfswerkzeug hier nicht bauen: Installiere die Xcode Command Line Tools (xcode-select --install)",
+  "srv_launch_app_no_accessibility": "Orqestria darf Programmfenster noch nicht steuern: Erlaube Orqestria unter Systemeinstellungen › Datenschutz & Sicherheit › Bedienungshilfen",
+  "srv_launch_app_no_screen": "Orqestria darf Programmfenster noch nicht sehen: Erlaube Orqestria unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- & Systemaudioaufnahme",
+  "srv_launch_app_no_element": "Im Programm gibt es das Element {id} nicht mehr: Lies seinen Baum erneut",
+  "srv_launch_app_unknown_key": "Unbekannte Taste: {combo}",
+  "srv_launch_app_failed": "Das Programm-Hilfswerkzeug ist fehlgeschlagen: {detail}",
+  "srv_launch_app_no_window_now": "Das Programm hat gerade kein Fenster auf dem Bildschirm",
+  "srv_launch_app_not_open": "Dieser Lauf hat das Programm nicht geöffnet: Rufe zuerst app_open auf",
+  "srv_launch_device_no_sdk": "Die Android-Werkzeuge sind nicht auf diesem Computer. Installiere sie unter Projekt öffnen mit Fehlende Programme installieren.",
+  "srv_launch_device_no_phone": "Auf diesem Computer gibt es noch kein virtuelles Telefon. Fehlende Programme installieren unter Projekt öffnen legt eins an.",
+  "srv_launch_device_no_kvm": "Das virtuelle Telefon braucht die Hardware-Virtualisierung des Computers, die Orqestria hier nicht bekommt. Unter Windows braucht es Windows 11, mit eingeschalteter Virtualisierung in den Einstellungen des Computers (BIOS).",
+  "srv_launch_device_kvm_denied": "Das virtuelle Telefon darf die Virtualisierung des Computers (/dev/kvm) nicht nutzen. Unter Windows starte die Orqestria-App neu, unter Linux füg deinen Benutzer der Gruppe kvm hinzu.",
+  "srv_launch_device_no_port": "Kein freier Port für ein weiteres virtuelles Telefon: Es laufen zu viele. Schließ eins und versuch es noch einmal.",
+  "srv_launch_device_no_app": "Das App-Paket {path} ist nicht da. Die Schritte des Startrezepts sollten es zuerst bauen.",
+  "srv_launch_device_no_start": "Auf dem Telefon gibt es keine App {id} zum Starten. Prüf die App-ID im Startrezept.",
+  "srv_launch_device_failed": "Das Telefon hat es nicht ausgeführt: {detail}",
+  "srv_launch_device_text_ascii": "Auf dem Telefon lassen sich so nur lateinische Buchstaben ohne Akzente, Ziffern und Satzzeichen tippen. Für andere Zeichen tipp auf die Tastatur des Telefons.",
+  "srv_launch_app_windows_off": "Dieses Projekt erlaubt Agenten keine Programmfenster: In den Projekteinstellungen kann „{setting}“ eingeschaltet werden",
+  "srv_launch_tryout_window": "das Programm hat ein eigenes Fenster geöffnet ({title}), das ein Web-Test nicht fotografieren kann: Die Agenten prüfen es mit den Programmwerkzeugen",
+  "srv_launch_tryout_device": "die App läuft auf einem virtuellen Telefon ({app}), das ein Web-Test nicht fotografieren kann: Die Agenten prüfen sie mit den Programmwerkzeugen",
+  "srv_launch_service_no_answer": "{id} hat innerhalb von {seconds} s nicht unter {url} geantwortet. Sieh dir das Log im Tab {id} an.",
+  "srv_launch_service_server_error": "{id} antwortet unter {url} nach {seconds} s mit einem Serverfehler (HTTP {status}), die App funktioniert also noch nicht. Sieh dir das Log im Tab {id} an.",
+  "srv_launch_service_cancelled": "{id}: Start abgebrochen",
+  "srv_launch_service_not_started": "{id} konnte nicht starten: {reason}",
+  "srv_launch_service_stopped_early": "{id} wurde beendet ({how}), bevor es bereit war",
+  "srv_launch_service_bad_log_pattern": "{id}: Das Log-Muster der Bereitschaftsprüfung ist kein gültiger regulärer Ausdruck",
+  "srv_launch_service_check_outside": "{id}: Die Bereitschaftsprüfung {path} zeigt aus dem Dienst heraus",
+  "srv_launch_service_check_unusable": "{id}: Die Bereitschaftsprüfung {path} ist keine verwendbare Adresse",
+  "srv_launch_log_dep_cloned": "{dir}/ aus dem Haupt-Repository geklont",
+  "srv_launch_log_dep_copied": "{dir}/ aus dem Haupt-Repository kopiert",
+  "srv_launch_log_restored": "zurückgesetzt, was der Schritt in versionierten Dateien geändert hat: {files}",
+  "srv_launch_log_strays": "im Aufgabenordner zurückgelassen, wird beim Stoppen dieser Umgebung entfernt: {files}",
+  "srv_launch_tracked_not_restored": "Was sich in versionierten Dateien geändert hat, ließ sich nicht zurücksetzen: {files}. Prüfe sie im Aufgabenordner, bevor du mergst.",
+  "srv_launch_log_env_kept": "Der Aufgabenordner hatte eine eigene .env; sie wird aufbewahrt und beim Aufräumen dieser Umgebung zurückgelegt",
+  "srv_launch_log_env_written": ".env aus dem Haupt-Repository geschrieben",
+  "srv_launch_log_env_written_with": ".env aus dem Haupt-Repository geschrieben, für diese Aufgabe gesetzt: {keys}",
+  "srv_launch_db_copy_no_settings": "In der Haupt-.env wurden keine Datenbankeinstellungen gefunden, daher gibt es nichts zu kopieren.",
+  "srv_launch_log_db_reused": "die Datenbankkopie {name} aus dem letzten Review wird verwendet",
+  "srv_launch_log_db_dropping": "die frühere Datenbankkopie {name} wird entfernt",
+  "srv_launch_log_db_copying": "die gemeinsame Datenbank wird nach {name} kopiert",
+  "srv_launch_log_db_ready": "Datenbankkopie bereit: {name}",
+  "srv_launch_step_cancelled": "Der Schritt „{id}“ wurde abgebrochen",
+  "srv_launch_step_timed_out": [
+    {
+      "declarations": [
+        "input id",
+        "input minutes",
+        "local minutesPlural = minutes: plural"
+      ],
+      "selectors": [
+        "minutesPlural"
+      ],
+      "match": {
+        "minutesPlural=one": "Der Schritt „{id}“ wurde nicht innerhalb von {minutes} Minute fertig",
+        "minutesPlural=other": "Der Schritt „{id}“ wurde nicht innerhalb von {minutes} Minuten fertig"
+      }
+    }
+  ],
+  "srv_launch_step_not_started": "Der Schritt „{id}“ konnte nicht gestartet werden",
+  "srv_launch_step_exit_code": "Der Schritt „{id}“ ist mit Exit-Code {code} fehlgeschlagen",
+  "srv_launch_check_port_free": "Port {port} frei",
+  "srv_launch_check_ports_free": "Ports {ports} frei",
+  "srv_launch_check_port_in_use": "Port {port} ist belegt",
+  "srv_launch_check_ports_in_use": "Ports {ports} sind belegt",
+  "srv_launch_blocker_port_in_use": "Port {port} ist belegt.",
+  "srv_launch_blocker_port_held": "Port {port} ist von einem Programm belegt, das in {folder} läuft. Beende es dort oder wähle einen anderen Port und öffne dann erneut.",
+  "srv_launch_check_clean": "Arbeitsverzeichnis sauber",
+  "srv_launch_check_changed_files": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} geänderte Datei",
+        "countPlural=other": "{count} geänderte Dateien"
+      }
+    }
+  ],
+  "srv_launch_check_main_env": ".env im Haupt-Repository vorhanden",
+  "srv_launch_check_main_env_missing": "Keine .env im Haupt-Checkout",
+  "srv_launch_blocker_main_env_missing": "Die .env des Projekts fehlt im Haupt-Checkout, und die der Aufgabe kann aus nichts entstehen: Keiner der Ordner hat eine .env oder eine Vorlage dafür. Committe eine .env.example in der Aufgabe.",
+  "srv_launch_blocker_url_answers": "Unter {url} antwortet schon etwas, so könnte es mit der App der Aufgabe verwechselt werden. Gib dem Rezept eine Adresse mit {placeholder}.",
+  "srv_launch_blocker_tryout_db_url": "Die App findet ihre Datenbank über eine Adresse ({keys}), die das Ausprobieren nicht auf eine Kopie lenken kann, also liefe sie auf dem Original. Nicht ausprobiert.",
+  "srv_launch_step_env_files": "Weitere env-Dateien aus dem Haupt-Repo",
+  "srv_launch_reason_env_files": "Kopien von {files}, unverändert",
+  "srv_launch_log_env_files_copied": "{files} aus dem Haupt-Repo kopiert",
+  "srv_launch_log_env_none": "das Haupt-Repo hat keine .env: die Werte gehen in die Umgebung der App",
+  "srv_launch_check_env_ignored": ".env wird von Git ignoriert",
+  "srv_launch_check_env_not_ignored": ".env steht nicht in der .gitignore",
+  "srv_launch_check_deps": "Kein Abhängigkeitsordner ist ein Symlink",
+  "srv_launch_check_dep_symlink": "{dir} ist ein Symlink",
+  "srv_launch_check_dep_symlinks": "{dirs} sind Symlinks",
+  "srv_launch_blocker_dep_symlink": "{dir} ist im Aufgabenordner ein Symlink (die Vorschau-Phase verlinkt ihn, solange sie läuft). Eine Installation darüber würde in deinen Checkout schreiben, warte also, bis die Vorschau fertig ist.",
+  "srv_launch_blocker_copy_unnamable": "Die Datenbankkopie kann nicht nach der Datenbank des Projekts benannt werden (der Name ist für eine Kopie pro Aufgabe womöglich zu lang).",
+  "srv_launch_blocker_state_unknown": "Der Zustand deines Checkouts konnte nicht gelesen werden.",
+  "srv_launch_blocker_unmerged": "Schließ den Merge in deinem Checkout zuerst ab oder brich ihn ab.",
+  "srv_launch_blocker_need_save": "Wähle Commit oder Stash, um den Branch zu wechseln",
+  "srv_launch_warning_live_keys": "Das läuft auf deinem Rechner, aber mit den Einstellungen der Haupt-.env: Ein Schlüssel darin für einen externen Dienst (Zahlungen, E-Mail, eine API) ist der echte, also kann das, was du hier ausprobierst, dort wirklich passieren.",
+  "srv_launch_warning_live_keys_except": "Das läuft auf deinem Rechner, aber mit den Einstellungen der Haupt-.env, außer {keys}: Ein Schlüssel darin für einen externen Dienst (Zahlungen, E-Mail, eine API) ist der echte, also kann das, was du hier ausprobierst, dort wirklich passieren.",
+  "srv_launch_warning_task_dirty": "Der Worktree der Aufgabe hat nicht committete Änderungen; sie bleiben, wie sie sind.",
+  "srv_launch_warning_task_changes_section": "Diese Aufgabe ändert die {section}-Einstellungen des Rezepts.",
+  "srv_launch_warning_branch_changes_database": "Dieser Branch ändert die Datenbankeinstellungen des Rezepts.",
+  "srv_launch_warning_task_changes_url": "Diese Aufgabe ändert die Adresse, die sich öffnet: {url}.",
+  "srv_launch_warning_task_removes_url": "Diese Aufgabe entfernt die Adresse aus dem Rezept: Stattdessen öffnet sich die Adresse, die die App ausgibt.",
+  "srv_launch_warning_branch_changes_url": "Dieser Branch ändert die Adresse, die sich öffnet: {url}.",
+  "srv_launch_warning_branch_removes_url": "Dieser Branch entfernt die Adresse aus dem Rezept: Stattdessen öffnet sich die Adresse, die die App ausgibt.",
+  "srv_launch_warning_copy_off": "Ohne Datenbankkopie laufen die Migrationen dieser Aufgabe nicht: Die gemeinsame Datenbank behält ihr Schema.",
+  "srv_launch_warning_not_switched": "Läuft auf {branch}, nicht auf {defaultBranch}.",
+  "srv_launch_warning_migrations_not_run": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Diese Aufgabe bringt {count} Migration mit, aber in der .env wurden keine Datenbankeinstellungen gefunden, daher wird sie nicht ausgeführt.",
+        "countPlural=other": "Diese Aufgabe bringt {count} Migrationen mit, aber in der .env wurden keine Datenbankeinstellungen gefunden, daher werden sie nicht ausgeführt."
+      }
+    }
+  ],
+  "srv_launch_step_env": ".env aus dem Haupt-Repository",
+  "srv_launch_step_deps": "Abhängigkeiten aus dem Haupt-Repository",
+  "srv_launch_step_db_recreate": "Datenbankkopie neu erstellen",
+  "srv_launch_step_db_reused": "Datenbankkopie aus dem letzten Review",
+  "srv_launch_step_db_copy": "Eigene Datenbankkopie",
+  "srv_launch_step_commit": "Meine Änderungen committen",
+  "srv_launch_step_stash": "Meine Änderungen stashen",
+  "srv_launch_step_checkout": "Zu {branch} wechseln",
+  "srv_launch_step_pull": "Fast-Forward vom Upstream",
+  "srv_launch_detached_head": "einem Detached HEAD",
+  "srv_launch_reason_every_time": "Läuft jedes Mal",
+  "srv_launch_reason_env_unchanged": "Kopie der .env aus dem Haupt-Repository, unverändert",
+  "srv_launch_reason_env_values": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Kopie der .env aus dem Haupt-Repository mit {count} Wert für diese Aufgabe",
+        "countPlural=other": "Kopie der .env aus dem Haupt-Repository mit {count} Werten für diese Aufgabe"
+      }
+    }
+  ],
+  "srv_launch_reason_deps_missing": "Hier nicht vorhanden: {dirs} – aus dem Haupt-Repository geklont, mit Copy-on-Write, wo der Datenträger es erlaubt",
+  "srv_launch_reason_db_recreate": "Die Migrationen des Branches haben sich geändert, seit diese Kopie erstellt wurde. Beim Neuerstellen geht es wieder von der gemeinsamen Datenbank aus, und die im letzten Review angelegten Daten gehen verloren.",
+  "srv_launch_reason_db_reused": "Wird unverändert verwendet: Die Migrationen des Branches haben sich seit ihrer Erstellung nicht geändert",
+  "srv_launch_reason_db_copy": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} neue Migration → eigene Datenbankkopie, damit die gemeinsame Datenbank bleibt, wie sie ist",
+        "countPlural=other": "{count} neue Migrationen → eigene Datenbankkopie, damit die gemeinsame Datenbank bleibt, wie sie ist"
+      }
+    }
+  ],
+  "srv_launch_reason_migrations_on_copy": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} neue Migration läuft auf der Datenbankkopie",
+        "countPlural=other": "{count} neue Migrationen laufen auf der Datenbankkopie"
+      }
+    }
+  ],
+  "srv_launch_reason_copy_off": "Schalte die Datenbankkopie wieder ein, um die Migrationen dieser Aufgabe auszuführen",
+  "srv_launch_reason_no_database": "Keine Datenbankeinstellungen in der .env gefunden",
+  "srv_launch_reason_migrate_shared": "Ein Review führt nie Migrationen auf der gemeinsamen Datenbank aus",
+  "srv_launch_reason_lock_differs": "{file} weicht von der Datei im Haupt-Repository ab",
+  "srv_launch_reason_lock_changed": "{file} hat sich seit der letzten Installation hier geändert",
+  "srv_launch_reason_no_install": "Orqestria hat noch keine Installation erfasst",
+  "srv_launch_reason_scheduler_off": "Bei einer Aufgabe standardmäßig aus",
+  "srv_launch_reason_queue_on_copy": "Arbeitet auf der Datenbankkopie und kann daher keine Jobs aus der gemeinsamen Warteschlange übernehmen",
+  "srv_launch_reason_db_copy_tryout": "Eine Kopie der Datenbank, damit das Ausprobieren das Original nie berührt",
+  "srv_launch_reason_tryout_service_off": "Beim Ausprobieren aus: Er würde auf der Kopie echt handeln (Mails, Aufrufe)",
+  "srv_launch_tryout_no_app": "Die Umgebung ist bereit, aber das Startrezept hat keine Webanwendung gestartet. Ergänze den Startbefehl und die Erreichbarkeitsprüfung der Anwendung im Startrezept.",
+  "srv_launch_tryout_stopped": "Das Ausprobieren wurde gestoppt, bevor die App lief.",
+  "srv_launch_reason_queue_sync": "Jobs laufen direkt ({setting}) auf der gemeinsamen Datenbank",
+  "srv_launch_reason_check_changed": "Dieser Branch hat die Prüfung auf ausstehende Migrationen geändert",
+  "srv_launch_reason_no_check": "Das Rezept hat keine Prüfung auf ausstehende Migrationen",
+  "srv_launch_reason_check_failed": "Die Prüfung auf ausstehende Migrationen konnte nicht ausgeführt werden",
+  "srv_launch_reason_pending": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} ausstehende Migration auf deiner Datenbank",
+        "countPlural=other": "{count} ausstehende Migrationen auf deiner Datenbank"
+      }
+    }
+  ],
+  "srv_launch_reason_commit": [
+    {
+      "declarations": [
+        "input count",
+        "input where",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} geänderte Datei auf {where}: wird zuerst committet, mit deiner eigenen Identität und deinen Hooks",
+        "countPlural=other": "{count} geänderte Dateien auf {where}: werden zuerst committet, mit deiner eigenen Identität und deinen Hooks"
+      }
+    }
+  ],
+  "srv_launch_reason_stash": [
+    {
+      "declarations": [
+        "input count",
+        "input where",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} geänderte Datei auf {where}: wird zuerst gestasht, nicht versionierte Dateien eingeschlossen",
+        "countPlural=other": "{count} geänderte Dateien auf {where}: werden zuerst gestasht, nicht versionierte Dateien eingeschlossen"
+      }
+    }
+  ],
+  "srv_launch_reason_checkout": "Dein Checkout ist auf {where}, nicht auf {branch}",
+  "srv_launch_reason_pull": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} Commit hinter seinem Upstream; nur Fast-Forward, kein Merge oder Rebase",
+        "countPlural=other": "{count} Commits hinter seinem Upstream; nur Fast-Forward, kein Merge oder Rebase"
+      }
+    }
+  ],
+  "srv_launch_line_runs_in": "läuft in {path}",
+  "srv_launch_line_not_switched": "läuft auf {branch}, nicht auf {defaultBranch}",
+  "srv_launch_line_serving": "läuft bereits: nichts zu starten",
+  "srv_launch_line_serving_at": "läuft bereits unter {url}: nichts zu starten",
+  "srv_launch_line_open": "{url} in einem neuen Tab öffnen",
+  "srv_launch_line_open_printed": "die Adresse öffnen, die die App ausgibt, sobald sie bereit ist",
+  "srv_launch_line_ready": "bereit: {checks}",
+  "srv_launch_line_ready_http": "GET {url} antwortet",
+  "srv_launch_line_ready_port": "Port offen",
+  "srv_launch_line_ready_port_number": "Port {port} offen",
+  "srv_launch_line_ready_log": "Log passt zu {pattern}",
+  "srv_launch_line_env": ".env schreiben  ({values})",
+  "srv_launch_line_env_unchanged": ".env schreiben  (die aus dem Haupt-Repository, unverändert)",
+  "srv_launch_line_deps": "{command}  aus dem Haupt-Repository",
+  "srv_launch_line_the_copy": "die Datenbankkopie",
+  "srv_launch_line_db_copy": "gemeinsame Datenbank kopieren → {name}",
+  "srv_launch_line_db_recreate": "Datenbankkopie neu erstellen → {name}  (die frühere Kopie wird entfernt)",
+  "srv_launch_line_db_reused": "die Datenbankkopie {name} aus dem letzten Review verwenden",
+  "srv_launch_line_commit": "{add}, dann {commit}  (mit deiner eigenen Identität und deinen Hooks)",
+  "srv_launch_environment_not_found": "Startumgebung {id} nicht gefunden",
+  "srv_launch_shutting_down": "Orqestria wird beendet",
+  "srv_launch_already_starting": "Diese Umgebung startet bereits",
+  "srv_launch_already_running": "Diese Umgebung läuft bereits",
+  "srv_launch_plan_changed": "Der Plan hat sich geändert; prüf ihn noch einmal",
+  "srv_launch_already_serving_url": "Läuft bereits unter {url}",
+  "srv_launch_already_serving_port": "Läuft bereits auf Port {port}",
+  "srv_launch_commit_message_needed": "Schreib eine Commit-Nachricht, um deine Änderungen zuerst zu committen",
+  "srv_launch_task_not_in_project": "Arbeitselement in diesem Projekt nicht gefunden",
+  "srv_launch_no_worktree": "Diese Aufgabe hat keinen Worktree zum Starten",
+  "srv_launch_no_recipe": "Dieses Projekt hat kein Startrezept, und es konnte keins erkannt werden. Füge eins unter „Rezept bearbeiten“ hinzu.",
+  "srv_launch_task_not_finished": "Nur eine fertige Aufgabe, die noch nicht gemergt ist, kann geöffnet werden",
+  "srv_launch_capacity": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Es läuft bereits {count} Aufgabenumgebung. Stopp sie, um diese zu starten.",
+        "countPlural=other": "Es laufen bereits {count} Aufgabenumgebungen. Stopp eine, um diese zu starten."
+      }
+    }
+  ],
+  "srv_launch_capacity_oldest": [
+    {
+      "declarations": [
+        "input count",
+        "input title",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Es läuft bereits {count} Aufgabenumgebung. Stopp sie, um diese zu starten; es ist „{title}“.",
+        "countPlural=other": "Es laufen bereits {count} Aufgabenumgebungen. Stopp eine, um diese zu starten; die älteste ist „{title}“."
+      }
+    }
+  ],
+  "srv_launch_retry_not_failed": "Nur ein fehlgeschlagener Schritt kann wiederholt werden; starte die Umgebung neu",
+  "srv_launch_skip_not_failed": "Nur ein fehlgeschlagener Schritt kann übersprungen werden; starte die Umgebung neu",
+  "srv_launch_restart_not_running": "Nur eine laufende Umgebung kann neu gestartet werden; starte sie über den Plan",
+  "srv_launch_log_seconds": "{seconds} s",
+  "srv_launch_log_service_stopped": "{id} wurde beendet ({how})",
+  "srv_launch_service_stopped_running": "{id} wurde während des Laufs beendet ({how})",
+  "srv_launch_log_strays_removed": "entfernt, was die Schritte im Aufgabenordner zurückgelassen haben: {files}",
+  "srv_launch_cleanup_strays_failed": "Was die Schritte im Aufgabenordner zurückgelassen haben, konnte nicht entfernt werden: {reason}",
+  "srv_launch_cleanup_placed_failed": "Was Orqestria in den Aufgabenordner gelegt hat, konnte nicht entfernt werden: {reason}",
+  "srv_launch_cleanup_drop_failed": "Die Datenbankkopie {name} konnte nicht entfernt werden: {reason}",
+  "srv_launch_send_back_not_task": "Dieser Fehler kommt nicht aus den eigenen Änderungen der Aufgabe, daher gibt es nichts zurückzuschicken",
+  "srv_launch_send_back_sent": "Mit diesem Log an die Aufgabe zurückgeschickt: {effect}.",
+  "srv_launch_send_back_comment": "Dieses Log wurde der Aufgabe als Kommentar hinzugefügt. Die Aufgabe hat keinen offenen Lauf, daher liest es ihr nächster Lauf.",
+  "srv_launch_send_back_step_failed": "„Projekt öffnen“ konnte den Branch dieser Aufgabe nicht starten: Der Schritt „{id}“ ist fehlgeschlagen.",
+  "srv_launch_send_back_service_failed": "„Projekt öffnen“ konnte den Branch dieser Aufgabe nicht starten: Der Dienst „{id}“ ist fehlgeschlagen.",
+  "srv_launch_send_back_command": "Befehl: {command}",
+  "srv_launch_send_back_error": "Fehler: {error}",
+  "srv_launch_send_back_log": "Ende des Logs:",
+  "srv_launch_check_programs": "Die Programme, die das Projekt ausführt, sind installiert",
+  "srv_launch_check_programs_missing": "Fehlt: {programs}",
+  "srv_launch_blocker_programs": "Installiere zuerst die fehlenden Programme: {programs}.",
+  "srv_launch_blocker_programs_manual": "Diese kann Orqestria nicht installieren: {programs}. Installiere sie selbst, oder wenn sie schon auf diesem Computer sind, zeig mit Suchen, wo sie liegen.",
+  "srv_launch_program_not_carried": "{path} enthält das Programm {name} nicht. Wähl die App, die {name} enthält, oder die Programmdatei selbst.",
+  "srv_launch_program_dialog_prompt": "Wo ist {name}? Wähl seine App oder die Programmdatei.",
+  "srv_launch_program_no_dialog": "Das Suchen eines Programms öffnet einen Mac-Dialog. Auf diesem Computer leg stattdessen den Ordner von {name} in den PATH.",
+  "srv_launch_tools_timed_out": "Die Installation von {tool} hat länger als {minutes} Minuten gedauert und wurde abgebrochen.",
+  "srv_launch_tools_failed": "Die Installation von {tool} wurde mit dem Exit-Code {code} beendet. Die Ausgabe zeigt, warum.",
+  "srv_launch_tools_still_missing": "Die Installationen sind fertig, aber diese Programme werden noch nicht gefunden: {programs}.",
+  "srv_launch_tools_could_not_start": "Das Installationsprogramm konnte nicht starten: {error}",
+  "srv_launch_tools_no_install": "Es wurde noch keine Programminstallation gestartet.",
+  "srv_launch_env_reference_invalid": "Eine Umgebungsvariable in {key} lässt sich nicht auflösen. Prüfe ihre Verweise auf fehlende Definitionen, Zyklen oder nicht unterstützte Syntax.",
+  "srv_launch_check_environment": "Entwicklungsumgebung",
+  "srv_launch_check_environment_gap": "Wird vor dem Start ergänzt: {tools}, etwa {size} MB.",
+  "srv_launch_check_environment_gap_approval": "Wird vor dem Start ergänzt: {tools}. Dein Computer fragt einmal nach einer Freigabe.",
+  "srv_launch_blocker_environment": "Nichts kann {tools} bereitstellen, deshalb kann das Projekt nicht starten.",
+  "srv_launch_log_environment": "Die Entwicklungsumgebung wird vorbereitet …",
+  "srv_launch_log_environment_ready": "Die Entwicklungsumgebung ist bereit.",
+  "srv_launch_log_handed_to_agent": "Ein Agent hat diesen Fehler zum Beheben bekommen: sieh im Agenten-Hub nach.",
+  "srv_launch_environment_not_skippable": "Die Entwicklungsumgebung lässt sich nicht überspringen, ohne sie kann kein Schritt laufen. Versuch es stattdessen erneut.",
+  "srv_launch_blocker_environment_unverified": "{tools} lässt sich erst nachschlagen, wenn die Entwicklungsumgebung eingerichtet ist. Richte sie auf der Seite System ein und öffne das Projekt dann erneut.",
+  "srv_launch_setup_task_title": "Projekt startklar machen",
+  "srv_launch_setup_opening": "Mach dieses Projekt mit „Projekt öffnen“ startklar: Wenn ich darauf drücke, soll es auf diesem Computer starten und seine Seite zeigen. Bereite vor, was es braucht, probier es mit „Öffnen“ aus, prüf, ob es antwortet, und behebe, was nicht klappt. Ändere nicht, was das Projekt tut, und fass keine vorhandenen Daten an.",
+  "srv_launch_setup_opening_failure": "„Projekt öffnen“ ist mit diesem Fehler stehen geblieben:",
+  "srv_launch_managed_missing": "Der Dienst {id} kann nicht starten: {binary} ist nicht in der Entwicklungsumgebung. Bereite die Umgebung erneut vor.",
+  "srv_launch_managed_not_ready": "Der Dienst {id} war nach {seconds} s nicht bereit. Sieh dir das Log der Einrichtung an.",
+  "srv_launch_managed_not_ours": "Auf Port {port} antwortet etwas anderes, nicht der von Orqestria gestartete Dienst {id}.",
+  "srv_launch_log_managed_ready": "{id} läuft auf 127.0.0.1:{port}.",
+  "srv_launch_log_managed_external": "Die .env des Projekts lenkt Redis auf {host}, deshalb bekommt es den lokalen Dienst {id} nicht. Wenn du den lokalen nutzen willst, ändere das in der .env.",
+  "srv_launch_recipe_when_missing": "muss einen Pfad im Projektordner nennen, z. B. missing:.env",
+  "srv_launch_reason_install_missing": "{dir} ist noch nicht da – wird jetzt installiert",
+  "srv_launch_reason_path_missing": "{path} ist noch nicht da",
+  "srv_launch_reason_migrate_first_setup": "Ersteinrichtung: Die Migrationen laufen nach der Installation",
+  "srv_launch_step_env_template": ".env aus {file} anlegen",
+  "srv_launch_reason_env_template": "Dieser Ordner hat noch keine .env: Sie wird aus der Vorlage des Projekts angelegt, nie über eine vorhandene",
+  "srv_launch_log_file_kept": "{file} ist schon da und bleibt unverändert",
+  "srv_launch_log_file_copied": "{to} aus {from} angelegt",
+  "srv_launch_app_service_not_skippable": "{id} stellt die App bereit, ohne ihn würde sich nichts öffnen. Versuch es stattdessen erneut oder lass einen Agenten es beheben.",
+  "srv_launch_check_main_env_own": "Keine .env im Haupt-Checkout: die eigene der Aufgabe wird verwendet",
+  "srv_launch_check_main_env_recipe": "Noch keine .env: ein Schritt des Rezepts erstellt sie",
+  "srv_launch_check_main_env_template": "Noch keine .env: die der Aufgabe entsteht aus {file}",
+  "srv_launch_reason_env_from_template": "Das Projekt hat noch keine .env, deshalb entsteht die der Aufgabe aus {file} mit den Werten dieser Aufgabe",
+  "srv_launch_port_invalid": "Der Port muss eine ganze Zahl von 1 bis 65535 sein.",
+  "srv_launch_db_initialization_changed": "Die Datenbankpfade haben sich geändert oder enthalten aufbewahrte Daten. Es wurde keine neue Vorschaudatenbank erstellt; vorhandene Daten wurden nicht verändert.",
+  "srv_launch_step_db_initialize": "Neue isolierte Aufgabendatenbank",
+  "srv_launch_reason_db_initialize": "Das Rezept startet diese Aufgabe mit einer leeren privaten Datenbank. Seine Schritte und Dienste bereiten sie vor; die Quelldatenbank bleibt unverändert.",
+  "srv_launch_reason_db_initialize_migrations": "Die isolierte Aufgabendatenbank mit den wiederholbaren Migrationen des Rezepts vorbereiten",
+  "srv_launch_line_db_initialize": "neue leere Aufgabendatenbank erstellen → {name}; die Vorbereitung des Rezepts ausführen",
+  "srv_launch_log_db_initializing": "neue leere isolierte Aufgabendatenbank erstellen: {name}; die Quelldatenbank bleibt unverändert",
+  "srv_launch_log_db_initialized": "neue leere Aufgabendatenbank bereit für die Vorbereitung: {name}",
+  "srv_launch_discovery_task_title": "Das Projekt kennenlernen",
+  "srv_launch_discovery_opening": "Lerne dieses Projekt kennen, das ich gerade mit seinem eigenen Code hinzugefügt habe: Mach es mit „Projekt öffnen“ startklar (wenn ich darauf drücke, soll es auf diesem Computer starten und seine Seite zeigen), und wenn es Bildschirme hat, die Menschen ansehen, öffne sie, mach Screenshots der wichtigsten und schlag eine Design-Beschreibung vor, wie es heute aussieht. Ändere nicht, was das Projekt tut, und fass keine vorhandenen Daten an."
+}

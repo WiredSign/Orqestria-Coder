@@ -1,0 +1,8 @@
+Vercel CLI 65.0.0
+Deploying orqestria-spike
+  Inspect         https://vercel.com/example-team/orqestria-spike/JA4hifFsFJsAn4H2MbrKSDfmWjGH
+  Production      https://orqestria-spike-mpwnwgjne-example-team.vercel.app
+Building…
+[2K[1A[2K[G  Production      https://orqestria-spike-mpwnwgjne-example-team.vercel.app
+Completing…
+▲ Aliased         https://orqestria-spike.vercel.app

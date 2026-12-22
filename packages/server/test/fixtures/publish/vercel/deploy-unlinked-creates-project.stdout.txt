@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_BuDrFSLRRiLA4dwctpaBWk4EB2ao",
+    "url": "https://nolink-7a8ehufh9-example-team.vercel.app",
+    "productionUrl": "https://nolink-sable.vercel.app",
+    "inspectorUrl": "https://vercel.com/example-team/nolink/BuDrFSLRRiLA4dwctpaBWk4EB2ao",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_BuDrFSLRRiLA4dwctpaBWk4EB2ao",
+    "buildMachine": {
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment nolink-7a8ehufh9-example-team.vercel.app ready. Production URL: https://nolink-sable.vercel.app",
+  "hint": "This is the project’s first deployment, so it was assigned to production. Future deployments will be preview deployments unless you use --prod.",
+  "next": [
+    {
+      "command": "vercel curl https://nolink-sable.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect nolink-7a8ehufh9-example-team.vercel.app --non-interactive -Q <global-config>",
+      "when": "Inspect deployment"
+    }
+  ]
+}

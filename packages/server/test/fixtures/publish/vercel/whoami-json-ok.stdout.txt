@@ -1,0 +1,21 @@
+{
+  "team": {
+    "id": "team_exampleExampleExample00",
+    "slug": "example-team",
+    "name": "example-team's projects",
+    "plan": "hobby"
+  },
+  "plan": "hobby",
+  "username": "example-team",
+  "email": "example@example.com",
+  "name": null,
+  "teams": [
+    {
+      "id": "team_exampleExampleExample00",
+      "slug": "example-team",
+      "name": "example-team's projects"
+    }
+  ],
+  "linkedProject": null,
+  "cliVersion": "65.0.0"
+}

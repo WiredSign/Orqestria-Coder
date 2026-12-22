@@ -1,0 +1,40 @@
+{
+  "name": "@orqestria/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ContentTrail-derived board, presence and project-switcher UI for the Orqestria workspace",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "predev": "node --disable-warning=ExperimentalWarning ../i18n/src/build.ts --silent",
+    "dev": "vite",
+    "prebuild": "node --disable-warning=ExperimentalWarning ../i18n/src/build.ts --silent",
+    "build": "vite build",
+    "test": "vitest run",
+    "pretypecheck": "node --disable-warning=ExperimentalWarning ../i18n/src/build.ts --silent",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/sortablejs": "^1.15.9",
+    "@types/turndown": "^5.0.6",
+    "happy-dom": "^21.0.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "@orqestria/i18n": "0.1.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/montserrat": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "boxicons": "^2.1.4",
+    "marked": "^15.0.12",
+    "pdfjs-dist": "6.4.299",
+    "quill": "2.0.2",
+    "sortablejs": "^1.15.7",
+    "turndown": "^7.2.4"
+  }
+}

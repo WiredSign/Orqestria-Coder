@@ -1,0 +1,5 @@
+Vercel CLI 65.0.0
+Fetching domain orqestria-spike-s1-7q3x.com under example-team
+WARNING! The domain is currently used by 1 project.
+? Are you sure you want to remove "orqestria-spike-s1-7q3x.com"? (y/N)[72G
+[?25h

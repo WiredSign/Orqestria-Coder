@@ -1,0 +1,19 @@
+{
+  "srv_githost_not_configured": "Sign-in is not available yet. The app publisher needs to configure this provider’s public OAuth client ID.",
+  "srv_githost_sign_in_required": "Sign in to this Git provider again to continue.",
+  "srv_githost_request_failed": "The Git provider could not complete the request. Check your connection and try again.",
+  "srv_githost_access_denied": "Access was not approved. You can start sign-in again.",
+  "srv_githost_session_missing": "This sign-in session is no longer available. Start sign-in again.",
+  "srv_githost_invalid_repository": "Choose a writable GitHub, GitLab or Bitbucket repository using its secure HTTPS address.",
+  "srv_githost_repository_unavailable": "This repository is unavailable or your account cannot push to it.",
+  "srv_githost_invalid_name": "Use 1–100 letters, numbers, dots, hyphens or underscores for the repository name. Start with a letter or number.",
+  "srv_githost_create_conflict": "A repository with this name already exists and cannot be used as a new private repository. Choose another name or select an existing repository.",
+  "srv_githost_create_unknown": "The provider has not confirmed whether the repository was created. Check your provider account. Trying again will check for the repository before creating anything.",
+  "srv_githost_git_failed": "The Git operation could not be completed. Check your connection, repository access and branch protection, then try again.",
+  "srv_githost_storage_failed": "The Git provider connection could not be saved securely. Check access to the Orqestria data folder and try again.",
+  "srv_githost_account_changed": "Your Git provider account changed. Review the repository choice again before continuing.",
+  "srv_githost_bitbucket_broker_invalid": "The Bitbucket sign-in service address must use HTTPS or a local loopback address.",
+  "srv_githost_bitbucket_invalid_token": "Paste a valid Bitbucket API token without spaces or line breaks.",
+  "srv_githost_bitbucket_browser_unavailable": "Bitbucket browser sign-in is not available yet. You can connect with an API token.",
+  "srv_githost_bitbucket_workspace_required": "Choose a Bitbucket workspace before selecting or creating a repository."
+}

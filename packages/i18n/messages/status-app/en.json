@@ -1,0 +1,6 @@
+{
+  "status_app_endpoint_invalid": "Enter a public HTTPS endpoint without credentials, query parameters or a fragment.",
+  "status_app_response_invalid": "The application returned an invalid or expired measurement.",
+  "status_app_connection_failed": "The application measurement could not be reached within 10 seconds.",
+  "status_app_token_invalid": "Use a random token containing 32–512 letters, digits, hyphens or underscores."
+}

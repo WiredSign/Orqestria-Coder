@@ -1,0 +1,84 @@
+/* ContentTrail's AI ghost cursor (partials/ai-ghost-cursor.blade.php), kept as it looks there. */
+.ai-ghost-cursor {
+  position: fixed;
+  z-index: 999999;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  will-change: transform, opacity;
+}
+
+.ai-ghost-cursor__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-ghost-cursor__arrow {
+  transform: rotate(-15deg);
+  filter: drop-shadow(0 6px 10px rgba(99, 102, 241, 0.4));
+  margin-top: -8px;
+  margin-left: -8px;
+}
+
+/* The agent's portrait and name riding on the cursor. */
+.ai-ghost-cursor__badge {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px 4px 4px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(139, 92, 246, 0.1) inset;
+}
+
+.ai-ghost-cursor__avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.15);
+}
+
+.ai-ghost-cursor__avatar img {
+  width: 20px;
+  height: auto;
+  object-fit: contain;
+}
+
+.ai-ghost-cursor__avatar img.is-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ai-ghost-cursor__name {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* The element the cursor points at. */
+.ai-guide-target {
+  transition: all 0.3s;
+  background-color: rgba(139, 92, 246, 0.1) !important;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.3) !important;
+}

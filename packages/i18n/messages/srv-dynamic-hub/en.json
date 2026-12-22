@@ -1,0 +1,15 @@
+{
+  "srv_dynamic_hub_scope_required": "Dynamic work needs observable acceptance outcomes and an epic with tasks at depth two.",
+  "srv_dynamic_hub_roadmap_unavailable": "The Roadmap is unavailable, so this proposal could not be saved.",
+  "srv_dynamic_hub_outside_reserve": "This work is outside the remaining reserve or does not serve an original acceptance outcome. It is a proposal awaiting your decision.",
+  "srv_dynamic_hub_business_waiting": "The business check still needs evidence or your confirmation.",
+  "srv_dynamic_hub_business_question": "Does the completed result meet the agreed project goals?",
+  "srv_dynamic_hub_business_yes": "Meets the goals",
+  "srv_dynamic_hub_business_no": "Not yet",
+  "srv_dynamic_hub_business_incomplete": "The business check could not prove every agreed outcome. The task remains open.",
+  "srv_dynamic_hub_business_budget": "The original execution budget has no capacity left for the business check.",
+  "srv_dynamic_hub_reserve_added": "Added “{title}” from the original reserve to prove acceptance outcome {criterion}.",
+  "srv_dynamic_hub_independent_reviewer": "Independent reviewer",
+  "srv_dynamic_hub_business_person_proof": "Human review confirmed that the delivered result meets this agreed outcome: {outcome}",
+  "srv_dynamic_hub_business_missing": "These agreed outcomes still have no proof: {outcomes}."
+}

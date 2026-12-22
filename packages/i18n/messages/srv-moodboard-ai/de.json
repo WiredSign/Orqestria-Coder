@@ -1,0 +1,15 @@
+{
+  "srv_moodboard_ai_invalid": "Prüfe die Moodboard-Anfrage und versuche es erneut.",
+  "srv_moodboard_ai_empty": "Wähle mindestens eine Referenz aus, bevor du den Stil zusammenfassen lässt.",
+  "srv_moodboard_ai_busy": "Für dieses Projekt läuft bereits eine Moodboard-Anfrage.",
+  "srv_moodboard_ai_conflict": "Diese Anfrage-ID wurde bereits mit anderem Inhalt verwendet.",
+  "srv_moodboard_ai_failed": "Die Designanfrage ist fehlgeschlagen. Prüfe die Eingaben und versuche es erneut.",
+  "srv_moodboard_ai_interrupted": "Die vorherige Anfrage wurde unterbrochen. Ihr Ergebnis ist unklar; prüfe es, bevor du eine neue Anfrage startest.",
+  "srv_moodboard_ai_budget": "Diese Anfrage hat ihr Zeit- oder Ausführungslimit erreicht.",
+  "srv_moodboard_ai_unavailable": "Keines der konfigurierten Modelle ist für diese Anfrage verfügbar.",
+  "srv_moodboard_ai_stale": "Das Design oder die ausgewählten Referenzen haben sich geändert. Starte eine neue Zusammenfassung mit der aktuellen Auswahl.",
+  "srv_moodboard_ai_cancelled": "Die Anfrage wurde abgebrochen.",
+  "srv_moodboard_ai_waiting": "Warte darauf, dass ein konfiguriertes Modell verfügbar wird.",
+  "srv_moodboard_ai_no_results": "Es wurden keine neuen nutzbaren UI/UX-Bilder gefunden. Nicht verfügbare Bilder, Sammlungsseiten und Duplikate wurden übersprungen. Suche nach einem konkreteren Thema oder füge eigene Bilder hinzu.",
+  "srv_moodboard_ai_authority_changed": "Das Projekt oder der zugewiesene Agent wurde geändert oder deaktiviert. Starte bei Bedarf eine neue Anfrage."
+}

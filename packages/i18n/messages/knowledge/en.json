@@ -1,0 +1,371 @@
+{
+  "knowledge_type_spec": "Specification",
+  "knowledge_type_architecture": "Architecture",
+  "knowledge_type_adr": "ADR",
+  "knowledge_type_ux": "UX notes",
+  "knowledge_type_impl_plan": "Implementation plan",
+  "knowledge_type_impl_note": "Implementation note",
+  "knowledge_type_bug": "Bug",
+  "knowledge_type_spike": "Spike decision",
+  "knowledge_type_plan": "Plan",
+  "knowledge_type_note": "Note",
+  "knowledge_type_devlog": "Development log",
+  "knowledge_no_project_title": "No project selected",
+  "knowledge_no_project_body": "Pick a project in the sidebar.",
+  "knowledge_page_lead": "Approved specifications, designs, ADRs and notes of this project. Agents read them as context; work built on an older version is flagged.",
+  "knowledge_search_placeholder": "Search specifications, designs, ADRs, notes…",
+  "knowledge_search_graph_placeholder": "Highlight documents, topics, work items…",
+  "knowledge_search_label": "Search the knowledge base",
+  "knowledge_type_filter_label": "Document type",
+  "knowledge_type_filter_all": "All types",
+  "knowledge_view_label": "View",
+  "knowledge_view_list": "List",
+  "knowledge_view_graph": "Graph",
+  "knowledge_new_document": "New document",
+  "knowledge_open_document": "Open document",
+  "knowledge_open_work_item": "Open work item",
+  "knowledge_list_no_documents": "No documents yet",
+  "knowledge_list_no_matches": "No matching documents",
+  "knowledge_list_no_matches_hint": "Try other words; search ignores accents and matches word beginnings.",
+  "knowledge_list_empty_hint": "Approved specifications, designs, ADRs and implementation notes appear here as the agents finish phases.",
+  "knowledge_list_version": "Version",
+  "knowledge_list_updated": "Updated",
+  "knowledge_list_thumb_title": "Show in the knowledge graph",
+  "knowledge_list_thumb_label": "Show “{title}” in the knowledge graph",
+  "knowledge_badge_approved": "Approved",
+  "knowledge_badge_human": "Edited by a person",
+  "knowledge_badge_outdated": "Looks outdated",
+  "knowledge_outdated_title": "This document looks outdated",
+  "knowledge_outdated_by_review": "{item}’s knowledge review",
+  "knowledge_outdated_by_update": "{item}’s knowledge update",
+  "knowledge_outdated_by": "Flagged",
+  "knowledge_outdated_dismiss": "Dismiss",
+  "knowledge_outdated_dismiss_label": "Dismiss the flag: {reason}",
+  "knowledge_badge_proposals": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} proposal",
+        "countPlural=other": "{count} proposals"
+      }
+    }
+  ],
+  "knowledge_badge_stale": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} stale work item",
+        "countPlural=other": "{count} stale work items"
+      }
+    }
+  ],
+  "knowledge_consistency_check": "Check consistency",
+  "knowledge_consistency_title": "Consistency check — {result} in {documents} documents",
+  "knowledge_consistency_findings": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} finding",
+        "countPlural=other": "{count} findings"
+      }
+    }
+  ],
+  "knowledge_consistency_no_findings": "no findings",
+  "knowledge_consistency_ok": "Documents match the code on the default and task branches, and the accepted requirements.",
+  "knowledge_diff_none": "No differences.",
+  "knowledge_diff_label": "{added} lines added, {removed} removed",
+  "knowledge_diff_too_large": "(too large for a line diff)",
+  "knowledge_doc_back": "All documents",
+  "knowledge_doc_tab_document": "Document",
+  "knowledge_doc_tab_revisions": "Revisions ({count})",
+  "knowledge_doc_tab_proposals": "Proposals ({count})",
+  "knowledge_doc_protected": "A person edited this document, so agents cannot overwrite it. What they would write instead waits under Proposals.",
+  "knowledge_doc_image_label": "Show {name} full size",
+  "knowledge_doc_no_text": "This document has no text yet.",
+  "knowledge_doc_allow_agents": "Allow agent updates",
+  "knowledge_doc_protect": "Protect from agents",
+  "knowledge_goals_draft_note": "The team drafted these goals from the brief, and the agents plan by them. Confirm them if they are right, or edit them: saving your version confirms it too.",
+  "knowledge_goals_confirm": "Confirm goals",
+  "knowledge_doc_provenance": "Provenance",
+  "knowledge_doc_editor_placeholder": "Write the document.",
+  "knowledge_doc_editor_label": "Document text",
+  "knowledge_doc_no_pictures": "Pictures cannot be added to a Knowledge Base document",
+  "knowledge_doc_save_version": "Save as a new version",
+  "knowledge_doc_discard_confirm": "Discard the changes to this document?",
+  "knowledge_doc_editing": "Editing v{version}. Saving protects the document from agent overwrites.",
+  "knowledge_provenance_edited_by": "Edited by",
+  "knowledge_provenance_a_person": "a person",
+  "knowledge_provenance_accepted_by": "Proposal accepted by",
+  "knowledge_provenance_phase": "Phase",
+  "knowledge_provenance_reviews": "Reviews",
+  "knowledge_provenance_artifact": "Artifact",
+  "knowledge_provenance_commit": "Commit",
+  "knowledge_provenance_extracted_from": "Extracted from",
+  "knowledge_provenance_built_on": "Built on",
+  "knowledge_provenance_same_content": "Same content as",
+  "knowledge_provenance_content_hash": "Content hash",
+  "knowledge_provenance_task": "Task",
+  "knowledge_provenance_chat": "Chat",
+  "knowledge_provenance_lead": "Lead agent",
+  "knowledge_provenance_open_task": "Open the task",
+  "knowledge_provenance_open_chat": "Open the conversation in the Agent Hub",
+  "knowledge_provenance_open_agent": "Open the profile of {name}",
+  "knowledge_provenance_open_commit": "Open this commit on the Git page",
+  "knowledge_developments_title": "Developments",
+  "knowledge_developments_wrote": "Wrote or updated",
+  "knowledge_developments_built_on": "Built on",
+  "knowledge_developments_version": "v{version}",
+  "knowledge_developments_version_stale": "v{version}, now stale",
+  "knowledge_developments_open": "Open on the Git page",
+  "knowledge_developments_none": "No development has written or built on this document yet.",
+  "knowledge_developments_failed": "The developments could not be loaded.",
+  "knowledge_revisions_edited_by": "edited by {name}",
+  "knowledge_revisions_accepted_by": "proposal accepted by {name}",
+  "knowledge_revisions_approved_in": "approved in {phase}",
+  "knowledge_revisions_written": "written",
+  "knowledge_revisions_compare": "Compare with v{version}",
+  "knowledge_proposals_empty": "No proposals. Agents propose changes here only when a person has edited the document.",
+  "knowledge_proposals_on": "Proposal on v{version}",
+  "knowledge_proposals_from": "from {phase}",
+  "knowledge_proposals_pending": "Pending",
+  "knowledge_proposals_accepted_by": "Accepted by {name}",
+  "knowledge_proposals_rejected_by": "Rejected by {name}",
+  "knowledge_proposals_accept": "Accept as new version",
+  "knowledge_proposals_reject": "Reject",
+  "knowledge_new_heading": "New project document",
+  "knowledge_new_lead": "Project-wide documents are given to every work item of this project as context. They are protected from agent overwrites.",
+  "knowledge_new_title": "Title",
+  "knowledge_new_title_placeholder": "e.g. Coding conventions, Deployment architecture",
+  "knowledge_new_type": "Type",
+  "knowledge_new_content": "Content",
+  "knowledge_new_editor_placeholder": "Write the document. Agents get it as context on every work item of this project.",
+  "knowledge_new_markdown_hint": "Markdown works here (# Heading, **bold**, lists, `code`); tables and images need the Markdown view. Without a title, the first # heading names the document.",
+  "knowledge_new_draft_back": "Your unsaved draft is back.",
+  "knowledge_new_start_over": "Start over",
+  "knowledge_new_similar_one": "A similar document exists:",
+  "knowledge_new_similar_many": "Similar documents exist:",
+  "knowledge_new_open_instead": "Open “{title}” instead",
+  "knowledge_new_draft_note": "Closing keeps the text as a draft",
+  "knowledge_new_shortcut_creates": "creates",
+  "knowledge_new_create": "Create document",
+  "knowledge_new_error_title": "Give the document a title, or start the text with a # heading.",
+  "knowledge_new_error_content": "Write the content of the document; headings alone give the agents nothing to go on.",
+  "knowledge_new_hint_note": "Conventions and facts every agent should know",
+  "knowledge_new_hint_architecture": "Components, data flow and boundaries",
+  "knowledge_new_hint_adr": "One decision, its context and consequences",
+  "knowledge_new_hint_ux": "Users, flows and interface rules",
+  "knowledge_new_hint_spec": "What to build and how to tell it works",
+  "knowledge_new_outline_overview": "Overview",
+  "knowledge_new_outline_components": "Components",
+  "knowledge_new_outline_data_flow": "Data flow",
+  "knowledge_new_outline_constraints": "Constraints",
+  "knowledge_new_outline_context": "Context",
+  "knowledge_new_outline_decision": "Decision",
+  "knowledge_new_outline_consequences": "Consequences",
+  "knowledge_new_outline_users_goals": "Users and goals",
+  "knowledge_new_outline_flows": "Flows",
+  "knowledge_new_outline_interface_rules": "Interface rules",
+  "knowledge_new_outline_goal": "Goal",
+  "knowledge_new_outline_requirements": "Requirements",
+  "knowledge_new_outline_out_of_scope": "Out of scope",
+  "knowledge_new_outline_acceptance": "Acceptance criteria",
+  "knowledge_graph_drawing": "Drawing the knowledge graph…",
+  "knowledge_graph_load_failed": "The knowledge graph could not be loaded",
+  "knowledge_graph_empty_hint": "The map fills up as the agents approve specifications, designs, ADRs and notes, or as you add documents.",
+  "knowledge_graph_failed_hint": "The list view still has every document.",
+  "knowledge_graph_label": "Knowledge graph",
+  "knowledge_graph_title": "Knowledge map",
+  "knowledge_graph_help": "Drag a node to move it, scroll to zoom, click a document or work item to open it.",
+  "knowledge_graph_canvas_label": "Knowledge graph: {nodes} and {links}. Plus and minus zoom, arrow keys pan, 0 fits the graph. The list view has the same documents.",
+  "knowledge_graph_nodes": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} node",
+        "countPlural=other": "{count} nodes"
+      }
+    }
+  ],
+  "knowledge_graph_links": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} link",
+        "countPlural=other": "{count} links"
+      }
+    }
+  ],
+  "knowledge_graph_documents": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} document",
+        "countPlural=other": "{count} documents"
+      }
+    }
+  ],
+  "knowledge_graph_in_documents": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "in {count} document",
+        "countPlural=other": "in {count} documents"
+      }
+    }
+  ],
+  "knowledge_graph_centred": [
+    {
+      "declarations": [
+        "input label",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Centred on {label} and its {count} neighbour.",
+        "countPlural=other": "Centred on {label} and its {count} neighbours."
+      }
+    }
+  ],
+  "knowledge_graph_legend": "Legend",
+  "knowledge_graph_project": "Project",
+  "knowledge_graph_topic": "Topic",
+  "knowledge_graph_work_item": "Work item",
+  "knowledge_graph_doc_type": "Document type",
+  "knowledge_graph_stale_legend": "Built on an older version",
+  "knowledge_graph_stat_nodes": "nodes",
+  "knowledge_graph_stat_links": "links",
+  "knowledge_graph_stat_documents": "documents",
+  "knowledge_graph_zoom_in": "Zoom in",
+  "knowledge_graph_zoom_out": "Zoom out",
+  "knowledge_graph_fit": "Fit the graph",
+  "knowledge_graph_hint_fit": "Click to fit the graph",
+  "knowledge_graph_hint_list_type": "Click to list these documents",
+  "knowledge_graph_hint_search_topic": "Click to search the documents for it",
+  "knowledge_graph_hint_open_work_item": "Click to open the work item",
+  "knowledge_graph_hint_open_document": "Click to open the document",
+  "knowledge_graph_work_item_kind": "Work item · {type}",
+  "knowledge_graph_archived": "archived",
+  "knowledge_graph_updated": "updated {time}",
+  "knowledge_graph_human": "edited by a person",
+  "knowledge_graph_rel_has_type": "{from} has documents of type {to}",
+  "knowledge_graph_rel_contains": "{from} contains {to}",
+  "knowledge_graph_rel_mentions": "{from} mentions {to}",
+  "knowledge_graph_rel_written_for": "{from} was written for {to}",
+  "knowledge_graph_rel_read_by": "{from} is read by {to}",
+  "knowledge_graph_rel_read_by_stale": "{from} is read, at an older version, by {to}",
+  "knowledge_graph_rel_pinned_by": "{from} is pinned by {to}",
+  "knowledge_graph_rel_built_on": "{from} is built on {to}",
+  "knowledge_graph_rel_parent": "{from} is the parent of {to}",
+  "knowledge_editor_uploading": "Uploading image…",
+  "knowledge_editor_bold": "Bold",
+  "knowledge_editor_italic": "Italic",
+  "knowledge_editor_underline": "Underline",
+  "knowledge_editor_strike": "Strikethrough",
+  "knowledge_editor_quote": "Quote",
+  "knowledge_editor_code_block": "Code block",
+  "knowledge_editor_numbered_list": "Numbered list",
+  "knowledge_editor_bulleted_list": "Bulleted list",
+  "knowledge_editor_link": "Link",
+  "knowledge_editor_clear_formatting": "Clear formatting",
+  "knowledge_editor_text_style": "Text style",
+  "knowledge_editor_toolbar_label": "{label} formatting",
+  "knowledge_editor_visual": "Visual",
+  "knowledge_editor_view": "Editor view",
+  "knowledge_editor_source_label": "{label} (markdown)",
+  "knowledge_editor_image_failed": "{name} could not be loaded",
+  "knowledge_editor_opens_markdown": "This text uses {features}, which the visual editor cannot keep, so it opens as markdown.",
+  "knowledge_editor_switch_confirm": "The visual editor cannot keep {features}. Switch anyway? Those parts will be lost when you save.",
+  "knowledge_editor_feature_tables": "tables",
+  "knowledge_editor_feature_images": "images",
+  "knowledge_editor_feature_horizontal_rules": "horizontal rules",
+  "knowledge_editor_feature_nested_lists": "nested lists",
+  "knowledge_editor_feature_task_lists": "task lists",
+  "knowledge_editor_feature_footnotes": "footnotes",
+  "knowledge_rules_limits_title": "Always asks you",
+  "knowledge_rules_limit_money": "Spending money",
+  "knowledge_rules_limit_dns": "Changing DNS",
+  "knowledge_rules_limit_data": "Deleting data",
+  "knowledge_rules_limit_first_live": "The first publish to Live",
+  "knowledge_rules_mechanics_title": "How Orqestria does it",
+  "knowledge_rules_mechanic_test_first": "Work goes through Test first when the project has one.",
+  "knowledge_fresh_current": "Source unchanged",
+  "knowledge_fresh_review": "Needs review",
+  "knowledge_fresh_unknown": "Freshness unknown",
+  "knowledge_purpose_reference": "Reference",
+  "knowledge_purpose_decision": "Decision record",
+  "knowledge_purpose_observation": "Observation",
+  "knowledge_purpose_log": "Development history",
+  "knowledge_purpose_unknown": "Unclassified",
+  "knowledge_purpose_filter": "Document purpose",
+  "knowledge_filter_all": "All, references first",
+  "knowledge_filter_history": "History and observations",
+  "knowledge_source_register": "Register source",
+  "knowledge_source_path": "Repository file path",
+  "knowledge_source_title": "Source title",
+  "knowledge_source_hint": "Reads a committed file from the configured default branch. Edit its original file, then refresh this snapshot.",
+  "knowledge_source_refresh": "Refresh from repository",
+  "knowledge_source_owned": "The repository owns this source. This view preserves a versioned snapshot.",
+  "knowledge_sources": "Sources and verification",
+  "knowledge_source_none": "No verified source recorded. Approval does not prove freshness or implementation.",
+  "knowledge_source_checked": "Source recorded: {date}",
+  "knowledge_consistency_limits": "Checks recorded sources, versions and structure. It does not verify semantic correctness or completeness.",
+  "knowledge_graph_rel_source": "{from} uses source {to}",
+  "knowledge_graph_rel_supersedes": "{from} explicitly replaces {to}",
+  "knowledge_historical_version": "Historical source: v{version}. This is the recorded version, not the current document.",
+  "knowledge_decisions_title": "Decisions and current status",
+  "knowledge_decision_proposed": "Proposed",
+  "knowledge_decision_current": "Current",
+  "knowledge_decision_superseded": "Superseded",
+  "knowledge_decision_withdrawn": "Withdrawn",
+  "knowledge_decision_person": "Person",
+  "knowledge_decision_agent": "Agent",
+  "knowledge_decision_scope_work": "Applies to its work item",
+  "knowledge_decision_scope_project": "Applies to this project",
+  "knowledge_decision_source": "Source document v{version}",
+  "knowledge_decision_replaced_by": "Replaced by:"
+}

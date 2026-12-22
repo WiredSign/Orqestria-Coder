@@ -1,0 +1,140 @@
+{
+  "srv_lessons_doc_title": "Lektionen: {name}",
+  "srv_lessons_intro": "Regeln, die {name} aus dem Verlauf der Arbeit nach den eigenen Vorgaben in diesem Projekt geschrieben hat. {name} bekommt sie beim nächsten Mal, wenn eine solche Vorgabe entsteht. Du kannst jede Zeile ändern oder löschen: deine Fassung bleibt.",
+  "srv_lessons_heading_task_spec": "Aufgabenspezifikationen",
+  "srv_lessons_heading_document": "Dokumente",
+  "srv_lessons_heading_finding": "Review-Befunde",
+  "srv_lessons_example": "Beispiel: {text}",
+  "srv_lessons_trend": [
+    {
+      "declarations": [
+        "input average",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Hinweise in der letzten Aufgabe: {average}.",
+        "countPlural=other": "Hinweise in den letzten {count} Aufgaben: im Schnitt {average}."
+      }
+    }
+  ],
+  "srv_lessons_trend_before": "Davor: {average}.",
+  "srv_lessons_note": [
+    {
+      "declarations": [
+        "input agent",
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{agent} hat aus dieser Aufgabe 1 Regel gelernt.",
+        "countPlural=other": "{agent} hat aus dieser Aufgabe {count} Regeln gelernt."
+      }
+    }
+  ],
+  "srv_lessons_repo_doc_title": "Modul- und Repository-Regeln",
+  "srv_lessons_repo_intro": "Aus kritischen und schwerwiegenden Code-Review-Befunden abgeleitete Regeln, die in einer späteren Runde behoben und bestätigt wurden. Agenten im betroffenen Modul erhalten sie bereits in Runde 1. Du kannst jede Zeile ändern oder löschen: deine Fassung bleibt.",
+  "srv_lessons_repo_general_heading": "Repository-weit",
+  "srv_lessons_repo_evidence": "Bestätigt in {item}{commit}",
+  "srv_lessons_repo_note": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Aus bestätigten Review-Korrekturen wurde 1 Modulregel abgeleitet.",
+        "countPlural=other": "Aus bestätigten Review-Korrekturen wurden {count} Modulregeln abgeleitet."
+      }
+    }
+  ],
+  "srv_lessons_repo_task_note": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Aus dieser Aufgabe wurde 1 Projektregel gemerkt.",
+        "countPlural=other": "Aus dieser Aufgabe wurden {count} Projektregeln gemerkt."
+      }
+    }
+  ],
+  "srv_lessons_skill_drafted_note": "Aus der bestätigten Lösung in „{title}“ wurde der wiederverwendbare Skill „{name}“ entworfen.",
+  "srv_lessons_skill_revised_note": "Aus der bestätigten Lösung in „{title}“ wurde eine Verbesserung des Skills „{name}“ vorgeschlagen. Sobald du ihr vertraust, ersetzt sie den Skill in diesem Projekt.",
+  "srv_lessons_proposal_not_found": "Diese Nachricht enthält keinen Lernvorschlag, der auf dich wartet",
+  "srv_lessons_proposal_conflict": "Der Lernvorschlag hat sich seit dem Öffnen geändert. Prüfe den aktuellen Text und übernimm ihn erneut.",
+  "srv_lessons_proposal_invalid": "Der Lernvorschlag ist unvollständig oder ungültig: {reason}",
+  "srv_lessons_skill_executable_forbidden": "Gelernte Skills bestehen nur aus Markdown-Anweisungen und dürfen weder Hooks noch ausführbare Skripte deklarieren.",
+  "srv_lessons_skill_promote_conflict": "Nur ein in Orqestria geschriebener oder gelernter projektgebundener Skill kann in die Skill-Bibliothek übernommen werden.",
+  "srv_lessons_archive_doc_title": "Archivierte automatisch gelernte Regeln",
+  "srv_lessons_archive_intro": "Automatisch gelernte Regeln, die anhand empirischer Laufzeitdaten archiviert wurden, weil sie keinen oder einen negativen Nutzen zeigten. Von dir geschriebene Regeln werden niemals automatisch archiviert.",
+  "srv_lessons_archive_entry": "- {scope}{rule} *(Effekt: {uplift}, Läufe: {runs})*",
+  "srv_lessons_limits_doc_title": "Bekannte Grenzen dieser Umgebung",
+  "srv_lessons_limits_intro": "Was dieser Computer oder der Zugang dieses Projekts laut den Reviews nicht kann. Das Team bekommt diese Liste und plant um diese Grenzen herum, statt erneut auf sie zu stoßen. Lösche eine Zeile, wenn du es behoben hast: Das nächste Review prüft es neu. Du kannst Zeilen umformulieren oder eigene hinzufügen.",
+  "srv_lessons_limits_heading_environment": "Dieser Computer",
+  "srv_lessons_limits_heading_access": "Zugang",
+  "srv_lessons_limits_seen": [
+    {
+      "declarations": [
+        "input count",
+        "input date",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "In 1 Lauf aufgetreten, zuletzt am {date}.",
+        "countPlural=other": "In {count} Läufen aufgetreten, zuletzt am {date}."
+      }
+    }
+  ],
+  "srv_lessons_limits_kept": "Du hast gesagt, es soll bleiben: Das Team arbeitet darum herum.",
+  "srv_lessons_limits_trend": [
+    {
+      "declarations": [
+        "input count",
+        "input share",
+        "input stops",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Letzter geprüfter Lauf: Anteil der Befunde aus der Umgebung oder fehlendem Zugang {share}; deshalb angehaltene Läufe: {stops}.",
+        "countPlural=other": "Letzte {count} geprüfte Läufe: Anteil der Befunde aus der Umgebung oder fehlendem Zugang {share}; deshalb angehaltene Läufe: {stops}."
+      }
+    }
+  ],
+  "srv_lessons_limits_trend_before": [
+    {
+      "declarations": [
+        "input count",
+        "input share",
+        "input stops",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Der Lauf davor: {share}; angehalten: {stops}.",
+        "countPlural=other": "Die {count} Läufe davor: {share}; angehalten: {stops}."
+      }
+    }
+  ]
+}

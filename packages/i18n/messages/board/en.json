@@ -1,0 +1,162 @@
+{
+  "board_type_epic": "Epic",
+  "board_type_task": "Task",
+  "board_type_subtask": "Subtask",
+  "board_type_bug": "Bug",
+  "board_type_spike": "Spike",
+  "board_priority_low": "Low",
+  "board_priority_medium": "Medium",
+  "board_priority_high": "High",
+  "board_priority_urgent": "Urgent",
+  "board_state_backlog": "Backlog",
+  "board_state_ready": "Ready",
+  "board_state_running": "Running",
+  "board_state_validating": "Validating",
+  "board_state_done": "Done",
+  "board_state_blocked": "Blocked",
+  "board_state_waiting_approval": "Waiting for approval",
+  "board_state_paused": "Paused",
+  "board_state_failed": "Failed",
+  "board_state_cancelled": "Cancelled",
+  "board_state_review": "Review",
+  "board_state_deployed": "Deploy",
+  "board_verdict_approved": "Review approved",
+  "board_verdict_changes_requested": "Changes requested",
+  "board_verdict_rejected": "Review rejected",
+  "board_is_working": "is working",
+  "board_stale_chip": "KB changed",
+  "board_stale_hint": "An approved document this work built on has a newer version",
+  "board_sentry_chip": "Sentry {id}",
+  "board_chat_chip": "Chat",
+  "board_chat_hint": "Carried through from the Agent Hub",
+  "board_lead": "Lead",
+  "board_reviewer": "Reviewer",
+  "board_comments": "comments",
+  "board_tokens_hint": "{count} tokens used so far, input and output as the AI tools reported them",
+  "board_empty_column": "No work items",
+  "board_agent_filter_label": "Filter work items by agent",
+  "board_agent_filter_show": "Show work items involving {name}",
+  "board_agent_filter_clear": "Clear the filter for {name} and show all work items",
+  "board_progress_default": "Working…",
+  "board_progress_done": "Done",
+  "board_progress_failed": "Failed",
+  "board_move_hint": "Alt + arrow keys move the card between columns and within a column.",
+  "board_move_moved": "“{title}” moved to {column}, position {position} of {total}",
+  "board_move_rejected": "“{title}” could not be moved",
+  "board_move_rejected_reason": "“{title}” could not be moved: {reason}",
+  "board_move_not_allowed": "“{title}” cannot be moved to {column}",
+  "board_removal_trash_label": "Drop here to delete",
+  "board_removal_trash_hover": "Release to delete",
+  "board_removal_archive_label": "Archive task",
+  "board_removal_archive_hover": "Release to archive",
+  "board_removal_delete_title": "Delete this work item?",
+  "board_removal_delete_body": "“{title}” and its subtasks leave the board and the archive for good. Their history (events, commits and branches) is kept.",
+  "board_removal_delete_yes": "Yes, delete",
+  "board_removal_deleting": "Deleting…",
+  "board_removal_archive_title": "Archive this work item?",
+  "board_removal_archive_body": "“{title}” and its subtasks leave the board. You can restore them from the Archive.",
+  "board_removal_archive_yes": "Yes, archive",
+  "board_removal_archiving": "Archiving…",
+  "board_removal_cancel": "Cancel",
+  "board_removal_archived": "“{title}” archived",
+  "board_removal_deleted": "“{title}” deleted",
+  "board_removal_archive_all_label": "Archive all items in {column}",
+  "board_removal_archive_all_title": "Archive everything in {column}?",
+  "board_removal_archive_all_yes": "Archive all",
+  "board_quick_add_label": "New task",
+  "board_quick_add_placeholder": "Task name…",
+  "board_quick_add_input_label": "New task in {column}",
+  "board_quick_add_added": "“{title}” added to {column}",
+  "board_quick_add_failed": "The task could not be added",
+  "board_quick_add_failed_reason": "The task could not be added: {reason}",
+  "board_projects_switcher_label": "Switch project",
+  "board_projects_search": "Search projects…",
+  "board_projects_clear_search": "Clear search",
+  "board_projects_no_matches": "No matching projects",
+  "board_projects_new_project": "New project",
+  "board_projects_running": "{count} running",
+  "board_projects_blocked": "{count} blocked",
+  "board_projects_idle": "Idle",
+  "board_announce_moved": "{agent} moved “{title}” to {column}",
+  "board_announce_started": "{agent} started working on “{title}”",
+  "board_announce_finished": "{agent} stopped working on “{title}”",
+  "board_announce_commented": "{agent} commented on “{title}”",
+  "board_announce_created": "{agent} created “{title}”",
+  "board_announce_removed": "{agent} removed “{title}”",
+  "board_removal_archive_all_body": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "1 work item and its subtasks leave the board; items with an open subtask stay. You can restore them from the Archive.",
+        "countPlural=other": "{count} work items and their subtasks leave the board; items with an open subtask stay. You can restore them from the Archive."
+      }
+    }
+  ],
+  "board_removal_archived_all": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "1 work item archived",
+        "countPlural=other": "{count} work items archived"
+      }
+    }
+  ],
+  "board_removal_archived_all_kept": [
+    {
+      "declarations": [
+        "input count",
+        "input kept",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "1 work item archived; {kept} stayed on the board (open subtasks or runs)",
+        "countPlural=other": "{count} work items archived; {kept} stayed on the board (open subtasks or runs)"
+      }
+    }
+  ],
+  "board_removal_archive_all_kept": [
+    {
+      "declarations": [
+        "input kept",
+        "local keptPlural = kept: plural"
+      ],
+      "selectors": [
+        "keptPlural"
+      ],
+      "match": {
+        "keptPlural=one": "Nothing was archived: the item has an open subtask or run.",
+        "keptPlural=other": "Nothing was archived: all {kept} items have an open subtask or run."
+      }
+    }
+  ],
+  "board_state_live": "Live",
+  "board_roadmap_chip": "Roadmap",
+  "board_knowledge_chip": "Knowledge Base ({count})",
+  "board_roadmap_hint": "Builds a part of the project's Roadmap",
+  "board_waiting_on": "Waits for",
+  "board_error_chip": "ERR-{number}",
+  "board_security_chip": "Vulnerability",
+  "board_card_stopped": "Stopped",
+  "board_card_stopped_hint": "The task this work belongs to was stopped, so nothing starts it. Continue to carry it on.",
+  "board_card_continue": "Continue",
+  "board_card_continue_failed": "Could not continue the task: {error}",
+  "board_card_start": "Start",
+  "board_card_start_hint": "Its task was stopped before this work started. Start carries the task on from here.",
+  "board_steps_label": "Step {current} of {total}: {phase}",
+  "board_steps_done_label": "All {total} steps done"
+}

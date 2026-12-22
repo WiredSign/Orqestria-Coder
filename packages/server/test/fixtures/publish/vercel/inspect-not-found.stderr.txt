@@ -1,0 +1,3 @@
+Vercel CLI 65.0.0
+Fetching deployment "dpl_doesnotexist0000000000000000" in example-team
+Error: Can't find the deployment "dpl_doesnotexist0000000000000000" under the context "example-team"

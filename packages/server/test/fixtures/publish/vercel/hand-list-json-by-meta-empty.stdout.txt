@@ -1,0 +1,9 @@
+{
+  "contextName": "example-team",
+  "deployments": [],
+  "pagination": {
+    "count": 0,
+    "next": null,
+    "prev": null
+  }
+}

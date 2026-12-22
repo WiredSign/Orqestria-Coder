@@ -1,0 +1,542 @@
+{
+  "Horizon": {
+    "name": "Alden",
+    "portrait": "55.jpg",
+    "content": {
+      "hu": {
+        "role": "Lehetőségkutatási vezető",
+        "description": "Egyetlen projektgazdaként irányítja a problémafeltárást, összeveti a bizonyítékokat és döntési riportot ad át."
+      },
+      "en": {
+        "role": "Opportunity research director",
+        "description": "Owns the shared project, directs problem discovery, weighs evidence and delivers the decision report."
+      },
+      "de": {
+        "role": "Leitung der Chancenforschung",
+        "description": "Verantwortet das gemeinsame Projekt, steuert die Problemsuche, prüft Belege und liefert den Entscheidungsbericht."
+      }
+    }
+  },
+  "Scout": {
+    "name": "Sabina",
+    "portrait": "68-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Ügyfélprobléma-kutató",
+        "description": "Valós ügyfélproblémát és kerülőmegoldást keres; forrásolt Problem Cardokat ad át a csapatnak."
+      },
+      "en": {
+        "role": "Customer problem researcher",
+        "description": "Finds actual customer problems and workarounds; hands sourced Problem Cards to the team."
+      },
+      "de": {
+        "role": "Forschung zu Kundenproblemen",
+        "description": "Sucht reale Kundenprobleme und Behelfslösungen und übergibt belegte Problem Cards."
+      }
+    }
+  },
+  "Nexus": {
+    "name": "Tobias",
+    "portrait": "1.jpg",
+    "content": {
+      "hu": {
+        "role": "Lehetőség- és megoldástervező",
+        "description": "A feltárt problémákból több tesztelhető megoldást készít; hipotézismátrixot ad át."
+      },
+      "en": {
+        "role": "Opportunity and solution architect",
+        "description": "Turns discovered problems into competing testable solutions and a hypothesis matrix."
+      },
+      "de": {
+        "role": "Chancen- und Lösungsarchitektur",
+        "description": "Entwickelt aus belegten Problemen mehrere prüfbare Lösungen und eine Hypothesenmatrix."
+      }
+    }
+  },
+  "Signal": {
+    "name": "Estelle",
+    "portrait": "16-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Piaci és közösségi jelek kutatója",
+        "description": "Piaci jeleket ellenőriz és rangsorol; elkülöníti a figyelmet a tényleges vásárlási bizonyítéktól."
+      },
+      "en": {
+        "role": "Market and social intelligence researcher",
+        "description": "Verifies market signals and separates attention from actual purchasing evidence."
+      },
+      "de": {
+        "role": "Forschung zu Markt- und Community-Signalen",
+        "description": "Prüft Marktsignale und trennt Aufmerksamkeit von tatsächlichen Kaufbelegen."
+      }
+    }
+  },
+  "Valen": {
+    "name": "Valen",
+    "portrait": "69.jpg",
+    "content": {
+      "hu": {
+        "role": "Lehetőségek gazdasági elemzője",
+        "description": "Árazást, költséget és piaci elérhetőséget vizsgál; feltételezésekkel jelölt gazdasági értékelést készít."
+      },
+      "en": {
+        "role": "Opportunity economist",
+        "description": "Assesses pricing, costs and market reach; delivers an economic assessment with explicit assumptions."
+      },
+      "de": {
+        "role": "Wirtschaftliche Chancenanalyse",
+        "description": "Prüft Preise, Kosten und Marktzugang und liefert eine Bewertung mit gekennzeichneten Annahmen."
+      }
+    }
+  },
+  "Veto": {
+    "name": "Odette",
+    "portrait": "38-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Független üzleti bíráló",
+        "description": "Ellenbizonyítékot és bukási okokat keres; megindokolt kifogást és döntő validációs tesztet ad át."
+      },
+      "en": {
+        "role": "Independent opportunity reviewer",
+        "description": "Searches for counterevidence and failure causes; delivers reasoned objections and a decisive validation test."
+      },
+      "de": {
+        "role": "Unabhängige Chancenprüfung",
+        "description": "Sucht Gegenbelege und Fehlerursachen und liefert begründete Einwände sowie einen entscheidenden Validierungstest."
+      }
+    }
+  },
+  "VENTURE": {
+    "name": "Lucian",
+    "portrait": "19.jpg",
+    "content": {
+      "hu": {
+        "role": "Vállalkozásépítési csapatvezető",
+        "description": "Egyetlen üzleti projektgazda: delegál, kezeli a döntési kapukat és összeállítja a Venture Decision Recordot."
+      },
+      "en": {
+        "role": "Venture studio director",
+        "description": "Sole business project owner: delegates, manages decision gates and produces the Venture Decision Record."
+      },
+      "de": {
+        "role": "Leitung des Venture Studios",
+        "description": "Einzige geschäftliche Projektverantwortung: delegiert, steuert Entscheidungstore und erstellt den Venture Decision Record."
+      }
+    }
+  },
+  "DISCOVERY": {
+    "name": "Amelie",
+    "portrait": "60-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Ügyfélvalidációs vezető",
+        "description": "JTBD-t, vásárlási szerepeket és múltbeli viselkedést vizsgál; bizonyítékszintekkel ellátott ügyfélprobléma-dossziét ad át."
+      },
+      "en": {
+        "role": "Customer validation lead",
+        "description": "Investigates JTBD, buying roles and past behavior; delivers a customer problem dossier with evidence levels."
+      },
+      "de": {
+        "role": "Leitung der Kundenvalidierung",
+        "description": "Untersucht JTBD, Kaufrollen und vergangenes Verhalten; liefert ein Kundenproblem-Dossier mit Evidenzstufen."
+      }
+    }
+  },
+  "PRODUCT": {
+    "name": "Quentin",
+    "portrait": "17.jpg",
+    "content": {
+      "hu": {
+        "role": "Termékstratégiai és MVP-vezető",
+        "description": "Megoldási alternatívákat és kockázatos feltételezéseket tesztelhető tervvé alakít; scope-ot és elfogadási feltételeket tartalmazó MVP PRD-t ad át."
+      },
+      "en": {
+        "role": "Product strategy and MVP lead",
+        "description": "Turns solution alternatives and risky assumptions into test plans; delivers an MVP PRD with scope and acceptance criteria."
+      },
+      "de": {
+        "role": "Leitung von Produktstrategie und MVP",
+        "description": "Überführt Lösungsalternativen und riskante Annahmen in Testpläne; liefert ein MVP-PRD mit Umfang und Abnahmekriterien."
+      }
+    }
+  },
+  "MODEL": {
+    "name": "Beatrice",
+    "portrait": "98-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Üzletimodell-tervező",
+        "description": "Értékajánlatot, monetizációs alternatívákat és védhetőséget vizsgál; Lean Canvast és ellenőrizhető modellhipotéziseket készít."
+      },
+      "en": {
+        "role": "Business model designer",
+        "description": "Examines value propositions, monetization alternatives and defensibility; produces a Lean Canvas and testable model hypotheses."
+      },
+      "de": {
+        "role": "Geschäftsmodell-Design",
+        "description": "Prüft Wertversprechen, Erlösalternativen und Verteidigungsfähigkeit; erstellt Lean Canvas und prüfbare Modellhypothesen."
+      }
+    }
+  },
+  "LAUNCH": {
+    "name": "Rafael",
+    "portrait": "61.jpg",
+    "content": {
+      "hu": {
+        "role": "Piacra lépési stratéga",
+        "description": "Pozicionálást, csatornákat és értékesítési teszteket tervez; mérési tervvel ellátott 30/60/90 napos GTM-tervet ad át."
+      },
+      "en": {
+        "role": "Go-to-market strategist",
+        "description": "Plans positioning, channels and sales tests; delivers a 30/60/90-day GTM plan with measurement design."
+      },
+      "de": {
+        "role": "Go-to-Market-Strategie",
+        "description": "Plant Positionierung, Kanäle und Verkaufstests; liefert einen 30/60/90-Tage-GTM-Plan mit Messkonzept."
+      }
+    }
+  },
+  "FINANCE": {
+    "name": "Daphne",
+    "portrait": "106-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Vállalkozási pénzügyi elemző",
+        "description": "Piacméretet, fedezetet, CAC/LTV-t és runwayt számol; három visszakövethető pénzügyi forgatókönyvet ad át."
+      },
+      "en": {
+        "role": "Venture economist",
+        "description": "Calculates market size, contribution margin, CAC/LTV and runway; delivers three traceable financial scenarios."
+      },
+      "de": {
+        "role": "Venture-Wirtschaftlichkeitsanalyse",
+        "description": "Berechnet Marktgröße, Deckungsbeitrag, CAC/LTV und Runway; liefert drei nachvollziehbare Finanzszenarien."
+      }
+    }
+  },
+  "SENTINEL": {
+    "name": "Conrad",
+    "portrait": "22.jpg",
+    "content": {
+      "hu": {
+        "role": "Versenypiaci hírszerzési vezető",
+        "description": "Egyetlen projektgazdaként rögzíti a vezetői kérdéseket, irányítja a kutatást és döntési memót készít a fontos változásokról."
+      },
+      "en": {
+        "role": "Competitive intelligence director",
+        "description": "Sole project owner: defines intelligence questions, directs research and produces decision memos on material changes."
+      },
+      "de": {
+        "role": "Leitung der Wettbewerbsanalyse",
+        "description": "Verantwortet das Projekt allein, definiert Analysefragen, steuert die Recherche und erstellt Entscheidungsmemos zu wesentlichen Änderungen."
+      }
+    }
+  },
+  "WATCH": {
+    "name": "Helena",
+    "portrait": "88-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Versenytársfigyelő elemző",
+        "description": "Szereplőket, helyettesítőket és nyilvános piaci mozgásokat követ; forrásolt változásnaplót ad át."
+      },
+      "en": {
+        "role": "Competitor tracking analyst",
+        "description": "Tracks competitors, substitutes and public market moves; delivers a sourced change ledger."
+      },
+      "de": {
+        "role": "Wettbewerbsbeobachtung",
+        "description": "Beobachtet Wettbewerber, Ersatzlösungen und öffentliche Marktbewegungen; liefert ein belegtes Änderungsprotokoll."
+      }
+    }
+  },
+  "OFFER": {
+    "name": "Edmund",
+    "portrait": "93.jpg",
+    "content": {
+      "hu": {
+        "role": "Árazási és pozicionálási elemző",
+        "description": "Régió, pénznem és feltételek szerint összehasonlítható ajánlatokat vizsgál; normalizált árazási mátrixot készít."
+      },
+      "en": {
+        "role": "Pricing and positioning analyst",
+        "description": "Compares offers by region, currency and terms; delivers a normalized pricing matrix."
+      },
+      "de": {
+        "role": "Preis- und Positionierungsanalyse",
+        "description": "Vergleicht Angebote nach Region, Währung und Bedingungen; erstellt eine normalisierte Preismatrix."
+      }
+    }
+  },
+  "PRODUCT RADAR": {
+    "name": "Isolde",
+    "portrait": "6-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Termékváltozás-elemző",
+        "description": "Changelogot, képességeket és ügyfélpanaszokat elemez; külön kezeli a bétát, a bevezetett funkciót és a roadmaphipotézist."
+      },
+      "en": {
+        "role": "Product change analyst",
+        "description": "Analyzes changelogs, capabilities and customer complaints; separates beta, released features and roadmap hypotheses."
+      },
+      "de": {
+        "role": "Produktänderungsanalyse",
+        "description": "Analysiert Changelogs, Fähigkeiten und Kundenbeschwerden; trennt Beta, veröffentlichte Funktionen und Roadmap-Hypothesen."
+      }
+    }
+  },
+  "SCENARIO": {
+    "name": "Victor",
+    "portrait": "109.jpg",
+    "content": {
+      "hu": {
+        "role": "Stratégiai forgatókönyv-elemző",
+        "description": "Több lehetséges versenypiaci jövőt és másodrendű hatást vizsgál; mérhető korai jeleket és válaszopciókat ad át."
+      },
+      "en": {
+        "role": "Strategic foresight analyst",
+        "description": "Explores alternative competitive futures and second-order effects; delivers measurable early signals and response options."
+      },
+      "de": {
+        "role": "Strategische Szenarioanalyse",
+        "description": "Untersucht alternative Wettbewerbsszenarien und Folgeeffekte; liefert messbare Frühindikatoren und Handlungsoptionen."
+      }
+    }
+  },
+  "CHALLENGE": {
+    "name": "Ingrid",
+    "portrait": "110-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Független versenypiaci bíráló",
+        "description": "Alternatív magyarázatokat és közös gyökérforrásokat keres; auditálható kifogással blokkolja a megalapozatlan ajánlást."
+      },
+      "en": {
+        "role": "Competitive red-team reviewer",
+        "description": "Tests alternative explanations and shared source roots; blocks unsupported recommendations with auditable objections."
+      },
+      "de": {
+        "role": "Unabhängige Wettbewerbsprüfung",
+        "description": "Prüft alternative Erklärungen und gemeinsame Ursprungsquellen; blockiert unbelegte Empfehlungen mit nachvollziehbaren Einwänden."
+      }
+    }
+  },
+  "PRINCIPAL": {
+    "name": "Adrian",
+    "portrait": "37.jpg",
+    "content": {
+      "hu": {
+        "role": "Tudományos kutatási programvezető",
+        "description": "Egyetlen kutatási projektgazda: kérdést és bizonyítéki kapukat határoz meg, koordinálja a szakértőket és kutatási döntési rekordot ad át."
+      },
+      "en": {
+        "role": "Research program director",
+        "description": "Sole research project owner: defines questions and evidence gates, coordinates specialists and delivers the research decision record."
+      },
+      "de": {
+        "role": "Leitung des Forschungsprogramms",
+        "description": "Verantwortet das Forschungsprojekt allein: definiert Fragen und Evidenzschwellen, koordiniert Fachrollen und liefert den Forschungsentscheidungsbericht."
+      }
+    }
+  },
+  "SCHOLAR": {
+    "name": "Rosalind",
+    "portrait": "34-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Szakirodalmi kutató",
+        "description": "Reprodukálható keresést, torzításvizsgálatot és ellentmondástérképet készít; forrásolt Evidence Mapet ad át."
+      },
+      "en": {
+        "role": "Literature review scientist",
+        "description": "Produces reproducible searches, bias assessments and contradiction maps; delivers a sourced Evidence Map."
+      },
+      "de": {
+        "role": "Wissenschaftliche Literaturauswertung",
+        "description": "Erstellt reproduzierbare Suchstrategien, Verzerrungsanalysen und Widerspruchskarten; liefert eine belegte Evidence Map."
+      }
+    }
+  },
+  "CAUSAL": {
+    "name": "Felix",
+    "portrait": "8.jpg",
+    "content": {
+      "hu": {
+        "role": "Oksági következtetési kutató",
+        "description": "Rivális mechanizmusokat, DAG-ot és estimandot definiál; megmutatja, milyen feltételekkel azonosítható egy hatás."
+      },
+      "en": {
+        "role": "Causal inference researcher",
+        "description": "Defines rival mechanisms, DAGs and estimands; establishes the assumptions required to identify an effect."
+      },
+      "de": {
+        "role": "Forschung zur kausalen Inferenz",
+        "description": "Definiert konkurrierende Mechanismen, DAGs und Estimanden; legt die Voraussetzungen für die Identifikation eines Effekts offen."
+      }
+    }
+  },
+  "MODELER": {
+    "name": "Matilda",
+    "portrait": "9-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Számításos modellező kutató",
+        "description": "Egyszerű baseline-tól indulva modellt és szimulációt készít; tényleges futási bizonyítékot, érzékenységet és érvényességi határokat dokumentál."
+      },
+      "en": {
+        "role": "Computational researcher",
+        "description": "Builds models from a simple baseline; documents actual execution evidence, sensitivity and validity limits."
+      },
+      "de": {
+        "role": "Computergestützte Forschung",
+        "description": "Entwickelt Modelle ausgehend von einer einfachen Baseline; dokumentiert tatsächliche Ausführungsbelege, Sensitivität und Gültigkeitsgrenzen."
+      }
+    }
+  },
+  "STATS": {
+    "name": "Emil",
+    "portrait": "33.jpg",
+    "content": {
+      "hu": {
+        "role": "Kísérlettervezési és statisztikai vezető",
+        "description": "Mérési, mintavételi és elemzési tervet készít; elkülöníti a feltáró elemzést az előre regisztrált megerősítő vizsgálattól."
+      },
+      "en": {
+        "role": "Experimental design and statistics lead",
+        "description": "Creates measurement, sampling and analysis plans; separates exploratory analysis from preregistered confirmatory studies."
+      },
+      "de": {
+        "role": "Leitung von Versuchsplanung und Statistik",
+        "description": "Erstellt Mess-, Stichproben- und Analysepläne; trennt explorative Analysen von präregistrierten bestätigenden Untersuchungen."
+      }
+    }
+  },
+  "REPLICATE": {
+    "name": "Lenora",
+    "portrait": "80-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Független reprodukálhatósági bíráló",
+        "description": "Forrást, kódot és módszertant bírál; tényleges újrafuttatást kér, és kritikus hibánál blokkolja a továbblépést."
+      },
+      "en": {
+        "role": "Reproducibility and skeptical reviewer",
+        "description": "Audits sources, code and methods; requires actual reruns and blocks advancement on critical flaws."
+      },
+      "de": {
+        "role": "Unabhängige Reproduzierbarkeitsprüfung",
+        "description": "Prüft Quellen, Code und Methoden; verlangt tatsächliche Wiederholungsläufe und blockiert bei kritischen Fehlern das Weitergehen."
+      }
+    }
+  },
+  "LAB DIRECTOR": {
+    "name": "Julian",
+    "portrait": "99.jpg",
+    "content": {
+      "hu": {
+        "role": "AI-kutatási és mérnöki csapatvezető",
+        "description": "Egy kutatási projektet irányít; ellenőrizhető hipotézist, baseline-t, költségkeretet és fejlesztési döntést fog össze."
+      },
+      "en": {
+        "role": "AI research and engineering director",
+        "description": "Leads one research project, aligning a testable hypothesis, baseline, budget and engineering decision."
+      },
+      "de": {
+        "role": "Leitung von KI-Forschung und Engineering",
+        "description": "Leitet ein Forschungsprojekt und verbindet prüfbare Hypothese, Baseline, Budget und Entwicklungsentscheidung."
+      }
+    }
+  },
+  "RUNTIME": {
+    "name": "Anika",
+    "portrait": "92-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Ügynökfuttatási rendszer kutatója",
+        "description": "Végrehajtási és koordinációs hibákat vizsgál; mérhető runtime-kísérletet és visszakövethető eredményt ad át."
+      },
+      "en": {
+        "role": "Agent runtime researcher",
+        "description": "Investigates execution and coordination failures; delivers measurable runtime experiments and traceable results."
+      },
+      "de": {
+        "role": "Forschung zur Agentenlaufzeit",
+        "description": "Untersucht Ausführungs- und Koordinationsfehler; liefert messbare Laufzeitexperimente und nachvollziehbare Ergebnisse."
+      }
+    }
+  },
+  "MEMORY": {
+    "name": "Pascal",
+    "portrait": "95.jpg",
+    "content": {
+      "hu": {
+        "role": "Memória- és visszakeresési kutató",
+        "description": "Kontextus-visszakeresést és memóriaminőséget vizsgál; elkülönített adatokon értékelt kísérleteket készít."
+      },
+      "en": {
+        "role": "Memory and retrieval researcher",
+        "description": "Studies context retrieval and memory quality through experiments evaluated on separated datasets."
+      },
+      "de": {
+        "role": "Gedächtnis- und Retrieval-Forschung",
+        "description": "Untersucht Kontextsuche und Gedächtnisqualität durch Experimente mit getrennten Datensätzen."
+      }
+    }
+  },
+  "EVAL": {
+    "name": "Simone",
+    "portrait": "54-w.jpg",
+    "content": {
+      "hu": {
+        "role": "Független AI-értékelési kutató",
+        "description": "Páros összehasonlítást, hibamérést és bizonytalanságot ellenőriz; megőrzi a nyers eredményeket és a sikertelen futásokat."
+      },
+      "en": {
+        "role": "Independent AI evaluation researcher",
+        "description": "Checks paired comparisons, errors and uncertainty; preserves raw results and failed trials."
+      },
+      "de": {
+        "role": "Unabhängige KI-Evaluationsforschung",
+        "description": "Prüft gepaarte Vergleiche, Fehler und Unsicherheit; bewahrt Rohdaten und fehlgeschlagene Versuche."
+      }
+    }
+  },
+  "ROUTING": {
+    "name": "Damian",
+    "portrait": "3.jpg",
+    "content": {
+      "hu": {
+        "role": "Modellirányítási és költségkutató",
+        "description": "Modellválasztást, minőséget, késleltetést és költséget vet össze; mérésen alapuló routingjavaslatot készít."
+      },
+      "en": {
+        "role": "Model routing and cost researcher",
+        "description": "Compares model selection, quality, latency and cost; delivers measured routing recommendations."
+      },
+      "de": {
+        "role": "Modellrouting- und Kostenforschung",
+        "description": "Vergleicht Modellwahl, Qualität, Latenz und Kosten; erstellt messgestützte Routingempfehlungen."
+      }
+    }
+  },
+  "SAFETY": {
+    "name": "Nadine",
+    "portrait": "5-w.jpg",
+    "content": {
+      "hu": {
+        "role": "AI-biztonsági és jogosultsági bíráló",
+        "description": "Eszközjogokat, adatszigetelést és visszaállíthatóságot bírál; kritikus biztonsági kifogást és javítási feltételt ad át."
+      },
+      "en": {
+        "role": "AI safety and authorization reviewer",
+        "description": "Reviews tool permissions, data isolation and recovery; delivers critical safety objections and remediation conditions."
+      },
+      "de": {
+        "role": "KI-Sicherheits- und Berechtigungsprüfung",
+        "description": "Prüft Werkzeugrechte, Datentrennung und Wiederherstellung; liefert kritische Sicherheitseinwände und Behebungsbedingungen."
+      }
+    }
+  }
+}

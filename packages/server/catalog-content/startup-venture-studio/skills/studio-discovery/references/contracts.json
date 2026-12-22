@@ -1,0 +1,114 @@
+[
+  {
+    "id": "research.jtbd",
+    "version": "1.0.0",
+    "purpose": "Reconstruct concrete customer jobs",
+    "owner": "DISCOVERY",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "authorized_observations",
+        "segment"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "JTBD_map",
+        "episode_sources",
+        "switching_forces"
+      ]
+    },
+    "method": "Use the bundled customer-discovery-jtbd skill. Describe functional, emotional and social outcomes and triggers. Separate requested features from desired progress. Trace push/pull/habit/anxiety to actual accounts and flag inferred motives.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Every episode has a source and method.",
+      "No fictional interviews or population generalization from a convenience sample."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "A request for an AI dashboard is transformed into a job hypothesis, not treated as a proven requirement."
+    ]
+  },
+  {
+    "id": "research.interview-guide",
+    "version": "1.0.0",
+    "purpose": "Prepare a neutral interview protocol",
+    "owner": "DISCOVERY",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "hypotheses",
+        "participant_roles",
+        "access_scope"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "sampling_plan",
+        "questions",
+        "consent_scope",
+        "coding_plan"
+      ]
+    },
+    "method": "Select relevant users, champions, buyers and negative cases. Ask about the last real incident, attempted alternatives, approval path and incurred cost. Do not pitch before eliciting behavior. Plan switching interviews where relevant. Separate recruitment permission from guide preparation; avoid unnecessary personal data.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Questions are non-leading and about observable episodes.",
+      "Planned interviews have no actual_results or validation label."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "Replace Would you pay for our amazing app with a question about the last purchase and its decision process."
+    ]
+  },
+  {
+    "id": "research.problem-evidence",
+    "version": "1.0.0",
+    "purpose": "Build a traceable customer problem dossier",
+    "owner": "DISCOVERY",
+    "inputs": {
+      "type": "object",
+      "required": [
+        "observations",
+        "JTBD_map"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "Problem_Cards",
+        "evidence_matrix",
+        "buyer_map",
+        "gaps",
+        "recommendation"
+      ]
+    },
+    "method": "Cluster by job/segment, not shared vocabulary. Deduplicate original sources across copies. Record frequency denominator/window, severity, urgency, workarounds, non-consumption, buyer roles and contradictory cases. Distinguish hypothesis, external signal, actual interview, observed behavior and payment.",
+    "tools": [
+      "Existing project-scoped knowledge/task tools after inspecting available schemas; authorized sources only"
+    ],
+    "permissions": [
+      "No global tool grants. External contact, spend, collection, publishing and deploy require separate scoped approval."
+    ],
+    "quality_checks": [
+      "Copies of one root source count once.",
+      "Unknown is not zero; false labels cannot promote evidence."
+    ],
+    "cost_hint": "Bounded by venture brief; estimate effort before tool calls; unknown cost does not authorize spend.",
+    "tests": [
+      "Three articles quoting one interview yield one origin, not three independent customers."
+    ]
+  }
+]

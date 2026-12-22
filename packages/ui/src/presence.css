@@ -1,0 +1,129 @@
+/*
+ * AI cursor layer — ported from ContentTrail resources/views/partials/presence/engine.blade.php
+ * (createCursor 243-271, cursor mark 13-45). Inline styles became classes.
+ */
+
+.ai-presence-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999998;
+  overflow: hidden;
+}
+
+.ai-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform, opacity;
+}
+.ai-cursor.is-visible { opacity: 1; }
+
+.ai-cursor__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+.ai-cursor.is-dragging .ai-cursor__inner { transform: scale(1.05); }
+
+.ai-cursor__arrow {
+  transform: rotate(-15deg);
+  filter: drop-shadow(0 4px 6px rgba(139, 92, 246, 0.4));
+  margin-top: -6px;
+  margin-left: -6px;
+}
+
+.ai-cursor__pill {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px 4px 4px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.ai-cursor__avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  flex-shrink: 0;
+}
+.ai-cursor__avatar img { width: 22px; height: 22px; border-radius: 8px; object-fit: cover; }
+.ai-cursor__initial {
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background: var(--cai-ai-gradient);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ai-cursor__label {
+  font-weight: 600;
+  font-size: 13px;
+  color: #374151;
+  padding-right: 4px;
+}
+.ai-cursor.is-dragging .ai-cursor__label { color: var(--cai-danger); }
+
+.ai-cursor__mark {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--cai-accent);
+  font-family: var(--cai-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.16);
+  opacity: 0;
+  transform: translateY(4px) scale(0.85);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.ai-cursor__mark.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+/*
+ * The card an agent carries: the same floating clone as a person's drag (board.css
+ * .kanban-cursor-clone), hanging 14px below/right of the cursor tip. On arrival it grows to full
+ * size and settles into its slot.
+ */
+.ai-cursor > .kanban-cursor-clone { position: absolute; top: 14px; left: 14px; }
+.ai-cursor > .kanban-card.kanban-cursor-clone.is-dropping {
+  transition: transform 160ms var(--cai-ease-sortable), opacity 160ms ease;
+  transform: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-cursor,
+  .ai-cursor__inner,
+  .ai-cursor__mark { transition: none; }
+}

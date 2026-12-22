@@ -1,0 +1,5 @@
+NAME            TYPE   STATUS   COMMAND/URL
+Roblox_Studio   stdio  enabled  /Users/someone/Documents/Roblox/RobloxStudioMCP.app/Contents/MacOS/rbx-mcp --stdio
+blender         stdio  enabled  /Users/someone/.local/bin/uvx mcp-for-blender
+context7        http   enabled  https://mcp.context7.com/mcp?token=SECRET-TOKEN
+sentry          stdio  disabled npx -y @sentry/mcp-server

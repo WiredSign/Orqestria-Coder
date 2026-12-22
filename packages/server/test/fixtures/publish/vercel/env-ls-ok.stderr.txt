@@ -1,0 +1,3 @@
+Vercel CLI 65.0.0
+Retrieving project…
+> Environment Variables found for example-team/orqestria-spike [257ms]

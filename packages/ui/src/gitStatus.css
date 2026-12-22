@@ -1,0 +1,20 @@
+/* Matches the bell and the Agent Hub's circular counters: attention above, pending branches below. */
+.git-status[hidden] { display: none; }
+.git-status__badge { width: 20px; height: 20px; min-width: 20px; padding: 0; border-radius: 50%; line-height: 16px; font-size: 10px; }
+.git-status__badge[data-tone="red"] { top: -7px; right: -7px; background: #dc2626; }
+.git-status__badge[data-tone="blue"] { top: auto; bottom: -7px; right: -7px; background: #2563eb; }
+.git-status__menu { width: min(380px, calc(100vw - 68px)); top: calc(100% + 14px); overflow-y: auto; }
+.git-status__project { margin: 4px 0 0; color: var(--cai-text-muted); overflow-wrap: anywhere; }
+.git-status__contents { padding: 8px 16px 16px; }
+.git-status__warning, .git-status__quiet { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; font-size: 13px; }
+.git-status__warning { padding: 12px; border-radius: 10px; background: #fff4dc; color: var(--cai-text-strong); }
+.git-status__warning > i { color: var(--cai-warning); font-size: 20px; }
+.git-status__quiet { color: var(--cai-text-muted); }
+.git-status__row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 18px 0; color: var(--cai-text-strong); font-size: 14px; }
+.git-status__row + .git-status__row { border-top: 1px solid var(--cai-border); }
+.git-status__row > i { font-size: 22px; }
+.git-status__row p { margin: 5px 0 0; color: var(--cai-text-muted); font-size: 12.5px; }
+.git-status__count { font-size: 18px; font-variant-numeric: tabular-nums; max-width: 100px; overflow-wrap: anywhere; }
+.git-status__action { width: 100%; justify-content: center; margin-top: 4px; }
+.git-status__menu .notice-menu__foot { justify-content: center; }
+.git-status__menu .notice-menu__all { margin-left: 0; }

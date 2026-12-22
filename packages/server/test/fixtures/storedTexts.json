@@ -1,0 +1,476 @@
+{
+  "$comment": "Orqestria's stored texts by kind: stored is the English the runtime keeps (chatTasks.ts noteContent/failureContent, blockReasons.ts blockReason, checked by packages/server/test/storedTexts.test.ts); en, hu and de are how the UI says them (packages/ui/test/storedTexts.test.ts). en is left out where it equals stored.",
+  "notes": [
+    {
+      "note": { "kind": "not_started" },
+      "stored": "Not started: the work items wait on the board until you start them.",
+      "hu": "Nem indult el: a munkaelemek a táblán várnak, amíg el nem indítod őket.",
+      "de": "Nicht gestartet: Die Arbeitselemente warten auf dem Board, bis du sie startest."
+    },
+    {
+      "note": { "kind": "not_merged" },
+      "stored": "Not merged: the finished work stays on its branches; merge it from the board when you want.",
+      "hu": "Nem volt merge: a kész munka a saját brancheiben marad; mergeld a tábláról, amikor szeretnéd.",
+      "de": "Nicht gemergt: Die fertige Arbeit bleibt auf ihren Branches; merge sie vom Board aus, wann du willst."
+    },
+    {
+      "note": { "kind": "on_board", "path": "board", "titles": ["Login form", "API"] },
+      "stored": "On the board (board tasks): \"Login form\", \"API\".",
+      "hu": "A táblán (táblafeladatként): „Login form”, „API”.",
+      "de": "Auf dem Board (als Board-Aufgaben): „Login form“, „API“."
+    },
+    {
+      "note": { "kind": "on_board", "path": "chat", "titles": ["Health endpoint"] },
+      "stored": "On the board (carried through here): \"Health endpoint\".",
+      "hu": "A táblán (itt a chatben végigvive): „Health endpoint”.",
+      "de": "Auf dem Board (hier im Chat durchgeführt): „Health endpoint“."
+    },
+    {
+      "note": { "kind": "start_failed", "title": "Health endpoint", "error": "Board settings allow 2 active runs" },
+      "stored": "\"Health endpoint\" could not start: Board settings allow 2 active runs",
+      "hu": "„Health endpoint” nem tudott elindulni: Board settings allow 2 active runs",
+      "de": "„Health endpoint“ konnte nicht starten: Board settings allow 2 active runs"
+    },
+    {
+      "note": { "kind": "started", "title": "Health endpoint", "lead": null, "reviewers": [] },
+      "stored": "▶ \"Health endpoint\" started.",
+      "hu": "▶ „Health endpoint” elindult.",
+      "de": "▶ „Health endpoint“ ist gestartet."
+    },
+    {
+      "note": { "kind": "started", "title": "Health endpoint", "lead": "Leo", "reviewers": [] },
+      "stored": "▶ \"Health endpoint\" started: Leo leads.",
+      "hu": "▶ „Health endpoint” elindult, felelős: Leo.",
+      "de": "▶ „Health endpoint“ ist gestartet: Leo ist verantwortlich."
+    },
+    {
+      "note": { "kind": "started", "title": "Health endpoint", "lead": "Leo", "reviewers": ["Ada"] },
+      "stored": "▶ \"Health endpoint\" started: Leo leads, Ada reviews.",
+      "hu": "▶ „Health endpoint” elindult, felelős: Leo, reviewer: Ada.",
+      "de": "▶ „Health endpoint“ ist gestartet: Leo ist verantwortlich, Ada prüft."
+    },
+    {
+      "note": { "kind": "started", "title": "Health endpoint", "lead": "Leo", "reviewers": ["Ada", "Max"] },
+      "stored": "▶ \"Health endpoint\" started: Leo leads, Ada and Max review.",
+      "hu": "▶ „Health endpoint” elindult, felelős: Leo, reviewerek: Ada és Max.",
+      "de": "▶ „Health endpoint“ ist gestartet: Leo ist verantwortlich, Ada und Max prüfen."
+    },
+    {
+      "note": { "kind": "started", "title": "Health endpoint", "lead": null, "reviewers": ["Ada"] },
+      "stored": "▶ \"Health endpoint\" started, Ada reviews.",
+      "hu": "▶ „Health endpoint” elindult, reviewer: Ada.",
+      "de": "▶ „Health endpoint“ ist gestartet, Ada prüft."
+    },
+    {
+      "note": { "kind": "started", "title": "Health endpoint", "lead": null, "reviewers": ["Ada", "Max", "Kim"] },
+      "stored": "▶ \"Health endpoint\" started, Ada, Max, and Kim review.",
+      "hu": "▶ „Health endpoint” elindult, reviewerek: Ada, Max és Kim.",
+      "de": "▶ „Health endpoint“ ist gestartet, Ada, Max und Kim prüfen."
+    },
+    {
+      "note": { "kind": "blocked", "title": "Health endpoint", "reason": "Tests still fail after 2 fix rounds", "block": { "code": "tests_rounds", "rounds": 2 } },
+      "stored": "\"Health endpoint\" is blocked: Tests still fail after 2 fix rounds",
+      "hu": "„Health endpoint” elakadt: A tesztek 2 javítási kör után is elbuknak",
+      "de": "„Health endpoint“ ist blockiert: Die Tests schlagen nach 2 Korrekturrunden noch fehl"
+    },
+    {
+      "note": { "kind": "blocked", "title": "Health endpoint", "reason": "dependencies form a cycle", "block": null },
+      "stored": "\"Health endpoint\" is blocked: dependencies form a cycle",
+      "hu": "„Health endpoint” elakadt: dependencies form a cycle",
+      "de": "„Health endpoint“ ist blockiert: dependencies form a cycle"
+    },
+    {
+      "note": { "kind": "blocked", "title": "Platform game", "reason": "The lead asks Yara: May the game use the free pixel art pack?", "block": { "code": "lead_question", "agent": "Yara", "question": "May the game use the free pixel art pack?", "class": "owner", "ownerField": "legal" } },
+      "stored": "\"Platform game\" waits for your decision.",
+      "hu": "„Platform game” egy döntésre vár tőled.",
+      "de": "„Platform game“ wartet auf deine Entscheidung."
+    },
+    {
+      "note": { "kind": "restarted", "title": "Health endpoint", "restart": 1, "of": 2 },
+      "stored": "↻ \"Health endpoint\" starts again (1 of 2).",
+      "hu": "↻ „Health endpoint” újraindul (1/2).",
+      "de": "↻ „Health endpoint“ startet erneut (1 von 2)."
+    },
+    {
+      "note": { "kind": "resumed", "title": "Health endpoint" },
+      "stored": "▶ \"Health endpoint\" continues",
+      "hu": "▶ „Health endpoint” folytatódik",
+      "de": "▶ „Health endpoint“ geht weiter"
+    },
+    {
+      "note": { "kind": "screenshots", "title": "Health endpoint", "count": 1, "failed": 0, "decision": false },
+      "stored": "Screenshots of \"Health endpoint\": 1 picture of the running app.",
+      "hu": "Képernyőképek – „Health endpoint”: 1 kép a futó alkalmazásról.",
+      "de": "Screenshots von „Health endpoint“: 1 Bild der laufenden App."
+    },
+    {
+      "note": { "kind": "screenshots", "title": "Health endpoint", "count": 3, "failed": 1, "decision": true },
+      "stored": "Screenshots of \"Health endpoint\", before you decide: 3 pictures of the running app (1 screen could not be taken; see the task's Screenshots tab).",
+      "hu": "Képernyőképek – „Health endpoint”, mielőtt döntesz: 3 kép a futó alkalmazásról (1 képernyőről nem sikerült képet készíteni; lásd a feladat Képernyőképek fülét).",
+      "de": "Screenshots von „Health endpoint“, bevor du entscheidest: 3 Bilder der laufenden App (1 Bildschirm konnte nicht aufgenommen werden; sieh im Tab „Screenshots“ der Aufgabe nach)."
+    },
+    {
+      "note": { "kind": "screenshots", "title": "Health endpoint", "count": 2, "failed": 2, "decision": false },
+      "stored": "Screenshots of \"Health endpoint\": 2 pictures of the running app (2 screens could not be taken; see the task's Screenshots tab).",
+      "hu": "Képernyőképek – „Health endpoint”: 2 kép a futó alkalmazásról (2 képernyőről nem sikerült képet készíteni; lásd a feladat Képernyőképek fülét).",
+      "de": "Screenshots von „Health endpoint“: 2 Bilder der laufenden App (2 Bildschirme konnten nicht aufgenommen werden; sieh im Tab „Screenshots“ der Aufgabe nach)."
+    },
+    {
+      "note": { "kind": "no_screenshots", "title": "Health endpoint", "error": null },
+      "stored": "No screenshots of \"Health endpoint\": no screen could be taken.",
+      "hu": "Nincs képernyőkép – „Health endpoint”: egyik képernyőről sem sikerült képet készíteni.",
+      "de": "Keine Screenshots von „Health endpoint“: Kein Bildschirm konnte aufgenommen werden."
+    },
+    {
+      "note": { "kind": "no_screenshots", "title": "Health endpoint", "error": "the dev server did not start" },
+      "stored": "No screenshots of \"Health endpoint\": the dev server did not start.",
+      "hu": "Nincs képernyőkép – „Health endpoint”: the dev server did not start.",
+      "de": "Keine Screenshots von „Health endpoint“: the dev server did not start."
+    },
+    {
+      "note": { "kind": "tests", "title": "Health endpoint", "result": "passed", "command": "npm run test" },
+      "stored": "Tests of \"Health endpoint\" passed (npm run test).",
+      "hu": "„Health endpoint” tesztjei sikeresek (npm run test).",
+      "de": "Die Tests von „Health endpoint“ sind bestanden (npm run test)."
+    },
+    {
+      "note": { "kind": "tests", "title": "Health endpoint", "result": "failed", "command": "npm run test" },
+      "stored": "Tests of \"Health endpoint\" failed (npm run test); it goes back to the developer.",
+      "hu": "„Health endpoint” tesztjei elbuktak (npm run test); visszamegy a fejlesztőhöz.",
+      "de": "Die Tests von „Health endpoint“ sind fehlgeschlagen (npm run test); es geht zurück an die Entwicklung."
+    },
+    {
+      "note": { "kind": "tests", "title": "Health endpoint", "result": "none", "command": null },
+      "stored": "\"Health endpoint\": no automated tests in this project, nothing was run.",
+      "en": "\"Health endpoint\": no test command was detected, so the automatic test step did not run.",
+      "hu": "„Health endpoint”: nem sikerült felismerni tesztparancsot, ezért az automatikus tesztlépés nem futott.",
+      "de": "„Health endpoint“: Es wurde kein Testbefehl erkannt, deshalb wurde der automatische Testschritt nicht ausgeführt."
+    },
+    {
+      "note": { "kind": "tests", "title": "Health endpoint", "result": "unsafe", "command": "php artisan test" },
+      "stored": "\"Health endpoint\": tests found (php artisan test) but not run, they would reset a database.",
+      "hu": "„Health endpoint”: van teszt (php artisan test), de nem futott, mert kiürítené az adatbázist.",
+      "de": "„Health endpoint“: Tests gefunden (php artisan test), aber nicht ausgeführt, weil sie eine Datenbank leeren würden."
+    },
+    {
+      "note": { "kind": "tests", "title": "Health endpoint", "result": "off", "command": null },
+      "stored": "\"Health endpoint\": tests are switched off for this project, nothing was run.",
+      "hu": "„Health endpoint”: ebben a projektben ki vannak kapcsolva a tesztek, semmi nem futott.",
+      "de": "„Health endpoint“: Tests sind in diesem Projekt ausgeschaltet, nichts wurde ausgeführt."
+    },
+    {
+      "note": { "kind": "tryout", "title": "Health endpoint", "result": "sent_back_screen", "screen": "Settings", "status": 500 },
+      "stored": "\"Health endpoint\": the \"Settings\" screen answers with an error (HTTP 500); it goes back to the developer.",
+      "hu": "„Health endpoint”: a(z) „Settings” képernyő hibát ad (HTTP 500); visszamegy a fejlesztőhöz.",
+      "de": "„Health endpoint“: der Bildschirm „Settings“ antwortet mit einem Fehler (HTTP 500); es geht zurück an die Entwicklung."
+    },
+    {
+      "note": { "kind": "tryout", "title": "Health endpoint", "result": "sent_back_screen", "screen": "Settings", "status": null },
+      "stored": "\"Health endpoint\": the \"Settings\" screen throws an error in the page; it goes back to the developer.",
+      "hu": "„Health endpoint”: a(z) „Settings” képernyő hibát dob az oldalon; visszamegy a fejlesztőhöz.",
+      "de": "„Health endpoint“: der Bildschirm „Settings“ wirft einen Fehler in der Seite; es geht zurück an die Entwicklung."
+    },
+    {
+      "note": { "kind": "tryout", "title": "Health endpoint", "result": "sent_back_start", "step": "web" },
+      "stored": "\"Health endpoint\": the app did not start because of the change (web); it goes back to the developer.",
+      "hu": "„Health endpoint”: az alkalmazás a változás miatt nem indult el (web); visszamegy a fejlesztőhöz.",
+      "de": "„Health endpoint“: die App ist wegen der Änderung nicht gestartet (web); es geht zurück an die Entwicklung."
+    },
+    {
+      "note": { "kind": "tryout", "title": "Health endpoint", "result": "app_failing" },
+      "stored": "\"Health endpoint\": every page answers with an error, a control page too; this looks like the machine or a service, so the work goes on.",
+      "en": "\"Health endpoint\": every page answers with an error, including a control page; the required preview could not be verified.",
+      "hu": "„Health endpoint”: minden oldal hibát ad, az ellenőrző oldal is; a szükséges előnézetet nem sikerült ellenőrizni.",
+      "de": "„Health endpoint“: jede Seite antwortet mit einem Fehler, auch die Kontrollseite; die erforderliche Vorschau konnte nicht geprüft werden."
+    },
+    {
+      "note": { "kind": "tests", "title": "Health endpoint", "result": "not_started", "command": "php artisan test" },
+      "stored": "Tests of \"Health endpoint\" could not start (php artisan test); the task goes on.",
+      "en": "Tests of \"Health endpoint\" could not start (php artisan test); verification is incomplete.",
+      "hu": "„Health endpoint” tesztjei nem tudtak elindulni (php artisan test); az ellenőrzés hiányos.",
+      "de": "Die Tests von „Health endpoint“ konnten nicht starten (php artisan test); die Prüfung ist unvollständig."
+    },
+    {
+      "note": { "kind": "images", "title": "Health endpoint", "count": 1, "agent": "Iris" },
+      "stored": "Iris made one image for \"Health endpoint\".",
+      "hu": "Iris 1 képet készített ehhez: „Health endpoint”.",
+      "de": "Iris hat ein Bild für „Health endpoint“ erstellt."
+    },
+    {
+      "note": { "kind": "images", "title": "Health endpoint", "count": 3, "agent": "Iris" },
+      "stored": "Iris made 3 images for \"Health endpoint\".",
+      "hu": "Iris 3 képet készített ehhez: „Health endpoint”.",
+      "de": "Iris hat 3 Bilder für „Health endpoint“ erstellt."
+    },
+    {
+      "note": { "kind": "review_insights", "title": "Health endpoint", "count": 1 },
+      "stored": "The review of \"Health endpoint\" found something the plan did not consider.",
+      "hu": "A review talált valamit a(z) „Health endpoint” kapcsán, amivel a terv nem számolt.",
+      "de": "Das Review von „Health endpoint“ hat etwas gefunden, das der Plan nicht bedacht hat."
+    },
+    {
+      "note": { "kind": "review_insights", "title": "Health endpoint", "count": 2 },
+      "stored": "The review of \"Health endpoint\" found 2 things the plan did not consider.",
+      "hu": "A review 2 dolgot talált a(z) „Health endpoint” kapcsán, amivel a terv nem számolt.",
+      "de": "Das Review von „Health endpoint“ hat 2 Dinge gefunden, die der Plan nicht bedacht hat."
+    },
+    {
+      "note": { "kind": "done", "title": "Health endpoint" },
+      "stored": "✓ \"Health endpoint\" is done.",
+      "hu": "✓ „Health endpoint” kész.",
+      "de": "✓ „Health endpoint“ ist erledigt."
+    },
+    {
+      "note": { "kind": "all_done_no_merge" },
+      "stored": "All done. Merging at the end is off in the task settings: merge it from the board when you want.",
+      "hu": "Minden kész. A feladatbeállításokban ki van kapcsolva a merge a végén: mergeld a tábláról, amikor szeretnéd.",
+      "de": "Alles erledigt. Mergen am Ende ist in den Aufgabeneinstellungen ausgeschaltet: Merge die Arbeit vom Board aus, wann du willst."
+    },
+    {
+      "note": { "kind": "merge_problems", "branch": "main", "problems": [{ "title": "Login form", "state": "conflict" }, { "title": "API", "state": "tests_failed" }, { "title": "Docs", "error": "Branch cai/docs is missing" }] },
+      "stored": "Not everything could be merged into main: \"Login form\": conflict; \"API\": tests failed; \"Docs\": Branch cai/docs is missing. Resolve it from the board.",
+      "hu": "Nem sikerült mindent mergelni ide: main – „Login form”: ütközés; „API”: sikertelen tesztek; „Docs”: Branch cai/docs is missing. Oldd meg a tábláról.",
+      "de": "Nicht alles ließ sich in main mergen: „Login form“: Konflikt; „API“: Tests fehlgeschlagen; „Docs“: Branch cai/docs is missing. Löse es vom Board aus."
+    },
+    {
+      "note": { "kind": "merged", "branch": "main" },
+      "stored": "Merged into main.",
+      "hu": "Mergelve ide: main.",
+      "de": "In main gemergt."
+    },
+    {
+      "note": { "kind": "opinion_timeout", "agent": "Orion", "minutes": 10 },
+      "stored": "Orion's planning view did not come in within 10 minutes: the task goes on without it.",
+      "hu": "Orion tervezési véleménye nem érkezett meg 10 percen belül: a feladat nélküle megy tovább.",
+      "de": "Die Planungsmeinung von Orion kam nicht innerhalb von 10 Minuten: Die Aufgabe geht ohne sie weiter."
+    },
+    {
+      "note": { "kind": "opinion_timeout", "agent": "Orion", "minutes": 1 },
+      "stored": "Orion's planning view did not come in within 1 minute: the task goes on without it.",
+      "hu": "Orion tervezési véleménye nem érkezett meg 1 percen belül: a feladat nélküle megy tovább.",
+      "de": "Die Planungsmeinung von Orion kam nicht innerhalb einer Minute: Die Aufgabe geht ohne sie weiter."
+    },
+    {
+      "note": { "kind": "opinion_skipped", "agent": "Orion", "reason": "stopped" },
+      "stored": "Orion's planning view was stopped: the task goes on without it.",
+      "hu": "Orion tervezési véleménye leállítva: a feladat nélküle megy tovább.",
+      "de": "Die Planungsmeinung von Orion wurde gestoppt: Die Aufgabe geht ohne sie weiter."
+    },
+    {
+      "note": { "kind": "opinion_skipped", "agent": "Orion", "reason": "failed" },
+      "stored": "Orion's planning view failed (see the reply above): the task goes on without it.",
+      "hu": "Orion tervezési véleménye nem sikerült (lásd a fenti választ): a feladat nélküle megy tovább.",
+      "de": "Die Planungsmeinung von Orion ist fehlgeschlagen (sieh dir die Antwort oben an): Die Aufgabe geht ohne sie weiter."
+    },
+    {
+      "note": { "kind": "spec_retry", "speaker": "Cortex", "attempt": 1, "of": 2 },
+      "stored": "↻ The specification block was missing or not valid JSON: Cortex writes it again (1 of 2).",
+      "hu": "↻ A specifikációs blokk hiányzott, vagy nem érvényes JSON: Cortex újraírja (1/2).",
+      "de": "↻ Der Spezifikationsblock fehlte oder war kein gültiges JSON: Cortex schreibt ihn noch einmal (1 von 2)."
+    },
+    {
+      "note": { "kind": "task_cancelled", "onBoard": false },
+      "stored": "✕ Task cancelled: its work does not start.",
+      "hu": "✕ Feladat megszakítva: a munka nem indul el.",
+      "de": "✕ Aufgabe abgebrochen: Die Arbeit startet nicht."
+    },
+    {
+      "note": { "kind": "task_cancelled", "onBoard": true },
+      "stored": "✕ Task cancelled: its work does not start; its work items stay on the board.",
+      "hu": "✕ Feladat megszakítva: a munka nem indul el, a munkaelemei a táblán maradnak.",
+      "de": "✕ Aufgabe abgebrochen: Die Arbeit startet nicht; ihre Arbeitselemente bleiben auf dem Board."
+    },
+    {
+      "note": { "kind": "block_skipped", "title": "Guard", "agent": "Leo", "block": "orqestria-screens" },
+      "stored": "⚠ The orqestria-screens block of \"Guard\" stayed unusable after Leo tried again; the work goes on without it.",
+      "hu": "⚠ A(z) „Guard” orqestria-screens blokkja Leo második próbálkozására sem lett használható; a munka nélküle megy tovább.",
+      "de": "⚠ Der orqestria-screens-Block von „Guard“ blieb auch nach dem zweiten Versuch von Leo unbrauchbar; die Arbeit geht ohne ihn weiter."
+    },
+    {
+      "note": { "kind": "failed", "failure": { "kind": "spec_failed" } },
+      "stored": "The specification could not be written; see the reply above. Give the task again to retry.",
+      "hu": "A specifikációt nem sikerült megírni; lásd a fenti választ. Add ki újra a feladatot, hogy újrapróbáld.",
+      "de": "Die Spezifikation konnte nicht geschrieben werden; sieh dir die Antwort oben an. Gib die Aufgabe noch einmal, um es erneut zu versuchen."
+    },
+    {
+      "note": {
+        "kind": "handoff", "title": "Contact form", "summary": "A contact form on /contact.",
+        "end": { "state": "merged", "branch": "main" }, "live": { "state": "pending" },
+        "steps": ["A sent form opens /contact/thanks"], "moreSteps": 0, "screens": [],
+        "tests": [{ "result": "passed", "command": "npm test" }], "tryout": { "state": "ok", "pictures": 2 }, "reviewers": ["Maya"], "limits": [],
+        "workItemId": "w1", "gitItemId": "w1", "commit": null, "tokens": 1500, "people": ["Leo", "Maya"]
+      },
+      "stored": "Ready for you: \"Contact form\". A contact form on /contact.\nMerged into main. Going live next.\nTry: A sent form opens /contact/thanks.\nChecked: tests passed (npm test); tried out: 2 pictures of the running app; approved by Maya.\nWorked on it: Leo and Maya; 1,500 tokens.",
+      "en": "Ready for you: \"Contact form\"",
+      "hu": "Átadás: „Contact form”",
+      "de": "Übergabe: „Contact form“"
+    }
+  ],
+  "failures": [
+    {
+      "failure": { "kind": "no_cli" },
+      "stored": "Cortex has no CLI to run on: none is installed, signed in and free of quota holds.",
+      "hu": "A Cortexnek nincs CLI-je, amelyen futhatna: egyik sincs egyszerre telepítve, bejelentkezve és kvótakorlát nélkül.",
+      "de": "Cortex hat keine CLI, auf der es laufen kann: Keine ist zugleich installiert, angemeldet und frei von Kontingentsperren."
+    },
+    {
+      "failure": { "kind": "spec_invalid" },
+      "stored": "The specification block was missing or not valid JSON. Give the task again to retry.",
+      "hu": "A specifikációs blokk hiányzott, vagy nem érvényes JSON. Add ki újra a feladatot, hogy újrapróbáld.",
+      "de": "Der Spezifikationsblock fehlte oder war kein gültiges JSON. Gib die Aufgabe noch einmal, um es erneut zu versuchen."
+    },
+    {
+      "failure": { "kind": "items_failed", "error": "This parent task already has the maximum number of open subtasks (5)." },
+      "stored": "The work items could not be created: This parent task already has the maximum number of open subtasks (5).",
+      "hu": "A munkaelemeket nem sikerült létrehozni: This parent task already has the maximum number of open subtasks (5).",
+      "de": "Die Arbeitselemente konnten nicht angelegt werden: This parent task already has the maximum number of open subtasks (5)."
+    },
+    {
+      "failure": { "kind": "merge_failed", "branch": "develop", "problems": [{ "title": "API", "state": "checkout_dirty" }] },
+      "stored": "Not merged into develop: \"API\": checkout dirty",
+      "hu": "Nincs mergelve ide: develop – „API”: nem tiszta checkout",
+      "de": "Nicht in develop gemergt: „API“: Checkout nicht sauber"
+    }
+  ],
+  "blocks": [
+    {
+      "detail": { "code": "browser_wait_timed_out" },
+      "stored": "The agent waited 30 minutes for you in the browser. Finish the step in its tab, then retry.",
+      "hu": "Az ügynök 30 percig várt rád a böngészőben. Fejezd be a lépést a fülén, aztán próbáld újra.",
+      "de": "Der Agent hat 30 Minuten im Browser auf dich gewartet. Schließ den Schritt in seinem Tab ab und versuch es dann noch einmal."
+    },
+    {
+      "detail": { "code": "worktree_missing" },
+      "stored": "The task worktree is missing; reconcile or recreate it",
+      "hu": "Hiányzik a feladat worktree-je; egyeztesd vagy hozd létre újra",
+      "de": "Der Worktree der Aufgabe fehlt; gleiche ihn ab oder lege ihn neu an"
+    },
+    {
+      "detail": { "code": "needs_brief", "phase": "implementation" },
+      "stored": "Implementation needs to know what to build, and this work item has only a title. Add a description or acceptance criteria, then retry.",
+      "hu": "Megvalósítás: tudni kell, mit kell elkészíteni, de ennek a munkaelemnek csak címe van. Adj hozzá leírást vagy elfogadási kritériumokat, aztán próbáld újra.",
+      "de": "Umsetzung muss wissen, was gebaut werden soll, aber dieses Arbeitselement hat nur einen Titel. Füge eine Beschreibung oder Akzeptanzkriterien hinzu und versuche es dann erneut."
+    },
+    {
+      "detail": { "code": "plan_limit", "error": "Subtasks cannot be nested deeper than 1 levels." },
+      "stored": "The plan cannot be applied: Subtasks cannot be nested deeper than 1 levels.",
+      "hu": "A terv nem alkalmazható: Subtasks cannot be nested deeper than 1 levels.",
+      "de": "Der Plan lässt sich nicht anwenden: Subtasks cannot be nested deeper than 1 levels."
+    },
+    {
+      "detail": { "code": "block_unusable", "block": "json", "agent": "Orion", "problem": "it is not valid JSON" },
+      "stored": "Orion could not write a usable json block twice (it is not valid JSON), and the run cannot go on without it. Retry, or change the lead.",
+      "hu": "Orion kétszer sem tudott használható json blokkot írni (it is not valid JSON), és a futás nem mehet tovább nélküle. Próbáld újra, vagy válassz másik felelőst.",
+      "de": "Orion konnte zweimal keinen brauchbaren json-Block schreiben (it is not valid JSON), und der Lauf kann ohne ihn nicht weitergehen. Versuche es noch einmal oder wähle einen anderen Verantwortlichen."
+    },
+    {
+      "detail": { "code": "lead_failed", "agent": "Cleo", "error": "rate_limited" },
+      "stored": "The lead chosen for this work item (Cleo) failed: rate_limited",
+      "hu": "A munkaelemhez választott felelős (Cleo) nem járt sikerrel: rate_limited",
+      "de": "Der für dieses Arbeitselement gewählte Verantwortliche (Cleo) ist gescheitert: rate_limited"
+    },
+    {
+      "detail": { "code": "execution_failed", "role": "lead", "agent": "Cleo", "error": "permission_denied" },
+      "stored": "lead execution failed (permission_denied) for Cleo",
+      "hu": "A felelős futása nem sikerült (permission_denied): Cleo",
+      "de": "Ausführung als Verantwortlicher fehlgeschlagen (permission_denied) für Cleo"
+    },
+    {
+      "detail": { "code": "execution_failed", "role": "reviewer", "agent": "Ada", "error": "timeout" },
+      "stored": "reviewer execution failed (timeout) for Ada",
+      "hu": "A reviewer futása nem sikerült (timeout): Ada",
+      "de": "Ausführung als Reviewer fehlgeschlagen (timeout) für Ada"
+    },
+    {
+      "detail": { "code": "budget_used", "max": 40 },
+      "stored": "Execution budget of 40 agent runs is used up",
+      "hu": "Elfogyott a futási keret (40 ügynökfutás)",
+      "de": "Das Budget von 40 Agentenläufen ist aufgebraucht"
+    },
+    {
+      "detail": { "code": "dynamic_reviews_missing", "names": ["Dex", "Maya", "Leo"] },
+      "stored": "Required final verification is missing from: Dex, Maya, Leo. This task cannot finish or be integrated until they approve the current result.",
+      "hu": "Hiányzik az előírt záróellenőrzés: Dex, Maya, Leo. A feladat csak akkor zárható le és integrálható, ha jóváhagyták a jelenlegi eredményt.",
+      "de": "Die erforderliche Abschlussprüfung fehlt von: Dex, Maya, Leo. Die Aufgabe kann erst abgeschlossen und integriert werden, wenn sie das aktuelle Ergebnis genehmigt haben."
+    },
+    {
+      "detail": { "code": "dynamic_final_reviewer_missing" },
+      "stored": "No independent final check is available. The project lead must arrange verification before this task can finish.",
+      "hu": "Nem érhető el független végső ellenőrzés. A projektfelelősnek kell megszerveznie, mielőtt a feladat lezárulhat.",
+      "de": "Eine unabhängige Abschlussprüfung ist nicht verfügbar. Die Projektleitung muss sie organisieren, bevor die Aufgabe abgeschlossen werden kann."
+    },
+    {
+      "detail": { "code": "licence" },
+      "stored": "Waiting for a licence key",
+      "en": "Waiting for a licence key. The work continues once a valid key is added.",
+      "hu": "Licenckulcsra vár. A munka folytatódik, amint megadsz egy érvényes kulcsot.",
+      "de": "Wartet auf einen Lizenzschlüssel. Die Arbeit geht weiter, sobald du einen gültigen Schlüssel eingibst."
+    },
+    {
+      "detail": { "code": "lead_unavailable", "agent": "Cleo" },
+      "stored": "The lead chosen for this work item (Cleo) is not available; activate the agent or change the assignment",
+      "hu": "A munkaelemhez választott felelős (Cleo) nem elérhető; aktiváld az ügynököt, vagy módosítsd a kiosztást",
+      "de": "Der für dieses Arbeitselement gewählte Verantwortliche (Cleo) ist nicht verfügbar; aktiviere den Agenten oder ändere die Zuweisung"
+    },
+    {
+      "detail": { "code": "lead_unavailable", "agent": null },
+      "stored": "The lead chosen for this work item (unknown) is not available; activate the agent or change the assignment",
+      "hu": "A munkaelemhez választott felelős (ismeretlen) nem elérhető; aktiváld az ügynököt, vagy módosítsd a kiosztást",
+      "de": "Der für dieses Arbeitselement gewählte Verantwortliche (unbekannt) ist nicht verfügbar; aktiviere den Agenten oder ändere die Zuweisung"
+    },
+    {
+      "detail": { "code": "no_lead" },
+      "stored": "No available agent can lead this phase",
+      "hu": "Egyik elérhető ügynök sem lehet ennek a fázisnak a felelőse",
+      "de": "Kein verfügbarer Agent kann diese Phase verantworten"
+    },
+    {
+      "detail": { "code": "review_rounds", "phase": "implementation", "rounds": 3, "alternative": true, "findings": ["Missing tests", "Wrong status code"] },
+      "stored": "Implementation still has blocking review findings after 3 revision rounds and an alternative lead: Missing tests; Wrong status code",
+      "hu": "Megvalósítás: 3 javítási kör és egy másik felelős után is maradtak blokkoló review-megállapítások: Missing tests; Wrong status code",
+      "de": "Umsetzung hat nach 3 Überarbeitungsrunden und einem anderen Verantwortlichen noch blockierende Review-Befunde: Missing tests; Wrong status code"
+    },
+    {
+      "detail": { "code": "review_rounds", "phase": "fix", "rounds": 1, "alternative": false, "findings": ["Still crashes"] },
+      "stored": "Fix still has blocking review findings after 1 revision rounds: Still crashes",
+      "hu": "Javítás: 1 javítási kör után is maradtak blokkoló review-megállapítások: Still crashes",
+      "de": "Korrektur hat nach 1 Überarbeitungsrunde noch blockierende Review-Befunde: Still crashes"
+    },
+    {
+      "detail": { "code": "review_decision", "phase": "implementation", "questions": ["README.md: Must Yara sign off the audit?"] },
+      "stored": "Implementation waits for a decision the lead cannot make in the work. The reviewers ask: README.md: Must Yara sign off the audit?",
+      "hu": "Megvalósítás: olyan döntésre vár, amit a vezető a munkában nem hozhat meg. A reviewerek kérdése: README.md: Must Yara sign off the audit?",
+      "de": "Umsetzung wartet auf eine Entscheidung, die die Leitung nicht in der Arbeit treffen kann. Die Reviewer fragen: README.md: Must Yara sign off the audit?"
+    },
+    {
+      "detail": { "code": "exchange_limit", "phase": "implementation", "rounds": 2, "findings": ["Missing tests"] },
+      "stored": "The agents went back and forth 2 rounds without a decision from a person (Board settings: agent exchange rounds). Implementation still has blocking review findings: Missing tests",
+      "hu": "Az ügynökök 2 körön át egyeztettek, de ember nem döntött (Tábla beállításai: ügynökök közötti körök). Megvalósítás: továbbra is vannak blokkoló review-megállapítások: Missing tests",
+      "de": "Die Agenten sind 2 Runden hin und her gegangen, ohne dass ein Mensch entschieden hat (Board-Einstellungen: Austauschrunden zwischen Agenten). Umsetzung hat noch blockierende Review-Befunde: Missing tests"
+    },
+    {
+      "detail": { "code": "tests_no_phase" },
+      "stored": "Tests failed and there is no implementation phase to return to",
+      "hu": "A tesztek elbuktak, és nincs megvalósítási fázis, ahová vissza lehetne lépni",
+      "de": "Die Tests sind fehlgeschlagen, und es gibt keine Umsetzungsphase, zu der es zurückgehen kann"
+    },
+    {
+      "detail": { "code": "tests_rounds", "rounds": 1 },
+      "stored": "Tests still fail after 1 fix rounds",
+      "hu": "A tesztek 1 javítási kör után is elbuknak",
+      "de": "Die Tests schlagen nach 1 Korrekturrunde noch fehl"
+    },
+    {
+      "detail": { "code": "tryout_rounds", "rounds": 2 },
+      "stored": "The try-out still fails after 2 fix rounds",
+      "hu": "A kipróbálás 2 javítási kör után is hibát talál",
+      "de": "Das Ausprobieren scheitert nach 2 Korrekturrunden noch"
+    },
+    {
+      "detail": { "code": "internal", "error": "boom" },
+      "stored": "internal error: boom",
+      "hu": "belső hiba: boom",
+      "de": "interner Fehler: boom"
+    }
+  ]
+}

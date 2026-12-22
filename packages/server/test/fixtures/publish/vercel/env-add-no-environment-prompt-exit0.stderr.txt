@@ -1,0 +1,6 @@
+Vercel CLI 65.0.0
+Retrieving project…
+? Environment Variable type? (Use arrow keys)
+❯ Secret (hidden in the dashboard; Development values can be pulled)
+  Config (can be revealed after saving)[?25l[40G
+[?25h

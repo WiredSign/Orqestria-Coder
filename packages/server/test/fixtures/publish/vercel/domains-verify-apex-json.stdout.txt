@@ -1,0 +1,103 @@
+{
+  "status": "action_required",
+  "reason": "invalid_configuration",
+  "message": "orqestria-spike-s1-7q3x.com has an invalid DNS configuration. Apply the recommended DNS changes, then retry verification.",
+  "userActionRequired": true,
+  "hint": "Apply the recommended records or nameservers at the DNS provider, then run the suggested verify command.",
+  "next": [
+    {
+      "command": "vercel domains verify orqestria-spike-s1-7q3x.com --project orqestria-spike --json --non-interactive",
+      "when": "Re-check after completing the required changes"
+    }
+  ],
+  "domain": "orqestria-spike-s1-7q3x.com",
+  "domainStatus": "invalid-configuration",
+  "configurationStatus": "invalid-configuration",
+  "ok": false,
+  "issues": [
+    {
+      "domainStatus": "invalid-configuration",
+      "reason": "invalid_configuration",
+      "message": "orqestria-spike-s1-7q3x.com has an invalid DNS configuration. Apply the recommended DNS changes, then retry verification.",
+      "userActionRequired": true,
+      "hint": "Apply the recommended records or nameservers at the DNS provider, then run the suggested verify command."
+    }
+  ],
+  "misconfigured": true,
+  "configuredBy": null,
+  "serviceType": "external",
+  "ipStatus": null,
+  "dnssecEnabled": null,
+  "acceptedChallenges": [],
+  "current": {
+    "nameservers": [
+      "a.gtld-servers.net",
+      "b.gtld-servers.net",
+      "c.gtld-servers.net",
+      "d.gtld-servers.net",
+      "e.gtld-servers.net",
+      "f.gtld-servers.net",
+      "g.gtld-servers.net",
+      "h.gtld-servers.net",
+      "i.gtld-servers.net",
+      "j.gtld-servers.net",
+      "k.gtld-servers.net",
+      "l.gtld-servers.net",
+      "m.gtld-servers.net"
+    ],
+    "cnames": [],
+    "aValues": []
+  },
+  "recommended": {
+    "ipv4": [
+      {
+        "rank": 1,
+        "value": [
+          "216.198.79.1",
+          "64.29.17.1"
+        ]
+      },
+      {
+        "rank": 2,
+        "value": [
+          "76.76.21.21"
+        ]
+      }
+    ],
+    "cname": [
+      {
+        "rank": 1,
+        "value": "e521449f1297f88b.vercel-dns-017.com."
+      },
+      {
+        "rank": 2,
+        "value": "cname.vercel-dns.com."
+      }
+    ],
+    "records": [
+      {
+        "type": "A",
+        "name": "@",
+        "value": "216.198.79.1"
+      },
+      {
+        "type": "A",
+        "name": "@",
+        "value": "64.29.17.1"
+      }
+    ],
+    "nameservers": [
+      "ns1.vercel-dns.com",
+      "ns2.vercel-dns.com"
+    ]
+  },
+  "conflicts": [],
+  "domainOwnership": "current-scope",
+  "project": {
+    "idOrName": "orqestria-spike",
+    "attached": true,
+    "verified": true,
+    "verification": [],
+    "verificationError": null
+  }
+}

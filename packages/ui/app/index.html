@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="orqestria-token" content="%ORQESTRIA_TOKEN%" />
+    <title>Orqestria</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="stylesheet" href="/splash.css" />
+  </head>
+  <body>
+    <!-- The start screen until the first page is drawn (main.ts hideSplash); the Mac app shows the same while it starts. -->
+    <div class="cai-splash" id="cai-splash" role="status" aria-label="Loading…" data-i18n-aria-label="common_loading">
+      <div class="cai-splash__orb"><img src="/brand/orqestria-splash.png" width="96" height="96" alt="" /></div>
+      <img class="cai-splash__name" src="/brand/orqestria-name.png" width="133" height="28" alt="Orqestria" />
+    </div>
+    <div class="cai-app">
+      <aside class="cai-sidebar" id="cai-sidebar" aria-label="Sidebar" data-i18n-aria-label="shell_sidebar_label">
+        <div class="cai-brand">
+          <a href="#/projects" class="cai-brand__home" title="My projects" data-i18n-title="projects_title"><img class="cai-brand__mark" src="/brand/orqestria-mark.png" width="32" height="32" alt="" /><img class="cai-brand__name" src="/brand/orqestria-logo.png" width="138" height="36" alt="Orqestria" /></a>
+          <button type="button" class="cai-menu-btn" data-sidebar-toggle aria-controls="cai-sidebar" aria-label="Collapse sidebar" title="Collapse sidebar" data-i18n-aria-label="shell_sidebar_collapse" data-i18n-title="shell_sidebar_collapse"><i class="bx bx-menu" aria-hidden="true"></i></button>
+        </div>
+        <div id="project-switcher"></div>
+        <div class="cai-cta">
+          <div class="cai-cta__split">
+            <button type="button" class="cai-cta__button" id="sidebar-new-task"><i class="bx bx-plus-circle" aria-hidden="true"></i><span data-i18n="shell_new_task">New task</span></button>
+            <button type="button" class="cai-cta__more" aria-haspopup="menu" aria-expanded="false" aria-controls="sidebar-new-menu" aria-label="Choose what this button starts" title="Choose what this button starts" data-i18n-aria-label="shell_new_choose" data-i18n-title="shell_new_choose"><i class="bx bx-chevron-down" aria-hidden="true"></i></button>
+          </div>
+          <div class="cai-cta__menu" id="sidebar-new-menu" role="menu" hidden>
+            <button type="button" class="cai-cta__item" role="menuitemradio" aria-checked="true" data-new-action="task"><i class="bx bx-plus-circle" aria-hidden="true"></i><span data-i18n="shell_new_task">New task</span><i class="bx bx-check" aria-hidden="true"></i></button>
+            <button type="button" class="cai-cta__item" role="menuitemradio" aria-checked="false" data-new-action="chat"><i class="bx bx-message-square-add" aria-hidden="true"></i><span data-i18n="hub_history_new_chat">New chat</span><i class="bx bx-check" aria-hidden="true"></i></button>
+            <button type="button" class="cai-cta__item" role="menuitemradio" aria-checked="false" data-new-action="voice"><i class="bx bx-microphone" aria-hidden="true"></i><span data-i18n="shell_new_voice">Voice conversation</span><i class="bx bx-check" aria-hidden="true"></i></button>
+            <button type="button" class="cai-cta__item" role="menuitemradio" aria-checked="false" data-new-action="dashboard"><i class="bx bx-grid-alt" aria-hidden="true"></i><span data-i18n="shell_nav_dashboard">Dashboard</span><i class="bx bx-check" aria-hidden="true"></i></button>
+            <button type="button" class="cai-cta__item" role="menuitemradio" aria-checked="false" data-new-action="projects"><i class="bx bx-folder" aria-hidden="true"></i><span data-i18n="shell_nav_projects">Projects</span><i class="bx bx-check" aria-hidden="true"></i></button>
+          </div>
+        </div><!-- /cai-cta -->
+        <nav aria-label="Main" data-i18n-aria-label="shell_nav_main">
+          <ul class="cai-nav">
+            <li class="cai-nav__group" data-nav-group="main">
+              <button type="button" class="cai-nav__title" aria-expanded="true" aria-controls="nav-group-main"><span data-i18n="shell_nav_main">Main</span><i class="bx bx-chevron-down" aria-hidden="true"></i></button>
+              <ul class="cai-nav__items" id="nav-group-main">
+                <li><a href="#/hub" id="nav-hub" aria-current="page"><i class="bx bx-chat" aria-hidden="true"></i><span data-i18n="shell_nav_hub">Agent Hub</span></a></li>
+                <li><a href="#/board" id="nav-board"><i class="bx bx-columns" aria-hidden="true"></i><span data-i18n="shell_nav_board">Task Manager</span></a></li>
+                <li><a href="#/roadmap" id="nav-roadmap"><i class="bx bx-sitemap" aria-hidden="true"></i><span data-i18n="shell_nav_roadmap">Roadmap</span></a></li>
+                <li hidden><a href="#/archive" id="nav-archive"><i class="bx bx-archive" aria-hidden="true"></i><span data-i18n="shell_archive">Archive</span></a></li>
+              </ul>
+            </li>
+            <li class="cai-nav__group" data-nav-group="project">
+              <button type="button" class="cai-nav__title" aria-expanded="false" aria-controls="nav-group-project"><span data-i18n="shell_nav_project">Project</span><i class="bx bx-chevron-down" aria-hidden="true"></i></button>
+              <ul class="cai-nav__items" id="nav-group-project">
+                <li><a href="#/git" id="nav-git"><i class="bx bx-git-branch" aria-hidden="true"></i><span data-i18n="shell_nav_git">Version Control</span></a></li>
+                <li><a href="#/knowledge" id="nav-knowledge"><i class="bx bx-book-content" aria-hidden="true"></i><span data-i18n="shell_nav_knowledge">Knowledge Base</span></a></li>
+                <li><a href="#/project-skills" id="nav-project-skills"><i class="bx bx-extension" aria-hidden="true"></i><span data-i18n="shell_nav_project_skills">Active Agents &amp; Skills</span></a></li>
+                <li><a href="#/project-security" id="nav-project-security"><i class="bx bx-shield-quarter" aria-hidden="true"></i><span data-i18n="shell_nav_project_security">Security</span></a></li>
+                <li><a href="#/project-status" id="nav-project-status"><i class="bx bx-pulse" aria-hidden="true"></i><span data-i18n="status_title">Status</span></a></li>
+                <li><a href="#/project-telegram" id="nav-project-telegram"><i class="bx bxl-telegram" aria-hidden="true"></i><span data-i18n="telegram_nav">Telegram</span></a></li>
+                <li><a href="#/errors" id="nav-errors"><i class="bx bx-error-alt" aria-hidden="true"></i><span data-i18n="shell_nav_errors">Error tickets</span></a></li>
+                <li><a href="#/integrations" id="nav-integrations"><i class="bx bx-plug" aria-hidden="true"></i><span data-i18n="shell_nav_integrations">Integrations</span></a></li>
+                <li><a href="#/publish" id="nav-publish"><i class="bx bx-rocket" aria-hidden="true"></i><span data-i18n="shell_nav_publish">Publish</span></a></li>
+              </ul>
+            </li>
+            <li class="cai-nav__group" data-nav-group="settings" hidden>
+              <button type="button" class="cai-nav__title" aria-expanded="false" aria-controls="nav-group-settings"><span data-i18n="shell_nav_settings">Settings</span><i class="bx bx-chevron-down" aria-hidden="true"></i></button>
+              <ul class="cai-nav__items" id="nav-group-settings">
+                <li><a href="#/dashboard" id="nav-dashboard"><i class="bx bx-grid-alt" aria-hidden="true"></i><span data-i18n="shell_nav_dashboard">Dashboard</span></a></li>
+                <li><a href="#/security" id="nav-security"><i class="bx bx-shield-alt-2" aria-hidden="true"></i><span data-i18n="shell_nav_security">Security settings</span></a></li>
+                <li><a href="#/team" id="nav-team"><i class="bx bx-bot" aria-hidden="true"></i><span data-i18n="shell_nav_team">AI team</span></a></li>
+                <li><a href="#/catalog" id="nav-catalog"><i class="bx bx-package" aria-hidden="true"></i><span data-i18n="catalog_title">Extension catalog</span></a></li>
+                <li><a href="#/skills" id="nav-skills"><i class="bx bx-library" aria-hidden="true"></i><span data-i18n="shell_nav_skills">Skill library</span></a></li>
+                <li><a href="#/workflows" id="nav-workflows"><i class="bx bx-git-repo-forked" aria-hidden="true"></i><span data-i18n="workflow_page_title">Workflows</span></a></li>
+                <li><a href="#/telegram" id="nav-telegram"><i class="bx bxl-telegram" aria-hidden="true"></i><span data-i18n="telegram_nav">Telegram</span></a></li>
+                <li><a href="#/external-agents" id="nav-external-agents"><i class="bx bx-link" aria-hidden="true"></i><span data-i18n="external_nav">External agents</span></a></li>
+                <li><a href="#/remote" id="nav-remote"><i class="bx bx-devices" aria-hidden="true"></i><span data-i18n="remote_nav">Remote Control</span></a></li>
+                <li><a href="#/system" id="nav-system"><i class="bx bx-cog" aria-hidden="true"></i><span data-i18n="shell_nav_system">System</span></a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+        <div class="cai-sidebar-footer">
+          <button type="button" id="all-functions" class="cai-all-functions" aria-haspopup="dialog" aria-label="All functions" data-i18n-aria-label="shell_all_functions" title="All functions" data-i18n-title="shell_all_functions"><i class="bx bx-grid-alt" aria-hidden="true"></i><span data-i18n="shell_all_functions">All functions</span></button>
+          <button type="button" id="runtime-power" class="cai-power" role="switch" disabled aria-label="Automation is on. Turn off all runs." data-i18n-aria-label="shell_power_on"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v9"/><path d="M6.35 5.65a8 8 0 1 0 11.3 0"/></svg><svg class="cai-power__lost" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><path d="M12 17h.01"/></svg></button>
+        </div>
+        <p id="runtime-power-error" class="cai-power-error" role="alert" hidden></p>
+      </aside>
+
+      <main class="cai-main">
+        <div class="cai-masthead">
+          <div class="cai-topbar">
+            <button type="button" class="cai-menu-btn cai-menu-btn--topbar" data-sidebar-toggle aria-controls="cai-sidebar" aria-label="Expand sidebar" title="Expand sidebar" data-i18n-aria-label="shell_sidebar_expand" data-i18n-title="shell_sidebar_expand"><i class="bx bx-menu" aria-hidden="true"></i></button>
+            <div class="cai-topbar__spacer" id="global-search"></div>
+            <div class="presence-strip" id="presence-strip" role="group" aria-label="Agents working now" data-i18n-aria-label="shell_presence_label"></div>
+          </div>
+        </div>
+
+        <div class="cai-page-header">
+          <div class="cai-page-header__title">
+            <a href="#/" class="cai-back-button" id="page-back" hidden><i class="bx bx-arrow-back" aria-hidden="true"></i><span class="visually-hidden" id="page-back-label"></span></a>
+            <div>
+              <h1 id="page-title" data-i18n="shell_nav_hub">Agent Hub</h1>
+              <p class="cai-page-header__subtitle" id="page-subtitle" hidden></p>
+            </div>
+          </div>
+          <div class="cai-page-header__actions">
+            <a href="#/board" class="cai-button" id="archive-back" hidden><i class="bx bx-arrow-back" aria-hidden="true"></i><span data-i18n="shell_nav_board">Task Manager</span></a>
+            <a href="#/archive" class="cai-button" id="open-archive"><i class="bx bx-archive-in" aria-hidden="true"></i><span data-i18n="shell_archive">Archive</span></a>
+            <button type="button" class="cai-button" id="board-settings"><i class="bx bx-cog" aria-hidden="true"></i><span data-i18n="shell_board_settings">Settings</span></button>
+            <button type="button" class="cai-button" id="skill-templates" hidden><i class="bx bx-layer" aria-hidden="true"></i><span data-i18n="shell_skill_templates">Templates</span></button>
+            <button type="button" class="cai-button" id="seed-team" hidden><i class="bx bx-bot" aria-hidden="true"></i><span data-i18n="shell_seed_team">Add default AI team</span></button>
+            <span class="wf-dirty" id="workflow-dirty" hidden><i aria-hidden="true"></i><span data-i18n="workflow_unsaved">Unsaved changes</span></span>
+            <button type="button" class="cai-button" id="workflow-duplicate" hidden disabled><i class="bx bx-copy" aria-hidden="true"></i><span data-i18n="workflow_duplicate">Duplicate</span></button>
+            <button type="button" class="cai-button" id="workflow-discard" hidden disabled><i class="bx bx-reset" aria-hidden="true"></i><span data-i18n="workflow_discard">Discard</span></button>
+            <button type="button" class="cai-button cai-button--dark" id="workflow-save" hidden disabled><i class="bx bx-save" aria-hidden="true"></i><span data-i18n="workflow_save">Save workflow</span></button>
+            <a class="cai-button" id="team-catalog" href="#/catalog?kind=agent" data-i18n="catalog_browse" hidden>Browse online catalog</a>
+            <button type="button" class="cai-button cai-button--dark" id="new-agent" hidden><i class="bx bx-plus" aria-hidden="true"></i><span data-i18n="shell_new_agent">New agent</span></button>
+            <a href="#/scheduled" class="cai-button" id="open-scheduled" hidden><i class="bx bx-repost" aria-hidden="true"></i><span data-i18n="schedule_title">Recurring tasks</span></a>
+            <button type="button" class="cai-button cai-button--dark" id="new-item" disabled><i class="bx bx-plus" aria-hidden="true"></i><span data-i18n="shell_new_task">New task</span></button>
+          </div>
+        </div>
+
+        <div id="board-root"></div>
+        <div id="archive-root" hidden></div>
+        <div id="scheduled-root" hidden></div>
+        <div id="dashboard-root" hidden></div>
+        <div id="projects-root" hidden></div>
+        <div id="hub-root" hidden></div>
+        <div id="git-root" hidden></div>
+        <div id="team-root" hidden></div>
+        <div id="knowledge-root" hidden></div>
+        <div id="catalog-root" hidden></div>
+        <div id="roadmap-root" hidden></div>
+        <div id="skills-root" hidden></div>
+        <div id="project-skills-root" hidden></div>
+        <div id="workflows-root" hidden></div>
+        <div id="integrations-root" hidden></div>
+        <div id="publish-root" hidden></div>
+        <div id="security-root" hidden></div>
+        <div id="project-security-root" hidden></div>
+        <div id="errors-root" hidden></div>
+        <div id="project-status-root" hidden></div>
+        <div id="telegram-root" hidden></div>
+        <div id="project-telegram-root" hidden></div>
+        <div id="external-agents-root" hidden></div>
+        <div id="remote-root" hidden></div>
+        <div id="system-root" hidden></div>
+        <div id="notifications-root" hidden></div>
+      </main>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

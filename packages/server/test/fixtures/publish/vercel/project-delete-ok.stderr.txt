@@ -1,0 +1,3 @@
+Vercel CLI 65.0.0
+
+✓ Deleted         orqestria-spike

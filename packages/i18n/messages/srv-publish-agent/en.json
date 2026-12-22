@@ -1,0 +1,10 @@
+{
+  "srv_publish_agent_invalid": "The tool request is not valid. Check the available fields and try again.",
+  "srv_publish_agent_forbidden": "This operation is not available to this agent in this context.",
+  "srv_publish_agent_unauthorized": "This agent session has ended. Continue in a new message or task run.",
+  "srv_publish_agent_failed": "The operation could not be completed. Check its status before trying again.",
+  "srv_publish_agent_request_changed": "These settings changed after the proposal was prepared. Ask the agent for a new proposal.",
+  "srv_publish_agent_request_not_found": "This setup proposal is not available in this project.",
+  "srv_publish_agent_request_owner": "Only you can approve or reject this setup proposal.",
+  "srv_publish_agent_ftp_confirmation": "FTP sends your login and files without encryption. Confirm this choice before continuing."
+}

@@ -1,0 +1,30 @@
+{
+  "project_id": "VENTURE-SAMPLE-001",
+  "sample_only": true,
+  "mode": "IDEA_TO_VENTURE",
+  "stage": "INTAKE",
+  "business_owners": [
+    {
+      "id": "REPLACE_WITH_INSTALLED_VENTURE_ID",
+      "role": "VENTURE"
+    }
+  ],
+  "decision": "DEEPER_RESEARCH",
+  "evidence": [],
+  "experiments": [],
+  "gates": {},
+  "critical_open": [],
+  "review": {
+    "independent": false,
+    "rounds": 0,
+    "max_rounds": 2
+  },
+  "approval_id": null,
+  "external_actions": [],
+  "budget": {
+    "currency": null,
+    "amount": null,
+    "status": "NOT_SET"
+  },
+  "note": "Synthetic empty template. No customer evidence, approvals, runtime project or granted permissions."
+}

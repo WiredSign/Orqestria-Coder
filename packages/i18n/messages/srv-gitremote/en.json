@@ -1,0 +1,18 @@
+{
+  "srv_gitremote_review_expired": "This connection review expired. Review the repository again.",
+  "srv_gitremote_review_again": "This upload was already attempted. Review the repository again to check its actual state before continuing.",
+  "srv_gitremote_cannot_connect": "Resolve the issue shown in the review before connecting.",
+  "srv_gitremote_review_changed": "The branch, Git configuration or remote repository details changed. Review the connection again.",
+  "srv_gitremote_push_failed": "The upload did not complete. Your existing Git configuration was preserved. Review the repository before trying again.",
+  "srv_gitremote_push_uncertain": "The upload result could not be verified. Your Git configuration was preserved. Check the remote repository before trying again.",
+  "srv_gitremote_pushed_config_changed": "The upload completed, but local Git settings changed in the meantime. Review again to finish connecting.",
+  "srv_gitremote_configuration_changed": "The remote has custom or changed destinations. Review its Git configuration before connecting.",
+  "srv_gitremote_commit_required": "Select a local branch with at least one commit before connecting.",
+  "srv_gitremote_url_rewrite": "Git URL rewrite rules are configured. Remove or review them before connecting with browser sign-in.",
+  "srv_gitremote_upstream_exists": "This branch already tracks another destination. Its existing connection was preserved.",
+  "srv_gitremote_nonempty_repository": "This repository has history that is not part of your local branch. Choose an empty repository or reconcile the histories first.",
+  "srv_gitremote_inspection_failed": "The repository could not be checked. Verify your connection and repository access, then try again.",
+  "srv_gitremote_config_failed": "The upload completed, but saving the connection failed. Previous Git settings were restored. Review again to finish connecting.",
+  "srv_gitremote_config_recovery_required": "The upload completed, but connection settings could not be fully restored. Review the local Git configuration before continuing.",
+  "srv_gitremote_tracking_failed": "The upload and connection were saved, but the local tracking reference could not be updated. Review the connection again."
+}

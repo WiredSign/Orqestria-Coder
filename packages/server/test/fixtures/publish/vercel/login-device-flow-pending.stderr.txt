@@ -1,0 +1,5 @@
+Vercel CLI 65.0.0
+> 
+  Visit https://vercel.com/oauth/device?user_code=XXXX-XXXX
+
+Waiting for authentication...

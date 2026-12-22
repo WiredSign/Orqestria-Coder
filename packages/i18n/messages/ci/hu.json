@@ -1,0 +1,8 @@
+{
+  "ci_name": "Competitive War Room",
+  "ci_description": "Hat GPT-szakértő egyetlen forráskritikus versenypiaci elemzőcsapatként dolgozik SENTINEL vezetésével: WATCH, OFFER, PRODUCT RADAR, SCENARIO és CHALLENGE húsz kidolgozott művelettel segíti a döntéseket.",
+  "ci_readme": "Hét CI-skill, két újrahasznosított kutatási/árazási skill, forrás- és riasztási szerződések, offline ár-, duplikáció-, cooldown- és kalibrációs eszközök, sablonok és kutatás–bírálat–döntés workflow. Import után válaszd SENTINEL-t projektvezetőnek. A figyelési konfiguráció szüneteltetve indul; a források, ütemező és értesítési csatornák bekötése jóváhagyást igényel. Nincs globális eszközjog, önálló költés vagy új dashboard. A scriptek bizalmi ellenőrzést igényelnek; egyedi beállításaid megmaradnak.",
+  "ci_requirements": "Catalog-v1 és egyéni workflow-k; engedélyezett Codex/GPT-modellek. Az offline segédekhez opcionális Python3. Az automatikus reviewer-kiosztás másik GPT-agentet is támogat; az azonos providerű reviewer workflow-szintű kézi rögzítése korlátozott. CHALLENGE külön üzleti bírálati lépés. Folyamatos figyeléshez engedélyezett forrás és meglévő ütemező bekötése kell.",
+  "ci_workflow_name": "War Room elemzési bírálat",
+  "ci_workflow_description": "Csak olvasó kutatás, független szakmai bírálat és vezetői döntés emberi jóváhagyási kapukkal."
+}

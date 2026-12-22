@@ -1,0 +1,116 @@
+[
+  {
+    "id": "venture.brief",
+    "skill": "studio-venture",
+    "version": "1.0.0",
+    "purpose": "Record a bounded venture research mandate"
+  },
+  {
+    "id": "venture.hypothesis-map",
+    "skill": "studio-venture",
+    "version": "1.0.0",
+    "purpose": "Find the decision-driving uncertainty"
+  },
+  {
+    "id": "research.jtbd",
+    "skill": "studio-discovery",
+    "version": "1.0.0",
+    "purpose": "Reconstruct concrete customer jobs"
+  },
+  {
+    "id": "research.interview-guide",
+    "skill": "studio-discovery",
+    "version": "1.0.0",
+    "purpose": "Prepare a neutral interview protocol"
+  },
+  {
+    "id": "research.problem-evidence",
+    "skill": "studio-discovery",
+    "version": "1.0.0",
+    "purpose": "Build a traceable customer problem dossier"
+  },
+  {
+    "id": "product.ost",
+    "skill": "studio-product",
+    "version": "1.0.0",
+    "purpose": "Map outcomes to needs and alternatives"
+  },
+  {
+    "id": "product.rat",
+    "skill": "studio-product",
+    "version": "1.0.0",
+    "purpose": "Design the cheapest decisive assumption test"
+  },
+  {
+    "id": "product.mvp-prd",
+    "skill": "studio-product",
+    "version": "1.0.0",
+    "purpose": "Prepare a bounded MVP specification"
+  },
+  {
+    "id": "model.canvas",
+    "skill": "studio-model",
+    "version": "1.0.0",
+    "purpose": "Make the business model explicit"
+  },
+  {
+    "id": "model.competitive-position",
+    "skill": "studio-model",
+    "version": "1.0.0",
+    "purpose": "Test differentiation against real substitutes"
+  },
+  {
+    "id": "launch.gtm-plan",
+    "skill": "studio-launch",
+    "version": "1.0.0",
+    "purpose": "Plan reachable acquisition and learning"
+  },
+  {
+    "id": "launch.smoke-test-design",
+    "skill": "studio-launch",
+    "version": "1.0.0",
+    "purpose": "Prepare an honest demand test"
+  },
+  {
+    "id": "finance.market-size",
+    "skill": "studio-finance",
+    "version": "1.0.0",
+    "purpose": "Calculate auditable TAM/SAM/SOM"
+  },
+  {
+    "id": "finance.unit-economics",
+    "skill": "studio-finance",
+    "version": "1.0.0",
+    "purpose": "Evaluate contribution and acquisition recovery"
+  },
+  {
+    "id": "finance.scenarios",
+    "skill": "studio-finance",
+    "version": "1.0.0",
+    "purpose": "Stress cash and model viability"
+  },
+  {
+    "id": "venture.red-team",
+    "skill": "studio-venture",
+    "version": "1.0.0",
+    "purpose": "Obtain bounded independent challenge"
+  },
+  {
+    "id": "venture.gate-decision",
+    "skill": "studio-venture",
+    "version": "1.0.0",
+    "purpose": "Record a justified and authorized venture decision"
+  },
+  {
+    "id": "venture.exec-report",
+    "skill": "studio-venture",
+    "version": "1.0.0",
+    "purpose": "Synthesize a Hungarian decision report"
+  },
+  {
+    "id": "venture.dev-handoff",
+    "skill": "studio-venture",
+    "version": "1.0.0",
+    "purpose": "Transfer an approved MVP without changing business ownership"
+  }
+]

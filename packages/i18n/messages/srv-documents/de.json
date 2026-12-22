@@ -1,0 +1,13 @@
+{
+  "srv_documents_invalid": "Die Dokumentanfrage enthält eine ungültige Datei, einen ungültigen Wert oder eine ungültige Größe.",
+  "srv_documents_compile": "Das Dokument konnte nicht kompiliert werden: {details}",
+  "srv_documents_timeout": "Der Dokumentvorgang wurde beendet oder hat das Zeitlimit überschritten.",
+  "srv_documents_unavailable": "PDF Studio ist nicht verfügbar. Prüfe die Integration und ihre mitgelieferten Ressourcen.",
+  "srv_documents_preview": "Die PDF-Vorschau konnte nicht erstellt werden: {details}",
+  "srv_documents_access": "Dieser Lauf kann auf dieses Dokument nicht zugreifen oder es nicht ändern.",
+  "srv_documents_revision": "Die Dokumentrevision hat sich geändert. Prüfe die neueste Revision, bevor du sie bearbeitest oder bereitstellst.",
+  "srv_documents_review": "Prüfe vor der endgültigen Bereitstellung jede Seite dieser Revision und dokumentiere die inhaltliche und visuelle Prüfung.",
+  "srv_documents_checks": "Erforderliche Dokumentprüfungen sind nicht bestanden. Korrigiere das Dokument oder stelle es ausdrücklich als Entwurf bereit.",
+  "srv_documents_busy": "PDF Studio ist beschäftigt. Warte, bis der aktuelle Vorgang beendet ist, und versuche es erneut.",
+  "srv_documents_settings": "Ändere PDF Studio über seine Einstellung unter Integrationen."
+}

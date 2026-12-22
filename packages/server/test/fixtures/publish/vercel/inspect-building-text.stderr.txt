@@ -1,0 +1,36 @@
+Vercel CLI 65.0.0
+Fetching deployment "dpl_7kemFpQZY94Q5pg5tbLwoLETDhxY" in example-team
+> Fetched deployment "orqestria-spike-m051z348a-example-team.vercel.app" in example-team [871ms]
+
+  General
+
+    id		dpl_7kemFpQZY94Q5pg5tbLwoLETDhxY
+    name	orqestria-spike
+    target	preview
+    status	● Initializing
+    url		https://orqestria-spike-m051z348a-example-team.vercel.app
+    created	Wed Oct 21 2026 08:46:54 GMT+0200 (Central European Summer Time) [2s ago]
+
+
+  Build Machine
+
+    requested build machine basic
+    actual assigned cores   2 vCPU (actual assignment)
+    memory                  8192 MiB
+    selection type          fixed
+    selection source        plan-default
+
+
+  Duration
+
+    build duration	unavailable
+    post-build duration	unavailable
+    billable duration	unavailable
+    CPU Minutes Usage	unavailable
+
+
+  Builds
+
+    ╶ .        [0ms]
+    
+

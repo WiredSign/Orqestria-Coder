@@ -1,0 +1,12 @@
+{
+  "srv_ssh_agent_unauthorized": "Az agent szerverhozzáférése lejárt vagy véget ért. A folytatáshoz indíts új feladatot.",
+  "srv_ssh_agent_forbidden": "Ez az agentfutás nem férhet hozzá ehhez a szerverhez, tervhez vagy művelethez.",
+  "srv_ssh_agent_invalid": "A szerverművelet kérése hiányos vagy érvénytelen.",
+  "srv_ssh_agent_failed": "A szerverművelet nem fejeződött be. Újrapróbálás előtt ellenőrizd az állapotát.",
+  "srv_ssh_agent_bridge_unavailable": "A szerveres eszközök csak az Orqestria által indított ügynökfutásban érhetők el.",
+  "srv_ssh_agent_bridge_busy": "Túl sok szerverkérés van még folyamatban. Ellenőrizd az állapotukat, mielőtt újabbat indítasz.",
+  "srv_ssh_agent_bridge_incomplete": "A szerverkérésre nem érkezett teljes válasz. Újrapróbálkozás előtt ellenőrizd a meglévő tervet vagy futást.",
+  "srv_ssh_agent_bridge_setup": "Az Orqestria nem tudta előkészíteni ennek az Antigravity-futásnak az elkülönített szerverkapcsolatát. Ellenőrizd a helyi fájlok jogosultságait, majd próbáld újra.",
+  "srv_ssh_agent_external_unavailable": "Ezeket a hozzárendelt külső eszközöket nem sikerült betölteni ehhez az Antigravity-futáshoz: {servers}. Ellenőrizd a kapcsolatukat és az eszközök engedélyeit. A többi elérhető eszközt továbbra is használhatod.",
+  "srv_ssh_agent_preview_address": "Az előnézet címében a localhostot és a fejlesztői szerverhez kiválasztott portot add meg, majd próbáld újra."
+}

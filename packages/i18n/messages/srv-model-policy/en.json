@@ -1,0 +1,4 @@
+{
+  "srv_model_policy_catalog_unavailable": "{provider} cannot currently verify which models your account can use. Choose Automatic or a model level, or reconnect and refresh the model list. Your existing choice has been preserved.",
+  "srv_model_policy_unsupported": "The model \"{model}\" is not in the connected provider's current model list. Choose Automatic or a listed model: {alternatives}."
+}

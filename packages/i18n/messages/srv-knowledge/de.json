@@ -1,0 +1,13 @@
+{
+  "srv_knowledge_source_invalid": "Die Wissensquelle ist nicht verfügbar oder gehört nicht zu diesem Projekt.",
+  "srv_knowledge_repository_owned": "Bearbeite dieses Dokument in seiner Repository-Quelle und aktualisiere dann den Wissensstand.",
+  "srv_knowledge_decision_invalid": "Diese Entscheidung kann die ausgewählte frühere Entscheidung nicht ersetzen. Prüfe Projekt, Geltungsbereich, Version und Freigabe.",
+  "srv_knowledge_read_required": "Erforderliche Quellenabschnitte wurden noch nicht vollständig gelesen. Der Agent muss sie vor Abschluss der Arbeit oder Prüfung lesen.",
+  "srv_knowledge_missing_source": "{title}: registrierte Quelle fehlt: {files}",
+  "srv_knowledge_changed_source": "{title}: Quelle oder Dokument geändert; Prüfung erforderlich.",
+  "srv_knowledge_pending": "{title}: {count} Vorschläge warten auf eine Entscheidung.",
+  "srv_knowledge_source_read_pending": "Die Quellversionen wurden nicht vollständig gelesen; die Quellenprüfung steht noch aus.",
+  "srv_knowledge_updated_source_read_pending": "Die aktualisierten Quellversionen wurden nicht vollständig gelesen; die Quellenprüfung steht noch aus.",
+  "srv_knowledge_agent_managed_document": "Verwende den zugehörigen Workflow, um dieses verwaltete Wissensdokument zu aktualisieren.",
+  "srv_knowledge_code_drift_reason": "Referenzierter Code wurde geändert ({files}); prüfe, ob dieses Dokument noch mit dem Repository übereinstimmt."
+}

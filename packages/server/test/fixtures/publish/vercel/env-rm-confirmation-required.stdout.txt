@@ -1,0 +1,11 @@
+{
+  "status": "action_required",
+  "reason": "confirmation_required",
+  "message": "Removing Environment Variable SPIKE_VAR. Use --yes to confirm.",
+  "next": [
+    {
+      "command": "vercel env rm SPIKE_VAR --environment preview --non-interactive -Q <global-config> --yes"
+    }
+  ],
+  "hint": "Run one of the commands in next[] to complete without prompting."
+}

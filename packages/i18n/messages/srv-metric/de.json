@@ -1,0 +1,13 @@
+{
+  "srv_metric_report_summary": "Messschleife ({command}): {baseline} → {best}, {kept} von {tries} Versuchen behalten. Beendet: {stop}.",
+  "srv_metric_report_baseline_failed": "Messschleife nicht gelaufen: {command} hat für die Ausgangsmessung keine Zahl ausgegeben, daher wurde die Aufgabe einmal ohne Messung gebaut.",
+  "srv_metric_status_keep": "behalten",
+  "srv_metric_status_discard": "zurückgenommen",
+  "srv_metric_status_crash": "Messung fehlgeschlagen, zurückgenommen",
+  "srv_metric_status_judge": "hat die Messung geändert, zurückgenommen",
+  "srv_metric_status_no_change": "keine Änderung",
+  "srv_metric_stop_max_tries": "alle Versuche verbraucht",
+  "srv_metric_stop_time": "Zeitbudget verbraucht",
+  "srv_metric_stop_allowance": "das Budget (Agentenläufe) wird knapp",
+  "srv_metric_stop_no_progress": "mehrere Versuche hintereinander haben nicht geholfen"
+}

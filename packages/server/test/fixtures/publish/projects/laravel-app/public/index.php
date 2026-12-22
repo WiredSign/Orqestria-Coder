@@ -1,0 +1,3 @@
+<?php
+
+// Web entry point.

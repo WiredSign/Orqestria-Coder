@@ -1,0 +1,19 @@
+{
+  "srv_githost_not_configured": "Die Anmeldung ist noch nicht verfügbar. Der Herausgeber muss die öffentliche OAuth-Client-ID dieses Anbieters konfigurieren.",
+  "srv_githost_sign_in_required": "Melde dich erneut bei diesem Git-Anbieter an, um fortzufahren.",
+  "srv_githost_request_failed": "Der Git-Anbieter konnte die Anfrage nicht abschließen. Prüfe deine Verbindung und versuche es erneut.",
+  "srv_githost_access_denied": "Der Zugriff wurde nicht genehmigt. Du kannst die Anmeldung neu starten.",
+  "srv_githost_session_missing": "Diese Anmeldesitzung ist nicht mehr verfügbar. Starte die Anmeldung erneut.",
+  "srv_githost_invalid_repository": "Wähle ein beschreibbares GitHub-, GitLab- oder Bitbucket-Repository über seine sichere HTTPS-Adresse.",
+  "srv_githost_repository_unavailable": "Dieses Repository ist nicht verfügbar oder dein Konto darf dort nichts hochladen.",
+  "srv_githost_invalid_name": "Verwende für den Repository-Namen 1–100 Buchstaben, Zahlen, Punkte, Bindestriche oder Unterstriche. Beginne mit einem Buchstaben oder einer Zahl.",
+  "srv_githost_create_conflict": "Ein Repository mit diesem Namen existiert bereits und kann nicht als neues privates Repository verwendet werden. Wähle einen anderen Namen oder ein bestehendes Repository.",
+  "srv_githost_create_unknown": "Der Anbieter hat noch nicht bestätigt, ob das Repository erstellt wurde. Prüfe dein Anbieterkonto. Beim erneuten Versuch wird zuerst nach dem Repository gesucht, bevor etwas erstellt wird.",
+  "srv_githost_git_failed": "Der Git-Vorgang konnte nicht abgeschlossen werden. Prüfe deine Verbindung, den Repository-Zugriff und den Branch-Schutz und versuche es erneut.",
+  "srv_githost_storage_failed": "Die Verbindung zum Git-Anbieter konnte nicht sicher gespeichert werden. Prüfe den Zugriff auf den Orqestria-Datenordner und versuche es erneut.",
+  "srv_githost_account_changed": "Dein Konto beim Git-Anbieter hat sich geändert. Prüfe das ausgewählte Repository erneut, bevor du fortfährst.",
+  "srv_githost_bitbucket_broker_invalid": "Die Adresse des Bitbucket-Anmeldedienstes muss HTTPS oder eine lokale Loopback-Adresse verwenden.",
+  "srv_githost_bitbucket_invalid_token": "Füge ein gültiges Bitbucket-API-Token ohne Leerzeichen oder Zeilenumbrüche ein.",
+  "srv_githost_bitbucket_browser_unavailable": "Die Bitbucket-Anmeldung im Browser ist noch nicht verfügbar. Du kannst dich mit einem API-Token verbinden.",
+  "srv_githost_bitbucket_workspace_required": "Wähle einen Bitbucket-Arbeitsbereich, bevor du ein Repository auswählst oder erstellst."
+}

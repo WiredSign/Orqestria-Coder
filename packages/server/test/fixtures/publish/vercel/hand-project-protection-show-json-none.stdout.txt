@@ -1,0 +1,9 @@
+{
+  "projectId": "prj_PVYjKiDHjbGljkPFBxCAuANrrjHL",
+  "name": "orqestria-spike",
+  "ssoProtection": {
+    "deploymentType": "all_except_custom_domains"
+  },
+  "gitForkProtection": true,
+  "protectionBypass": {}
+}
