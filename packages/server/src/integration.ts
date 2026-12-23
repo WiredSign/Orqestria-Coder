@@ -45,7 +45,8 @@ import { placePackages, placeProvenOutputs } from './testPackages.ts';
 import { BASE_REPAIR_MARKER, BaseChecks } from './baseCheck.ts';
 import { markedFailures } from './blockReasons.ts';
 import type { WorkItemStore } from './workItems.ts';
-import { COMMIT_IDENTITY, type WorktreeManager } from './worktrees.ts';
+import { commitIdentity } from './commitIdentity.ts';
+import type { WorktreeManager } from './worktrees.ts';
 
 export type IntegrationState = 'completed' | 'conflict' | 'tests_failed' | 'checkout_dirty' | 'nothing_to_integrate';
 
@@ -299,7 +300,7 @@ export class IntegrationService {
       let checkEventId: number | undefined;
       try {
         // --no-log: the trailers stay the message's last lines, where the Git page reads them (merge.log would add commits after them).
-        const merge = await git(integrationPath, [...COMMIT_IDENTITY, ...safeCommitConfig(this.d.config.home), 'merge', '--no-ff', '--no-log', '--no-edit', '-m', `Integrate: ${item.title}\n\nOrqestria-Work-Item: ${item.id}\nOrqestria-Actor: ${actor}`, branchSha], { allowFailure: true });
+        const merge = await git(integrationPath, [...commitIdentity(this.d.db), ...safeCommitConfig(this.d.config.home), 'merge', '--no-ff', '--no-log', '--no-edit', '-m', `Integrate: ${item.title}\n\nOrqestria-Work-Item: ${item.id}\nOrqestria-Actor: ${actor}`, branchSha], { allowFailure: true });
         if (merge.exitCode !== 0) {
           const files = parseStatus((await git(integrationPath, ['status', '--porcelain=v1', '-z'])).stdout)
             .filter((c) => c.status.includes('U') || c.status === 'AA' || c.status === 'DD')
@@ -434,7 +435,7 @@ export class IntegrationService {
           // Text the check rewrites is source, and still stops the merge.
           if (!changed.truncated && !options.productsUntracked && await this.binaryAddedByBranch(project.repoPath, baseSha, branchSha, paths)) {
             await git(worktree.path, [...noHooksConfig(this.d.config.home), 'rm', '--cached', '--quiet', '--', ...paths]);
-            await git(worktree.path, [...COMMIT_IDENTITY, ...safeCommitConfig(this.d.config.home), 'commit', '--quiet', '-m',
+            await git(worktree.path, [...commitIdentity(this.d.db), ...safeCommitConfig(this.d.config.home), 'commit', '--quiet', '-m',
               `Stop tracking files the check regenerates\n\nOrqestria-Work-Item: ${item.id}\nOrqestria-Actor: ${actor}`]);
             this.d.events.append({ projectId: project.id, type: 'tests.leftovers', actor, payload: { workItemId: item.id, leftovers: paths, source: 'integration' } });
             return null;
@@ -611,7 +612,7 @@ export class IntegrationService {
       if (touched.length) return { ok: false, reason: `the checkout at ${checkout.path} has ${touched.length} uncommitted change(s) on ${branch} to files this merge changes` };
     }
     if (this.d.enabled?.() === false || current && !current()) throw new DomainError('conflict', m.srv_core_power_blocked());
-    const ff = await git(checkout.path, [...COMMIT_IDENTITY, ...safeCommitConfig(this.d.config.home), 'merge', '--ff-only', '--quiet', to], { allowFailure: true });
+    const ff = await git(checkout.path, [...commitIdentity(this.d.db), ...safeCommitConfig(this.d.config.home), 'merge', '--ff-only', '--quiet', to], { allowFailure: true });
     if (ff.exitCode !== 0) return { ok: false, reason: `fast-forward refused: ${ff.stderr.trim().split('\n').at(-1) ?? ''}` };
     return { ok: true, method: 'fast-forward of the checked-out branch' };
   }

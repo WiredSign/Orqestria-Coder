@@ -63,6 +63,7 @@ import { asUpdateProgress, shellBridge, updateAction } from './updateActions';
 import { UpdateBanner } from './updateBanner';
 import { LicenceBanner } from './licenceBanner';
 import { followLicence, LicenceWindow } from './licenceWindow';
+import { isCommunityEdition, mountPlanBadge } from './planBadge';
 import { followUpdates } from './updateFollow';
 import { openAgentEditor, openNewAgent, renderTeamPage, setTeamProject } from './team';
 import { renderSecurityPage, renderSecuritySettingsPage } from './security';
@@ -162,9 +163,11 @@ const licenceWindow = new LicenceWindow({
 const licenceBanner = new LicenceBanner({ storage: safeLocalStorage(), onEnterKey: () => licenceWindow.openChange() });
 document.querySelector('.cai-masthead')?.prepend(licenceBanner.el);
 document.body.append(licenceWindow.el);
+const updatePlanBadge = mountPlanBadge(document.getElementById('plan-badge')!, () => licenceWindow.openChange());
 function applyLicence(state: LicenceState): void {
   licenceState = state;
   licenceBanner.update(state);
+  updatePlanBadge(state);
   licenceWindow.update(state, updateState);
   if (!licenceWindow.isOpen()) licenceClear();
 }
@@ -627,7 +630,7 @@ async function showPage(next: Page): Promise<boolean> {
     await renderExternalAgents(externalAgentsRoot, client);
   } else if (next === 'remote') {
     pageTitle.textContent = m.remote_nav();
-    await renderRemoteSettings(remoteRoot, client);
+    await renderRemoteSettings(remoteRoot, client, (after) => licenceWindow.openChange(after));
   } else if (next === 'security') {
     pageTitle.textContent = m.security_settings_title();
     await renderSecuritySettingsPage(securityRoot, { client });
@@ -897,6 +900,7 @@ function openSetupAssistant(state: SetupState | SetupWelcome): void {
   openSetup({
     client,
     state,
+    community: isCommunityEdition(licenceState),
     onLater: () => { setupOpen = false; },
     onProjectStart: () => {
       setupOpen = false;

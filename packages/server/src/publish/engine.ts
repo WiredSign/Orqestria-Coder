@@ -123,6 +123,7 @@ import {
 import { DEFAULT_DELAYS_MS, pause, withRetry } from './retry.ts';
 import { exportRevision, hasUncommittedChanges, resolveRevision } from './source.ts';
 import type { PublishStore, StepPatch } from './store.ts';
+import { isOffline, offlineOf, retire, sharingResource, takeDownRefusal, takeDownWarnings, type Offline } from './takeDown.ts';
 import {
   ACTIVE_RUN_STATES,
   type CostLine,
@@ -137,6 +138,7 @@ import {
   type DomainBinding,
   type ErrorReason,
   type Json,
+  type PlanDraft,
   type PlanKind,
   type PlannedStep,
   type PlanNotice,
@@ -362,7 +364,8 @@ export class PublishEngine {
    * A `dns` plan names its `subject`: a binding of this target (else `not_found`,
    * srv_publish_binding_not_found), which the adapter drafts the plan from. It publishes nothing, so a
    * working tree with changes is no warning there, and git is not asked: its revision is the target's
-   * analysed commit (m3).
+   * analysed commit (m3). A `take_down` plan is the same there. It is blocked, before the host is asked,
+   * for a target that cannot be taken offline from here (takeDown.ts).
    */
   async createPlan(targetId: string, kind: PlanKind, actor: string, sha?: string, subject?: DnsSubject, sshOperation?: { operation: string; payload: Record<string, Json> }): Promise<DeploymentPlan> {
     // A caller's bug, never a person's text.
@@ -375,8 +378,9 @@ export class PublishEngine {
     const repo = this.projectRepo(before.projectId);
     // A domain plan publishes nothing: it is made from the target's analysed commit, without asking git (m3), so a
     // repository that moved, or a renamed branch, never stops a Disconnect.
-    const revision = kind === 'dns' ? this.analysedRevision(before) : await resolveRevision(repo.repoPath, repo.defaultBranch, sha);
-    const dirty = kind !== 'dns' && (await hasUncommittedChanges(repo.repoPath));
+    const publishes = kind !== 'dns' && kind !== 'take_down';
+    const revision = !publishes ? this.analysedRevision(before) : await resolveRevision(repo.repoPath, repo.defaultBranch, sha);
+    const dirty = publishes && (await hasUncommittedChanges(repo.repoPath));
     const analysis = await this.analysisFor(structuredClone(before), revision, kind);
     const monitoring = kind === 'publish' && this.monitoring
       ? await this.monitoring.forPlan(this.target(targetId), analysis, revision, actor) : { binding: null, warnings: [] };
@@ -386,7 +390,8 @@ export class PublishEngine {
     this.managedDecision({ targetId, steps: [] }, target);
     // The binding as it is now, after the waits above.
     const dns = kind === 'dns' ? { subject: subject!, binding: this.bindingOf(targetId, subject) } : null;
-    const drafted = await adapter.plan({ target: structuredClone(target), analysis, revision, kind, ...(sshOperation && { sshOperation }), ...(dns && { subject: { ...dns.subject }, binding: structuredClone(dns.binding) }) });
+    const down = kind === 'take_down' ? takeDownRefusal(this.store, adapter, target) : null;
+    const drafted = down ? blockedDraft(down) : await adapter.plan({ target: structuredClone(target), analysis, revision, kind, ...(kind === 'take_down' && { release: this.store.liveRelease(targetId)! }), ...(sshOperation && { sshOperation }), ...(dns && { subject: { ...dns.subject }, binding: structuredClone(dns.binding) }) });
     const withMonitoring = monitoring.binding ? { ...drafted, steps: drafted.steps.map(step => ({ ...step,
       input: { ...(isJsonObject(step.input) ? step.input : {}), applicationMonitoring: { ...monitoring.binding! } },
     })) } : drafted;
@@ -402,7 +407,7 @@ export class PublishEngine {
       targetId, kind, sourceRevision: planned, artifactHash: planned.treeHash,
       steps: draft.steps, resourceDiff: draft.resourceDiff, dnsDiff: draft.dnsDiff, cost: draft.cost, quoteRefs: draft.quoteRefs,
       migrationPlan: draft.migrationPlan, rollbackPlan: draft.rollbackPlan, downtime: draft.downtime,
-      warnings: [...draft.warnings, ...monitoring.warnings, ...(dirty ? [{ code: 'uncommitted_changes' }] : [])], blockers: [...draft.blockers, ...missing],
+      warnings: [...draft.warnings, ...monitoring.warnings, ...(dirty ? [{ code: 'uncommitted_changes' }] : []), ...(kind === 'take_down' && !down ? takeDownWarnings(this.store, target) : [])], blockers: [...draft.blockers, ...missing],
     };
     if (body.steps.length) this.managedDecision(body, this.target(targetId));
     const plan: DeploymentPlan = {
@@ -479,6 +484,7 @@ export class PublishEngine {
     if ((plan.state !== 'awaiting_approval' && plan.state !== 'approved') || plan.blockers.length > 0 || plan.steps.length === 0) return null;
     const at = this.now();
     if (isPast(plan.expiresAt, at) || plan.planHash !== planHash(plan, target)) return null;
+    if (this.personOnly(plan)) return null;
     if (target.provider === 'ssh_docker') {
       try { return this.managedDecision(plan, target)?.decision === 'allow' ? `ssh-policy:${parseSshPolicy(sshConfiguration(target)['policy'])!.version}` : null; } catch { return null; }
     }
@@ -518,10 +524,16 @@ export class PublishEngine {
       // A rule stands in for a click, never for a plan that is no longer current.
       if (plan.planHash !== current) throw refused('plan_changed');
       if (isPast(plan.expiresAt, at)) throw refused('plan_expired');
+      if (this.personOnly(plan)) throw refused('not_approved');
       const rule = ['ssh_docker', 'sftp', 'do_app'].includes(target.provider) ? null : this.coveringRule(plan, target, at);
       if (!rule && ssh?.decision !== 'allow') throw refused('not_approved');
       byRule = { id: randomUUID(), planId, planHash: current, actor, scope: 'rule', ruleId: rule?.id ?? null, approvedAt: at.toISOString(), expiresAt: plan.expiresAt };
     }
+    // A take-down reaches every target of the resource, so none of them may be in the middle of a run (nor start one beside it).
+    if (sharingResource(this.store, target).some((other) => {
+      const active = other.id === target.id ? null : this.store.activeRunFor(other.id);
+      return active !== null && (plan.kind === 'take_down' || this.store.plan(active.planId)?.kind === 'take_down');
+    })) throw refused('run_active');
     // Everything that can refuse the start has; nothing is written yet.
     this.beforeRun?.(target);
     const run: DeploymentRun = {
@@ -661,6 +673,7 @@ export class PublishEngine {
       transaction(this.db, () => {
         const patch: StepPatch = follow ? { state: 'waiting_provider', error: null } : { state: 'succeeded', error: null, finishedAt: at };
         this.stepEvent(scope, this.store.updateStep(runId, stepKey, patch), undefined, actor);
+        if (!follow) this.takenDown(scope.plan, step);
         this.transition(now, target, 'running', actor);
       });
       this.launch(runId, follow ? { key: stepKey, how: 'follow', answer, failedMeansAgain: false } : undefined);
@@ -1056,6 +1069,7 @@ export class PublishEngine {
         this.resource(scope, outcome.remoteResourceId);
         this.store.updateStep(scope.runId, key, { checkpoint: { ...(isJsonObject(step.checkpoint) ? step.checkpoint : {}), remoteResourceId: outcome.remoteResourceId } });
       }
+      if (outcome.state === 'succeeded') this.takenDown(scope.plan, step);
       // The checks of the app (Ruling 85): the run keeps what its verify step found, passed or failed.
       if (step.kind === 'verify_app' && (outcome.state === 'succeeded' || outcome.state === 'failed')) {
         const verification = verificationOf(outcome, step);
@@ -1130,7 +1144,7 @@ export class PublishEngine {
       if (!ACTIVE.has(run.state)) return run;
       const leftBehind = state === 'cancelled' ? this.leftBehind(run) : run.leftBehind;
       const told = state === 'succeeded' || state === 'partially_succeeded' ? this.stopNotice(run) : null;
-      const notices = told ? [...run.notices, told] : run.notices;
+      const notices = [...run.notices, ...(told ? [told] : []), ...this.addressNotice(run)];
       const updated = this.store.updateRun(runId, { state, finishedAt: this.stamp(), leftBehind, notices });
       this.runEvent(this.target(run.targetId), runId, state, actor);
       this.settledHook(updated);
@@ -1140,6 +1154,13 @@ export class PublishEngine {
     // The export of the commit is for the run's steps and its recovery only: once it settled, it goes (Ruling 99, M4).
     if (!ACTIVE.has(ended.state)) rmSync(join(this.workRoot, runId, 'src'), { recursive: true, force: true });
     return ended;
+  }
+
+  /** A take-down whose old address still answered when its step looked: said, since the site is gone all the same. */
+  private addressNotice(run: DeploymentRun): PlanNotice[] {
+    const answers = this.plan(run.planId).kind === 'take_down'
+      && this.store.steps(run.id).some((step) => step.state === 'succeeded' && isJsonObject(step.checkpoint) && step.checkpoint['addressAnswers'] === true);
+    return answers ? [{ code: 'take_down_address_answers' }] : [];
   }
 
   /** onSettled, in a savepoint: a hook that throws is logged and undone, and never keeps the run from ending. */
@@ -1180,6 +1201,7 @@ export class PublishEngine {
     const plan = this.plan(run.planId);
     if (!this.store.steps(run.id).some((step) => after.has(step.key) && changesProduction(plan, step))) return null;
     if (plan.kind === 'rollback') return { code: 'stop_too_late_rollback' };
+    if (plan.kind === 'take_down') return { code: 'stop_too_late_take_down' };
     if (target.environment === 'test') return { code: 'stop_too_late_test' };
     return { code: 'stop_too_late' };
   }
@@ -1282,6 +1304,45 @@ export class PublishEngine {
     return target;
   }
 
+  // Offline
+
+  /** No rule, host policy or autonomous mode starts these: taking a site down, and putting one back that is down. */
+  private personOnly(plan: DeploymentPlan): boolean {
+    return plan.kind === 'take_down' || isOffline(this.store, plan.targetId);
+  }
+
+  /** A take-down's deleting step is done: the site is down from here on, whatever the rest of the run does. In the step's transaction. */
+  private takenDown(plan: DeploymentPlan, step: DeploymentStep): void {
+    if (plan.kind === 'take_down' && step.effect === 'destructive') retire(this.store, this.events, this.target(plan.targetId), 'taken_down', true, ACTOR);
+  }
+
+  /** Why the target's site is offline and since when, or null: it is live, or never was. */
+  offlineOf(targetId: string): Offline | null {
+    return offlineOf(this.store, this.events, this.target(targetId));
+  }
+
+  /**
+   * Asks the host whether the live release is still there, and keeps what it said: a site deleted at the
+   * provider is no longer live here either. Anything but a definite answer changes nothing.
+   */
+  async checkPresence(targetId: string): Promise<Offline | null> {
+    const asked = this.target(targetId);
+    const release = this.store.liveRelease(targetId);
+    const idle = () => sharingResource(this.store, this.target(targetId)).every((each) => this.store.activeRunFor(each.id) === null);
+    const presence = this.adapterOf(asked).presence?.bind(this.adapterOf(asked));
+    if (!release || !presence || !idle()) return this.offlineOf(targetId);
+    const found = await presence(structuredClone(asked), { ...release });
+    if (found === 'gone' || found === 'version_gone') {
+      transaction(this.db, () => {
+        const target = this.target(targetId);
+        // What was asked about is still what is live: a run may have come in between.
+        if (this.store.liveRelease(targetId)?.id !== release.id || target.remoteResourceId !== asked.remoteResourceId || !idle()) return;
+        retire(this.store, this.events, target, 'gone', found === 'gone', ACTOR);
+      });
+    }
+    return this.offlineOf(targetId);
+  }
+
   // Rules
 
   /** The first standing rule of the target that covers the plan, if any (design §6.3). */
@@ -1303,6 +1364,7 @@ export class PublishEngine {
     const plan = this.plan(planId);
     const target = this.target(plan.targetId);
     if (plan.blockers.length > 0) return 'blocked';
+    if (this.personOnly(plan)) return plan.kind === 'take_down' ? 'destructive' : 'offline';
     if (['ssh_docker', 'sftp', 'do_app'].includes(target.provider)) {
       try { return this.managedDecision(plan, target)?.decision === 'allow' ? null : 'no_rule'; } catch { return 'blocked'; }
     }
@@ -1426,6 +1488,14 @@ export class PublishEngine {
   }
 }
 
+/** The draft of a plan that is refused before the host is asked. */
+function blockedDraft(code: string): PlanDraft {
+  return {
+    steps: [], resourceDiff: [], dnsDiff: [], cost: [], quoteRefs: [], migrationPlan: null,
+    rollbackPlan: { capability: 'none', previousReleaseId: null }, downtime: 'none', warnings: [], blockers: [{ code }],
+  };
+}
+
 /** A dns plan's step with its subject in its input (`bindingId`, `host`, `action`), so the plan hash binds it. */
 function withSubject<T extends { key: string; input: Json }>(step: T, subject: DnsSubject, binding: DomainBinding): T {
   // An adapter's bug, never a person's text.
@@ -1495,7 +1565,7 @@ function unitWithNext(plan: DeploymentPlan, step: DeploymentStep): boolean {
  * did goes live by itself).
  */
 function changesProduction(plan: DeploymentPlan, step: DeploymentStep): boolean {
-  return (step.kind === 'release' && step.effect !== 'none') || plan.steps.find((planned) => planned.key === step.key)?.continueOnCancel === true;
+  return (step.kind === 'release' && step.effect !== 'none') || (plan.kind === 'take_down' && step.effect === 'destructive') || plan.steps.find((planned) => planned.key === step.key)?.continueOnCancel === true;
 }
 
 /**

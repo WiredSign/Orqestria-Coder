@@ -646,7 +646,7 @@ describe('WorktreeManager', () => {
     expect(cp).toMatchObject({ files: 1 });
     expect(existsSync(marker)).toBe(false);
     const log = await gitText(wt.path, ['log', '-1', '--format=%an <%ae>%n%B']);
-    expect(log).toContain('Orqestria <orqestria@localhost>');
+    expect(log).toContain('Orqestria <noreply@orqestria.com>');
     expect(log).toContain('Orqestria-Actor: leo');
     status = await rt.worktrees.status(wt.id);
     expect(status).toMatchObject({ ahead: 1, unmerged: 1, changes: [] });
@@ -656,6 +656,14 @@ describe('WorktreeManager', () => {
     expect(diff.stat).toContain('feature.txt');
     expect(diff.patch).toContain('+hello');
     expect(diff.truncated).toBe(false);
+  });
+
+  it('signs with a local address no Git host links while the author link is off', async () => {
+    rt.settings.update({ 'commits.linkAuthor': false }, 'gabor');
+    const wt = await rt.worktrees.create(newItem().id, { actor: 't' });
+    writeFileSync(join(wt.path, 'feature.txt'), 'hello\n');
+    await rt.worktrees.checkpoint(wt.id, { actor: 'leo', message: 'Add feature file' });
+    expect(await gitText(wt.path, ['log', '-1', '--format=%an <%ae> %cn <%ce>'])).toContain('Orqestria <orqestria@localhost> Orqestria <orqestria@localhost>');
   });
 
   it('names the files the task branch changed, committed or not, and new ones', async () => {

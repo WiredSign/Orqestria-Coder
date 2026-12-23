@@ -209,6 +209,16 @@ const NOTICES: Array<[string, Params | undefined]> = [
   ['stop_too_late', {}],
   ['stop_too_late_test', {}],
   ['stop_too_late_rollback', {}],
+  ['stop_too_late_take_down', {}],
+  // Taking a site offline (takeDown.ts): why not, and what the plan warns of.
+  ['take_down_nothing_live', {}],
+  ['take_down_unsupported', {}],
+  ['take_down_with_live', {}],
+  ['take_down_not_created', {}],
+  ['take_down_permanent', {}],
+  ['take_down_test_too', {}],
+  ['take_down_domains', { names: 'pelda.hu, shop.example.com' }],
+  ['take_down_address_answers', {}],
   ['plan_kind_unsupported', { kind: 'dns' }],
   ['provider_check_failed', { provider: 'vercel', reason: 'network' }],
   ['vercel_needs_live_first', undefined],
@@ -360,6 +370,8 @@ const RESOURCE_CHANGES: ResourceChange[] = [
   { action: 'change', item: 'ssh_database', name: 'mysql', paid: false },
   { action: 'change', item: 'ssh_runtime', name: 'example.com', paid: false },
   { action: 'create', item: 'ssh_application', name: 'example.com', paid: false },
+  { action: 'remove', item: 'ssh_application', name: 'example.com', paid: false },
+  { action: 'remove', item: 'vercel_project', name: 'my-app', paid: false },
   { action: 'remove', item: 'ssh_operation', name: 'db.delete', paid: false },
   { action: 'create', item: 'vercel_project', name: 'my-app', paid: false },
   { action: 'change', item: 'vercel_env', name: 'API_KEY', paid: false },
@@ -379,12 +391,12 @@ const RESOURCE_CHANGES: ResourceChange[] = [
 const PHASES: Phase[] = ['project', 'hosting', 'connect', 'domain', 'review', 'publish'];
 const RUN_STATES: RunState[] = ['running', 'verifying', 'needs_decision', 'succeeded', 'partially_succeeded', 'failed', 'cancel_requested', 'cancelled', 'rolling_back', 'rolled_back'];
 const STEP_STATES: StepState[] = ['pending', 'running', 'waiting_user', 'waiting_provider', 'succeeded', 'failed', 'skipped', 'outcome_unknown'];
-const CARD_STATES = ['live', 'updating', 'needs_attention', 'ready', 'not_set_up'] as const;
+const CARD_STATES = ['live', 'updating', 'needs_attention', 'offline', 'ready', 'not_set_up'] as const;
 const STEP_KINDS: StepKind[] = ['preflight', 'build', 'prepare_resources', 'backup', 'upload', 'push', 'settings', 'migrate', 'release', 'verify_app', 'domain_dns', 'verify_https'];
 /** adapters/vercel.ts STEP. */
 const VERCEL_STEP_KEYS = [
   'vercel.preflight', 'vercel.project', 'vercel.env', 'vercel.bypass', 'vercel.upload', 'vercel.release', 'vercel.alias', 'vercel.rollback', 'vercel.verify',
-  'vercel.domain_add', 'vercel.domain_redirect', 'vercel.domain_records', 'vercel.dns_apply', 'vercel.domain_detach',
+  'vercel.domain_add', 'vercel.domain_redirect', 'vercel.domain_records', 'vercel.dns_apply', 'vercel.domain_detach', 'vercel.take_down',
 ] as const;
 const FILE_STEP_KEYS = ['files.build', 'files.backup', 'files.upload', 'files.release', 'files.verify', 'files.rollback'] as const;
 const DO_STEP_KEYS = ['do.build', 'do.registry', 'do.push', 'do.create', 'do.create_db', 'do.update', 'do.update_db', 'do.update_create_db', 'do.verify', 'do.rollback'] as const;
@@ -970,8 +982,8 @@ describe('stepTitle', () => {
 });
 
 describe('cardStateText, runStateText and stepStateText', () => {
-  it('says the four overview states the way the design does', () => {
-    expect(CARD_STATES.map((state) => inLocale('en', () => cardStateText(state)))).toEqual(['Online', 'Updating', 'Needs attention', 'Ready', 'Not set up']);
+  it('says the overview states the way the design does', () => {
+    expect(CARD_STATES.map((state) => inLocale('en', () => cardStateText(state)))).toEqual(['Online', 'Updating', 'Needs attention', 'Offline', 'Ready', 'Not set up']);
     // Every card state is its own word (Ruling 91f added Ready: set up, never published).
     for (const locale of LOCALES) expect(new Set(CARD_STATES.map((state) => inLocale(locale, () => cardStateText(state)))).size, locale).toBe(CARD_STATES.length);
     expect(inLocale('hu', () => cardStateText('live'))).toBe('Elérhető');
@@ -1240,7 +1252,7 @@ describe('the code lists in this file are the server as built', () => {
     const written = [...found(/\bcode: '([a-z_]+)'/g), ...[...(serverText('analysis/detect.ts').split('export function summaryCodes')[1] ?? '').matchAll(/\badd\('([a-z_]+)'/g)].map((match) => match[1]!), ...Object.values(SERVER).flatMap((text) => [...text.matchAll(/(?:blockers|warnings)\.push\(\{ code: ([^}]*?)(?:, params|\s*\})/g)].flatMap((match) => quoted(match[1]!.replace(/[!=]==\s*'[^']*'/g, ''))))];
     expect([...new Set(written)].filter((code) => !known.has(code)).sort()).toEqual([]);
     // And the other way: nothing is listed that the server does not send (a code of its own that was renamed).
-    const sent = new Set([...written, ...found(/'(files_public_[a-z_]+)'/g), ...found(/'(do_[a-z_]+)'/g)]);
+    const sent = new Set([...written, ...found(/'(files_public_[a-z_]+)'/g), ...found(/'(do_[a-z_]+)'/g), ...found(/'(take_down_[a-z_]+)'/g)]);
     // (An HTTPS problem is mostly written through a variable: its union is the list, below.)
     expect([...known].filter((code) => !sent.has(code) && !code.startsWith('app_') && !https.includes(code)).sort()).toEqual([]);
     expect(sorted(unionOf('domains/checks.ts', 'HttpsProblem'))).toEqual(sorted([...new Set(https)]));

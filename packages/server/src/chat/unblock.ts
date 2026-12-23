@@ -22,7 +22,7 @@ import { type ExpertConsultBinding, type Orchestrator, type Run, STALL_ROUNDS } 
 import { projectLeadContext } from '../projectLeadContext.ts';
 import { allowanceUsedUp, restartLeadExecutions, taskBudget } from '../projectLeadResources.ts';
 import { roadmapTaskFingerprint } from '../roadmap/agentMcp.ts';
-import { type RecoveryBinding, recoveryInstruction, recoveryRestrictions, recoveryScopeBasis, recoveryState, type RecoveryState } from '../runRecovery.ts';
+import { type RecoveryBinding, recoveryInstruction, recoveryRestrictions, recoveryScopeBasis, recoveryState, saveRecoveryState, type RecoveryState } from '../runRecovery.ts';
 import { allowanceFor, type AllowanceId, ownerReserved, taskAllowances } from '../workflow/allowances.ts';
 import { browserTestNextStep, projectBrowserTestRoute } from '../workflow/browserTestRoute.ts';
 import { reviseCriteria } from '../workflow/criteriaRevision.ts';
@@ -677,7 +677,7 @@ function blockOutcomeOf(o: ChatService, run: Run): string {
 function stepLadder(o: ChatService, run: Run, key: string, cls: LadderClass, decisionEventId: number | null, outcome?: string): void {
   const state = recoveryState(o.d.db, run.id);
   const ladder = ladderStepped(state.ladder ?? { causes: {} }, key, { class: cls, at: now(), decisionEventId, ...(outcome ? { outcome } : {}) });
-  o.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify({ ...state, ladder }), run.id);
+  saveRecoveryState(o.d.db, run.id, { ...state, ladder });
 }
 
 function triedUnblockChoices(o: ChatService, taskId: string, workItemId: string): string[] {
@@ -1107,11 +1107,11 @@ function applyLevel2Change(o: ChatService, task: ChatTask, item: WorkItem, run: 
   if (choice.kind === 'drop_obligation' && choice.obligation) {
     const description = item.description.replace(choice.obligation.trim(), '').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
     const updated = o.d.workItems.update(item.id, { expectedVersion: item.version, description }, RUNTIME_ACTOR);
-    o.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify({ ...recoveryState(o.d.db, run.id), scopeBasis: recoveryScopeBasis(o.d.db, updated, true) }), run.id);
+    saveRecoveryState(o.d.db, run.id, { ...recoveryState(o.d.db, run.id), scopeBasis: recoveryScopeBasis(o.d.db, updated, true) });
   }
   if (choice.kind === 'revise_criterion' && choice.criterion !== undefined && choice.criterion < item.acceptance.length && choice.revisedCriterion?.trim()) {
     const updated = reviseCriterion(o, task, item, choice.criterion, choice.revisedCriterion.trim());
-    o.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify({ ...recoveryState(o.d.db, run.id), scopeBasis: recoveryScopeBasis(o.d.db, updated, true) }), run.id);
+    saveRecoveryState(o.d.db, run.id, { ...recoveryState(o.d.db, run.id), scopeBasis: recoveryScopeBasis(o.d.db, updated, true) });
   }
   return checkpoint.id;
 }
@@ -1191,7 +1191,7 @@ export async function undoRecoveryStep(o: ChatService, taskId: string, checkpoin
       if (Object.keys(restore).length) o.d.workItems.updateDynamicState(rootId, restore, RUNTIME_ACTOR);
     }
     o.d.workItems.update(item.id, { expectedVersion: o.d.workItems.get(item.id).version, description: payload.description }, RUNTIME_ACTOR);
-    o.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify({ ...recoveryState(o.d.db, run.id), scopeBasis: payload.scopeBasis ?? undefined }), run.id);
+    saveRecoveryState(o.d.db, run.id, { ...recoveryState(o.d.db, run.id), scopeBasis: payload.scopeBasis ?? undefined });
     for (const child of children) o.d.workItems.transition(child.id, 'cancelled', { actor, reason: 'recovery step undone' }); // i18n-ignore: stored reason
     o.d.events.append({ projectId: task.projectId, type: 'recovery.undone', actor, payload: { taskId, workItemId: item.id, runId: run.id, checkpointEventId } });
   });

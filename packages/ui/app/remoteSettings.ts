@@ -8,7 +8,7 @@ import { h } from '../src/dom';
 import { errorMessage } from './mcpClis';
 import { renderPhoneCard } from './phoneSettings';
 
-export async function renderRemoteSettings(root: HTMLElement, client: OrqestriaClient): Promise<void> {
+export async function renderRemoteSettings(root: HTMLElement, client: OrqestriaClient, openPlans?: (after: () => void) => void): Promise<void> {
   const [remote, phoneView] = await Promise.all([client.remote(), client.phone()]);
   let preventSleep = remote.preventSleep;
   let busy = false;
@@ -51,6 +51,6 @@ export async function renderRemoteSettings(root: HTMLElement, client: OrqestriaC
     });
   });
 
-  root.replaceChildren(lead, errorBox, renderPhoneCard(client, phoneView), sleepCard);
+  root.replaceChildren(lead, errorBox, renderPhoneCard(client, phoneView, openPlans), sleepCard);
   draw();
 }

@@ -2,6 +2,7 @@
 import { getLocale, m } from '@orqestria/i18n';
 import type { LicenceState } from '../src/client/api';
 import { h, icon } from '../src/dom';
+import { isCommunityEdition } from './planBadge';
 
 /** A key's end date in the page's language: "December 31, 2026". */
 export function licenceDate(iso: string): string {
@@ -14,6 +15,7 @@ export function serviceTerm(plan: 'remote' | 'team', date: string): string {
 
 export function licenceCard(state: LicenceState, onChange: () => void, now: () => number = Date.now): HTMLElement {
   const card = h('section', { class: 'int-card sys-licence', 'aria-label': m.licence_card_title() }, h('h2', {}, icon('bx-key'), m.licence_card_title()));
+  if (isCommunityEdition(state)) card.append(h('p', {}, h('span', { class: 'cai-plan-pill' }, m.licence_badge_free())));
   if (!state.required) {
     card.append(h('p', { class: 'dash-muted' }, m.licence_card_not_required()));
     if (state.status === 'ended' || state.status === 'withdrawn' || state.status === 'other_device') {

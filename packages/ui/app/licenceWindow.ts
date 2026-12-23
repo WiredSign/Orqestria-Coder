@@ -7,13 +7,14 @@
  * offered renewal, or the last version the licence covers. Behind the window nothing changes; once
  * a code is accepted it says whose licence it is and until when, and Continue opens Orqestria. When
  * a newer version is out it is offered too, so a fix can always reach a locked Mac. Change licence
- * on the System page opens it closable.
+ * on the System page opens it closable. Someone on the free edition sees the plans first and the code below.
  */
 import { getLocale, m } from '@orqestria/i18n';
 import { ApiError, type LicenceOffer, type LicenceState, type UpdateState } from '../src/client/api';
 import { h } from '../src/dom';
 import { CodeBoxes } from './codeBoxes';
 import { licenceDate, serviceTerm } from './licenceCard';
+import { isCommunityEdition, planPrice, plansUrl } from './planBadge';
 import { actionLabel, type UpdateAction } from './updateActions';
 import { RENEW_URL, sourceLinks } from './updateBanner';
 
@@ -120,7 +121,7 @@ export class LicenceWindow {
     this.render();
     if (!this.el.isConnected) document.body.append(this.el);
     if (!this.el.hasAttribute('open')) this.el.showModal();
-    this.code.focus();
+    if (!this.plansFirst()) this.code.focus();
     // The offer (prices, terms) is read each time the window opens; the runtime keeps the last one offline.
     void this.d.offer().then((offer) => {
       this.offer = offer;
@@ -155,11 +156,15 @@ export class LicenceWindow {
       actions.append(cancel);
     }
     actions.append(this.activateButton);
+    const plansFirst = this.plansFirst();
+    // One call to action at a time: Compare plans here, Activate everywhere else.
+    this.activateButton.classList.toggle('cai-licence__activate--quiet', plansFirst);
     this.reports?.load();
     this.el.replaceChildren(
       mark,
       h('h2', { id: 'licence-title', class: 'cai-licence__title' }, title),
       h('p', { class: 'cai-licence__lead' }, text),
+      ...(plansFirst ? [this.plans(true), divider(m.licence_window_have_code())] : []),
       this.code.el,
       this.error,
       this.devices,
@@ -167,11 +172,17 @@ export class LicenceWindow {
       this.termsLine(),
       ...(this.reports ? [this.reports.el] : []),
       ...this.updateOffer(),
-      ...this.offerSection(),
+      ...(plansFirst ? [] : [divider(m.licence_window_no_code()), this.plans(false)]),
     );
   }
 
+  /** Nobody on the free edition came here with a code by default. */
+  private plansFirst(): boolean {
+    return this.mode === 'change' && isCommunityEdition(this.licence) && !this.licence?.serial;
+  }
+
   private heading(): [string, string] {
+    if (this.plansFirst()) return [m.licence_window_title_plans(), m.licence_window_text_plans()];
     if (this.mode === 'change') return [m.licence_window_title_change(), m.licence_window_text_code()];
     const licence = this.licence;
     switch (licence?.status) {
@@ -233,19 +244,20 @@ export class LicenceWindow {
     return [h('p', { class: 'cai-licence__offer-update' }, h('span', {}, m.update_available({ version: updates.latest.version })), button, ...sourceLinks(updates.latest))];
   }
 
-  /** Link to the current checkout; cached legacy offer prices do not describe the new packages. */
-  private offerSection(): HTMLElement[] {
-    const offer = this.offer;
-    const buy = h('button', { type: 'button', class: 'cai-button cai-licence__buy' }, m.licence_offer_buy());
-    buy.addEventListener('click', () => this.d.openUrl(offer?.buyUrl ?? RENEW_URL));
-    return [
-      h('div', { class: 'cai-licence__divider', role: 'separator' }, h('span', {}, m.licence_window_no_code())),
-      h('section', { class: 'cai-licence__plan', 'aria-label': m.licence_offer_title() },
-        h('div', { class: 'cai-licence__plan-text' },
-          h('h3', {}, m.licence_offer_title()),
-          h('p', {}, m.licence_offer_detail())),
-        buy),
-    ];
+  /** What each plan adds and costs, with the way to the price page; cached legacy offer prices do not describe these plans. */
+  private plans(primary: boolean): HTMLElement {
+    const buy = h('button', { type: 'button', class: primary ? 'cai-button cai-licence__activate cai-licence__buy' : 'cai-button cai-licence__buy' }, m.licence_offer_buy());
+    buy.addEventListener('click', () => this.d.openUrl(plansUrl(this.offer?.buyUrl ?? RENEW_URL)));
+    const row = (name: string, text: string, price: string) => h('li', {},
+      h('div', {}, h('strong', {}, name), h('span', {}, text)),
+      h('b', {}, price));
+    return h('section', { class: 'cai-licence__plan', 'aria-label': m.licence_offer_title() },
+      h('ul', { class: 'cai-licence__plans' },
+        row('Solo', m.licence_plan_solo(), m.licence_plan_free()), // i18n-ignore: plan name
+        row('Remote', m.licence_plan_remote(), m.licence_plan_monthly({ price: planPrice('remote') })), // i18n-ignore: plan name
+        row('Team', m.licence_plan_team(), m.licence_plan_monthly({ price: planPrice('team') }))), // i18n-ignore: plan name
+      h('p', {}, m.licence_offer_note()),
+      buy);
   }
 
   private async submitCode(): Promise<void> {
@@ -343,6 +355,10 @@ export class LicenceWindow {
     );
     proceed.focus();
   }
+}
+
+function divider(text: string): HTMLElement {
+  return h('div', { class: 'cai-licence__divider', role: 'separator' }, h('span', {}, text));
 }
 
 /** Keeps the page's licence state close to the runtime's: now, then every minute; a failed look is tried again then. */

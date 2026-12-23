@@ -20,7 +20,7 @@ import { isInside, realDirectory } from './paths.ts';
 import type { Project, ProjectRegistry } from './projects.ts';
 import type { ProjectLeadSelection, ProjectLeadService } from './projectLead.ts';
 import { detectTemplates, type SkillRegistry } from './skills.ts';
-import { COMMIT_IDENTITY } from './worktrees.ts';
+import { commitIdentity } from './commitIdentity.ts';
 import type { WorkflowStore } from './workflow/store.ts';
 
 export interface SetupProjectContext {
@@ -143,9 +143,9 @@ export function expandHome(path: string, home: string, platform: NodeJS.Platform
   return resolve(expanded);
 }
 
-async function commitAll(repo: string, message: string, dataDir: string): Promise<void> {
+async function commitAll(repo: string, message: string, dataDir: string, db?: Db): Promise<void> {
   const email = await git(repo, ['config', 'user.email'], { allowFailure: true });
-  const identity = email.stdout.trim() ? [] : COMMIT_IDENTITY;
+  const identity = email.stdout.trim() ? [] : commitIdentity(db);
   await git(repo, [...identity, ...safeCommitConfig(dataDir), 'commit', '-q', '--no-verify', '-m', message], { timeoutMs: 300_000 });
 }
 
@@ -290,7 +290,7 @@ async function createNew(input: Extract<CreateProjectInput, { mode: 'new' }>, ct
     const description = input.description?.trim();
     await writeFile(join(target, 'README.md'), `# ${name}\n${description ? `\n${description}\n` : ''}`);
     await git(target, [...noHooksConfig(ctx.dataDir), 'add', 'README.md']);
-    await commitAll(target, `Start ${name}`, ctx.dataDir);
+    await commitAll(target, `Start ${name}`, ctx.dataDir, ctx.db);
     project = await ctx.projects.register({ repoPath: target, name }, actor, (registered) => initializeProject(registered, selection, ctx, actor));
   } catch (error) {
     // A committed registration can outlive a lost response. Preserve it and its files;
@@ -331,7 +331,7 @@ async function addExisting(input: Extract<CreateProjectInput, { mode: 'existing'
       await writeFile(join(path, '.git', 'info', 'exclude'), `${DEFAULT_GITIGNORE.join('\n')}\n`);
       if (writeIgnore) await writeFile(join(path, '.gitignore'), `${DEFAULT_GITIGNORE.join('\n')}\n`);
       await git(path, [...noHooksConfig(ctx.dataDir), 'add', '-A'], { timeoutMs: 300_000 });
-      await commitAll(path, 'Start tracking with Orqestria', ctx.dataDir);
+      await commitAll(path, 'Start tracking with Orqestria', ctx.dataDir, ctx.db);
     }
     project = await ctx.projects.registerExisting({ repoPath: path, ...(input.name?.trim() ? { name: input.name.trim() } : {}) }, actor, (registered) => initializeProject(registered, selection, ctx, actor));
   } catch (error) {

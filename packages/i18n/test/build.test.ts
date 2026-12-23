@@ -92,7 +92,8 @@ describe('a release install', () => {
     roots.push(root);
     mkdirSync(join(root, 'src', 'paraglide', 'messages'), { recursive: true });
     for (const file of ['build.ts', 'freshness.ts']) copyFileSync(join(ROOT, 'src', file), join(root, 'src', file));
-    for (const file of ['messages.js', 'messages/_index.js', 'messages/common_save.js', 'messages/common_close.js']) writeFileSync(join(root, 'src', 'paraglide', file), '// compiled');
+    for (const file of ['messages.js', 'messages/en.js', 'messages/hu.js', 'messages/de.js']) writeFileSync(join(root, 'src', 'paraglide', file), '// compiled');
+    writeFileSync(join(root, 'src', 'paraglide', 'messages', '_index.js'), 'export const common_save = () => 1;\nexport const common_close = () => 2;\n');
     const run = spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', join(root, 'src', 'build.ts')], { encoding: 'utf8', env: env() });
     expect(run.status, run.stderr).toBe(0);
     expect(run.stdout).toMatch(/^\[i18n\] up to date \(2 messages\)\r?\n$/);
@@ -112,6 +113,14 @@ describe('the command line', () => {
     expect(forced.status).toBe(0);
     expect(forced.stdout).toMatch(/^\[i18n\] compiled \d+ messages\r?\n$/);
     expect(cli().stdout).toMatch(/up to date/);
+  }, 180_000);
+
+  it('writes one file per language, so a page in development does not ask for every message on its own', () => {
+    expect(cli().status).toBe(0);
+    const { locales } = JSON.parse(readFileSync(join(ROOT, 'project.inlang', 'settings.json'), 'utf8')) as { locales: string[] };
+    expect(readdirSync(join(OUTDIR, 'messages')).filter((file) => file.endsWith('.js')).sort()).toEqual(['_index.js', ...locales.map((locale) => `${locale}.js`)].sort());
+    // The count is of messages, not of files.
+    expect(readStamp(OUTDIR)?.count).toBeGreaterThan(1000);
   }, 180_000);
 
   it('compiles once when two runs start together, and leaves complete, fresh output', async () => {

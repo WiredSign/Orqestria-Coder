@@ -3,7 +3,7 @@
   "srv_remote_workspace_denied": "You do not have access to this workspace or project.",
   "srv_remote_workspace_decided": "This decision has already been recorded.",
   "srv_remote_forbidden": "This action is only available directly on the computer.",
-  "srv_remote_licence_required": "Activate a valid Orqestria licence before enabling Remote Control.",
+  "srv_remote_licence_required": "Remote Control needs the Remote or Team plan. Activate one first.",
   "srv_remote_keystore_unavailable": "The system key store cannot be reached right now.",
   "srv_remote_device_name_invalid": "Enter a device name between 1 and 80 characters without control characters.",
   "srv_remote_unreachable": "orqestria.com could not be reached. Try again in a moment.",

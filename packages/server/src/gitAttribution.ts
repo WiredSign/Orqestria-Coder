@@ -9,6 +9,7 @@
  * reported that figure (Codex reports no cache writes and no cost); nothing is estimated.
  */
 import type { UsageObservation } from '@orqestria/providers';
+import { RUNTIME_EMAILS } from './commitIdentity.ts';
 import type { AgentRegistry } from './agents.ts';
 import type { Db } from './db.ts';
 import type { LogCommit } from './gitLog.ts';
@@ -118,7 +119,6 @@ const SUBJECT_TITLE = /^(?:Integrate: )?(?:[^:]+: )?(.+?)(?: \(attempt \d+\))?$/
  * The author email of every commit Orqestria makes itself (checkpoints and merges, worktrees.ts and
  * integration.ts); repositories from before the rename have CodersAI's.
  */
-const RUNTIME_EMAILS = new Set(['orqestria@localhost', 'codersai@localhost']);
 
 function isDependencyMerge(subject: string): boolean {
   return subject.startsWith('Bring in dependency');

@@ -7,6 +7,7 @@ import type {
   Capabilities,
   ConnectionCheck,
   DeployAdapter,
+  Presence,
   StepContext,
   StepOutcome,
   VerificationResult,
@@ -74,6 +75,10 @@ export class FakeAdapter implements DeployAdapter {
   /** What verify() answers. */
   verification: VerificationResult = { ok: true, checks: [{ code: 'app_reachable', ok: true }] };
 
+  /** Whether the host can take a site offline, and what presence() finds there. */
+  takesDown = false;
+  found: Presence = 'present';
+
   constructor(id: ProviderKind = 'vercel') {
     this.id = id;
   }
@@ -115,6 +120,10 @@ export class FakeAdapter implements DeployAdapter {
 
   async verify(_target: DeploymentTarget, _release: DeploymentRelease): Promise<VerificationResult> {
     return structuredClone(this.verification);
+  }
+
+  async presence(_target: DeploymentTarget, _release: DeploymentRelease): Promise<Presence> {
+    return this.found;
   }
 
   async rollbackCapabilities(_target: DeploymentTarget): Promise<'code' | 'files_limited' | 'none'> {

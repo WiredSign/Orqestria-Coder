@@ -215,11 +215,11 @@ describe('Git view: graph', () => {
   it('tells Orqestria\'s own commits by their author email as written, whatever the mailmap makes of it', async () => {
     const { rt, project, repo } = await setup();
     await finishedItem(rt, project.id);
-    writeFileSync(join(repo, '.mailmap'), 'Ada Lovelace <ada@example.com> <orqestria@localhost>\n');
+    writeFileSync(join(repo, '.mailmap'), 'Ada Lovelace <ada@example.com> <noreply@orqestria.com>\n');
 
     const page = await rt.git.graph(project.id, { limit: 300, skip: 0 });
     const checkpoint = bySubject(page.commits, 'Implementation: Feature (attempt 1)');
-    expect(checkpoint).toMatchObject({ author: 'Ada Lovelace', authorEmail: 'orqestria@localhost' });
+    expect(checkpoint).toMatchObject({ author: 'Ada Lovelace', authorEmail: 'noreply@orqestria.com' });
     expect(page.attribution[checkpoint.sha]?.kind).toBe('checkpoint');
   });
 

@@ -169,6 +169,7 @@
   "srv_work_golive_reason_live_failed": "Az élesítés nem sikerült.",
   "srv_work_golive_refusal_blocked": "Egy olyan értéket kér, ami még nincs megadva.",
   "srv_work_golive_refusal_no_rule": "Ehhez a környezethez nincs bekapcsolva az automatikus élesítés.",
+  "srv_work_golive_refusal_offline": "Az oldal nem elérhető: az újbóli közzétételéről mindig te döntesz.",
   "srv_work_golive_refusal_first_live": "Az első élesítést mindig te indítod.",
   "srv_work_golive_refusal_new_warning": "A tervben van valami új, amit érdemes megnézned.",
   "srv_work_golive_refusal_cost": "Havonta többe kerülne.",

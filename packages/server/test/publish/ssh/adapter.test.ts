@@ -159,3 +159,27 @@ it('exports only safe committed source and refuses symlink/traversal escape',asy
  expect((await sourceFiles(dir,'.')).map(file=>file.path)).toEqual(['Dockerfile','src/app.js']);
  await symlink('/etc/passwd',join(dir,'escape'));await expect(sourceFiles(dir,'.')).rejects.toThrow();await expect(sourceFiles(dir,'../')).rejects.toThrow();
 });
+
+describe('taking an own server app offline',()=>{
+ it('removes the app only, and says so',async()=>{
+  const s=subject();const draft=await s.adapter.plan({...s,kind:'take_down'});
+  expect(draft.blockers).toEqual([]);
+  expect(draft.steps.map(step=>[step.key,step.effect])).toEqual([['ssh.preflight','none'],['ssh.take_down','destructive']]);
+  expect(draft.steps[1]!.input).toMatchObject({operation:'app.remove',operations:['app.remove'],payload:{}});
+  expect(draft.resourceDiff).toEqual([{action:'remove',item:'ssh_application',name:'example.com',paid:false}]);
+  expect(await s.adapter.applyStep(context(s.target,draft,'ssh.take_down'))).toMatchObject({state:'succeeded'});
+  expect(s.calls.map(call=>call.operation)).toEqual(['app.remove']);
+ });
+ it('is blocked when the person denied removing the app',async()=>{
+  const s=subject();const config=s.target.configuration as unknown as {ssh:{policy:ReturnType<typeof defaultSshPolicy>}};config.ssh.policy.operations['app.remove']='deny';
+  expect(await s.adapter.plan({...s,kind:'take_down'})).toMatchObject({steps:[],blockers:[{code:'ssh_permission_denied',params:{operation:'app.remove'}}]});
+ });
+ it('sees an app removed by hand, and never guesses',async()=>{
+  const presence=(info:SshInspection)=>{const s=subject(info);return s.adapter.presence(s.target);};
+  expect(await presence(inspection)).toBe('present');
+  expect(await presence({...inspection,activeRelease:null})).toBe('version_gone');
+  expect(await presence({...inspection,ready:false,activeRelease:null})).toBe('unknown');
+  const s=subject();s.transport.inspect=async()=>{throw new Error('offline');};
+  expect(await s.adapter.presence(s.target)).toBe('unknown');
+ });
+});

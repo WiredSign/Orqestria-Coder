@@ -63,9 +63,21 @@ export interface Capabilities { runtimes: string[]; features: Record<string, boo
 /** `scopes`: the teams the account can publish to; `slug` is the name the provider's CLI takes for one (`--scope`). */
 export interface ConnectionCheck { ok: boolean; account?: { id: string; name: string; plan?: string }; scopes?: Array<{ id: string; name: string; slug?: string }>; error?: SanitizedError }
 export interface VerificationResult { ok: boolean; checks: Array<{ code: string; ok: boolean; params?: Record<string, string | number> }> }
-export interface PlanInput { target: DeploymentTarget; analysis: ProjectAnalysis; revision: SourceRevision; kind: PlanKind; subject?: DnsSubject; binding?: DomainBinding; sshOperation?: { operation: string; payload: Record<string, Json> } }
+export interface PlanInput { target: DeploymentTarget; analysis: ProjectAnalysis; revision: SourceRevision; kind: PlanKind; subject?: DnsSubject; binding?: DomainBinding; sshOperation?: { operation: string; payload: Record<string, Json> };
+  /** A `take_down` plan's: the version that is live now. */
+  release?: DeploymentRelease }
+/** What the provider has of a live release: `gone` (the resource itself), `version_gone` (only this version), or no clear answer. */
+export type Presence = 'present' | 'version_gone' | 'gone' | 'unknown';
 export interface DeployAdapter {
   readonly id: ProviderKind;
+  /**
+   * Whether it plans `take_down`: a preflight and one `destructive` step that deletes the target's resource
+   * by its stored id, never a database or stored files. The engine plans it only for a resource a run of
+   * Orqestria made, and retires the release once that step succeeded.
+   */
+  readonly takesDown?: boolean;
+  /** Whether the live release is still at the provider. Only a definite answer from the target's own account is `gone`. */
+  presence?(target: DeploymentTarget, release: DeploymentRelease): Promise<Presence>;
   capabilities(target?: DeploymentTarget): Promise<Capabilities>;
   validateConnection(target: DeploymentTarget): Promise<ConnectionCheck>;
   inspectTarget(target: DeploymentTarget): Promise<Json>;

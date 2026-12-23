@@ -74,7 +74,7 @@ describe('parsers', () => {
     const sha = 'a'.repeat(40);
     expect(parseTree(`100644 blob ${sha}     120\tsrc/a b.ts\x00160000 commit ${sha}       -\tlib\x00`)).toEqual([{ mode: '100644', object: sha, size: 120, path: 'src/a b.ts' }]);
     expect([...parseNumstat('3\t0\tsrc/a.ts\x00-\t-\tlogo.png\x00')]).toEqual([['src/a.ts', 3]]);
-    expect(parseAuthors('    12\tAda <ada@example.com>\n     5\tOrqestria <orqestria@localhost>\n     1\tBo <bo@example.com>\n')).toEqual({ ai: 5, people: 2 });
+    expect(parseAuthors('    12\tAda <ada@example.com>\n     5\tOrqestria <orqestria@localhost>\n     4\tOrqestria <noreply@orqestria.com>\n     1\tBo <bo@example.com>\n')).toEqual({ ai: 9, people: 2 });
   });
 });
 

@@ -13,6 +13,7 @@
 .pub-state[data-state="live"]::before { background: var(--cai-success); }
 .pub-state[data-state="updating"]::before { background: var(--cai-priority-medium); }
 .pub-state[data-state="needs_attention"]::before { background: var(--cai-warning); }
+.pub-state[data-state="offline"]::before { background: var(--cai-text-muted); }
 .pub-state[data-state="ready"]::before { background: var(--cai-accent); }
 
 /* ---- the empty state ---- */

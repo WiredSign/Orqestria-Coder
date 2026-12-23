@@ -459,7 +459,8 @@
 
 /* ---- Main area ---- */
 
-.cai-main { margin-left: var(--cai-sidebar-width); padding: 0 32px 24px; }
+/* The browser preview floats over the bottom right corner: the page can always be scrolled clear of it. */
+.cai-main { margin-left: var(--cai-sidebar-width); padding: 0 32px calc(24px + var(--browser-preview-height, 0px)); }
 
 /* New: while the board shows, it takes the rest of the viewport so short columns still reach the bottom. */
 .cai-main:has(> #board-root:not([hidden])) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }

@@ -674,6 +674,7 @@
   "hub_golive_reason_live_failed": "The publish to Live did not go through.",
   "hub_golive_refusal_blocked": "It needs a value that is not set yet.",
   "hub_golive_refusal_no_rule": "Automatic publishing is not switched on for this environment.",
+  "hub_golive_refusal_offline": "The site is offline: putting it back online is always your decision.",
   "hub_golive_refusal_first_live": "The first publish to Live is always yours.",
   "hub_golive_refusal_new_warning": "The plan has something new for you to look at.",
   "hub_golive_refusal_cost": "It would cost more per month.",

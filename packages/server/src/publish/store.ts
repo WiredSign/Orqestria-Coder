@@ -514,6 +514,15 @@ export class PublishStore {
     return row ? toRun(row) : null;
   }
 
+  /** Whether a step that changes something at the provider, of a run of this project, confirmed the resource: a preflight only finds one. */
+  createdResource(target: Pick<DeploymentTarget, 'projectId' | 'provider'>, resourceId: string): boolean {
+    return this.db.prepare(`
+      SELECT 1 FROM deployment_steps s JOIN deployment_runs r ON r.id = s.run_id JOIN deployment_targets t ON t.id = r.target_id
+      WHERE t.project_id = ? AND t.provider = ? AND s.state = 'succeeded' AND s.effect != 'none'
+        AND json_extract(s.checkpoint, '$.remoteResourceId') = ? LIMIT 1
+    `).get(target.projectId, target.provider, resourceId) !== undefined;
+  }
+
   /** The run that last made the release live: the publish that made it, or a rollback that put it back later. */
   latestRunWithRelease(releaseId: string): DeploymentRun | null {
     const row = this.db

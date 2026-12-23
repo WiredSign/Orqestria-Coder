@@ -288,7 +288,11 @@ export class RunView {
 
   /** A run's state in words: a domain run's never reads as a publish. */
   private stateText(state: RunState): string {
-    return this.domainOf() || this.isServerOperation() ? domainRunStateText(state) : runStateText(state);
+    return this.domainOf() || this.isServerOperation() || this.isTakeDown() ? domainRunStateText(state) : runStateText(state);
+  }
+
+  private isTakeDown(): boolean {
+    return (this.run?.kind ?? this.plan?.kind) === 'take_down';
   }
 
   private isServerOperation(): boolean {
@@ -342,15 +346,16 @@ export class RunView {
     const rollback = this.plan?.kind === 'rollback';
     const domain = this.domainOf(run);
     const setup = this.isServerOperation();
+    const takeDown = this.isTakeDown();
     const setupTitle = (run.kind ?? this.plan?.kind) === 'settings' ? m.publish_ssh_run_operation_title() : m.publish_ssh_run_title();
     this.d.setSubtitle?.(setup ? setupTitle : domain ? m.publish_run_title_domain() : m.publish_run_title());
-    const heading = setup ? setupTitle : domain ? DOMAIN_HEADINGS[domain.action]({ domain: this.domainName() })
+    const heading = takeDown ? m.publish_plan_panel_take_down({ environment: envName(env) }) : setup ? setupTitle : domain ? DOMAIN_HEADINGS[domain.action]({ domain: this.domainName() })
       : rollback ? m.publish_run_heading_rollback({ environment: envName(env) }) : m.publish_run_heading_publish({ environment: envName(env) });
     const parts: Array<Node | null> = [
       h('header', { class: 'pub-run__head' },
         h('div', {},
           h('h2', { id: 'pub-run-title', tabindex: '-1' }, heading),
-          this.plan && !domain && !setup ? h('p', { class: 'pub-run__version' }, ...versionNodes(this.plan.sourceRevision.sha, this.plan.sourceRevision.subject)) : null,
+          this.plan && !domain && !setup && !takeDown ? h('p', { class: 'pub-run__version' }, ...versionNodes(this.plan.sourceRevision.sha, this.plan.sourceRevision.subject)) : null,
           // No click approved it: a standing rule did (Ruling 95).
           run.approval === 'rule' ? h('p', { class: 'pub-run__rule' }, icon('bx-check-shield'), h('span', {}, m.publish_by_rule())) : null),
         h('span', { class: 'pub-state', 'data-state': run.state }, this.stateText(run.state))),
@@ -360,6 +365,7 @@ export class RunView {
       setup ? h('section', { class: 'pub-run__summary' },
         run.state === 'succeeded' && (run.kind ?? this.plan?.kind) === 'bootstrap' ? h('p', { role: 'status' }, m.publish_ssh_run_done()) : null,
         this.button(m.publish_ssh_return_setup(), 'return-setup', () => this.d.go(`#/publish/setup/${env}`)))
+        : takeDown ? (run.state === 'succeeded' ? h('section', { class: 'pub-run__summary' }, h('p', { role: 'status' }, m.publish_take_down_done())) : null)
         : domain ? (DOMAIN_DONE.has(run.state) ? this.domainSummary(domain) : null) : PUBLISHED.has(run.state) ? this.summary(run) : null,
       this.details(),
     ];
@@ -379,7 +385,7 @@ export class RunView {
     const hintId = 'pub-run-stop-hint';
     const liveId = 'pub-run-stop-live';
     // On Live an uploaded version goes live by itself: the stop waits for its release (Ruling 98). A domain run uploads nothing.
-    const live = this.env() === 'live' && this.plan?.kind !== 'rollback' && !this.domainOf(run) && !this.isServerOperation();
+    const live = this.env() === 'live' && this.plan?.kind !== 'rollback' && !this.domainOf(run) && !this.isServerOperation() && !this.isTakeDown();
     const stop = this.button(m.publish_run_stop(), 'stop', () => void this.act(() => this.d.client.cancelPublishRun(run.id)), 'plain', 'bx-stop-circle');
     stop.setAttribute('aria-describedby', live ? `${hintId} ${liveId}` : hintId);
     return h('div', { class: 'pub-run__stop' }, stop,
@@ -720,8 +726,8 @@ export class RunView {
       client: this.d.client,
       target,
       environment: this.env(),
-      kind: this.plan?.kind === 'rollback' ? 'rollback' : 'publish',
-      make: () => (this.plan?.kind === 'rollback' ? this.d.client.createPublishRollbackPlan(run.id) : this.d.client.createPublishPlan(run.targetId, 'publish')),
+      kind: this.isTakeDown() ? 'take_down' : this.plan?.kind === 'rollback' ? 'rollback' : 'publish',
+      make: () => (this.plan?.kind === 'rollback' ? this.d.client.createPublishRollbackPlan(run.id) : this.d.client.createPublishPlan(run.targetId, this.isTakeDown() ? 'take_down' : 'publish')),
       go: this.d.go,
       onCancel: () => {
         this.planning = false;

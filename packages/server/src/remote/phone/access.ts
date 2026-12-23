@@ -12,7 +12,7 @@ import { Resolver } from 'node:dns/promises';
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { m } from '@orqestria/i18n';
-import { renderQrSvg } from '@orqestria/remote-protocol';
+import { ACCESS_GRACE_MS, renderQrSvg } from '@orqestria/remote-protocol';
 import { z } from 'zod';
 import type { Db } from '../../db.ts';
 import { DomainError } from '../../errors.ts';
@@ -80,6 +80,7 @@ export class PhoneAccess {
   readonly #o: PhoneAccessOptions;
   #state: PhoneState = 'off';
   #workspace: string | null = null;
+  #confirmedAt = 0;
   #error: string | null = null;
   #tunnel: Tunnel | null = null;
   #timer: NodeJS.Timeout | undefined;
@@ -178,7 +179,8 @@ export class PhoneAccess {
       .catch(async (e: unknown) => {
         await this.#disconnect();
         this.#state = 'error';
-        this.#error = e instanceof HostClientError ? e.kind : e instanceof DomainError ? 'unavailable' : 'certificate';
+        this.#error = e instanceof HostClientError ? e.kind
+          : e instanceof DomainError ? (e.details?.reason === 'licence_ineligible' ? 'licence_ineligible' : 'unavailable') : 'certificate';
         this.#o.log?.(`phone access: ${e instanceof Error ? e.message : String(e)}`);
         this.#schedule(RETRY_MS);
       })
@@ -200,7 +202,7 @@ export class PhoneAccess {
       const r = await host.register();
       saved = this.#patch({ hostname: r.hostname, relayToken: r.relayToken, certPem: null, keyPem: null });
     }
-    this.#workspace = await host.check();
+    await this.#checkAccess(host);
     const hostname = saved.hostname!;
     let { certPem, keyPem } = saved;
     if (!certPem || !keyPem || needsRenewal(certPem, this.#o.now())) {
@@ -227,10 +229,24 @@ export class PhoneAccess {
         relayPort: Number(env.ORQESTRIA_RELAY_PORT ?? DEFAULT_RELAY_PORT),
         hostname,
         token: saved.relayToken!,
-        beforeReconnect: async () => { this.#workspace = await host.check(); },
+        beforeReconnect: () => this.#checkAccess(host),
         onSocket: (s, peer) => this.gateway.acceptSocket(s, peer),
         ...(this.#o.log ? { log: this.#o.log } : {}),
       });
+    }
+  }
+
+  /** Asks the account again. While it cannot answer, the last confirmation holds for a short grace; a refusal never does. */
+  async #checkAccess(host: HostClient): Promise<void> {
+    try {
+      this.#workspace = await host.check();
+      this.#confirmedAt = this.#o.now().getTime();
+    } catch (e) {
+      const unanswered = e instanceof HostClientError ? e.kind === 'unavailable' || e.kind === 'rate_limited'
+        : e instanceof DomainError && e.details?.reason === 'account_unreachable';
+      if (unanswered && this.#o.now().getTime() - this.#confirmedAt < ACCESS_GRACE_MS) return;
+      this.#confirmedAt = 0;
+      throw e;
     }
   }
 
@@ -245,6 +261,7 @@ export class PhoneAccess {
 
   async #disconnect(): Promise<void> {
     this.#workspace = null;
+    this.#confirmedAt = 0;
     this.sessions.endAll();
     const t = this.#tunnel;
     this.#tunnel = null;

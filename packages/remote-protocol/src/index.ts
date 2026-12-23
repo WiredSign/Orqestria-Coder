@@ -4,3 +4,4 @@ export * from './ticket.ts';
 export * from './mux.ts';
 export * from './client.ts';
 export * from './qr.ts';
+export * from './grace.ts';

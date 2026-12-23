@@ -5,10 +5,15 @@
  *   npm run publish-release -- <version>
  *   npm run publish-release -- <version> --windows-only
  *   npm run publish-release -- <version> --linux-only
+ *   npm run publish-release -- <version> --public-source-only
  *
  * `--windows-only` and `--linux-only` complete a release whose Mac side another publish already put
  * out from the same commit (scripts/publishPlan.ts planWindowsOnly, planLinuxOnly): the two Windows
  * installers or Linux AppImages, their corresponding source and that platform's feeds.
+ *
+ * A publish also puts the release's source into the public repository (scripts/publicSource.ts): prepared
+ * before the first upload, pushed once the release is out. `--public-source-only` repeats that push for the
+ * release the Mac feed offers.
  *
  * release/<version>/notes/{en,hu,de}.html are optional: an agent drafts them from
  * release/<version>/commits.txt and the person approves them, or the release goes out without them
@@ -18,7 +23,7 @@
  * keeps its newest five (scripts/localReleases.ts).
  */
 import { execFileSync } from 'node:child_process';
-import { checkSource, runtimeCommit } from './correspondingSource.ts';
+import { checkSource, runtimeCommit, sourceFile } from './correspondingSource.ts';
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -35,6 +40,7 @@ import {
   type ReleaseEntry,
 } from '../packages/server/src/updates.ts';
 import { pruneLocalReleases } from './localReleases.ts';
+import { preparePublicSource } from './publicSource.ts';
 import { readReleaseOrganization, readReleaseToken, registerSentryRelease } from './sentryRelease.ts';
 import { knownReleases, planLinuxOnly, planLinuxPublish, planPublish, planWindowsOnly, planWindowsPublish, type LinuxArchBuildInput, type WindowsArchBuildInput } from './publishPlan.ts';
 
@@ -60,6 +66,14 @@ const source = readSource();
 const windowsOnly = process.argv.slice(3).includes('--windows-only');
 const linuxOnly = process.argv.slice(3).includes('--linux-only');
 if (windowsOnly && linuxOnly) throw new Error('choose only one platform completion mode'); // i18n-ignore release tooling diagnostic
+if (process.argv.slice(3).includes('--public-source-only')) {
+  const offered = (await (await fetch(DEFAULT_UPDATE_URL, { cache: 'no-store' })).json()) as { version?: string; commit?: string };
+  if (offered.version !== version || offered.commit !== commit) throw new Error(`the Mac feed offers ${offered.version}, not ${version} (${commit})`); // i18n-ignore release tooling diagnostic
+  const push = await publicSource();
+  push?.();
+  console.log(push ? `the public repository has v${version}` : `the public repository already had v${version}`);
+  process.exit(0);
+}
 // A normal release is a single three-platform candidate; incomplete manifests must not silently become a Mac-only release.
 const windows = linuxOnly ? null : readPlatformManifest('windows');
 const linux = windowsOnly ? null : readPlatformManifest('linux');
@@ -102,6 +116,8 @@ const linuxKnown: ReleaseEntry[] = await knownReleases(() => fetch(DEFAULT_LINUX
 if (linux) {
   planLinuxPublish({ version, commit, date, files, existing: [], keep: KEEP, source, live: linuxLive, releases: linuxKnown, linux });
 }
+// A conflict with a change made in public stops here, before anything is uploaded.
+const pushPublicSource = await publicSource();
 const existing = execFileSync('rsync', ['--list-only', `${HOST}:./`], { encoding: 'utf8' })
   .split('\n')
   .map((line) => line.trim().split(/\s+/).at(-1) ?? '')
@@ -178,12 +194,37 @@ console.log(sentryRelease === 'registered' ? `Sentry knows release orqestria@${v
   : sentryRelease === 'skipped' ? 'Sentry release skipped: no token or organization (scripts/sentryRelease.ts)'
     : `Sentry release orqestria@${version} not registered; register it by hand so fixes name it`);
 
+// The release is out by now, so a push that fails is reported with the command that repeats it.
+try {
+  pushPublicSource?.();
+  console.log(`the public repository has v${version}`);
+} catch (error) {
+  process.exitCode = 1;
+  console.error(`${version} is published, but the public repository is not updated: ${(error as Error).message}\nRun: npm run publish-release -- ${version} --public-source-only`);
+}
+
 // The release is out: a clean-up that fails must not make it look unpublished.
 try {
   const removed = pruneLocalReleases(join(ROOT, 'release'), version, KEEP_LOCAL);
   if (removed.length) console.log(`removed local release(s) ${removed.join(', ')}`);
 } catch (error) {
   console.warn(`old local releases not removed: ${(error as Error).message}`);
+}
+
+/** This release's source for the public repository, compared with the previous release's archive as it was published. */
+function publicSource(): ReturnType<typeof preparePublicSource> {
+  return preparePublicSource({
+    version,
+    archive: join(dir, sourceFile(version)),
+    previousArchive: async (previous) => {
+      const url = `https://orqestria.com/download/${previous}/${sourceFile(previous)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`cannot read ${url} (HTTP ${res.status}); nothing was sent to the public repository`); // i18n-ignore release tooling diagnostic
+      const file = join(mkdtempSync(join(tmpdir(), 'orqestria-previous-source-')), sourceFile(previous));
+      writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+      return file;
+    },
+  });
 }
 
 /** The Windows installers and feeds of a release the Mac feed already offers from the same commit; nothing else changes. */

@@ -147,13 +147,15 @@ export class BrowserService {
   private readonly tokens = new Map<string, { ctx: BrowserRunContext; expires: number }>();
   private readonly sessions = new Map<string, BrowserSession>();
   private readonly localServers = new Map<string, Promise<LocalServer | null>>();
+  /** Runs whose app is still starting (it can take minutes): the live view says so. */
+  private readonly startingServers = new Set<string>();
   /** Each run's native app, started by app_open. */
   private readonly localApps = new Map<string, Promise<{ pgid: number; device?: string; release: () => Promise<void> }>>();
   /** The apps that finished starting, by run key: the live view lists them (activity) without waiting. */
   private readonly openApps = new Map<string, RunApp>();
   /** Runs already told to make the project openable: each is told once. */
   private readonly openNoted = new Set<string>();
-  private readonly previews = new Map<string, Promise<{ image: string; loading?: boolean }>>();
+  private readonly previews = new Map<string, Promise<{ image: string; loading?: boolean; starting?: boolean }>>();
   /** Sessions whose last preview capture failed, so each failure is logged once. */
   private readonly stuckPreviews = new Set<string>();
   private readonly loginRequests = new Map<string, Omit<BrowserLoginRequest, 'saved'>>();
@@ -361,7 +363,7 @@ export class BrowserService {
   }
 
   /** A transient image for the person's app. Never fronts the tab or alters the agent's overlay. */
-  previewSession(id: string): Promise<{ image: string; loading?: boolean }> {
+  previewSession(id: string): Promise<{ image: string; loading?: boolean; starting?: boolean }> {
     const pending = this.previews.get(id);
     if (pending) return pending;
     const capture = this.captureSession(id).finally(() => this.previews.delete(id));
@@ -369,12 +371,12 @@ export class BrowserService {
     return capture;
   }
 
-  private async captureSession(id: string): Promise<{ image: string; loading?: boolean }> {
+  private async captureSession(id: string): Promise<{ image: string; loading?: boolean; starting?: boolean }> {
     const app = this.appOf(id);
     if (app) return { image: (await appPicture(app.apps, app.running).catch(() => null))?.toString('base64') ?? '' };
     if (!this.activity().some(session => session.id === id)) throw new DomainError('conflict', m.srv_mcp_browser_closed());
     const session = this.sessions.get(id);
-    if (session?.isOpening()) return { image: '', loading: true };
+    if (session?.isOpening()) return { image: '', loading: true, ...(this.startingServers.has(id) ? { starting: true } : {}) };
     const tab = session?.activeTab();
     if (!tab) throw new DomainError('conflict', m.srv_mcp_browser_closed());
     let image: Buffer | null = null;
@@ -466,7 +468,8 @@ export class BrowserService {
     }
     let starting = this.localServers.get(ctx.key);
     if (!starting) {
-      starting = this.d.localServer(ctx, signal).then(async (started) => {
+      this.startingServers.add(ctx.key);
+      starting = this.d.localServer(ctx, signal).finally(() => this.startingServers.delete(ctx.key)).then(async (started) => {
         if (!started) {
           this.localServers.delete(ctx.key);
           return null;

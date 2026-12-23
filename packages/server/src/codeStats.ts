@@ -10,6 +10,7 @@
  *
  * Language, framework and tool names are product names: they stay as they are in every language.
  */
+import { RUNTIME_EMAILS } from './commitIdentity.ts';
 import { git } from './git.ts';
 import { inPool } from './gitView.ts';
 import type { Project } from './projects.ts';
@@ -32,7 +33,7 @@ export interface RepoStats {
   stack: string[];
   /** Commits on the local branches. */
   commits: number;
-  /** Of those, made by Orqestria's agents (worktrees.ts COMMIT_IDENTITY). */
+  /** Of those, made by Orqestria's agents (commitIdentity.ts). */
   aiCommits: number;
   /** Other authors, by name and email. */
   people: number;
@@ -52,7 +53,6 @@ export interface CodeStats {
 
 /** Enough for the Dashboard's 26-week grid, whatever weekday it starts on. */
 export const ACTIVITY_DAYS = 26 * 7 + 7;
-const AI_EMAIL = 'orqestria@localhost';
 /** Above this many files the line count would read every blob of a big tree; it is left out. */
 const MAX_FILES_FOR_LINES = 50_000;
 const MAX_MANIFESTS = 40;
@@ -307,7 +307,7 @@ export function parseAuthors(text: string): { ai: number; people: number } {
   for (const line of text.split('\n')) {
     const match = /^\s*(\d+)\t.*<([^>]*)>\s*$/.exec(line);
     if (!match) continue;
-    if (match[2]!.toLowerCase() === AI_EMAIL) ai += Number(match[1]);
+    if (RUNTIME_EMAILS.has(match[2]!.toLowerCase())) ai += Number(match[1]);
     else people += 1;
   }
   return { ai, people };

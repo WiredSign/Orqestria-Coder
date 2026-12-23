@@ -21,6 +21,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { m, type LocalizedString } from '@orqestria/i18n';
 import { runProcess } from '@orqestria/providers';
 import { git } from '../git.ts';
+import { cloneThroughLocal } from './localPackages.ts';
 
 /**
  * A launch step could not go on. `fault` says whose problem it is: the task's code or this machine's
@@ -378,7 +379,7 @@ export function removeTree(path: string): void {
 
 /**
  * Copies `<repoPath>/<dir>` to `<cwd>/<dir>`: `cp -c -R` (a copy-on-write clone), then `cp -R` when
- * the clone fails. 'absent' when the main checkout has no such folder. Only for a folder that is
+ * the clone fails; packages on another volume come through one local copy (localPackages.ts). 'absent' when the main checkout has no such folder. Only for a folder that is
  * missing in the worktree: an existing one, a link included, is an error and is left as it is. A
  * folder git does not ignore is an error too (`environment`, naming `.gitignore`), and nothing is written.
  * `beforeCopy` runs once every check has passed, right before anything is written, so the caller
@@ -407,6 +408,7 @@ export async function cloneDependency(repoPath: string, cwd: string, dir: string
   }
   await beforeCopy?.();
   await mkdir(dirname(target), { recursive: true });
+  if (await cloneThroughLocal(from, target)) return 'cloned';
   const clone = await copyTree(from, target, ['-c', '-R']);
   if (clone.ok) return 'cloned';
   // A failed clone can leave part of the folder behind, and `cp -R` onto it would nest the copy.

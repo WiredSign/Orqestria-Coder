@@ -99,6 +99,8 @@ it('starts a local server like Open project when browsing a stopped localhost UR
   const gate = new Promise<void>(resolve => { releaseGate = resolve; });
   let localReleases = 0;
   let localStarts = 0;
+  let serverStarted!: () => void;
+  const serverGate = new Promise<void>((r) => { serverStarted = r; });
   const service = new BrowserService({
     driver: {
       available: () => true,
@@ -128,6 +130,7 @@ it('starts a local server like Open project when browsing a stopped localhost UR
     answers: async (url: string) => url.startsWith('http://127.0.0.1:54321'),
     localServer: async () => {
       localStarts++;
+      await serverGate;
       return {
         url: 'http://127.0.0.1:54321/docs/elokeszites/ux/index.html',
         release: async () => { localReleases++; },
@@ -157,6 +160,10 @@ it('starts a local server like Open project when browsing a stopped localhost UR
     title: 'Verify local UI',
     owner: { type: 'work_item', workItemId: 'task-1' },
   }]);
+  expect(await service.previewSession(ctx.key)).toEqual({ image: '', loading: true, starting: true });
+  serverStarted();
+  await new Promise(r => setTimeout(r, 10));
+  // The app answers; only its page is still loading.
   expect(await service.previewSession(ctx.key)).toEqual({ image: '', loading: true });
   releaseGate();
   await openPromise;

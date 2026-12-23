@@ -228,6 +228,7 @@
   "srv_work_golive_reason_live_failed": "Die Veröffentlichung auf Live ist fehlgeschlagen.",
   "srv_work_golive_refusal_blocked": "Es braucht einen Wert, der noch nicht gesetzt ist.",
   "srv_work_golive_refusal_no_rule": "Für diese Umgebung ist automatisches Veröffentlichen nicht eingeschaltet.",
+  "srv_work_golive_refusal_offline": "Die Website ist offline: Ob sie wieder online geht, entscheidest immer du.",
   "srv_work_golive_refusal_first_live": "Die erste Veröffentlichung auf Live startest immer du.",
   "srv_work_golive_refusal_new_warning": "Im Plan ist etwas Neues, das du dir ansehen solltest.",
   "srv_work_golive_refusal_cost": "Es würde monatlich mehr kosten.",

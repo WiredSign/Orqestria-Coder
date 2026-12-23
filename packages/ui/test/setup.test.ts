@@ -1204,3 +1204,16 @@ describe('the development environment in setup', () => {
     expect(client.setupEnvironmentInstall).not.toHaveBeenCalled();
   });
 });
+
+describe('the welcome says which edition this is', () => {
+  const welcome = (community?: boolean) => openSetup({
+    client: {} as OrqestriaClient, state: { completedAt: null, hasProjects: false, platform: 'darwin' },
+    onFinish: vi.fn(), onLater: vi.fn(), ...(community === undefined ? {} : { community }),
+  });
+
+  it('calls it free on the community edition, and stays quiet for a paid plan', () => {
+    expect(welcome(true).element.textContent).toContain('Free community edition');
+    expect(welcome(false).element.textContent).not.toContain('Free community edition');
+    expect(welcome().element.textContent).not.toContain('Free community edition');
+  });
+});

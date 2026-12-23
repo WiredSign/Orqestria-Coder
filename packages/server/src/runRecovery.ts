@@ -141,6 +141,11 @@ export function recoveryState(db: Db, runId: string): RecoveryState {
   return state;
 }
 
+/** The one plain write of a run's recovery state; admitRecovery's guarded one opens a new decision. */
+export function saveRecoveryState(db: Db, runId: string, state: RecoveryState): void {
+  db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify(state), runId);
+}
+
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 function scopeFields(item: WorkItem) {

@@ -195,6 +195,8 @@ describe('RemoteControlService E2EE relay integration', () => {
     let registeredPubKey: string | null = null;
     let ticketMints = 0;
     let revoked = false;
+    let accountDown = false;
+    let refusedChecks = 0;
 
     const remoteFetch: RemoteAccountFetch = async (url, init) => {
       const parsed = new URL(url);
@@ -245,6 +247,7 @@ describe('RemoteControlService E2EE relay integration', () => {
         return { ok: true, status: 204, json: async () => null };
       }
       if (parsed.pathname === '/api/v1/remote/access') {
+        if (accountDown) { refusedChecks++; if (refusedChecks % 2) throw new Error('offline'); return { ok: false, status: 503, json: async () => ({}) }; }
         return { ok: !revoked, status: revoked ? 403 : 200, json: async () => ({ plan: 'remote', subjectId: 'rd_mac_01' }) };
       }
       if (parsed.pathname === '/api/v1/remote/devices/ticket') {
@@ -417,6 +420,13 @@ describe('RemoteControlService E2EE relay integration', () => {
     await expect(client.requestJson('GET', '/api/settings')).rejects.toThrow();
     await expect(client.requestJson('GET', '/api/remote')).rejects.toThrow();
     await expect(client.requestJson('PUT', `/api/projects/${project.id}/keys/SECRET_KEY`, { value: 'abc' })).rejects.toThrow();
+
+    // A short account outage (no answer, then 503) leaves the confirmed connection alone.
+    accountDown = true;
+    await expect.poll(() => refusedChecks, { timeout: 3000 }).toBeGreaterThanOrEqual(3);
+    expect(relay.onlineDevices()).toContain('rd_mac_01');
+    expect((await client.projects()).length).toBeGreaterThan(0);
+    accountDown = false;
 
     // 6. Local Disconnect immediately terminates active E2EE sessions.
     let closedStatus = false;

@@ -61,7 +61,7 @@
   "remote_phone_status_preparing": "Wird eingerichtet …",
   "remote_phone_status_ready": "Bereit",
   "remote_phone_status_error": "Funktioniert noch nicht",
-  "remote_phone_status_licence": "Braucht eine aktive Lizenz",
+  "remote_phone_status_licence": "Braucht Remote oder Team",
   "remote_phone_retry_hint": "Orqestria versucht es in 15 Minuten erneut. Schalte aus und wieder ein, um es sofort zu versuchen.",
   "remote_phone_add": "Telefon hinzufügen",
   "remote_phone_qr_alt": "QR-Code zum Koppeln eines Telefons",
@@ -91,5 +91,7 @@
   "remote_phone_link_hint": "Oder öffne diesen Link auf einem anderen Computer und kopple ihn genauso.",
   "remote_phone_copy_link": "Link kopieren",
   "remote_phone_link_copied": "Link kopiert.",
-  "remote_phone_e2ee_note": "Ende-zu-Ende-verschlüsselt: TLS reicht direkt bis zu deinem Computer, mit seinem eigenen Zertifikat, und jedes Gerät meldet sich mit einem Passkey an. orqestria.com leitet nur den verschlüsselten Verkehr weiter und sieht niemals deinen Code, deine Nachrichten oder deine Schlüssel."
+  "remote_phone_e2ee_note": "Ende-zu-Ende-verschlüsselt: TLS reicht direkt bis zu deinem Computer, mit seinem eigenen Zertifikat, und jedes Gerät meldet sich mit einem Passkey an. orqestria.com leitet nur den verschlüsselten Verkehr weiter und sieht niemals deinen Code, deine Nachrichten oder deine Schlüssel.",
+  "remote_phone_plan_text": "Der Handyzugriff gehört zu Remote ({price} pro Monat) oder Team. Auf diesem Computer arbeitest du weiter kostenlos.",
+  "remote_phone_plans": "Tarife ansehen"
 }

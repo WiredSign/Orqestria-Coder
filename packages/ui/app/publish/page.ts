@@ -14,7 +14,8 @@ import { documentHref } from '../appLinks';
 import { DomainDetail, renderDomainList } from './domainDetail';
 import { DomainFlow } from './domainFlow';
 import type { ProjectStatus } from '../projectStatus/types';
-import { renderOverview, renderPlanPanel, updateOverviewStatus } from './overview';
+import { publishPresence } from '../../src/client/publishPresence';
+import { envName, renderOverview, renderPlanPanel, updateOverviewStatus } from './overview';
 import { renderPlanSummary } from './planSummary';
 import { RunView, type StreamStatus } from './runView';
 import { openTargetSettings } from './targetSettings';
@@ -80,6 +81,8 @@ const isPageEvent = (type: string): boolean => type.startsWith('publish.') || ty
 
 /** A publish event reloads the overview after this long, so a burst of step events loads it once. */
 const RELOAD_MS = 300;
+/** A live site is looked up at its host at most this often while the page is used. */
+const PRESENCE_MS = 5 * 60_000;
 const pages = new WeakMap<HTMLElement, PublishPage>();
 
 const messageOf = (error: unknown): string => (error instanceof ApiError && error.message ? error.message : m.publish_load_failed());
@@ -104,6 +107,7 @@ export class PublishPage {
   private supabaseOpening = false;
   private stream: StreamStatus = 'open';
   /** A plan is on the page instead of the cards: events do not redraw the overview under it. */
+  private readonly presenceAskedAt = new Map<string, number>();
   private planOpen = false;
   private statusTimer: ReturnType<typeof setTimeout> | undefined;
   private statusGeneration = 0;
@@ -312,8 +316,8 @@ export class PublishPage {
     }
   }
 
-  /** Publish New Version and Roll Back…: the plan in the page, approved and started from there. */
-  private async openPlan(target: TargetView, kind: 'publish' | 'rollback'): Promise<void> {
+  /** Publish New Version, Roll Back… and Take Offline…: the plan in the page, approved and started from there. */
+  private async openPlan(target: TargetView, kind: 'publish' | 'rollback' | 'take_down'): Promise<void> {
     const runId = target.lastPublish?.runId ?? target.lastRun?.id ?? null;
     // A second click while the first one's plan is made (a double click) makes no second plan.
     if (this.planOpen || (kind === 'rollback' && !runId)) return;
@@ -324,7 +328,7 @@ export class PublishPage {
       target,
       environment: target.environment,
       kind,
-      make: () => (kind === 'rollback' ? this.d.client.createPublishRollbackPlan(runId!) : this.d.client.createPublishPlan(target.id, 'publish')),
+      make: () => (kind === 'rollback' ? this.d.client.createPublishRollbackPlan(runId!) : this.d.client.createPublishPlan(target.id, kind)),
       go: this.d.go,
       onCancel: () => {
         this.planOpen = false;
@@ -346,12 +350,13 @@ export class PublishPage {
         this.root.replaceChildren(h('p', { class: 'pub-problem', role: 'alert' }, m.publish_ssh_plan_unavailable())); return;
       }
       const operational = plan.kind === 'bootstrap' || plan.kind === 'settings';
-      const title = operational ? m.publish_ssh_run_operation_title() : m.publish_q_plan_title();
+      const takeDown = plan.kind === 'take_down';
+      const title = takeDown ? m.publish_plan_panel_take_down({ environment: envName(target.environment) }) : operational ? m.publish_ssh_run_operation_title() : m.publish_q_plan_title();
       this.d.setSubtitle?.(title);
       const heading = h('h2', { id: 'pub-existing-plan-title', tabindex: '-1' }, title);
       let approved = plan.state === 'approved';
       this.root.replaceChildren(h('section', { class: 'pub-panel', 'aria-labelledby': heading.id }, heading, renderPlanSummary(plan, {
-        primaryLabel: operational ? m.publish_ssh_plan_approve() : target.environment === 'live' ? m.publish_approve_live() : m.publish_approve_test(),
+        primaryLabel: takeDown ? m.publish_approve_take_down() : operational ? m.publish_ssh_plan_approve() : target.environment === 'live' ? m.publish_approve_live() : m.publish_approve_test(),
         account: target.account?.name, environment: target.environment, provider: target.provider,
         onCancel: () => this.d.go('#/publish'),
         onBlockerAction: () => this.d.go(`#/publish/setup/${target.environment}`),
@@ -365,6 +370,18 @@ export class PublishPage {
       })));
       heading.focus();
     } catch (error) { if (live()) this.root.replaceChildren(h('p', { class: 'pub-problem', role: 'alert' }, messageOf(error))); }
+  }
+
+  /** Asks the hosts, behind the page, whether the live sites are still there; one that is gone draws the page again. */
+  private checkPresence(targets: readonly TargetView[]): void {
+    for (const target of targets) {
+      if (!target.liveRelease || target.activeRun || Date.now() - (this.presenceAskedAt.get(target.id) ?? 0) < PRESENCE_MS) continue;
+      this.presenceAskedAt.set(target.id, Date.now());
+      void publishPresence(this.d.client, target.id).then(({ offline }) => {
+        if (offline && this.visible && this.route.kind === 'overview' && !this.planOpen) return this.loadOverview();
+        // A host that cannot be asked now leaves the page as it is; the next visit asks again.
+      }).catch(() => undefined);
+    }
   }
 
   private async loadOverview(): Promise<void> {
@@ -399,6 +416,7 @@ export class PublishPage {
         )) ? { supabase: () => this.openSupabase() } : {}),
         publish: (target) => void this.openPlan(target, 'publish'),
         rollBack: (target) => void this.openPlan(target, 'rollback'),
+        takeDown: (target) => void this.openPlan(target, 'take_down'),
         settings: (target) => {
           openTargetSettings({ client: this.d.client, target, onChanged: () => void this.loadOverview(), ...(goLive ? { goLive: { projectId, status: goLive } } : {}) });
         },
@@ -421,6 +439,7 @@ export class PublishPage {
       }
       this.statusSnapshot = status; this.statusFailed = false;
       this.scheduleStatusPoll();
+      this.checkPresence(overview.targets);
     } catch (error) {
       if (load !== this.loads) return;
       this.root.replaceChildren(h('p', { class: 'cai-error pub-error', role: 'alert' }, messageOf(error)));

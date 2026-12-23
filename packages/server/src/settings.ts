@@ -52,6 +52,8 @@ export interface RuntimeSettings {
   'team.enginesUpgraded': boolean;
   /** Prepare the Agent Hub's ideas in the background; off leaves only the fills an opened agent asks for. */
   'hub.suggestions': boolean;
+  /** Orqestria's commits carry its own address, which the Git hosts can link to it (commitIdentity.ts); off uses a local one. */
+  'commits.linkAuthor': boolean;
   /**
    * Each run's structural record goes to orqestria.com when it ends (learning/share.ts): counts, costs,
    * verdicts and settings, never code, prompts, names or text. Off until the person turns it on.
@@ -112,6 +114,7 @@ export const SETTING_DEFAULTS: RuntimeSettings = {
   'notices.locale': 'en',
   'team.enginesUpgraded': false,
   'hub.suggestions': true,
+  'commits.linkAuthor': true,
   'learning.share': false,
   'learning.installationId': '',
   'errors.report': false,

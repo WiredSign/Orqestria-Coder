@@ -37,7 +37,7 @@ import { type Mode, type ResolvedStep, WRITES_CODE } from '../workflow/steps.ts'
 import { PHASES } from '../workflow/templates.ts';
 import type { WorkItem } from '../workItems.ts';
 import type { Worktree } from '../worktrees.ts';
-import { chainBlock, executeAgent } from './execution.ts';
+import { chainBlock, executeAgent, FINISH_RETRY, timedOutSession } from './execution.ts';
 
 /** What the steps of one review (Orchestrator.review) share; each step sets its fields before the next reads them. */
 interface ReviewWork {
@@ -66,6 +66,8 @@ interface ReviewWork {
   parse: (answer: string | undefined) => ReviewOutput | null;
   reviewProblem: (answer: string | undefined) => string;
   parsed: ReviewOutput | null;
+  /** The review was written up in the turn after its time ran out (finishReview). */
+  finished?: boolean;
 }
 
 export async function freezeArtifact(o: Orchestrator, run: Run, attempt: Attempt, phase: ResolvedStep, item: WorkItem, lead: Agent, answer: string, worktree: Worktree): Promise<Artifact> {
@@ -319,7 +321,7 @@ async function prepareReview(o: Orchestrator, s: ReviewWork): Promise<StoredRevi
     const authorLessons = lessonsBlock(o.d.knowledge, item.projectId, runsAs.id, 'finding');
     const moduleLessons = changesCode(phase.id) || phase.kind === 'change' ? o.repoLessonsFor(project, item, worktree, artifactFiles) : '';
     return buildReviewerPrompt({
-      agent: runsAs, item, phase, artifact: { kind: artifact.kind, content: artifact.content, hash: artifact.contentHash }, skills: reviewerSkills.selected, context, mode,
+      agent: runsAs, item, phase, artifact: { kind: artifact.kind, content: artifact.content, hash: artifact.contentHash, ...(artifact.kind === 'change' && artifact.commitSha && phase.id !== 'merge_resolution' ? { range: { base: worktree.baseSha, commit: artifact.commitSha } } : {}) }, skills: reviewerSkills.selected, context, mode,
       ...(assignedServers ? { assignedServers } : {}),
       writes: reviewerWrites(o, phase, attempt.id, reviewer.id),
       isolatedVerification: Boolean(copy),
@@ -371,6 +373,7 @@ async function runReviewer(o: Orchestrator, s: ReviewWork): Promise<void> {
       async (runsAs) => `${await prompt(runsAs)}\n\nYour previous attempt ended because it tried an action that needs approval. ${reviewerWrites(o, phase, attempt.id, reviewer.id) ? 'You have no shell in this review: read and edit files with your built-in tools only' : 'You have no shell and no write access in this review: only read files'}, then reply with the JSON object.${deniedCallNote(runsAs, denied, false)}`,
       reviewCwd, signal, roadmapTaskFingerprint(item));
   }
+  await finishReview(o, s);
   if (s.outcome.runsAs) s.reviewerProvider = s.outcome.runsAs.provider;
   // The reviewer's whole chain is out: preserve the allocation block and any completed reviews.
   // No usable engine is not a verdict on the artifact and cannot justify another repair round.
@@ -381,11 +384,32 @@ async function runReviewer(o: Orchestrator, s: ReviewWork): Promise<void> {
   }
 }
 
+/**
+ * A reviewer whose time ran out before it handed anything in gets one short turn in the same session to write up what it
+ * found: hours of checking were lost otherwise, and the round began again. Without a session, an allowance or a readable
+ * review the timeout stands.
+ */
+async function finishReview(o: Orchestrator, s: ReviewWork): Promise<void> {
+  const { run, attempt, seatPhase, reviewer, prompt, reviewCwd, signal, item, phase, mode } = s;
+  const { outcome } = s;
+  if (outcome.ok || outcome.errorClass !== 'timeout' || mode === 'ideate' || !outcome.runsAs || !timedOutSession(o.d.db, attempt.id, outcome.runsAs)) return;
+  const { executionCount, budget } = o.getRun(run.id);
+  if (executionCount >= budget.maxExecutions) return;
+  const note = `YOUR REVIEW TIME RAN OUT\nStart no new check. Hand in your review now, in the required format, from what you established before the time ran out: every finding you confirmed, and as verified only what you checked yourself and saw met. Approve only when your checks covered the whole review; otherwise request changes when you confirmed a finding, and name in the summary what stayed unchecked. Never present an unchecked point as checked.`;
+  const finished = await executeAgent(o, run, attempt, seatPhase, reviewer, 'reviewer', async (runsAs) => `${await prompt(runsAs)}\n\n${note}`,
+    reviewCwd, signal, roadmapTaskFingerprint(item), undefined, FINISH_RETRY, async () => note);
+  const parsed = finished.ok && (o.d.phaseResult?.submittedReview(attempt.id, reviewer.id)
+    ?? (phase.id === 'dynamic' ? parseDynamicReview(finished.result?.answer, item.acceptance.length) : parseReview(finished.result?.answer)));
+  if (!parsed) return;
+  s.outcome = finished;
+  s.finished = true;
+}
+
 /** The review the answer holds; an answer that is no review is asked for once more, or converted. */
 async function readReviewAnswer(o: Orchestrator, s: ReviewWork): Promise<void> {
   const { attempt, reviewer, phase, item, mode, run, seatPhase, prompt, reviewCwd, signal } = s;
   let { executionId } = s;
-  s.stepKey = `${attempt.id}:reviewer:${reviewer.id}`;
+  s.stepKey = `${attempt.id}:reviewer:${reviewer.id}${s.finished ? `:retry${FINISH_RETRY}` : ''}`;
   const parse = (answer: string | undefined) => phase.id === 'dynamic' ? parseDynamicReview(answer,item.acceptance.length) : parseReview(answer); s.parse = parse;
   const reviewProblem = (answer: string | undefined) => phase.id === 'dynamic' ? dynamicReviewProblem(answer, item.acceptance.length) : REVIEW_PROBLEM; s.reviewProblem = reviewProblem;
   let parsed = s.outcome.ok ? (o.d.phaseResult?.submittedReview(attempt.id, reviewer.id) ?? parse(s.outcome.result?.answer)) : null;

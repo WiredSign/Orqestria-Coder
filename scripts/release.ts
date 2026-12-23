@@ -29,9 +29,11 @@ import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { m } from '@orqestria/i18n';
+import { printAutonomy } from './autonomy.ts';
 import { bundleRuntime, RELEASE_NOTICES } from './bundle.ts';
 import { prepareSource } from './correspondingSource.ts';
 import { thirdPartyNotices } from './thirdPartyNotices.ts';
@@ -84,6 +86,7 @@ try {
   // ai-dev-spec/ is not shipped (product documents no code reads), so no line may point at it.
   const readme = readFileSync(join(work, 'README.md'), 'utf8').split('\n').filter((line) => !line.includes('ai-dev-spec/')).join('\n');
   writeFileSync(join(stage, 'README.md'), readme);
+  cpSync(join(work, 'img', 'readme'), join(stage, 'img', 'readme'), { recursive: true });
   for (const notice of [...RELEASE_NOTICES, 'THIRD-PARTY-NOTICES.txt']) cpSync(join(stage, 'runtime', notice), join(stage, notice));
   writeFileSync(join(stage, 'package.json'), `${JSON.stringify({ name: 'orqestria', version, private: true, type: 'module', bin: { orqestria: 'bin/orqestria.mjs' }, engines: { node: '>=24' } }, null, 2)}\n`);
 
@@ -110,7 +113,11 @@ try {
   writeFileSync(join(out, version, 'source.json'), `${JSON.stringify({ source: fromHead ? 'head' : 'origin/main', commit, date: built })}\n`);
   console.log(`\n${tarball}\nsha256 ${sha}\nversion ${version} (${commit})\ncommits for the notes: ${join(out, version, 'commits.txt')}`);
 
-  if (process.argv.includes('--verify')) await verify({ tarball, name, version, commit });
+  if (process.argv.includes('--verify')) {
+    await verify({ tarball, name, version, commit });
+    // How the last weeks' real work went on this machine, before anyone publishes; a machine without one has nothing to show.
+    try { printAutonomy(join(homedir(), '.orqestria')); } catch (error) { console.log(`No autonomy numbers: ${(error as Error).message}`); }
+  }
   // The Mac app around the same runtime, built by the clone's own builder (packages/mac/scripts/build.ts),
   // so the dmg is made the way that commit says; the Node it downloads stays in this checkout's .scratch.
   if (process.argv.includes('--mac')) {

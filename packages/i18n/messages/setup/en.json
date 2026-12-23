@@ -246,5 +246,6 @@
   "setup_environment_pill_working": "Working",
   "setup_environment_pill_failed": "Failed",
   "setup_environment_busy": "It is being set up or repaired right now.",
-  "setup_environment_missing_no_approval": "Not set up yet. Orqestria sets it up when a project needs a program this computer does not have."
+  "setup_environment_missing_no_approval": "Not set up yet. Orqestria sets it up when a project needs a program this computer does not have.",
+  "setup_welcome_free": "No Orqestria account or licence key needed. Phone access and teamwork are optional paid plans."
 }

@@ -73,24 +73,62 @@ function blockRiskTier(block: string, sensitive: readonly string[]): 0 | 1 | 2 |
   return 3;
 }
 
-/**
- * Reorders `diff --git` file blocks deterministically by risk tier for attention priming and truncation safety:
- * 0 = sensitivePath, 1 = external effect in added product lines, 2 = removed/weakened test assertion, 3 = other.
- * Preserves any leading `diff --stat` preamble, intra-tier relative order, and trailing `[diff truncated]` marker.
- */
-export function orderDiffByRisk(content: string, sensitive: readonly string[] = SENSITIVE_PATHS_DEFAULT): string {
+interface DiffParts { preamble: string; blocks: string[]; trailer: string }
+
+/** The `diff --git` file blocks by risk tier, with what stands before and after them; null when there are none. */
+function diffParts(content: string, sensitive: readonly string[]): DiffParts | null {
   const trailerMatch = TRUNCATED_SUFFIX.exec(content);
   const body = trailerMatch ? content.slice(0, trailerMatch.index) : content;
-  const trailer = trailerMatch ? trailerMatch[0] : '';
   const starts = [...body.matchAll(/^diff --git /gm)].map((m) => m.index!);
-  if (starts.length < 2) return content;
-  const preamble = body.slice(0, starts[0]!);
-  const trailingNewline = body.endsWith('\n') ? '\n' : '';
+  if (!starts.length) return null;
   const blocks = starts.map((start, i) => {
     const raw = body.slice(start, i + 1 < starts.length ? starts[i + 1]! : body.length);
     const text = raw.endsWith('\n') ? raw.slice(0, -1) : raw;
     return { text, tier: blockRiskTier(text, sensitive) };
   });
   blocks.sort((a, b) => a.tier - b.tier);
-  return `${preamble}${blocks.map((b) => b.text).join('\n')}${trailingNewline}${trailer}`;
+  return { preamble: body.slice(0, starts[0]!), blocks: blocks.map((b) => b.text), trailer: `${body.endsWith('\n') ? '\n' : ''}${trailerMatch?.[0] ?? ''}` };
+}
+
+/**
+ * Reorders `diff --git` file blocks deterministically by risk tier for attention priming and truncation safety:
+ * 0 = sensitivePath, 1 = external effect in added product lines, 2 = removed/weakened test assertion, 3 = other.
+ * Preserves any leading `diff --stat` preamble, intra-tier relative order, and trailing `[diff truncated]` marker.
+ */
+export function orderDiffByRisk(content: string, sensitive: readonly string[] = SENSITIVE_PATHS_DEFAULT): string {
+  const parts = diffParts(content, sensitive);
+  if (!parts || parts.blocks.length < 2) return content;
+  return `${parts.preamble}${parts.blocks.join('\n')}${parts.trailer}`;
+}
+
+/** About 40,000 tokens: a reviewer needs most of its context for reading, running and answering. */
+export const REVIEW_DIFF_CHARS = 120_000;
+
+/** The first lines that fit, and how many more there are. */
+function firstLines(lines: readonly string[], max: number): string[] {
+  let size = 0;
+  const cut = lines.findIndex((line) => (size += line.length + 1) > max);
+  return cut < 0 ? [...lines] : [...lines.slice(0, cut), `… and ${lines.length - cut} more`];
+}
+
+/**
+ * A change that fits the prompt: whole files, riskiest first, and the names of those left out, which the reviewer
+ * reads itself. The file list, the files and the names left out share the room.
+ */
+export function fitDiff(content: string, sensitive: readonly string[] = SENSITIVE_PATHS_DEFAULT, max = REVIEW_DIFF_CHARS): { content: string; omitted: string[] } {
+  const parts = content.length > max ? diffParts(content, sensitive) : null;
+  if (!parts) return { content, omitted: [] };
+  const shown: string[] = [];
+  const omitted: string[] = [];
+  // A file list of thousands of files keeps its beginning and its totals.
+  const list = parts.preamble.trimEnd().split('\n');
+  const preamble = parts.preamble.length <= max / 4 ? parts.preamble : `${[...firstLines(list.slice(0, -1), max / 4), list.at(-1)].join('\n')}\n\n`;
+  let left = max * 3 / 4 - preamble.length;
+  for (const block of parts.blocks) {
+    if (block.length < left) { shown.push(block); left -= block.length + 1; continue; }
+    const lines = block.split('\n');
+    const count = (sign: string): number => lines.filter((line) => line.startsWith(sign) && !line.startsWith(sign.repeat(3))).length;
+    omitted.push(`${blockPath(lines)} (+${count('+')} -${count('-')})`);
+  }
+  return { content: `${preamble}${shown.join('\n')}${parts.trailer}`, omitted: firstLines(omitted, max / 4) };
 }

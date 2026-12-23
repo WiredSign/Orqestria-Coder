@@ -56,7 +56,7 @@ export interface RemoteClientLike {
   openApp?(id: string): Promise<string>;
   /** Only the direct phone client has them: the agents' live browsers, and a still picture of one (look only). */
   browserSessions?(): Promise<RemoteBrowserSession[]>;
-  browserPreview?(id: string): Promise<{ image?: string; loading?: boolean }>;
+  browserPreview?(id: string): Promise<{ image?: string; loading?: boolean; starting?: boolean }>;
   projects(): Promise<RemoteProjectSummary[]>;
   conversations(projectId: string): Promise<Array<Record<string, unknown>>>;
   conversation(conversationId: string): Promise<Record<string, unknown>>;

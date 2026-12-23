@@ -479,7 +479,7 @@ async function prepareEngine(o: Orchestrator, s: AgentExecution, ...[runsAs, pre
   // A run that only reads may search the web (runOnce); one that writes code does not.
   const rawText = initialPrompt !== null && assignedServerNames === undefined && runsAs.provider === agent.provider && !attempt.selection.capabilitySourceAttemptId ? initialPrompt : await prompt(runsAs, assignedServerNames);
   const text = decoratePromptText(rawText);
-  const warmText = warmPrompt && !retry && !purpose && role === 'lead' && o.hasPriorPhaseSession(run.id, phase.id, attempt.id, runsAs)
+  const warmText = warmPrompt && (retry === FINISH_RETRY || (!retry && !purpose && role === 'lead' && o.hasPriorPhaseSession(run.id, phase.id, attempt.id, runsAs)))
     ? decoratePromptText(await warmPrompt(runsAs, assignedServerNames))
     : undefined;
   const initialSources = purpose ? [] : ((o.getAttempt(attempt.id).selection.skills as Record<string,{selected:HarnessSource[]}> | undefined)?.[runsAs.id]?.selected);
@@ -710,6 +710,18 @@ async function takeExecutionSlot(o: Orchestrator, s: OneExecution): Promise<void
   s.release = release;
 }
 
+/** The retry number of the turn that writes up a review whose time ran out, and how long that turn may take. */
+export const FINISH_RETRY = 3;
+const FINISH_MS = 10 * 60_000;
+
+/** The CLI session of this reviewer's run in the attempt that ran out of time; Antigravity's runs cannot be resumed. */
+export function timedOutSession(db: Orchestrator['d']['db'], attemptId: string, agent: Pick<Agent, 'id' | 'provider'>): string | undefined {
+  if (agent.provider === 'antigravity') return undefined;
+  return (db.prepare(`SELECT session_id FROM executions WHERE attempt_id = ? AND agent_id = ? AND provider = ? AND role = 'reviewer'
+      AND state = 'failed' AND error_class = 'timeout' AND session_id IS NOT NULL ORDER BY started_at DESC, rowid DESC LIMIT 1`)
+    .get(attemptId, agent.id, agent.provider) as { session_id: string } | undefined)?.session_id;
+}
+
 /** Records the execution, resumes its session where it can, and runs the CLI; the slot is given back at the end. */
 async function dispatchExecution(o: Orchestrator, s: OneExecution): Promise<void> {
   const { signal, run, attempt, admit, inputFailure, executionId, restartCredit, credited, role, consultation, agent, model, mode, stepKey, seat, externalTools, cwd, modelSelection, phase, isPreStep, cutOff, continuation, sessionCutoff, mcp, effort, clock, attachments, goal, release } = s;
@@ -754,9 +766,12 @@ async function dispatchExecution(o: Orchestrator, s: OneExecution): Promise<void
     // Each isolated review receives a fresh frozen copy. A previous copy's session would carry
     // stale paths and observations into it; its history is already supplied by the review prompt.
     const canResumeSession = canPersistSession && !o.reviewCopies.has(cwd);
-    const cutSession = cutOff && canResumeSession && cutOff.provider === agent.provider ? cutOff.sessionId : null;
-    if (cutOff) prompt += `\n\n${continuationNote(continuation!.open, false)}`;
-    const priorSession = cutSession ? cutSession : canResumeSession && (attempt.attempt > 1 || stepKey.includes(':retry'))
+    // A reviewer whose time ran out writes its review up in the session it still has, in the copy it still works in (review.ts finishReview).
+    const finishing = role === 'reviewer' && stepKey.endsWith(`:retry${FINISH_RETRY}`);
+    const cutSession = !finishing && cutOff && canResumeSession && cutOff.provider === agent.provider ? cutOff.sessionId : null;
+    if (cutOff && !finishing) prompt += `\n\n${continuationNote(continuation!.open, false)}`;
+    const priorSession = finishing ? timedOutSession(o.d.db, attempt.id, agent)
+      : cutSession ? cutSession : canResumeSession && (attempt.attempt > 1 || stepKey.includes(':retry'))
       ? (o.d.db.prepare(`
             SELECT e.session_id FROM executions e
             JOIN phase_attempts a ON a.id = e.attempt_id
@@ -794,6 +809,7 @@ async function dispatchExecution(o: Orchestrator, s: OneExecution): Promise<void
           phase: phase.id,
           signal,
           ...(clock ? { clock } : {}),
+          ...(finishing ? { timeoutMs: FINISH_MS } : {}),
           attachments,
           ...(boundMcp ? { mcp: dispatchMcp } : {}),
           ...(keys ? { projectKeys: keys } : {}),

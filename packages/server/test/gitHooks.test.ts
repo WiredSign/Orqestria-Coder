@@ -267,7 +267,7 @@ describe('every git call in the server source', () => {
     it('a command that can run a hook forgot the config', () => {
       expect(wanting("await git(cwd, ['checkout', '--', ...files]);")).toEqual(['x.ts:1 git checkout can run a hook and does not turn hooks off']);
       expect(wanting("await git(cwd, [...noHooksConfig(home), 'checkout', '--', ...files]);")).toEqual([]);
-      expect(wanting("await gitText(cwd, [...COMMIT_IDENTITY, ...safeCommitConfig(home), 'commit', '-m', msg]);")).toEqual([]);
+      expect(wanting("await gitText(cwd, [...commitIdentity(db), ...safeCommitConfig(home), 'commit', '-m', msg]);")).toEqual([]);
     });
     it('the config is only mentioned: in a comment, a string, or as something other than a spread', () => {
       expect(wanting("// ...noHooksConfig(home)\nawait git(cwd, ['merge', '--abort']);")).toHaveLength(1);

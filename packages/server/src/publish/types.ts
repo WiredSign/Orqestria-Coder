@@ -9,7 +9,7 @@ import type { DomainFacts } from './domains/detect.ts';
 export type Environment = 'test' | 'live';
 export type ProviderKind = 'vercel' | 'do_app' | 'ssh_docker' | 'sftp';
 export type TargetState = 'draft' | 'analyzing' | 'needs_input' | 'ready' | 'archived';
-export type PlanKind = 'publish' | 'rollback' | 'bootstrap' | 'dns' | 'settings';
+export type PlanKind = 'publish' | 'rollback' | 'bootstrap' | 'dns' | 'settings' | 'take_down';
 export type PlanState = 'awaiting_approval' | 'approved' | 'used' | 'superseded' | 'expired';
 export type RunState = 'running' | 'verifying' | 'needs_decision' | 'succeeded' | 'partially_succeeded'
   | 'failed' | 'cancel_requested' | 'cancelled' | 'rolling_back' | 'rolled_back';

@@ -7,7 +7,8 @@ import { DO_STEP_OPERATIONS,doIdentity,doPolicyDecision,doSettings } from '../di
 import { createDoSpec,DO_SECRET_PLACEHOLDER,doHash,doUnsupportedEnvironment,quoteDoApp,validDoSelection } from '../digitalOcean/spec.ts';
 import type { DoAdapterDeps,DoQuote,DoSelection } from '../digitalOcean/types.ts';
 import type { ProjectAnalysis } from '../analysis/types.ts';
-import type { Capabilities,ConnectionCheck,DeployAdapter,PlanInput,StepContext,StepOutcome,VerificationResult } from './contract.ts';
+import { DoApiError } from '../digitalOcean/client.ts';
+import type { Capabilities,ConnectionCheck,DeployAdapter,PlanInput,Presence,StepContext,StepOutcome,VerificationResult } from './contract.ts';
 import type { DeploymentRelease,DeploymentStep,DeploymentTarget,ErrorReason,Json,PlanDraft,PlannedStep } from '../types.ts';
 const object=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'&&!Array.isArray(value);
 const json=(value:unknown):Json=>JSON.parse(JSON.stringify(value)) as Json;
@@ -59,6 +60,14 @@ export class DigitalOceanAdapter implements DeployAdapter {
   async capabilities():Promise<Capabilities>{return {runtimes:['static','node','php','python','other'],features:{serverProcess:true,persistentDisk:false,workers:false,cron:false,websockets:true},rollback:'code',environments:['test','live'],dns:false,purchase:false};}
   async rollbackCapabilities():Promise<'code'>{return 'code';}
   async validateConnection(target:DeploymentTarget):Promise<ConnectionCheck>{try{await this.account(target);return {ok:true,account:doSettings(target).account!};}catch{return {ok:false,error:{reason:'not_signed_in'}};}}
+  /** An app DigitalOcean no longer has is forgotten here too, so the next publish creates a new one. */
+  async presence(target:DeploymentTarget):Promise<Presence>{
+    try{
+      await this.account(target);const owned=await this.owned(target),id=owned.appId??target.remoteResourceId;if(!id)return 'unknown';
+      try{await this.app(target,id);return 'present';}catch(error){if(!(error instanceof DoApiError)||error.providerStatus!==404)return 'unknown';}
+      const {appId:_app,current:_current,previous:_previous,...rest}=owned;await this.save(this.ownedPath(target),rest);return 'gone';
+    }catch{return 'unknown';}
+  }
   async inspectTarget(target:DeploymentTarget):Promise<Json>{const owned=await this.owned(target);return {appId:owned.appId??null,release:owned.current?.deploymentId??null,url:owned.current?.url??null};}
   async plan({target,analysis,revision,kind}:PlanInput):Promise<PlanDraft>{
     const draft:PlanDraft={steps:[],resourceDiff:[],dnsDiff:[],cost:[],quoteRefs:[],migrationPlan:null,rollbackPlan:{capability:'code',previousReleaseId:null},downtime:'unknown',warnings:[{code:'do_usage_charges'},{code:'do_code_rollback_only'}],blockers:[]};

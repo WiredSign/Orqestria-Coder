@@ -41,6 +41,8 @@
   "system_screenshots_rule": "Egy projektről akkor készül kép, ha a package.json-jában van front-end \"dev\" szkript, vagy ahogy a settings.preview előírja; a settings.preview = false kihagyja a projektet.",
   "system_ideas_title": "Ötletek az Ügynökközpontban",
   "system_ideas_intro": "Az ügynökök ötletei a következő lépésekhez a háttérben készülnek el, a projekt-áttekintésből, a táblából és a friss commitokból. Kikapcsolva csak akkor készülnek, amikor megnyitsz egy ügynököt.",
+  "system_author_link_title": "Az Orqestria mint kattintható szerző",
+  "system_author_link_intro": "Az Orqestria commitjai a saját címét kapják, így a GitHub a nevet az Orqestriához kötheti, és aki látja őket, azt is látja, mivel készültek, a nyilvános repókban is. Kikapcsolva az új commitokon marad az Orqestria név, de link nélkül. A már elkészült commitok nem változnak.",
   "system_learning_title": "Futásszámok megosztása az orqestria.com-mal",
   "system_learning_intro": "Amikor egy futás véget ér, az Orqestria elküldi az orqestria.com-nak a futás szerkezeti számait: darabszámokat, költségeket, review-ítéleteket és beállításokat, soha nem kódot, promptot, nevet vagy bármilyen szöveget. Kikapcsolva marad, amíg be nem kapcsolod.",
   "system_load_cpu_limit": "CPU-limit",

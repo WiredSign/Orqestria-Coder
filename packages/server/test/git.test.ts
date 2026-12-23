@@ -2,7 +2,7 @@ import { chmodSync, existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { git, safeCommitConfig } from '../src/git.ts';
-import { COMMIT_IDENTITY } from '../src/worktrees.ts';
+import { commitIdentity } from '../src/commitIdentity.ts';
 import { cleanup, makeRepo, scratchDir } from './helpers.ts';
 
 let dir: string;
@@ -96,7 +96,7 @@ describe('safeCommitConfig', () => {
     writeFileSync(hook, '#!/bin/sh\ntouch hook-ran\n');
     chmodSync(hook, 0o755);
     // runHooks: without it git() switches hooks off for every call by itself.
-    const commit = (config: string[], message: string) => git(repo, [...COMMIT_IDENTITY, ...config, 'commit', '--allow-empty', '-q', '--no-verify', '-m', message], { runHooks: true });
+    const commit = (config: string[], message: string) => git(repo, [...commitIdentity(), ...config, 'commit', '--allow-empty', '-q', '--no-verify', '-m', message], { runHooks: true });
 
     await commit(safeCommitConfig(join(dir, 'data'), 'win32'), 'without hooks');
     expect(existsSync(join(repo, 'hook-ran'))).toBe(false);

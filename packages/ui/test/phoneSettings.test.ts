@@ -133,9 +133,21 @@ describe('Settings › Phone access (phoneSettings.ts)', () => {
     expect(card.textContent).toContain('No phone is paired yet');
   });
 
-  it('shows the licence reason when the account refuses a hostname', () => {
-    const card = mount({ phone: vi.fn() }, view({ state: 'error', error: 'licence_ineligible' }));
-    expect(card.querySelector('.kb-pill')!.textContent).toBe('Needs an active licence');
+  it('names the plan phone access needs, offers the plans, and tries again once one is active', async () => {
+    const setPhoneEnabled = vi.fn(async () => view());
+    const openPlans = vi.fn((after?: () => void) => after?.());
+    const card = renderPhoneCard({ phone: vi.fn(), setPhoneEnabled } as unknown as OrqestriaClient, view({ state: 'error', error: 'licence_ineligible' }), openPlans);
+    document.body.append(card);
+    expect(card.querySelector('.kb-pill')!.textContent).toBe('Needs Remote or Team');
+    expect(card.textContent).toContain('$12');
+    // Waiting does not help here, so nothing promises another try.
+    expect(card.textContent).not.toContain('15 minutes');
     expect(button(card, 'Add a phone')).toBeUndefined();
+    expect(card.textContent).not.toContain('No phone is paired yet');
+    button(card, 'See plans').click();
+    await tick();
+    expect(openPlans).toHaveBeenCalledOnce();
+    expect(setPhoneEnabled).toHaveBeenCalledWith(true);
+    expect(card.querySelector('.kb-pill')!.textContent).toBe('Ready');
   });
 });

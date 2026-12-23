@@ -1,6 +1,6 @@
 import { recordHarnessDispatch, harnessSources, type HarnessSource } from './learning/harnessUsage.ts';
 import { leadTaskForWorkItem, taskBudget, reserveLeadExecution, grantLeadExecutions, restartLeadExecutions, remainingRunVerification, allowanceUsedUp } from './projectLeadResources.ts';
-import { admitRecovery, landedIn, recoveryInput, recoveryBindingCurrent, recoveryState, recoveryScopeBasis, recoveryScopeCurrent, type OpenPoint, type RecoveryBinding, type RecoveryWait, type RecoveryWaitRequest } from './runRecovery.ts';
+import { admitRecovery, landedIn, recoveryInput, recoveryBindingCurrent, recoveryState, saveRecoveryState, recoveryScopeBasis, recoveryScopeCurrent, type OpenPoint, type RecoveryBinding, type RecoveryWait, type RecoveryWaitRequest } from './runRecovery.ts';
 import { ChatTaskStore, extractDecisions, MAX_REVIEWERS } from './chatTasks.ts';
 import { namedTeammates } from './workflow/namedTeammates.ts';
 import { expertExecutionFailure, isOwnerQuestion } from './workflow/expertMcp.ts';
@@ -754,7 +754,7 @@ export class Orchestrator {
         this.resume(workItemId, actor, OBSTACLE_NOTE);
       } catch (error) {
         if (!(error instanceof DomainError)) throw error;
-        this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify({ ...recoveryState(this.d.db, run.id), openPoints: before.openPoints }), run.id);
+        saveRecoveryState(this.d.db, run.id, { ...recoveryState(this.d.db, run.id), openPoints: before.openPoints });
         return null;
       }
       return point;
@@ -809,7 +809,7 @@ export class Orchestrator {
         return revision ? { why: revision.why, keepsOutcome: revision.keepsOutcome, by: 'lead' } : {};
       });
       const after = roadmapTaskFingerprint(updated);
-      this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify({ ...recoveryState(this.d.db, runId), scopeBasis: recoveryScopeBasis(this.d.db, updated, true) }), runId);
+      saveRecoveryState(this.d.db, runId, { ...recoveryState(this.d.db, runId), scopeBasis: recoveryScopeBasis(this.d.db, updated, true) });
       for (const earlier of this.attempts(runId)) {
         const reuse = earlier.selection.reuse as ReuseAudit | undefined;
         if (reuse?.taskFingerprint === before) this.mergeSelection(earlier.id, (selection) => ({ ...selection, reuse: { ...reuse, taskFingerprint: after } }));
@@ -890,7 +890,7 @@ export class Orchestrator {
       keepMachineLimit(this.d.db, this.d.events, run.projectId, machineLimitOf(checkOutput(this.latestTestReport(run.id)), detail.blocked, folder), ACTOR);
     }
     const state = recoveryState(this.d.db, run.id);
-    this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify({ ...state, openPoints: [...(state.openPoints ?? []), point] }), run.id);
+    saveRecoveryState(this.d.db, run.id, { ...state, openPoints: [...(state.openPoints ?? []), point] });
     this.emit(run.id, 'run.open_point', { workItemId: run.workItemId, ...point }, ACTOR);
   }
 
@@ -1059,7 +1059,7 @@ export class Orchestrator {
     // Another task is a known condition: the wait lasts while it is open, up to a week. An unknown condition is capped at thirty minutes.
     const limit = request.kind === 'dependency' ? 7 * 86_400_000 : 30 * 60_000;
     state.wait = { condition, deadline: new Date(Math.min(deadline, at + limit)).toISOString(), nextCheckAt: new Date(at + 30_000).toISOString(), checks: 0, decisionEventId };
-    this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify(state), binding.runId);
+    saveRecoveryState(this.d.db, binding.runId, state);
     this.d.events.append({ projectId: run.projectId, type: 'recovery.wait_scheduled', actor: ACTOR, causationId: decisionEventId,
       payload: { workItemId: run.workItemId, runId: run.id, ...state.wait }, idempotencyKey: `recovery:${run.id}:${binding.operationGeneration}:wait` });
     return true;
@@ -1223,7 +1223,7 @@ export class Orchestrator {
           try {
             transaction(this.d.db, () => {
               delete state.wait;
-              this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify(state), run.id);
+              saveRecoveryState(this.d.db, run.id, state);
               if (!this.mayContinueAutomatically(run.workItemId)) throw new DomainError('conflict', m.srv_chat_recovery_unavailable());
               this.resume(run.workItemId, 'scheduler', undefined, { afterWait: true });
             });
@@ -1231,7 +1231,7 @@ export class Orchestrator {
         } else if (at >= Date.parse(wait.nextCheckAt)) {
           const checks = wait.checks + 1;
           state.wait = { ...wait, checks, nextCheckAt: new Date(at + Math.min(300_000, 30_000 * 2 ** checks)).toISOString() };
-          this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify(state), run.id);
+          saveRecoveryState(this.d.db, run.id, state);
         }
       }
       if (rows.length < 100) break;
@@ -1647,7 +1647,7 @@ export class Orchestrator {
       const recovery = recoveryState(this.d.db, run.id);
       if (recovery.wait && allowanceUsedUp(this.d.db, run) !== null) {
         delete recovery.wait;
-        this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify(recovery), run.id);
+        saveRecoveryState(this.d.db, run.id, recovery);
       }
       this.emit(run.id, 'run.budget_raised', { workItemId, from: run.budget.maxExecutions, to: maxExecutions, by: actor });
     });
@@ -2149,7 +2149,7 @@ export class Orchestrator {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', 0, ?, ?, 0, ?, ?)
       `).run(runId, project.id, workItemId, template, workflow.id, workflow.version, JSON.stringify(steps), JSON.stringify(runPhases), item.preferredLeadAgentId, JSON.stringify({ maxExecutions }), timestamp, timestamp);
       if (item.dynamicContract) this.d.db.prepare('UPDATE runs SET dynamic_contract = ? WHERE id = ?').run(JSON.stringify({ ...item.dynamicContract, maxExecutions }), runId);
-      this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify({ schemaVersion: 1, operationGeneration: 0, scopeBasis: recoveryScopeBasis(this.d.db, item, true) }), runId);
+      saveRecoveryState(this.d.db, runId, { schemaVersion: 1, operationGeneration: 0, scopeBasis: recoveryScopeBasis(this.d.db, item, true) });
       this.emit(runId, 'run.started', {
         runId, workItemId, template, workflowVersion: workflow.version, ...(fellBack ? { fellBackFrom: named } : {}), ...(defaultSkipped ? { defaultSkipped } : {}),
         phases: runPhases, maxExecutions, basedOn, ...(merge.inProgress ? { mergeConflict: merge.inProgress } : {}),
@@ -2321,7 +2321,7 @@ export class Orchestrator {
       if (!matches()) throw new DomainError('conflict', m.srv_chat_recovery_changed());
       const state = recoveryState(this.d.db, run.id);
       state.completionVerification = { fault, checkedCommit: status.head!, completedAt: run.updatedAt };
-      this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify(state), run.id);
+      saveRecoveryState(this.d.db, run.id, state);
       const detail: BlockDetail = { code: 'completion_verification_missing', title: item.title, fault };
       this.d.workItems.blockCompleted(item.id, { actor, reason: blockReason(detail) });
       this.setRun(run.id, { current_phase_index: run.phases.indexOf(fault.phase),
@@ -2391,7 +2391,7 @@ export class Orchestrator {
       if (recovery.wait || options.standIn) {
         delete recovery.wait;
         if (options.standIn) recovery.standIn = { criteria: options.standIn.criteria, verification: options.standIn.verification.slice(0, 2000), by: actor, at: now() };
-        this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify(recovery), run.id);
+        saveRecoveryState(this.d.db, run.id, recovery);
         if (options.standIn) this.emit(run.id, 'tests.stood_in', { workItemId, criteria: options.standIn.criteria, by: actor });
       }
       const asked = run.blockedDetail?.code === 'review_decision' ? run.blockedDetail
@@ -3254,7 +3254,7 @@ export class Orchestrator {
     // count is not a successful verification. Only comparable review findings can prove fewer.
     if (!signal && !facts.repeat && (firstApproval || (previous?.kind === 'review' && delta < 0))) {
       const state = recoveryState(this.d.db, run.id);
-      if (state.ladder) this.d.db.prepare('UPDATE runs SET recovery_state = ? WHERE id = ?').run(JSON.stringify({ ...state, ladder: { ...state.ladder, progressAt: record.at } }), run.id);
+      if (state.ladder) saveRecoveryState(this.d.db, run.id, { ...state, ladder: { ...state.ladder, progressAt: record.at } });
     }
     this.setRun(run.id, { progress: JSON.stringify(record) }, 'run.progress', ACTOR, { workItemId: run.workItemId, ...record });
     return record;

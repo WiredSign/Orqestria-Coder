@@ -9,7 +9,7 @@ import { DomainError } from '../../errors.ts';
 import { verifyApp } from '../verify.ts';
 import { analysisNotices } from '../analysis/compat.ts';
 import type { DeploymentRelease, DeploymentStep, DeploymentTarget, Json, PlanDraft, PlannedStep } from '../types.ts';
-import type { Capabilities, ConnectionCheck, DeployAdapter, PlanInput, StepContext, StepOutcome, VerificationResult } from './contract.ts';
+import type { Capabilities, ConnectionCheck, DeployAdapter, PlanInput, Presence, StepContext, StepOutcome, VerificationResult } from './contract.ts';
 import { SSH_RUNNER_VERSION, connectionOf, isObject, parseSshInspection, sshConfiguration, sshOperationId, type SshRunnerRequest, type SshRunnerResult, type SshSourceFile } from '../ssh/connection.ts';
 import { checkSshIdentity, evaluateSshPolicy, parseSshPolicy, sshIdentityOf } from '../ssh/permissions.ts';
 import { SshTransportError, type SshTransport } from '../ssh/transport.ts';
@@ -17,6 +17,7 @@ import { SshTransportError, type SshTransport } from '../ssh/transport.ts';
 export interface SshDockerAdapterOptions { transport: SshTransport; credential: (keyRef: string) => string | Promise<string>; fetch?: typeof fetch; resolveAddress?: (host: string) => Promise<Array<{address: string; family: number}>> }
 export class SshDockerAdapter implements DeployAdapter {
   readonly id = 'ssh_docker' as const;
+  readonly takesDown = true;
   private readonly options: SshDockerAdapterOptions;
   constructor(options: SshDockerAdapterOptions) { this.options = options; }
   async capabilities(): Promise<Capabilities> { return { runtimes: ['static','node','php','python','other'], features: { serverProcess: true, persistentDisk: true, workers: false, cron: false, websockets: true }, rollback: 'code', environments: ['test','live'], dns: false, purchase: false }; }
@@ -26,6 +27,16 @@ export class SshDockerAdapter implements DeployAdapter {
     catch { return { ok: false, error: { reason: 'not_signed_in' } }; }
   }
   async inspectTarget(target: DeploymentTarget): Promise<Json> { return JSON.parse(JSON.stringify(await this.inspect(target))) as Json; }
+  /** The server says which release is active; it is asked only when the person lets it be read without a click. */
+  async presence(target: DeploymentTarget): Promise<Presence> {
+    try {
+      const policy = parseSshPolicy(sshConfiguration(target)['policy']);
+      if (!policy || evaluateSshPolicy(policy, ['server.inspect']).decision !== 'allow') return 'unknown';
+      const info = await this.inspect(target);
+      if (!info.authenticated || info.targetId !== target.id || !info.ready) return 'unknown';
+      return info.activeRelease === null ? 'version_gone' : 'present';
+    } catch { return 'unknown'; }
+  }
   private async inspect(target: DeploymentTarget) { const connection = connectionOf(target); return this.options.transport.inspect(connection, await this.options.credential(connection.keyRef)); }
   async plan({ target, analysis, revision, kind, sshOperation }: PlanInput): Promise<PlanDraft> {
     const caps = await this.capabilities();
@@ -38,7 +49,8 @@ export class SshDockerAdapter implements DeployAdapter {
     const add = (key: string, type: PlannedStep['kind'], operation: string, operations: string[], payload: Record<string, Json> = {}, effect: PlannedStep['effect'] = 'remote') => {
       draft.steps.push({ key: `ssh.${key}`, kind: type, effect, retry: effect === 'none' ? 'safe' : 'reconcile', abortable: effect === 'none', input: { operation, operations, sshIdentity: identity, payload } });
     };
-    if (!['publish','rollback','bootstrap','settings'].includes(kind)) { draft.blockers.push({ code: 'plan_kind_unsupported', params: { kind } }); return draft; }
+    if (!['publish','rollback','bootstrap','settings','take_down'].includes(kind)) { draft.blockers.push({ code: 'plan_kind_unsupported', params: { kind } }); return draft; }
+    if (kind === 'take_down' && evaluateSshPolicy(policy, ['app.remove']).decision === 'deny') { draft.blockers.push({ code: 'ssh_permission_denied', params: { operation: 'app.remove' } }); return draft; }
     const inspectPermission = evaluateSshPolicy(policy, ['server.inspect']).decision;
     if (inspectPermission === 'deny') { draft.blockers.push({ code: 'ssh_permission_denied', params: { operation: 'server.inspect' } }); return draft; }
     let info;
@@ -54,6 +66,11 @@ export class SshDockerAdapter implements DeployAdapter {
     }
     if (info.runnerVersion !== SSH_RUNNER_VERSION) draft.blockers.push({ code: 'ssh_runner_version' });
     add('preflight','preflight','server.inspect',['server.inspect'],{},'none');
+    if (kind === 'take_down') {
+      add('take_down','settings','app.remove',['app.remove'],{},'destructive');
+      draft.resourceDiff.push({ action: 'remove', item: 'ssh_application', name: connection.host, paid: false });
+      return draft;
+    }
     if (kind === 'settings') {
       if (!sshOperation || !validMaintenance(sshOperation.operation, sshOperation.payload)) { draft.blockers.push({ code: 'ssh_operation_invalid' }); return draft; }
       const { operation } = sshOperation;

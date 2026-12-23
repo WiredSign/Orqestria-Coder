@@ -95,6 +95,10 @@ export async function renderSystemPage(root: HTMLElement, client: OrqestriaClien
 
   const screenshots = screenshotsCard(client, info.settings['previews.enabled'] !== false);
   const ideas = ideasCard(client, info.settings['hub.suggestions'] !== false);
+  const authorLink = settingSwitchCard(client, {
+    key: 'commits.linkAuthor', enabled: info.settings['commits.linkAuthor'] !== false, icon: 'bx-git-commit', className: 'sys-author-link',
+    title: m.system_author_link_title(), label: m.system_author_link_title(), lines: [m.system_author_link_intro()],
+  });
   const learning = learningCard(client, info.settings['learning.share'] === true);
   const errorReports = errorReportsCard(client, info.settings['errors.report'] === true);
 
@@ -156,6 +160,7 @@ export async function renderSystemPage(root: HTMLElement, client: OrqestriaClien
     ...(levels ? [modelLevelsCard(client, levels)] : []),
     screenshots,
     ideas,
+    authorLink,
     learning,
     errorReports,
     // Windows hosts a Linux runtime in WSL; the shell identifies the desktop that shows notices.
@@ -344,7 +349,7 @@ function errorReportsCard(client: OrqestriaClient, enabled: boolean): HTMLElemen
  * goes back with the error shown when the save fails. `className` names the card; its head is
  * `<className>__head`.
  */
-function settingSwitchCard(client: OrqestriaClient, o: { key: 'previews.enabled' | 'hub.suggestions' | 'learning.share' | 'errors.report' | 'cli.autoUpdate'; enabled: boolean; icon: string; title: string; label: string; lines: string[]; className: string; switchText?: string; body?: HTMLElement }): HTMLElement {
+function settingSwitchCard(client: OrqestriaClient, o: { key: 'previews.enabled' | 'hub.suggestions' | 'commits.linkAuthor' | 'learning.share' | 'errors.report' | 'cli.autoUpdate'; enabled: boolean; icon: string; title: string; label: string; lines: string[]; className: string; switchText?: string; body?: HTMLElement }): HTMLElement {
   const error = h('p', { class: 'cai-error', role: 'alert' });
   const onOff = (on: boolean) => (on ? m.common_on() : m.common_off());
   const state = h('span', { class: `kb-pill kb-pill--${o.enabled ? 'green' : 'gray'}` }, onOff(o.enabled));

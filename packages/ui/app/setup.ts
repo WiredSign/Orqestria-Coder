@@ -32,6 +32,8 @@ export interface SetupOptions {
   onLater: () => void;
   /** Host navigation to the shared project chooser after provider setup is saved. */
   onProjectStart?: () => void;
+  /** Runs as the free community edition: the welcome says so. */
+  community?: boolean;
 }
 
 type Step = 'welcome' | 'subs' | 'install' | 'signin' | 'project' | 'ready';
@@ -442,6 +444,7 @@ class SetupAssistant {
       h('h1', { id: 'setup-title', tabindex: '-1' }, m.setup_welcome_title()),
       h('p', { class: 'setup-welcome__text' }, this.mac() ? m.setup_welcome_text_mac() : this.windows() ? m.setup_welcome_text_windows() : m.setup_welcome_text_other()),
       h('p', { class: 'setup-welcome__works' }, m.setup_welcome_works()),
+      ...(this.o.community ? [h('div', { class: 'setup-welcome__edition' }, h('span', { class: 'cai-plan-pill' }, m.licence_badge_free()), h('p', {}, m.setup_welcome_free()))] : []),
       h('div', { class: 'setup-welcome__go' }, start),
       h('div', { class: 'setup-welcome__later' }, later),
     );

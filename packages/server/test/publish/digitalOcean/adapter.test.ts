@@ -39,7 +39,7 @@ async function subject(){
       for(const component of (spec.services as Array<{envs?:Array<{type:string;value:string}>}>??[]))for(const env of component.envs??[])if(env.type==='SECRET'&&!env.value.startsWith('EV['))env.value='EV[1:encrypted-value]';
       state.app={id:'app-1',spec,live_url:'https://orq-test.ondigitalocean.app',active_deployment:{id:'deployment-'+(++deployment),phase:state.phase,spec},pending_deployment:null};answer={app:state.app};
       if(state.loseCreate)throw new Error('response lost');
-    }else if(path==='/v2/apps/app-1'){if(state.failAppRead)throw new DoApiError(undefined,false);answer={app:state.app};}
+    }else if(path==='/v2/apps/app-1'){if(!state.app)throw new DoApiError(404);if(state.failAppRead)throw new DoApiError(undefined,false);answer={app:state.app};}
     else if(path.startsWith('/v2/apps/app-1/deployments/'))answer={deployment:state.app?.active_deployment};
     else throw new Error('unhandled '+method+' '+path);
     return structuredClone(answer) as T;
@@ -214,5 +214,16 @@ describe('DigitalOcean paid effects and recovery',()=>{
     const s=await subject(),draft=await s.adapter.plan({...s,kind:'publish'}),ctxs=contexts(s,draft);const registry=ctxs.find(ctx=>ctx.step.key==='do.registry')!;
     registry.authorize=()=>{if(s.calls.at(-1)?.path==='/v2/registries'&&s.calls.at(-1)?.method==='GET')throw new Error('approval revoked');};
     expect(await s.adapter.applyStep(registry)).toEqual({state:'outcome_unknown'});expect(s.calls.filter(call=>call.method==='POST'&&call.path==='/v2/registries')).toHaveLength(0);
+  });
+});
+
+describe('an app deleted at DigitalOcean',()=>{
+  it('is reported gone, and the target can be published again',async()=>{
+    const s=await subject();await publish(s);
+    expect(await s.adapter.presence(s.target)).toBe('present');
+    s.state.failAppRead=true;expect(await s.adapter.presence(s.target)).toBe('unknown');s.state.failAppRead=false;
+    s.state.app=null;s.state.account='another';expect(await s.adapter.presence(s.target)).toBe('unknown');s.state.account='account';
+    expect(await s.adapter.presence(s.target)).toBe('gone');s.target.remoteResourceId=null;
+    expect((await s.adapter.plan({...s,kind:'publish'})).blockers).toEqual([]);
   });
 });

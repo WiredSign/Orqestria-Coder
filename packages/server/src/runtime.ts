@@ -1,5 +1,6 @@
 // Orqestria — https://orqestria.com/ | AGPL-3.0-only. See LICENSING.md for section 7 terms.
 import { usePackageStore } from './testPackages.ts';
+import { useLocalPackages } from './launch/localPackages.ts';
 import { meterSessionUsage } from './sessionUsage.ts';
 import { ScheduledTaskService } from './scheduledTasks.ts';
 import { ScheduledTaskAgentBroker } from './scheduledTaskAgentMcp.ts';
@@ -485,6 +486,7 @@ export function createRuntime(overrides: Partial<RuntimeConfig> = {}, deps: Runt
   useHooksFolderOf(config.home);
   // Installs kept per project and lock file, cloned into later task copies (testPackages.ts).
   usePackageStore(join(config.home, 'package-store'));
+  useLocalPackages(join(config.home, 'package-store', 'local'));
   // The folders an agent run is denied exist from the start, so a run that began before a value was saved, a sign-in made or a backup taken is denied them too (Ruling 105).
   for (const name of DENIED_FOLDERS) mkdirSync(join(config.home, name), { recursive: true, mode: 0o700 });
   // A new version is about to change the person's existing data: a copy first, listed and pruned

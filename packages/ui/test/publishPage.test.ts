@@ -398,3 +398,78 @@ describe('automatic go-live on the Publish page', () => {
     expect(question(root)).toBeNull();
   });
 });
+
+describe('taking a site offline', () => {
+  const overview = (target = aTarget()): PublishOverview => ({ projectId: 'p1', targets: [target] });
+  const takeOffline = (root: HTMLElement) => [...card(root, 'live').querySelectorAll('button')].find((b) => b.textContent?.trim() === m.publish_action_take_down());
+  const offline = (reason: 'taken_down' | 'gone') => aTarget({ liveRelease: null, lastPublish: null, offline: { reason, at: '2026-10-22T09:00:00.000Z' } });
+  const plan = aPlan({ kind: 'take_down', resourceDiff: [{ action: 'remove', item: 'vercel_project', name: 'shop', paid: false }], warnings: [{ code: 'take_down_permanent' }], dnsDiff: [] });
+
+  it('shows what is deleted for good and runs only after the approval', async () => {
+    const { root, client, go, render } = mount(overview());
+    Object.assign(client, { createPublishPlan: vi.fn(async () => ({ ...plan, coveredByRule: true })), approvePublishPlan: vi.fn(async () => plan), startPublishRun: vi.fn(async () => aRun({ id: 'run-7' })) });
+    await render();
+    takeOffline(root)!.click();
+    await settle();
+
+    expect(client.createPublishPlan).toHaveBeenCalledWith('target-live', 'take_down');
+    expect(client.startPublishRun).not.toHaveBeenCalled();
+    expect(root.querySelector('h2')?.textContent).toBe(m.publish_plan_panel_take_down({ environment: m.publish_env_live() }));
+    expect(root.textContent).toContain(m.publish_resource_vercel_project_remove({ name: 'shop' }));
+    expect(root.textContent).toContain(m.publish_notice_take_down_permanent());
+    expect(root.textContent).not.toContain(m.publish_plan_downtime());
+    const approve = root.querySelector<HTMLButtonElement>('.pub-plan__approve')!;
+    expect(approve.textContent).toBe(m.publish_approve_take_down());
+    approve.click();
+    await settle();
+    expect(client.approvePublishPlan).toHaveBeenCalledWith(plan.id, plan.planHash);
+    expect(go).toHaveBeenCalledWith('#/publish/runs/run-7');
+  });
+
+  it('a host that cannot do it says so, without making a plan', async () => {
+    const { root, client, render } = mount(overview(aTarget({ provider: 'sftp', takeDownRefusal: 'take_down_unsupported' })));
+    await render();
+    takeOffline(root)!.click();
+    await settle();
+    expect(card(root, 'live').textContent).toContain(m.publish_notice_take_down_unsupported());
+    expect(client.createPublishPlan).not.toHaveBeenCalled();
+  });
+
+  it.each(['taken_down', 'gone'] as const)('a site that is down (%s) is never called online, and can be published again', async (reason) => {
+    const { root, render } = mount(overview(offline(reason)));
+    await render();
+    const live = card(root, 'live');
+    expect(live.querySelector<HTMLElement>('.pub-state')!.dataset.state).toBe('offline');
+    expect(live.querySelector('.pub-state')!.textContent).toBe(m.publish_state_offline());
+    const time = new Date('2026-10-22T09:00:00.000Z').toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' });
+    expect(live.querySelector('.pub-card__offline')?.textContent).toBe(reason === 'gone' ? m.publish_offline_gone({ time }) : m.publish_offline_taken_down({ time }));
+    expect(live.querySelector('.pub-card__address')).toBeNull();
+    expect(live.textContent).not.toContain(m.publish_card_never());
+    expect(buttons(live)).toContain('Publish New Version');
+    expect(takeOffline(root)).toBeUndefined();
+  });
+
+  it('a publish that failed after the take-down needs attention; one before it is history', async () => {
+    const failed = (startedAt: string) => ({ ...offline('taken_down'), lastRun: aRun({ state: 'failed', releaseId: null, startedAt }) });
+    const after = mount(overview(failed('2026-10-23T09:00:00.000Z')));
+    await after.render();
+    expect(card(after.root, 'live').querySelector<HTMLElement>('.pub-state')!.dataset.state).toBe('needs_attention');
+    const before = mount(overview(failed('2026-10-21T09:00:00.000Z')));
+    await before.render();
+    expect(card(before.root, 'live').querySelector<HTMLElement>('.pub-state')!.dataset.state).toBe('offline');
+    expect(before.root.textContent).not.toContain(m.publish_card_last_failed());
+  });
+
+  it('asks in the background whether the live site is still there, once, and shows what it learned', async () => {
+    const { root, client, render } = mount(null);
+    let target = aTarget();
+    Object.assign(client, {
+      publishOverview: vi.fn(async () => overview(target)),
+      request: vi.fn(async () => { target = offline('gone'); return { offline: target.offline! }; }),
+    });
+    await render();
+    await settle();
+    expect(client.request).toHaveBeenCalledExactlyOnceWith('POST', '/api/publish/targets/target-live/presence', {});
+    expect(card(root, 'live').querySelector<HTMLElement>('.pub-state')!.dataset.state).toBe('offline');
+  });
+});

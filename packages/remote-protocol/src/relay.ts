@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { Duplex } from 'node:stream';
+import { ACCESS_GRACE_MS } from './grace.ts';
 import { verifyRelayTicket, type RelayTrustedKey } from './ticket.ts';
 
 const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
@@ -184,8 +185,9 @@ export interface RemoteRelayOptions {
   trustedKeys: readonly RelayTrustedKey[];
   nowSeconds?: () => number;
   heartbeatMs?: number;
-  /** Check continued account eligibility independently of the desktop. */
+  /** Check continued account eligibility independently of the desktop. `false` is a refusal; a throw means the account could not answer. */
   authorize?: (deviceTicket: string) => Promise<boolean>;
+  accessGraceMs?: number;
 }
 
 export interface RemoteRelayServer {
@@ -202,12 +204,21 @@ export async function createRemoteRelayServer(options: RemoteRelayOptions): Prom
   interface DeviceRoom {
     device: WsPeer;
     ticket: string;
+    confirmedAt: number;
     clients: Map<string, { peer: WsPeer; label: string }>;
   }
   const rooms = new Map<string, DeviceRoom>();
 
-  const authorized = async (ticket: string): Promise<boolean> => {
-    try { return options.authorize ? await options.authorize(ticket) : true; } catch { return false; }
+  const graceMs = options.accessGraceMs ?? ACCESS_GRACE_MS;
+  const authorized = async (ticket: string, room?: DeviceRoom): Promise<boolean> => {
+    if (!options.authorize) return true;
+    try {
+      const ok = await options.authorize(ticket);
+      if (room) room.confirmedAt = ok ? Date.now() : 0;
+      return ok;
+    } catch {
+      return !!room && Date.now() - room.confirmedAt < graceMs;
+    }
   };
 
   const pruneJtis = (now: number) => {
@@ -277,7 +288,7 @@ export async function createRemoteRelayServer(options: RemoteRelayOptions): Prom
       usedJtis.set(claims.jti, claims.exp + 60);
       const current = rooms.get(claims.sub);
       const proof = claims.role === 'device' ? ticket : current?.ticket;
-      if (options.authorize && (!proof || !(await authorized(proof)) || nowSec() >= claims.exp
+      if (options.authorize && (!proof || !(await authorized(proof, claims.role === 'client' ? current : undefined)) || nowSec() >= claims.exp
         || (claims.role === 'client' && current !== rooms.get(claims.sub)))) {
         reject(403);
         return;
@@ -304,7 +315,7 @@ export async function createRemoteRelayServer(options: RemoteRelayOptions): Prom
         if (existing) {
           existing.device.close(1001);
         }
-        const room: DeviceRoom = { device: peer, ticket, clients: new Map() };
+        const room: DeviceRoom = { device: peer, ticket, confirmedAt: Date.now(), clients: new Map() };
         rooms.set(claims.sub, room);
 
         peer.onText = (raw) => {
@@ -381,7 +392,7 @@ export async function createRemoteRelayServer(options: RemoteRelayOptions): Prom
         room.device.close(1001);
         continue;
       }
-      void authorized(room.ticket).then(ok => { if (!ok) room.device.close(1008); });
+      void authorized(room.ticket, room).then(ok => { if (!ok) room.device.close(1008); });
       room.device.alive = false;
       room.device.sendPing();
       for (const [, c] of room.clients) {

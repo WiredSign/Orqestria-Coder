@@ -259,7 +259,7 @@ export class BrowserPreview {
           image.hidden = true;
           image.removeAttribute('src');
           fallback.hidden = false;
-          fallback.lastElementChild!.textContent = m.shell_browser_preview_loading();
+          fallback.lastElementChild!.textContent = result.starting ? m.shell_browser_preview_starting() : m.shell_browser_preview_loading();
           return;
         }
         failed();

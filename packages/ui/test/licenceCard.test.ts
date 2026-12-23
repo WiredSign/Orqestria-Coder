@@ -36,6 +36,7 @@ describe('licence card', () => {
     const change = vi.fn();
     const card = licenceCard(state('not_required', { serial: null, name: null, channel: null, endsAt: null }), change);
     expect(card.textContent).toContain('Solo');
+    expect(card.textContent).toContain('Free community edition');
     card.querySelector('button')!.click();
     expect(change).toHaveBeenCalledOnce();
   });
@@ -44,6 +45,7 @@ describe('licence card', () => {
     const card = licenceCard(state('valid', { required: false, plan }), () => undefined);
     expect(card.textContent).toContain(plan === 'team' ? 'Team' : 'Remote');
     expect(card.textContent).not.toContain('Trial');
+    expect(card.textContent).not.toContain('Free community edition');
   });
 
   it('distinguishes a lapsed subscription from access to local work', () => {

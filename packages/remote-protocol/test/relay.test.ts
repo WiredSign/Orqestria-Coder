@@ -36,6 +36,36 @@ describe('stateless WebSocket relay', () => {
     expect(relay.onlineDevices()).toEqual([]);
   });
 
+  it('keeps a confirmed host through a short account outage, but not past the grace or after a refusal', async () => {
+    const issuer = await generateEd25519Identity();
+    const now = Math.floor(Date.now() / 1000);
+    const ticket = (jti: string) => signRelayTicket({ jti, role: 'device', sub: 'dev_05', iat: now, exp: now + 60 }, 'k1', issuer.secret);
+    let answer: boolean | 'down' = 'down';
+    relay = await createRemoteRelayServer({
+      port: 0, trustedKeys: [{ kid: 'k1', publicKey: issuer.publicKey }], heartbeatMs: 50, accessGraceMs: 500,
+      authorize: async () => { if (answer === 'down') throw new Error('unreachable'); return answer; },
+    });
+    const connect = async (jti: string) => {
+      const token = await ticket(jti);
+      return new Promise<WebSocket>((resolve, reject) => {
+        const ws = new WebSocket(`ws://127.0.0.1:${relay!.port}/ws/remote/device`, [`orq-ticket.${token}`]);
+        ws.onopen = () => resolve(ws);
+        ws.onerror = () => reject(new Error('rejected'));
+      });
+    };
+    await expect(connect('never-confirmed')).rejects.toThrow('rejected');
+    answer = true;
+    await connect('first');
+    answer = 'down';
+    await new Promise((r) => setTimeout(r, 200));
+    expect(relay.onlineDevices()).toEqual(['dev_05']);
+    await expect.poll(() => relay!.onlineDevices(), { timeout: 2000 }).toEqual([]);
+    answer = true;
+    await connect('second');
+    answer = false;
+    await expect.poll(() => relay!.onlineDevices(), { timeout: 300 }).toEqual([]);
+  });
+
   it('rejects unauthenticated, replayed, or expired tickets and forwards opaque E2EE frames between device and client', async () => {
     const issuer = await generateEd25519Identity();
     const deviceKey = await generateEd25519Identity();

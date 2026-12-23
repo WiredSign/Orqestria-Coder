@@ -105,7 +105,7 @@ import type {
   WwwMode,
 } from '../types.ts';
 import { verifyApp, type VersionMarker } from '../verify.ts';
-import type { Capabilities, ConnectionCheck, DeployAdapter, PlanInput, StepContext, StepOutcome, VerificationResult } from './contract.ts';
+import type { Capabilities, ConnectionCheck, DeployAdapter, PlanInput, Presence, StepContext, StepOutcome, VerificationResult } from './contract.ts';
 import {
   appliedOf,
   changeSetOf,
@@ -132,7 +132,7 @@ const STEP = {
   preflight: 'vercel.preflight', project: 'vercel.project', env: 'vercel.env', bypass: 'vercel.bypass', upload: 'vercel.upload',
   release: 'vercel.release', alias: 'vercel.alias', rollback: 'vercel.rollback', verify: 'vercel.verify',
   domainAdd: 'vercel.domain_add', domainRedirect: 'vercel.domain_redirect', domainRecords: 'vercel.domain_records',
-  dnsApply: 'vercel.dns_apply', domainDetach: 'vercel.domain_detach',
+  dnsApply: 'vercel.dns_apply', domainDetach: 'vercel.domain_detach', takeDown: 'vercel.take_down',
 } as const;
 
 const POLL_MS = 5000;
@@ -237,6 +237,7 @@ interface Input {
   hosts?: string[];
   redirects?: Array<{ host: string; to: string | null }>;
   changes?: DnsChange[];
+  url?: string;
 }
 
 /** A domain step's input: the account, the project id and the zone are always there. */
@@ -275,6 +276,7 @@ function trimEnd(text: string): string {
 
 export class VercelAdapter implements DeployAdapter {
   readonly id = 'vercel' as const;
+  readonly takesDown = true;
   private readonly tools: PublishTools;
   private readonly fetchFn: typeof fetch | undefined;
   private readonly pollMs: number;
@@ -373,10 +375,11 @@ export class VercelAdapter implements DeployAdapter {
     const { target, analysis, kind } = input;
     const caps = await this.capabilities(target);
     const dns = kind === 'dns';
-    // A domain plan publishes nothing: what the analysis says about the code, and what the site costs, are not its business.
-    const notices = dns ? { warnings: [], blockers: [] } : analysisNotices(analysis, 'vercel', caps);
+    const publishes = !dns && kind !== 'take_down';
+    // A domain or take-down plan publishes nothing: what the analysis says about the code, and what the site costs, are not its business.
+    const notices = !publishes ? { warnings: [], blockers: [] } : analysisNotices(analysis, 'vercel', caps);
     const draft: PlanDraft = {
-      steps: [], resourceDiff: [], dnsDiff: [], cost: dns ? [] : costOf(target), quoteRefs: [], migrationPlan: null,
+      steps: [], resourceDiff: [], dnsDiff: [], cost: publishes ? costOf(target) : [], quoteRefs: [], migrationPlan: null,
       rollbackPlan: { capability: caps.rollback, previousReleaseId: null }, downtime: 'none',
       warnings: [...notices.warnings], blockers: [...notices.blockers],
     };
@@ -406,6 +409,7 @@ export class VercelAdapter implements DeployAdapter {
         return draft;
       }
       if (dns) return await this.dnsDraft(draft, input as DnsPlanInput, name, accountId);
+      if (kind === 'take_down') return await this.takeDownDraft(draft, input, name, accountId);
       const project = await this.findProject(name);
       if (project && target.remoteResourceId && project.id !== target.remoteResourceId) {
         draft.blockers.push({ code: 'vercel_project_mismatch', params: { name } });
@@ -660,6 +664,7 @@ export class VercelAdapter implements DeployAdapter {
         case STEP.domainRecords: return await this.domainRecords(domainRunOf(run));
         case STEP.dnsApply: return await this.dnsApply(domainRunOf(run));
         case STEP.domainDetach: return await this.domainDetach(domainRunOf(run));
+        case STEP.takeDown: return await this.takeDown(run);
         default: return failed({ reason: 'unknown', transient: false, params: { cause: 'unknown_step' } });
       }
     } catch (error) {
@@ -686,10 +691,60 @@ export class VercelAdapter implements DeployAdapter {
     return values;
   }
 
-  private async preflight({ ctx, input }: StepRun): Promise<StepOutcome> {
+  /** The signed-in account when it is the plan's, else the step's failure. */
+  private async plannedAccount({ ctx, input }: StepRun): Promise<{ who: Account } | { refused: StepOutcome }> {
     const who = await this.whoami(ctx);
-    if (!who) return failed({ reason: 'login_expired', transient: false });
-    if (who.id !== input.accountId) return failed({ reason: 'login_expired', transient: false, params: { cause: 'other_account' } });
+    if (!who) return { refused: failed({ reason: 'login_expired', transient: false }) };
+    if (who.id !== input.accountId) return { refused: failed({ reason: 'login_expired', transient: false, params: { cause: 'other_account' } }) };
+    return { who };
+  }
+
+  /**
+   * Deletes the project (`project rm --yes`) whose stored id still answers under the planned name, reads
+   * back that the id is gone, then waits for the address to stop answering: Vercel may serve a stored copy
+   * for a while, which is said (`addressAnswers`) and never called a failure, since the project is gone.
+   */
+  private async takeDown(run: StepRun): Promise<StepOutcome> {
+    const { ctx, input } = run;
+    const id = input.projectId;
+    if (!id) return failed({ reason: 'unknown', transient: false, params: { cause: 'bad_input' } });
+    const account = await this.plannedAccount(run);
+    if ('refused' in account) return account.refused;
+    const project = await this.projectById(id, ctx);
+    if (project) {
+      if (project.name !== input.projectName) return failed({ reason: 'plan_changed', transient: false, params: { cause: 'project_replaced' } });
+      ctx.recordOperation(id);
+      const removed = await this.cli(['project', 'rm', project.name, '--yes'], { cwd: this.neutral(), ctx });
+      if (removed.exitCode !== 0) throw new CliFailure(classify(removed), removed);
+      for (let poll = 0; await this.projectById(id, ctx); poll++) {
+        if (poll >= PROJECT_READBACK_POLLS || !(await pause(this.pollMs, ctx.signal))) return { state: 'outcome_unknown' };
+      }
+    }
+    ctx.checkpoint({ addressAnswers: input.url ? await this.stillAnswers(input.url, ctx.signal) : false });
+    return { state: 'succeeded' };
+  }
+
+  /** Whether the address still answers after a minute of looks: Vercel answers 404 for a deployment it does not have. */
+  private async stillAnswers(url: string, signal: AbortSignal): Promise<boolean> {
+    let answers = false;
+    for (let poll = 0; ; poll++) {
+      try {
+        const response = await (this.fetchFn ?? fetch)(url, { redirect: 'manual', cache: 'no-store', signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]) });
+        await response.body?.cancel();
+        answers = response.status !== 404;
+        if (!answers) return false;
+      } catch {
+        // No answer says nothing about the site: the next look may.
+      }
+      if (poll >= PROJECT_READBACK_POLLS || !(await pause(this.pollMs, signal))) return answers;
+    }
+  }
+
+  private async preflight(run: StepRun): Promise<StepOutcome> {
+    const { ctx, input } = run;
+    const account = await this.plannedAccount(run);
+    if ('refused' in account) return account.refused;
+    const { who } = account;
     const project = await this.findProject(input.projectName, ctx);
     if (input.project === 'existing') {
       if (!project) return failed({ reason: 'plan_changed', transient: false, params: { cause: 'project_missing' } });
@@ -1339,6 +1394,7 @@ export class VercelAdapter implements DeployAdapter {
           if (stepRow.key === STEP.domainAdd) return attached === (domain.hosts ?? []).length ? 'succeeded' : 'failed';
           return attached === 0 ? 'succeeded' : 'failed';
         }
+        case STEP.takeDown: return input.projectId && (await this.projectById(input.projectId)) === null ? 'succeeded' : 'failed';
         case STEP.dnsApply: {
           const domain = domainInputOf(input);
           if (!domain) return 'unknown';
@@ -1436,6 +1492,44 @@ export class VercelAdapter implements DeployAdapter {
       protected: isObject(data['ssoProtection']) || isObject(data['passwordProtection']),
       automationBypass: hasAutomationBypass(data['protectionBypass']),
     };
+  }
+
+  /** The project with this id, under whatever name it has now, or null when Vercel says there is none. */
+  private async projectById(id: string, ctx?: StepContext): Promise<{ name: string } | null> {
+    if (!PROJECT_ID.test(id)) throw new CliFailure({ reason: 'unknown', transient: false, params: { cause: 'bad_input' } });
+    const result = await this.cli(['api', `/v9/projects/${id}`, '--raw'], { cwd: this.neutral(), ...(ctx && { ctx }) });
+    const data = parseJson(result.stdout);
+    if (result.exitCode === 0 && isObject(data) && data['id'] === id && typeof data['name'] === 'string') return { name: data['name'] };
+    if (result.exitCode !== 0 && API_NOT_FOUND.test(stripControlSequences(result.stderr))) return null;
+    throw new CliFailure(classify(result, data), result);
+  }
+
+  /** Asked as the target's own account only: to another one a project that exists is "not found" too. */
+  presence(target: DeploymentTarget, release: DeploymentRelease): Promise<Presence> {
+    return this.within(target, async () => {
+      const id = target.remoteResourceId;
+      if (!id || (await this.whoami())?.id !== accountIdOf(target)) return 'unknown';
+      if (!(await this.projectById(id))) return 'gone';
+      // A version deleted while another one serves its address is still a site that is online.
+      if (!release.providerReleaseId || !release.url || (await this.inspectDeployment(release.providerReleaseId))) return 'present';
+      return (await this.inspectDeployment(hostOf(release.url))) ? 'present' : 'version_gone';
+    }).catch((): Presence => 'unknown');
+  }
+
+  /** Deletes the project by its stored id; the name is only what the CLI takes, and what the person reads. */
+  private async takeDownDraft(draft: PlanDraft, { target, release }: PlanInput, name: string, accountId: string): Promise<PlanDraft> {
+    const id = target.remoteResourceId;
+    const project = id ? await this.projectById(id) : null;
+    if (!project || project.name !== name) {
+      draft.blockers.push({ code: 'vercel_project_mismatch', params: { name } });
+      return draft;
+    }
+    draft.resourceDiff.push({ action: 'remove', item: 'vercel_project', name, paid: false });
+    draft.steps.push(
+      step(STEP.preflight, 'preflight', 'none', 'safe', true, { projectName: name, accountId, project: 'existing', projectId: id }),
+      step(STEP.takeDown, 'settings', 'destructive', 'reconcile', false, { projectName: name, accountId, project: 'existing', projectId: id, url: release?.url ?? null }),
+    );
+    return draft;
   }
 
   /** Whether the linked project has an automation-bypass secret (`project protection --json`: its stdout holds the secrets as keys and is never logged; stderr is). */
@@ -1606,6 +1700,8 @@ function inputOf(json: Json): Input | null {
   if (typeof healthPath === 'string' || healthPath === null) input.healthPath = healthPath;
   const productionUrl = text('productionUrl');
   if (productionUrl !== undefined) input.productionUrl = productionUrl;
+  const url = text('url');
+  if (url !== undefined) input.url = url;
   const zone = text('zone');
   if (zone !== undefined) {
     if (!HOST.test(zone)) return null;

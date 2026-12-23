@@ -136,6 +136,8 @@ export function renderPlanSummary(plan: DeploymentPlan, d: PlanSummaryOptions): 
   const env = d.environment === undefined ? null : d.environment === 'live' ? m.publish_env_live() : m.publish_env_test();
   // A domain plan publishes nothing (Ruling 13): no version, database or going-back line, and its own blocker words.
   const dns = plan.kind === 'dns';
+  // Nor does a take-down: what it deletes and that it is for good are its changes and warnings.
+  const takeDown = plan.kind === 'take_down';
   const setup = plan.kind === 'bootstrap' || plan.kind === 'settings';
   const changesOfDns = dns ? changesOf(plan.dnsDiff) : [];
 
@@ -180,13 +182,13 @@ export function renderPlanSummary(plan: DeploymentPlan, d: PlanSummaryOptions): 
     validScope ? null : h('p', { class: 'pub-problem', role: 'alert' }, m.publish_ssh_plan_unavailable()),
     onPush.length ? h('p', { class: 'pub-plan__push', role: 'note' }, icon('bx-error'), ' ', noticeText(PUSH, onPush[0]!.params ?? {})) : null,
     blockers.length ? h('div', { class: 'pub-plan__blockers' },
-      h('h3', {}, setup ? m.publish_ssh_plan_blockers() : dns ? m.publish_plan_blockers_dns() : m.publish_plan_blockers()),
+      h('h3', {}, setup ? m.publish_ssh_plan_blockers() : dns || takeDown ? m.publish_plan_blockers_dns() : m.publish_plan_blockers()),
       h('ul', {}, ...blockers.map((item) => blocker(item, d))),
-      h('p', {}, setup ? m.publish_ssh_plan_blocked() : dns ? m.publish_plan_blocked_hint_dns() : m.publish_plan_blocked_hint())) : null,
+      h('p', {}, setup ? m.publish_ssh_plan_blocked() : dns || takeDown ? m.publish_plan_blocked_hint_dns() : m.publish_plan_blocked_hint())) : null,
     h('dl', { class: 'pub-plan__facts' },
       setup || d.provider === 'ssh_docker' ? null : fact(m.publish_plan_account(), d.account ? d.account : m.publish_plan_account_unknown()),
       env ? fact(m.publish_plan_environment(), env) : null,
-      dns || setup ? null : fact(m.publish_card_version(), ...versionNodes(plan.sourceRevision.sha, plan.sourceRevision.subject))),
+      dns || setup || takeDown ? null : fact(m.publish_card_version(), ...versionNodes(plan.sourceRevision.sha, plan.sourceRevision.subject))),
     operationScope(plan),
     h('h3', {}, m.publish_plan_changes()), dns && plan.resourceDiff.length === 0 && changesOfDns.length > 0 ? null : changes,
     changesOfDns.length ? renderDnsTable(changesOfDns, d.facts ?? null) : null,
@@ -194,7 +196,7 @@ export function renderPlanSummary(plan: DeploymentPlan, d: PlanSummaryOptions): 
     warnings.length ? h('div', { class: 'pub-plan__warnings' }, h('h3', {}, m.publish_plan_warnings()), h('ul', {}, ...warnings.map(notice))) : null,
     // A domain plan has no downtime line either: "the old version answers" is a publish's, and what happens to the
     // address is the plan's own to say (Disconnect's primary note, I1).
-    dns || setup ? null : h('dl', { class: 'pub-plan__facts' },
+    dns || setup || takeDown ? null : h('dl', { class: 'pub-plan__facts' },
       fact(m.publish_plan_downtime(), downtimeText(plan.downtime)),
       fact(m.publish_plan_database(), migrationText(plan.migrationPlan)),
       fact(m.publish_plan_rollback(), rollbackText(plan.rollbackPlan.capability))),

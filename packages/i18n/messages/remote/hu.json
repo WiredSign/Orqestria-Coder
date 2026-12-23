@@ -61,7 +61,7 @@
   "remote_phone_status_preparing": "Előkészítés…",
   "remote_phone_status_ready": "Kész",
   "remote_phone_status_error": "Még nem működik",
-  "remote_phone_status_licence": "Aktív licenc kell hozzá",
+  "remote_phone_status_licence": "Remote vagy Team csomag kell hozzá",
   "remote_phone_retry_hint": "Az Orqestria 15 perc múlva újrapróbálja. Ha ki- és bekapcsolod, most próbálja.",
   "remote_phone_add": "Telefon hozzáadása",
   "remote_phone_qr_alt": "QR-kód a telefon párosításához",
@@ -91,5 +91,7 @@
   "remote_phone_link_hint": "Vagy nyisd meg ezt a linket egy másik gépen, és ugyanígy párosítsd.",
   "remote_phone_copy_link": "Link másolása",
   "remote_phone_link_copied": "Link kimásolva.",
-  "remote_phone_e2ee_note": "Végpontok között titkosított: a TLS egyenesen a gépedig ér, a gép saját tanúsítványával, és minden eszköz passkey-jel lép be. Az orqestria.com csak továbbítja a titkosított forgalmat, soha nem látja a kódodat, az üzeneteidet vagy a kulcsaidat."
+  "remote_phone_e2ee_note": "Végpontok között titkosított: a TLS egyenesen a gépedig ér, a gép saját tanúsítványával, és minden eszköz passkey-jel lép be. Az orqestria.com csak továbbítja a titkosított forgalmat, soha nem látja a kódodat, az üzeneteidet vagy a kulcsaidat.",
+  "remote_phone_plan_text": "A telefonos elérés a Remote (havi {price}) vagy a Team csomag része. Ezen a gépen továbbra is ingyen dolgozhatsz.",
+  "remote_phone_plans": "Csomagok megtekintése"
 }

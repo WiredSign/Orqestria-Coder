@@ -246,5 +246,6 @@
   "setup_environment_pill_working": "Läuft",
   "setup_environment_pill_failed": "Fehlgeschlagen",
   "setup_environment_busy": "Sie wird gerade eingerichtet oder repariert.",
-  "setup_environment_missing_no_approval": "Noch nicht eingerichtet. Orqestria richtet sie ein, sobald ein Projekt ein Programm braucht, das auf diesem Computer fehlt."
+  "setup_environment_missing_no_approval": "Noch nicht eingerichtet. Orqestria richtet sie ein, sobald ein Projekt ein Programm braucht, das auf diesem Computer fehlt.",
+  "setup_welcome_free": "Du brauchst kein Orqestria-Konto und keinen Lizenzschlüssel. Handyzugriff und Teamarbeit gibt es als eigenes Abo."
 }

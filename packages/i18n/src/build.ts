@@ -34,11 +34,20 @@ const FINGERPRINTED_PACKAGES = [...COMPILER_PACKAGES, 'typescript'];
 const COMPILER_OPTIONS: NonNullable<Parameters<typeof CompileProject>[0]['compilerOptions']> = {
   // custom-saved (index.ts) reads the language picked on the System page; detection never saves.
   strategy: ['custom-saved', 'preferredLanguage', 'baseLocale'],
+  // One file per language: with the default, one per message, a page in development asks Vite for thousands of files.
+  outputStructure: 'locale-modules',
   emitTsDeclarations: true,
   emitReadme: false,
   emitGitIgnore: false,
   emitPrettierIgnore: false,
 };
+
+/** Where every message is exported once, whatever the languages. */
+const INDEX = 'messages/_index.js';
+
+function countMessages(index: string | undefined): number {
+  return index?.match(/^export const /gm)?.length ?? 0;
+}
 
 let tmpCounter = 0;
 
@@ -70,7 +79,7 @@ export async function compileMessages(): Promise<number> {
     const errors = await project.errors.get();
     if (errors.length) throw new Error(`The inlang project has errors:\n${errors.map((e) => `- ${e.message}`).join('\n')}`);
     const output = await compileProject({ project, compilerOptions: COMPILER_OPTIONS });
-    const count = Object.keys(output).filter((f) => /^messages\/(?!_index)[^/]+\.js$/.test(f)).length;
+    const count = countMessages(output[INDEX]);
     // A plugin that failed to load compiles "successfully" with no messages at all.
     if (count === 0) throw new Error('No messages were compiled: check project.inlang/settings.json and messages/');
     const written = new Set<string>();
@@ -131,8 +140,8 @@ export async function ensureMessages(options: { force?: boolean } = {}): Promise
 }
 
 function countCompiled(): number {
-  const dir = join(OUTDIR, 'messages');
-  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^(?!_index)[^/]+\.js$/.test(f)).length : 0;
+  const index = join(OUTDIR, INDEX);
+  return fs.existsSync(index) ? countMessages(fs.readFileSync(index, 'utf8')) : 0;
 }
 
 if (import.meta.main) {

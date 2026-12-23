@@ -41,6 +41,8 @@
   "system_screenshots_rule": "Ein Projekt wird fotografiert, wenn seine package.json ein Frontend-Skript \"dev\" hat, oder so, wie es seine settings.preview vorgibt; settings.preview = false lässt ein Projekt aus.",
   "system_ideas_title": "Ideen im Agenten-Hub",
   "system_ideas_intro": "Die Ideen der Agenten für die nächsten Schritte werden im Hintergrund vorbereitet, aus dem Projektüberblick, dem Board und den letzten Commits. Aus: Sie werden nur vorbereitet, wenn du einen Agenten öffnest.",
+  "system_author_link_title": "Orqestria als verlinkter Autor",
+  "system_author_link_intro": "Die Commits von Orqestria tragen seine eigene Adresse. So kann GitHub den Namen mit Orqestria verknüpfen, und jeder, der sie sehen kann, sieht, womit sie gemacht wurden, auch in öffentlichen Repositorys. Aus: Neue Commits behalten den Namen Orqestria, aber ohne Link. Bereits gemachte Commits bleiben, wie sie sind.",
   "system_learning_title": "Laufzahlen mit orqestria.com teilen",
   "system_learning_intro": "Wenn ein Lauf endet, schickt Orqestria an orqestria.com die strukturellen Zahlen des Laufs: Anzahlen, Kosten, Review-Urteile und Einstellungen, nie Code, Prompts, Namen oder irgendeinen Text. Aus, bis du es einschaltest.",
   "system_load_cpu_limit": "CPU-Limit",

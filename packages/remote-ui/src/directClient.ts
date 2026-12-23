@@ -126,7 +126,7 @@ export class DirectOrqestriaClient implements RemoteClientLike {
   }
 
   browserSessions = () => this.request<RemoteBrowserSession[]>('GET', '/api/browser/sessions');
-  browserPreview = (id: string) => this.request<{ image?: string; loading?: boolean }>('GET', `/api/browser/sessions/${encodeURIComponent(id)}/preview`);
+  browserPreview = (id: string) => this.request<{ image?: string; loading?: boolean; starting?: boolean }>('GET', `/api/browser/sessions/${encodeURIComponent(id)}/preview`);
 
   subscribeProjectEvents(
     projectId: string,

@@ -3,7 +3,7 @@
   "srv_remote_workspace_denied": "Nincs hozzáférésed ehhez a munkatérhez vagy projekthez.",
   "srv_remote_workspace_decided": "Ezt a döntést már rögzítettük.",
   "srv_remote_forbidden": "Ez a művelet csak közvetlenül a számítógépen érhető el.",
-  "srv_remote_licence_required": "Aktiválj egy érvényes Orqestria-licencet a Távoli vezérlés bekapcsolása előtt.",
+  "srv_remote_licence_required": "A Távoli vezérléshez Remote vagy Team csomag kell. Előbb aktiváld.",
   "srv_remote_keystore_unavailable": "A rendszer kulcstárolója jelenleg nem érhető el.",
   "srv_remote_device_name_invalid": "Adj meg 1 és 80 karakter közötti eszköznevet vezérlőkarakterek nélkül.",
   "srv_remote_unreachable": "Az orqestria.com most nem érhető el. Próbáld újra egy pillanat múlva.",

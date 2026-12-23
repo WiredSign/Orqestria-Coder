@@ -41,6 +41,8 @@
   "system_screenshots_rule": "A project is photographed when its package.json has a front-end \"dev\" script, or as its settings.preview says; settings.preview = false leaves a project out.",
   "system_ideas_title": "Ideas in the Agent Hub",
   "system_ideas_intro": "Prepare each agent's ideas for next steps in the background, from the project overview, the board and recent commits. Off: ideas are prepared only when you open an agent.",
+  "system_author_link_title": "Orqestria as a linked author",
+  "system_author_link_intro": "The commits Orqestria makes carry its own address, so GitHub can link the name to Orqestria and everyone who can see them sees what they were made with, in public repositories too. Off: new commits keep the name Orqestria without the link. Commits already made stay as they are.",
   "system_learning_title": "Share run numbers with orqestria.com",
   "system_learning_intro": "When a run ends, Orqestria sends orqestria.com the run's structural numbers: counts, costs, review verdicts and settings, never code, prompts, names or any text. Off until you turn it on.",
   "system_load_cpu_limit": "CPU limit",

@@ -439,7 +439,7 @@ export class OrqestriaClient {
   run = (workItemId: string) => this.request<RunDetail | null>('GET', `/api/work-items/${encodeURIComponent(workItemId)}/run`);
   browserStatus = () => this.request<{ chrome: boolean; profileDir: string }>('GET', '/api/browser/status');
   browserSessions = (signal?: AbortSignal) => this.request<BrowserActivity[]>('GET', '/api/browser/sessions', undefined, {}, signal);
-  browserSessionPreview = (id: string, signal?: AbortSignal) => this.request<{ image: string; loading?: boolean }>('GET', `/api/browser/sessions/${encodeURIComponent(id)}/preview`, undefined, {}, signal);
+  browserSessionPreview = (id: string, signal?: AbortSignal) => this.request<{ image: string; loading?: boolean; starting?: boolean }>('GET', `/api/browser/sessions/${encodeURIComponent(id)}/preview`, undefined, {}, signal);
   showBrowserSession = (id: string) => this.request('POST', `/api/browser/sessions/${encodeURIComponent(id)}/show`, {});
   openBrowser = () => this.request('POST', '/api/browser/open', {});
   browserPasswords = () => this.request<{ names: string[]; logins?: BrowserLogin[] }>('GET', '/api/browser/passwords');
@@ -2412,7 +2412,7 @@ export interface RuntimeSettings {
   /** Ideas for the Agent Hub start screen prepared in the background (older runtimes leave it out). */
   'hub.suggestions'?: boolean;
   /** Each run's structural numbers go to orqestria.com when it ends; off by default (older runtimes leave it out). */
-  'learning.share'?: boolean;
+  'commits.linkAuthor'?: boolean; 'learning.share'?: boolean;
   /** The desktop app sends Orqestria's own errors to its developers; off by default (older runtimes leave it out). */
   'errors.report'?: boolean;
   /** Orqestria updates the agent CLIs and checks each new version; on by default (older runtimes leave it out). */

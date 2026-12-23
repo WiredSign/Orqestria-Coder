@@ -35,6 +35,7 @@ dialog.cai-licence::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filt
   text-align: center;
   box-shadow: var(--cai-cta-shadow);
 }
+.cai-licence__activate--quiet { background: var(--cai-surface); color: var(--cai-text-strong); border: 1px solid var(--cai-border); box-shadow: none; }
 .cai-licence__activate:disabled { opacity: 0.7; cursor: progress; }
 .cai-licence__activate:focus-visible { outline: 2px solid var(--cai-accent); outline-offset: 3px; }
 .cai-licence__actions--stack .cai-button:not(.cai-licence__activate) { height: 42px; border-radius: 12px; }
@@ -60,10 +61,14 @@ dialog.cai-licence::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filt
 .cai-licence__divider { display: flex; align-items: center; gap: 12px; margin: 22px 0 14px; color: var(--cai-text-muted); font-size: 12.5px; }
 .cai-licence__divider::before, .cai-licence__divider::after { content: ""; flex: 1; border-top: 1px solid var(--cai-border); }
 .cai-licence__plan { display: flex; flex-direction: column; gap: 12px; }
-.cai-licence__plan h3 { margin: 0 0 2px; font-size: 14.5px; font-weight: 600; color: var(--cai-text-strong); }
+.cai-licence__plans { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cai-licence__plans li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.cai-licence__plans strong { display: block; font-size: 14.5px; font-weight: 600; color: var(--cai-text-strong); }
+.cai-licence__plans span { font-size: 12.5px; line-height: 1.45; color: var(--cai-text-muted); }
+.cai-licence__plans b { flex: none; font-size: 13.5px; font-weight: 600; color: var(--cai-text); }
 .cai-licence__plan p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--cai-text-muted); }
-.cai-licence__prices { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px !important; color: var(--cai-text) !important; font-size: 13.5px !important; font-weight: 600; }
-.cai-licence__buy { flex: none; height: 38px; padding: 0 16px; border-radius: 10px; }
+.cai-licence__buy.cai-licence__activate { flex: none; height: 46px; }
+.cai-licence__buy:not(.cai-licence__activate) { flex: none; height: 38px; padding: 0 16px; border-radius: 10px; }
 
 /* Accepted: the one moment that moves. */
 .cai-licence__done-mark {

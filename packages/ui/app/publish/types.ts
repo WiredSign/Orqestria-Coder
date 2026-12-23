@@ -17,7 +17,7 @@
 export type Environment = 'test' | 'live';
 export type ProviderKind = 'vercel' | 'do_app' | 'ssh_docker' | 'sftp';
 export type TargetState = 'draft' | 'analyzing' | 'needs_input' | 'ready' | 'archived';
-export type PlanKind = 'publish' | 'rollback' | 'bootstrap' | 'dns' | 'settings';
+export type PlanKind = 'publish' | 'rollback' | 'bootstrap' | 'dns' | 'settings' | 'take_down';
 export type PlanState = 'awaiting_approval' | 'approved' | 'used' | 'superseded' | 'expired';
 export type RunState = 'running' | 'verifying' | 'needs_decision' | 'succeeded' | 'partially_succeeded'
   | 'failed' | 'cancel_requested' | 'cancelled' | 'rolling_back' | 'rolled_back';
@@ -29,7 +29,7 @@ export type StepRetry = 'safe' | 'reconcile' | 'never';
 /** What a person may decide about a step (`decidePublishStep`). */
 export type StepDecision = 'check_again' | 'treat_failed' | 'treat_done' | 'continue';
 /** The plans a person can ask for through the API; the rest are made by the server itself. */
-export type RequestedPlanKind = Extract<PlanKind, 'publish' | 'rollback'>;
+export type RequestedPlanKind = Extract<PlanKind, 'publish' | 'rollback' | 'take_down'>;
 export type ToolId = 'vercel';
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 
@@ -295,7 +295,8 @@ export interface TargetView {
   /** Which values are set. Never the values. */
   secrets: Array<{ name: string; set: boolean }>;
   liveRelease: DeploymentRelease | null;
-  activeRun: DeploymentRun | null;
+  /** `kind` says it is a take-down; a publish or rollback carries none. */
+  activeRun: (DeploymentRun & { kind?: PlanKind }) | null;
   lastRun: DeploymentRun | null;
   rollback: 'code' | 'files_limited' | 'none';
   rules: DeploymentRule[];
@@ -311,7 +312,13 @@ export interface TargetView {
   domainRun?: DomainRunView | null;
   /** The domain the Live wizard was given (`domain.name`), in Unicode: the page offers to connect it once the app is online. */
   domainName?: string | null;
+  /** Why a published site is not online any more, and since when: taken down here, or found deleted at the provider. */
+  offline?: Offline | null;
+  /** Why the live site cannot be taken offline from here (a notice code); null when it can. */
+  takeDownRefusal?: string | null;
 }
+
+export interface Offline { reason: 'taken_down' | 'gone'; at: string }
 
 export interface LastPublish { runId: string; at: string; sha: string; subject: string | null; approval: 'plan' | 'rule' | null }
 

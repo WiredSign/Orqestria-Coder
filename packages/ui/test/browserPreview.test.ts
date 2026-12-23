@@ -200,6 +200,19 @@ it('keeps loading state while the browser tab is still opening and queues an imm
   expect(preview.el.querySelector('.browser-preview__image')?.getAttribute('src')).toBe(`data:image/png;base64,${btoa(first.id)}`);
 });
 
+it('says the app is starting while there is no page to picture yet', async () => {
+  const { preview, client } = setup([first]);
+  client.browserSessionPreview.mockResolvedValueOnce({ image: '', loading: true, starting: true } as any);
+  await preview.refresh();
+  await settle();
+  const fallback = preview.el.querySelector<HTMLElement>('.browser-preview__fallback')!;
+  expect(fallback.hidden).toBe(false);
+  expect(fallback.textContent).toContain(m.shell_browser_preview_starting());
+  await preview.refresh();
+  await settle();
+  expect(fallback.hidden).toBe(true);
+});
+
 it('frames the floating browser preview in discreet blurred liquid glass', () => {
   expect(browserPreviewCss).toMatch(/\.browser-preview \{[^}]*background: rgb\(255 255 255 \/ 62%\)/);
   expect(browserPreviewCss).toMatch(/\.browser-preview \{[^}]*backdrop-filter: saturate\(180%\) blur\(18px\)/);

@@ -1889,3 +1889,37 @@ describe('domains over the API (M2, Task 8)', { timeout: 30_000 }, () => {
     await untilRun(view.runId, 'succeeded');
   });
 });
+
+describe('taking a site offline through the API', { timeout: 60_000 }, () => {
+  async function publishedLive(): Promise<{ live: string }> {
+    await walk('live', 'review.plan');
+    await untilRun((await approve()).runId, 'succeeded');
+    const live = (await overviewTarget('live')).id;
+    await publishThroughApi(live, { ...releaseOf(2), remoteResourceId: 'prj_1' } as StepOutcome);
+    return { live };
+  }
+
+  const step = (key: string, effect: 'none' | 'destructive') => ({ key, kind: effect === 'none' ? 'preflight' as const : 'settings' as const, effect, retry: effect === 'none' ? 'safe' as const : 'reconcile' as const, abortable: effect === 'none', input: {} });
+
+  it('needs the approval, then the page has no live site and offers a new publish', async () => {
+    const { live } = await publishedLive();
+    fake.takesDown = true;
+    fake.planSteps = [step('fake.preflight', 'none'), step('fake.take_down', 'destructive')];
+    fake.script = { 'fake.preflight': [ok], 'fake.take_down': [ok] };
+    expect(await overviewTarget('live')).toMatchObject({ takeDownRefusal: null, offline: null });
+    const plan = await json(await post(`/api/publish/targets/${live}/plans`, { kind: 'take_down' }));
+    expect(plan).toMatchObject({ kind: 'take_down', blockers: [], coveredByRule: null });
+    expect((await post(`/api/publish/plans/${plan.id}/runs`, { planHash: plan.planHash }, { 'Idempotency-Key': 'too-early' })).status).toBeGreaterThanOrEqual(400);
+    expect((await post(`/api/publish/plans/${plan.id}/approve`, { planHash: plan.planHash })).status).toBe(200);
+    const run = await json(await post(`/api/publish/plans/${plan.id}/runs`, { planHash: plan.planHash }, { 'Idempotency-Key': 'take-down' }));
+    await until(async () => (await runState(run.id)) === 'succeeded', 'the take-down', 20_000);
+    expect(await overviewTarget('live')).toMatchObject({ liveRelease: null, activeRun: null, offline: { reason: 'taken_down' } });
+  });
+
+  it('a site deleted at the provider is found when the page asks', async () => {
+    const { live } = await publishedLive();
+    fake.found = 'gone';
+    expect(await json(await post(`/api/publish/targets/${live}/presence`, {}))).toMatchObject({ offline: { reason: 'gone' } });
+    expect(await overviewTarget('live')).toMatchObject({ liveRelease: null, offline: { reason: 'gone' } });
+  });
+});

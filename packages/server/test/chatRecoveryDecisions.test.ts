@@ -104,7 +104,7 @@ async function setup(options: { settleTimeoutMs?: number; approveAfterRecovery?:
   rt.chat.updateHubSettings(project.id, { onTask: 'go', reviewRounds: 1, restarts: 0 }, 'test');
   const sent = await rt.chat.send(project.id, { message: 'Build the health endpoint', autonomy: options.autonomy ?? 'autonomous', ...(options.owner ? { agentId: lead.id } : {}) }, 'test');
   // A deadline, not a count: a held lead's loop does not wait for the orchestrator, so a count runs out on a slow machine.
-  for (const deadline = Date.now() + (options.settleTimeoutMs ?? 20_000); Date.now() < deadline;) {
+  for (const deadline = Date.now() + (options.settleTimeoutMs ?? 55_000); Date.now() < deadline;) {
     await rt.chat.idle();
     // A held lead (onLead) never goes idle: the loop then watches the task and the events instead.
     if (!options.onLead) await rt.orchestrator.waitForIdle();

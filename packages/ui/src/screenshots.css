@@ -113,9 +113,9 @@
 }
 
 /* ---- System page: the setting switches (screenshots, background hub ideas, agent programs) */
-.sys-shots__head, .sys-ideas__head, .sys-learning__head, .sys-error-reports__head, .sys-clis__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-.sys-shots__head h2, .sys-ideas__head h2, .sys-learning__head h2, .sys-error-reports__head h2, .sys-clis__head h2 { flex: 1; margin: 0; }
-.sys-shots .cai-error:empty, .sys-ideas .cai-error:empty, .sys-learning .cai-error:empty, .sys-error-reports .cai-error:empty, .sys-clis .cai-error:empty { display: none; }
+.sys-shots__head, .sys-ideas__head, .sys-author-link__head, .sys-learning__head, .sys-error-reports__head, .sys-clis__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.sys-shots__head h2, .sys-ideas__head h2, .sys-author-link__head h2, .sys-learning__head h2, .sys-error-reports__head h2, .sys-clis__head h2 { flex: 1; margin: 0; }
+.sys-shots .cai-error:empty, .sys-ideas .cai-error:empty, .sys-author-link .cai-error:empty, .sys-learning .cai-error:empty, .sys-error-reports .cai-error:empty, .sys-clis .cai-error:empty { display: none; }
 /* A switch whose meaning the card title alone does not say: its words beside it. */
 .sys-switch-text { display: flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer; }
 .sys-clis__list { margin-top: 10px; }

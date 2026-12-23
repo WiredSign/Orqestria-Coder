@@ -539,6 +539,7 @@
   "hub_golive_reason_live_failed": "Az élesítés nem sikerült.",
   "hub_golive_refusal_blocked": "Egy olyan értéket kér, ami még nincs megadva.",
   "hub_golive_refusal_no_rule": "Ehhez a környezethez nincs bekapcsolva az automatikus élesítés.",
+  "hub_golive_refusal_offline": "Az oldal nem elérhető: az újbóli közzétételéről mindig te döntesz.",
   "hub_golive_refusal_first_live": "Az első élesítést mindig te indítod.",
   "hub_golive_refusal_new_warning": "A tervben van valami új, amit érdemes megnézned.",
   "hub_golive_refusal_cost": "Havonta többe kerülne.",

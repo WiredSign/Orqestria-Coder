@@ -61,7 +61,7 @@
   "remote_phone_status_preparing": "Setting up…",
   "remote_phone_status_ready": "Ready",
   "remote_phone_status_error": "Not working yet",
-  "remote_phone_status_licence": "Needs an active licence",
+  "remote_phone_status_licence": "Needs Remote or Team",
   "remote_phone_retry_hint": "Orqestria tries again in 15 minutes. Turning the switch off and on tries now.",
   "remote_phone_add": "Add a phone",
   "remote_phone_qr_alt": "QR code for pairing a phone",
@@ -91,5 +91,7 @@
   "remote_phone_link_hint": "Or open this link on another computer, and pair it the same way.",
   "remote_phone_copy_link": "Copy link",
   "remote_phone_link_copied": "Link copied.",
-  "remote_phone_e2ee_note": "End-to-end encrypted: TLS runs straight to your computer with its own certificate, and each device signs in with a passkey. orqestria.com only passes the encrypted traffic on and never sees your code, your messages or your keys."
+  "remote_phone_e2ee_note": "End-to-end encrypted: TLS runs straight to your computer with its own certificate, and each device signs in with a passkey. orqestria.com only passes the encrypted traffic on and never sees your code, your messages or your keys.",
+  "remote_phone_plan_text": "Phone access comes with Remote ({price} per month) or Team. Working on this computer stays free.",
+  "remote_phone_plans": "See plans"
 }

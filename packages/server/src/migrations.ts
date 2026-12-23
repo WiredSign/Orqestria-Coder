@@ -2537,4 +2537,38 @@ export const migrations: Migration[] = [
         BEGIN SELECT RAISE(ABORT, 'member_pairing'); END;
     `,
   },
+  {
+    // `take_down` joins the plan kinds; SQLite changes a CHECK only by making the table again. Every row is kept.
+    // Recovery: an older build reads these rows too, and has no plan kind of that name to make.
+    id: '0101_take_down_plans',
+    foreignKeysOff: true,
+    sql: `
+      CREATE TABLE deployment_plans_new (
+        id TEXT PRIMARY KEY,
+        target_id TEXT NOT NULL REFERENCES deployment_targets(id),
+        kind TEXT NOT NULL CHECK (kind IN ('publish', 'rollback', 'bootstrap', 'dns', 'settings', 'take_down')),
+        source_revision TEXT NOT NULL,
+        artifact_hash TEXT NOT NULL,
+        steps TEXT NOT NULL,
+        resource_diff TEXT NOT NULL,
+        dns_diff TEXT NOT NULL,
+        quote_refs TEXT NOT NULL,
+        migration_plan TEXT,
+        rollback_plan TEXT NOT NULL,
+        cost TEXT NOT NULL,
+        risks TEXT NOT NULL,
+        plan_hash TEXT NOT NULL,
+        state TEXT NOT NULL CHECK (state IN ('awaiting_approval', 'approved', 'used', 'superseded', 'expired')),
+        expires_at TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+      INSERT INTO deployment_plans_new (id, target_id, kind, source_revision, artifact_hash, steps, resource_diff, dns_diff, quote_refs,
+          migration_plan, rollback_plan, cost, risks, plan_hash, state, expires_at, created_at)
+        SELECT id, target_id, kind, source_revision, artifact_hash, steps, resource_diff, dns_diff, quote_refs,
+          migration_plan, rollback_plan, cost, risks, plan_hash, state, expires_at, created_at FROM deployment_plans ORDER BY rowid;
+      DROP TABLE deployment_plans;
+      ALTER TABLE deployment_plans_new RENAME TO deployment_plans;
+      CREATE INDEX deployment_plans_target ON deployment_plans (target_id, created_at);
+    `,
+  },
 ];

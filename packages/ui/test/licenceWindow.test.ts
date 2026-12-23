@@ -74,6 +74,26 @@ function typeCode(w: LicenceWindow, code: string): void {
 const button = (w: LicenceWindow, label: string) => [...w.el.querySelectorAll('button')].find((b) => b.textContent === label) as HTMLButtonElement | undefined;
 
 describe('licence window', () => {
+  it('shows a person without a plan the plans first, with the code below, and keeps the code first for a licence change', async () => {
+    const free = make();
+    free.w.update(state('not_required', { serial: null, plan: null }), noUpdate);
+    free.w.openChange();
+    await tick();
+    expect(free.w.el.querySelector('h2')?.textContent).toBe(m.licence_window_title_plans());
+    const order = (w: LicenceWindow) => {
+      const all = [...w.el.querySelectorAll('.cai-licence__plan, .cai-code')];
+      return all.map((el) => (el.classList.contains('cai-code') ? 'code' : 'plans'));
+    };
+    expect(order(free.w)).toEqual(['plans', 'code']);
+    expect(free.w.el.textContent).toContain(m.licence_window_have_code());
+    expect(free.w.el.textContent).not.toContain(m.licence_window_no_code());
+    const licensed = make();
+    licensed.w.update(state('valid'), noUpdate);
+    licensed.w.openChange();
+    await tick();
+    expect(order(licensed.w)).toEqual(['code', 'plans']);
+  });
+
   it('opens blocking with the code boxes for missing, ended, withdrawn and other_device, and Escape does not close it', async () => {
     for (const [status, title] of [
       ['missing', m.licence_window_title_activate()],
@@ -113,8 +133,8 @@ describe('licence window', () => {
     await tick();
     const text = w.el.textContent ?? '';
     expect(text).toContain(m.licence_window_no_code());
-    expect(text).toContain(m.licence_offer_title());
-    for (const value of ['Solo', 'Remote', 'Team', '12 USD', '49 USD']) expect(text).toContain(value);
+    expect(w.el.querySelector('.cai-licence__plan')?.getAttribute('aria-label')).toBe(m.licence_offer_title());
+    for (const value of ['Solo', 'Remote', 'Team', '$12', '$49']) expect(text).toContain(value);
     const huf = new Intl.NumberFormat('en', { style: 'currency', currency: 'HUF', maximumFractionDigits: 0 }).format(350000);
     const eur = new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(900);
     expect(text).not.toContain(m.licence_offer_price_net({ price: huf }));
@@ -122,7 +142,7 @@ describe('licence window', () => {
     const links = [...w.el.querySelectorAll('.cai-licence__terms a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(['https://orqestria.com/terms', 'https://orqestria.com/privacy']);
     button(w, m.licence_offer_buy())!.click();
-    expect(deps.openUrl).toHaveBeenCalledWith('https://orqestria.com/price');
+    expect(deps.openUrl).toHaveBeenCalledWith('https://orqestria.com/price?plans=self&lang=en');
   });
 
   it('activates the typed code with the offer versions, then shows the perpetual done line and Continue closes', async () => {
@@ -242,7 +262,7 @@ describe('licence window', () => {
     await tick();
     expect(w.el.textContent).not.toContain(m.licence_offer_price_net({ price: '' }).trim());
     button(w, m.licence_offer_buy())!.click();
-    expect(deps.openUrl).toHaveBeenCalledWith('https://orqestria.com/price');
+    expect(deps.openUrl).toHaveBeenCalledWith('https://orqestria.com/price?plans=self&lang=en');
     typeCode(w, 'ABCDEFGHJKMN');
     button(w, m.licence_window_activate())!.click();
     await tick();

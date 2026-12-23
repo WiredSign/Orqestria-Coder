@@ -186,6 +186,8 @@ same change that first uses it.
 | licence key | licenckulcs | Lizenzschlüssel |
 | manage subscription | előfizetés kezelése | Abo verwalten |
 | activation code | aktiváló kód | Aktivierungscode |
+| free community edition (Solo, nothing paid is active) | ingyenes közösségi verzió | kostenlose Community-Version |
+| plans (Solo, Remote, Team) | csomagok | Tarife |
 | updates included until (a perpetual licence) | frissítések eddig | Updates bis |
 | perpetual licence | örökös licenc | unbefristete Lizenz |
 | backup | biztonsági mentés | Backup |

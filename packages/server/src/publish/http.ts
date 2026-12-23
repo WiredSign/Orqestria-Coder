@@ -90,7 +90,7 @@ function schemas() {
     binding: z.object({ targetId: idSchema, domain: z.string().max(512) }).strict(),
     bindingPlan: z.object({ action: z.enum(['connect', 'records', 'redirect', 'disconnect']), wwwMode: z.enum(['to_apex', 'to_www']).optional() }).strict(),
     primary: z.object({ primary: z.enum(['apex', 'www']).optional() }).strict(),
-    plan: z.object({ kind: z.enum(['publish', 'rollback', 'bootstrap']), revision: sha.optional() }).strict(),
+    plan: z.object({ kind: z.enum(['publish', 'rollback', 'bootstrap', 'take_down']), revision: sha.optional() }).strict(),
     planHash: z.object({ planHash }).strict(),
     decision: z.object({ action: z.enum(['check_again', 'treat_failed', 'treat_done', 'continue']) }).strict(),
     rule: z.object({
@@ -213,6 +213,7 @@ export function publishRoutes(runtime: Runtime, add: Add): void {
   });
 
   add('POST', '/api/publish/targets/:id/validate', (ctx) => publish.validate(idOf(ctx)));
+  add('POST', '/api/publish/targets/:id/presence', (ctx) => publish.presence(idOf(ctx)), { noIdempotency: true });
   add('GET', '/api/publish/targets/:id/ssh', (ctx) => publish.sshSetup(idOf(ctx)));
   add('GET', '/api/publish/targets/:id/digitalocean', (ctx) => publish.digitalOceanSetup(idOf(ctx)));
   add('POST', '/api/publish/targets/:id/digitalocean/actions', (ctx) => publish.digitalOceanAction(idOf(ctx), parse(s.doAction, ctx.body), ctx.actor), { noIdempotency: true });

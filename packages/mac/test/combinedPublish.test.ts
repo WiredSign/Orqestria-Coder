@@ -8,6 +8,9 @@ vi.mock('node:child_process', () => ({ execFileSync: vi.fn() }));
 // The real one would clean this checkout's own release folder.
 const pruneLocalReleases = vi.hoisted(() => vi.fn((_dir: string, _published: string, _keep: number): string[] => []));
 vi.mock('../../../scripts/localReleases.ts', () => ({ pruneLocalReleases }));
+// The real one clones and pushes the public repository (packages/server/test/publicSource.test.ts).
+const publicSource = vi.hoisted(() => ({ prepare: vi.fn(), push: vi.fn() }));
+vi.mock('../../../scripts/publicSource.ts', () => ({ preparePublicSource: publicSource.prepare }));
 vi.mock('node:fs', async (original) => {
   const fs = await original<typeof import('node:fs')>();
   const map = (path: unknown) => typeof path === 'string' && state.release && path.startsWith(state.release) ? state.root + '/release' + path.slice(state.release.length) : path;
@@ -35,6 +38,7 @@ const run = () => import('../../../scripts/publish.ts');
 
 beforeEach(() => {
   vi.resetModules(); pruneLocalReleases.mockClear();
+  publicSource.push.mockReset(); publicSource.prepare.mockReset().mockResolvedValue(publicSource.push);
   state.root = fs.mkdtempSync(join(tmpdir(), 'orqestria-combined-publish-'));
   state.release = resolve(import.meta.dirname, '../../../release', version);
   state.calls = []; state.failure = '';
@@ -98,6 +102,8 @@ describe('combined release preparation with local-only publisher transport', { t
   it('prepares matching Mac, Windows and Linux version/commit and all six feeds', async () => {
     await run(); expect(versions()).toEqual([version, version, version]);
     expect(pruneLocalReleases).toHaveBeenCalledExactlyOnceWith(resolve(import.meta.dirname, '../../../release'), version, 5);
+    expect(publicSource.prepare).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ version }));
+    expect(publicSource.push).toHaveBeenCalledOnce();
     const uploaded = fs.readdirSync(join(state.root, 'remote', version));
     expect(uploaded).toContain(sourceFile);
     expect(uploaded).not.toContain('source-review.json');
@@ -173,8 +179,32 @@ describe('combined release preparation with local-only publisher transport', { t
     await expect(run()).rejects.toThrow('test observed successful completion exit');
     expect(versions()).toEqual(platform === 'windows' ? [version, version, previous] : [version, previous, version]);
   });
+  it('sends nothing out when the public repository conflicts with the release', async () => {
+    publicSource.prepare.mockRejectedValue(new Error('changed in public too'));
+    await expect(run()).rejects.toThrow('changed in public too');
+    expect(state.calls).toEqual([]); expect(versions()).toEqual([previous, previous, previous]);
+  });
+  it('keeps the release and ends with an error when only the public push fails', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    publicSource.push.mockImplementation(() => { throw new Error('push refused'); });
+    try {
+      await run();
+      expect(process.exitCode).toBe(1);
+    } finally { process.exitCode = undefined; }
+    expect(versions()).toEqual([version, version, version]);
+    expect(error).toHaveBeenCalledWith(expect.stringContaining(`${version} --public-source-only`));
+  });
+  it('repeats only the public push for the release the feed offers', async () => {
+    process.argv.push('--public-source-only');
+    vi.spyOn(process, 'exit').mockImplementation(() => { throw new Error('completed'); });
+    await expect(run()).rejects.toThrow(`offers ${previous}`); expect(publicSource.prepare).not.toHaveBeenCalled();
+    write(join(state.root, 'remote/updates/latest.json'), { version, commit }); vi.resetModules();
+    await expect(run()).rejects.toThrow('completed');
+    expect(publicSource.push).toHaveBeenCalledOnce(); expect(state.calls).toEqual([]);
+  });
   it('keeps every old feed if interrupted after package upload', async () => {
     state.failure = 'after-upload'; await expect(run()).rejects.toThrow('injected stop after package upload');
+    expect(publicSource.push).not.toHaveBeenCalled();
     expect(pruneLocalReleases).not.toHaveBeenCalled();
     expect(versions()).toEqual([previous, previous, previous]); expect(fs.existsSync(join(state.root, 'remote', version, `Orqestria-${version}.dmg`))).toBe(true);
   });

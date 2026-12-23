@@ -23,7 +23,7 @@ import { summaryLabel } from '../projectStatus/view';
 import { ApiError, type GoLiveStatus, type OrqestriaClient } from '../../src/client/api';
 import { h, icon } from '../../src/dom';
 import { renderPlanSummary, versionNodes } from './planSummary';
-import { bindingStateText, cardStateText, domainRunStateText, editsPublishSetup, momentText, providerName, runStateText, tlsStateText, type CardState } from './texts';
+import { bindingStateText, cardStateText, domainRunStateText, editsPublishSetup, momentText, noticeText, providerName, runStateText, tlsStateText, type CardState } from './texts';
 import type { DeploymentPlan, DomainBindingView, DomainFacts, Environment, Json, PublishOverview, RunState, TargetView } from './types';
 
 export interface OverviewActions {
@@ -32,6 +32,8 @@ export interface OverviewActions {
   publish?: (target: TargetView) => void;
   /** Roll Back…: the same with a rollback plan. */
   rollBack?: (target: TargetView) => void;
+  /** Take Offline…: the same with a plan that deletes the site at the host. */
+  takeDown?: (target: TargetView) => void;
   /** Settings: the target's values and standing rules. */
   settings?: (target: TargetView) => void;
   /** The one-time question's answer: automatic go-live on (Yes) or off (Not now). */
@@ -56,12 +58,18 @@ const envHint = (env: Environment, target?: TargetView): string => (env === 'liv
 export function cardState(target: TargetView | undefined): CardState {
   if (!target) return 'not_set_up';
   if (target.activeRun) return target.activeRun.state === 'needs_decision' ? 'needs_attention' : 'updating';
+  if (stillOffline(target)) return 'offline';
   if (target.lastRun?.state === 'failed' || target.lastRun?.state === 'needs_decision') return 'needs_attention';
   // Published, but a check failed or a step after the release did not finish (Ruling 99, M2); a Test that
   // could only be checked through the host is as checked as it can be.
   if (target.lastRun?.state === 'partially_succeeded' && !checkedThroughHost(target.lastRun.verification)) return 'needs_attention';
   if (target.liveRelease) return 'live';
   return target.state === 'ready' ? 'ready' : 'not_set_up';
+}
+
+/** The site is down, and nothing was published or tried since: what the last publish came to is history then. */
+function stillOffline(target: TargetView): boolean {
+  return !!target.offline && (target.lastRun === null || target.lastRun.startedAt <= target.offline.at);
 }
 
 /** A run's checks passed, but only the host's own state could be read (`verifiedBy: 'provider'`, D29). */
@@ -122,9 +130,9 @@ function runNotice(target: TargetView): HTMLElement | null {
   const run = target.activeRun;
   if (run) {
     return h('p', { class: 'pub-card__run', 'data-state': run.state, role: 'status' },
-      h('span', {}, runStateText(run.state)), ' ', h('a', { href: `#/publish/runs/${encodeURIComponent(run.id)}` }, m.publish_card_view_run()));
+      h('span', {}, run.kind === 'take_down' ? domainRunStateText(run.state) : runStateText(run.state)), ' ', h('a', { href: `#/publish/runs/${encodeURIComponent(run.id)}` }, m.publish_card_view_run()));
   }
-  if (target.lastRun?.state === 'failed') {
+  if (target.lastRun?.state === 'failed' && !stillOffline(target)) {
     return h('p', { class: 'pub-card__run', 'data-state': 'failed' },
       h('span', {}, m.publish_card_last_failed()), ' ', h('a', { href: `#/publish/runs/${encodeURIComponent(target.lastRun.id)}` }, m.publish_card_view_run()));
   }
@@ -177,9 +185,10 @@ function setUpCard(target: TargetView, actions: OverviewActions, domains: readon
   const env = target.environment;
   const state = cardState(target);
   const titleId = `pub-card-${env}-title`;
+  const offline = target.offline ?? null;
   const primary = domains.find((domain) => domain.primary);
   // The address follows HTTPS (M2-12): the primary domain once its HTTPS works, before that the host's address.
-  const url = primary?.tlsState === 'ok' ? `https://${primary.address}` : target.liveRelease?.url ?? null; // i18n-ignore: a URL scheme
+  const url = !offline && primary?.tlsState === 'ok' ? `https://${primary.address}` : target.liveRelease?.url ?? null; // i18n-ignore: a URL scheme
   const verified = verifiedRelease(target);
   const link = publishedUrl(url, target, verified);
   const https = primary ? tlsStateText(primary.tlsState) : target.provider === 'ssh_docker'
@@ -192,6 +201,7 @@ function setUpCard(target: TargetView, actions: OverviewActions, domains: readon
     : last.approval === 'rule' ? m.publish_card_last_by_rule({ time: momentText(last.at) }) : last.approval === 'plan' ? m.publish_card_last_by_you({ time: momentText(last.at) }) : momentText(last.at);
   const version = last === null ? null : versionNodes(last.sha, last.subject);
   const domainNote = h('p', { class: 'pub-card__domain-note', role: 'status', hidden: true });
+  const takeDownNote = h('p', { class: 'pub-card__domain-note', role: 'status', hidden: true });
 
   const items: HTMLElement[] = [];
   items.push(button(m.publish_action_publish_new(), () => actions.publish?.(target), 'primary', 'bx-rocket'));
@@ -209,19 +219,27 @@ function setUpCard(target: TargetView, actions: OverviewActions, domains: readon
   if (env === 'live' && rulesId) items.push(button(m.publish_golive_rules(), () => actions.rules?.(rulesId), 'plain', 'bx-book-content'));
   // Only a host that can go back, and only once there is a version to go back from.
   if (target.rollback !== 'none' && target.lastPublish !== null) items.push(button(m.publish_action_roll_back(), () => actions.rollBack?.(target), 'plain', 'bx-undo'));
+  if (target.liveRelease) items.push(button(m.publish_action_take_down(), () => {
+    const refusal = target.takeDownRefusal ?? null;
+    if (refusal === null) return actions.takeDown?.(target);
+    takeDownNote.hidden = !takeDownNote.hidden;
+    takeDownNote.textContent = noticeText(refusal, {});
+  }, 'plain', 'bx-power-off'));
 
   return h('article', { class: 'pub-card', 'data-env': env, 'data-state': state, 'aria-labelledby': titleId },
     runNotice(target),
     h('header', { class: 'pub-card__head' },
       h('div', {}, h('h3', { id: titleId }, envName(env)), h('p', { class: 'pub-card__hint' }, envHint(env, target))),
       stateBadge(state)),
+    offline ? h('p', { class: 'pub-card__text pub-card__offline' }, (offline.reason === 'gone' ? m.publish_offline_gone : m.publish_offline_taken_down)({ time: momentText(offline.at) })) : null,
     h('dl', { class: 'pub-card__facts' },
-      fact('pub-card__address', m.publish_card_address(), link ? h('a', { href: link, target: '_blank', rel: LINK_REL }, link) : url ?? m.publish_card_no_address()),
-      fact('pub-card__last', m.publish_card_last_publish(), lastText),
+      offline ? null : fact('pub-card__address', m.publish_card_address(), link ? h('a', { href: link, target: '_blank', rel: LINK_REL }, link) : url ?? m.publish_card_no_address()),
+      offline ? null : fact('pub-card__last', m.publish_card_last_publish(), lastText),
       version ? fact('pub-card__version-row', m.publish_card_version(), h('span', { class: 'pub-card__version' }, ...version)) : null,
-      fact('pub-card__domain', m.publish_card_domain(), ...domainFact(target, primary, domains)),
-      fact('pub-card__https', m.publish_card_https(), https)),
+      offline && !primary ? null : fact('pub-card__domain', m.publish_card_domain(), ...domainFact(target, primary, domains)),
+      offline ? null : fact('pub-card__https', m.publish_card_https(), https)),
     domainNote,
+    takeDownNote,
     h('div', { class: 'pub-card__actions' }, ...items),
     h('div', { class: 'pub-status', 'data-status-target': target.id },
       h('span', { 'data-state': status ? targetSummary(status) : 'unavailable' }, status ? summaryLabel(targetSummary(status)) : m.status_summary_unavailable()),
@@ -303,7 +321,7 @@ export interface PlanPanel {
   target: TargetView | null;
   environment: Environment;
   /** `dns`: a domain plan (M2), titled and approved in its own words (`title`, `primaryLabel`), never as a publish. */
-  kind: 'publish' | 'rollback' | 'dns';
+  kind: 'publish' | 'rollback' | 'dns' | 'take_down';
   /** Makes the plan: `createPublishPlan(targetId, 'publish')`, `createPublishRollbackPlan(runId)` or `createDomainPlan(bindingId, action)`. */
   make: () => Promise<DeploymentPlan>;
   go: (hash: string) => void;
@@ -327,7 +345,7 @@ const refusalOf = (error: unknown): unknown =>
  * start (api.ts) makes a repeated start the same run.
  */
 export async function renderPlanPanel(root: HTMLElement, panel: PlanPanel): Promise<void> {
-  const title = panel.title ?? (panel.kind === 'rollback' ? m.publish_plan_panel_rollback({ environment: envName(panel.environment) }) : m.publish_plan_panel_publish({ environment: envName(panel.environment) }));
+  const title = panel.title ?? (panel.kind === 'take_down' ? m.publish_plan_panel_take_down({ environment: envName(panel.environment) }) : panel.kind === 'rollback' ? m.publish_plan_panel_rollback({ environment: envName(panel.environment) }) : m.publish_plan_panel_publish({ environment: envName(panel.environment) }));
   const heading = h('h2', { id: 'pub-panel-title', tabindex: '-1' }, title);
   const slot = h('div', { class: 'pub-panel__plan' }, h('p', { class: 'pub-working', role: 'status' }, h('span', { class: 'pub-spinner', 'aria-hidden': 'true' }), m.publish_plan_making()));
   root.replaceChildren(h('section', { class: 'pub-panel', 'aria-labelledby': 'pub-panel-title' }, heading, slot));
@@ -355,7 +373,7 @@ export async function renderPlanPanel(root: HTMLElement, panel: PlanPanel): Prom
         notice = error instanceof Error ? error.message : String(error);
       }
     }
-    const primaryLabel = panel.primaryLabel ?? (panel.kind === 'rollback' ? m.publish_approve_rollback() : panel.environment === 'live' ? m.publish_approve_live() : m.publish_approve_test());
+    const primaryLabel = panel.primaryLabel ?? (panel.kind === 'take_down' ? m.publish_approve_take_down() : panel.kind === 'rollback' ? m.publish_approve_rollback() : panel.environment === 'live' ? m.publish_approve_live() : m.publish_approve_test());
     // Approved in this panel already: a retry (the start's answer was lost) only starts it again, and the
     // start's Idempotency-Key gives back the same run (Ruling 91c).
     let approved = false;
@@ -380,8 +398,8 @@ export async function renderPlanPanel(root: HTMLElement, panel: PlanPanel): Prom
           } catch (error) {
             const reason = refusalOf(error);
             if (reason === 'plan_changed' || reason === 'plan_expired') {
-              // A domain plan is no publish: its notice says so in its own words.
-              const dns = panel.kind === 'dns';
+              // A domain or take-down plan is no publish: its notice names none.
+              const dns = panel.kind === 'dns' || panel.kind === 'take_down';
               await show(reason === 'plan_expired' ? (dns ? m.publish_domain_plan_expired() : m.publish_wizard_plan_expired()) : (dns ? m.publish_domain_plan_changed() : m.publish_wizard_plan_changed()));
               return;
             }

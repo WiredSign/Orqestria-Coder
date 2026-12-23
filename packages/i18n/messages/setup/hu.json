@@ -218,5 +218,6 @@
   "setup_environment_pill_working": "Folyamatban",
   "setup_environment_pill_failed": "Nem sikerült",
   "setup_environment_busy": "Éppen most készül elő vagy javítás alatt van.",
-  "setup_environment_missing_no_approval": "Még nincs előkészítve. Az Orqestria akkor készíti elő, amikor egy projektnek olyan program kell, ami ezen a gépen nincs meg."
+  "setup_environment_missing_no_approval": "Még nincs előkészítve. Az Orqestria akkor készíti elő, amikor egy projektnek olyan program kell, ami ezen a gépen nincs meg.",
+  "setup_welcome_free": "Nem kell hozzá Orqestria-fiók vagy licenckulcs. A telefonos elérés és a csapatmunka külön előfizetés."
 }

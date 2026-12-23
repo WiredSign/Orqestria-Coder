@@ -8,6 +8,7 @@ import { mountDiscussion } from '../../remote-ui/src/phone/workspace';
 import type { OrqestriaClient, PhonePairingState, PhoneView, TeamMember } from '../src/client/api';
 import { h, icon } from '../src/dom';
 import { errorMessage } from './mcpClis';
+import { planPrice } from './planBadge';
 
 const POLL_MS = 2500;
 
@@ -22,8 +23,9 @@ function statusCopy(view: PhoneView): { text: string; pillClass: string } {
   if (!view.enabled) return { text: m.remote_phone_status_off(), pillClass: 'kb-pill kb-pill--gray' };
   if (view.state === 'ready') return { text: m.remote_phone_status_ready(), pillClass: 'kb-pill kb-pill--green' };
   if (view.state === 'error') {
-    const text = view.error === 'licence_ineligible' ? m.remote_phone_status_licence() : m.remote_phone_status_error();
-    return { text, pillClass: 'kb-pill kb-pill--red' };
+    // A plan that is not there is no fault: it does not look like one.
+    if (view.error === 'licence_ineligible') return { text: m.remote_phone_status_licence(), pillClass: 'kb-pill kb-pill--gray' };
+    return { text: m.remote_phone_status_error(), pillClass: 'kb-pill kb-pill--red' };
   }
   return { text: m.remote_phone_status_preparing(), pillClass: 'kb-pill kb-pill--blue' };
 }
@@ -36,7 +38,8 @@ function deviceDetails(info: PhonePairingState['info']): HTMLElement | null {
   return lines.length ? h('p', { class: 'dash-muted rm-phone-details' }, lines.join(' — ')) : null; // i18n-ignore: separators
 }
 
-export function renderPhoneCard(client: OrqestriaClient, initial: PhoneView): HTMLElement {
+/** `openPlans` shows the plans and the activation code; it calls back once a plan is active. */
+export function renderPhoneCard(client: OrqestriaClient, initial: PhoneView, openPlans?: (after: () => void) => void): HTMLElement {
   let view = initial;
   let busy = false;
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -278,10 +281,17 @@ export function renderPhoneCard(client: OrqestriaClient, initial: PhoneView): HT
           discussion = mountDiscussion(chat, command => client.workspace(command));
         }
       }
+    } else if (view.enabled && view.state === 'error' && view.error === 'licence_ineligible') {
+      body.append(h('p', { class: 'dash-muted' }, m.remote_phone_plan_text({ price: planPrice('remote') })));
+      if (openPlans) {
+        const plans = h('button', { type: 'button', class: 'cai-button cai-button--dark' }, m.remote_phone_plans());
+        plans.addEventListener('click', () => openPlans(() => void run(async () => { view = await client.setPhoneEnabled(true); })));
+        body.append(h('div', { class: 'kb-actions' }, plans));
+      }
     } else if (view.enabled && view.state === 'error') {
       body.append(h('p', { class: 'dash-muted' }, m.remote_phone_retry_hint()));
     }
-    if (view.enabled || view.devices.length) body.append(devicesList());
+    if (view.devices.length || (view.enabled && view.error !== 'licence_ineligible')) body.append(devicesList());
     schedule();
   }
 

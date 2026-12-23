@@ -50,8 +50,8 @@ describe('compileMessages', () => {
     expect(a).toBeGreaterThan(0);
     const files = readdirSync(OUTDIR, { recursive: true }).map(String);
     expect(files.filter((f) => f.includes('.tmp-'))).toEqual([]);
-    expect(readFileSync(join(OUTDIR, 'messages/common_save.js'), 'utf8')).toContain('Speichern');
-    // Two compiles of the whole catalog at once: at 2,300 messages (one file each) about 3 s on a Mac and
+    expect(readFileSync(join(OUTDIR, 'messages/de.js'), 'utf8')).toContain('Speichern');
+    // Two compiles of the whole catalog at once: at 2,300 messages (one file each then) about 3 s on a Mac and
     // 26–30 s on GitHub's Windows runner, where one compile took 14 s; at 8,600 over 90 s there. The
     // limit grows with the catalog.
   }, 300_000);

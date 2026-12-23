@@ -3,7 +3,7 @@
   "srv_remote_workspace_denied": "Du hast keinen Zugriff auf diesen Arbeitsbereich oder dieses Projekt.",
   "srv_remote_workspace_decided": "Diese Entscheidung wurde bereits erfasst.",
   "srv_remote_forbidden": "Diese Aktion ist nur direkt am Computer verfügbar.",
-  "srv_remote_licence_required": "Aktiviere eine gültige Orqestria-Lizenz, bevor du die Fernsteuerung einschaltest.",
+  "srv_remote_licence_required": "Die Fernsteuerung braucht den Tarif Remote oder Team. Aktiviere ihn zuerst.",
   "srv_remote_keystore_unavailable": "Der System-Schlüsselspeicher ist derzeit nicht erreichbar.",
   "srv_remote_device_name_invalid": "Gib einen Gerätenamen mit 1 bis 80 Zeichen ohne Steuerzeichen ein.",
   "srv_remote_unreachable": "orqestria.com ist gerade nicht erreichbar. Versuch es gleich noch einmal.",

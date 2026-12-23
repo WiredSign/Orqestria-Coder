@@ -382,6 +382,22 @@ describe('Sharing run numbers on the System page', () => {
   });
 });
 
+describe('The author link on the System page', () => {
+  it('starts on, says where it shows, and switches off', async () => {
+    const updateSettings = vi.fn(async () => info.settings);
+    const root = document.createElement('div');
+    await renderSystemPage(root, client({ updateSettings }));
+    const card = root.querySelector('.sys-author-link') as HTMLElement;
+    expect(card.textContent).toContain('public repositories');
+    const toggle = card.querySelector('input[role="switch"]') as HTMLInputElement;
+    expect(toggle.checked).toBe(true);
+    toggle.checked = false;
+    toggle.dispatchEvent(new Event('change'));
+    await tick();
+    expect(updateSettings).toHaveBeenLastCalledWith({ 'commits.linkAuthor': false });
+  });
+});
+
 describe('Reporting errors on the System page', () => {
   const reportsCard = (root: HTMLElement) => root.querySelector('section.sys-error-reports') as HTMLElement;
 

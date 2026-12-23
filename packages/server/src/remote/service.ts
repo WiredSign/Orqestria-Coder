@@ -28,6 +28,7 @@ import {
   signRemoteApiMessage,
   toBase64Url,
   utf8Decode,
+  ACCESS_GRACE_MS,
   type DeviceMux,
   type RemoteApiPurpose,
   type ServerHello,
@@ -155,6 +156,7 @@ export class RemoteControlService {
   private bridge: LocalLoopbackBridge | null = null;
   private ws: WebSocket | null = null;
   private wsOnline = false;
+  private accessConfirmedAt = 0;
   private peers = new Map<string, PeerEntry>();
   private loopTimer: ReturnType<typeof setTimeout> | null = null;
   private syncing = false;
@@ -462,7 +464,7 @@ export class RemoteControlService {
         signal: AbortSignal.timeout(15_000),
       });
     } catch {
-      throw new DomainError('conflict', m.srv_remote_unreachable());
+      throw new DomainError('conflict', m.srv_remote_unreachable(), { reason: 'account_unreachable' });
     }
     const json = res.status === 204 ? null : await res.json().catch(() => null);
     return { status: res.status, json };
@@ -474,7 +476,7 @@ export class RemoteControlService {
     const licenceText = this.d.licence.licenceText();
     const blockedStatus = state.status === 'missing' || state.status === 'ended' || state.status === 'withdrawn' || state.status === 'other_device';
     if (!licenceId || !licenceText || blockedStatus) {
-      throw new DomainError('conflict', m.srv_remote_licence_required());
+      throw new DomainError('conflict', m.srv_remote_licence_required(), { reason: 'licence_ineligible' });
     }
     return { licenceId, licenceText };
   }
@@ -613,14 +615,15 @@ export class RemoteControlService {
       }
 
       const { licenceText, licenceId } = this.assertLicenceEligible();
-      if (saved.licenceId && licenceId !== saved.licenceId && this.d.licence.state().serial !== saved.licenceId) throw new DomainError('forbidden', m.srv_remote_licence_required());
+      if (saved.licenceId && licenceId !== saved.licenceId && this.d.licence.state().serial !== saved.licenceId) throw new DomainError('forbidden', m.srv_remote_licence_required(), { reason: 'licence_ineligible' });
       if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
         const ws = this.ws;
         const grant = await this.signedPost<{ subjectId: string; plan: string }>('/api/v1/remote/access', secret, saved.subjectId, {});
         if (ws !== this.ws) return;
         if (grant.subjectId !== saved.subjectId || (grant.plan !== 'team' && grant.plan !== 'remote')) {
-          throw new DomainError('forbidden', m.srv_remote_licence_required());
+          throw new DomainError('forbidden', m.srv_remote_licence_required(), { reason: 'licence_ineligible' });
         }
+        this.accessConfirmedAt = Date.now();
         this.scheduleSync(this.d.pollMs ?? 60_000);
         return;
       }
@@ -639,6 +642,11 @@ export class RemoteControlService {
       this.openRelayWebSocket(ticketRes.wsUrl, ticketRes.ticket, secret);
       this.lastProblem = null;
     } catch (err) {
+      if (this.ws?.readyState === WebSocket.OPEN && err instanceof DomainError && err.details?.reason === 'account_unreachable'
+        && Date.now() - this.accessConfirmedAt < ACCESS_GRACE_MS) {
+        this.scheduleSync(this.d.pollMs ?? 60_000);
+        return;
+      }
       this.lastProblem = err instanceof Error ? err.message : m.srv_remote_unreachable();
       this.stopConnection();
       this.scheduleSync(Math.max(pollMs, 60_000));
@@ -655,6 +663,7 @@ export class RemoteControlService {
     ws.addEventListener('open', () => {
       if (this.ws !== ws) return;
       this.wsOnline = true;
+      this.accessConfirmedAt = Date.now();
       this.scheduleSync(this.d.pollMs ?? 60_000);
       this.lastProblem = null;
     });
@@ -930,14 +939,14 @@ export class RemoteControlService {
         signal: AbortSignal.timeout(15_000),
       });
     } catch {
-      throw new DomainError('conflict', m.srv_remote_unreachable());
+      throw new DomainError('conflict', m.srv_remote_unreachable(), { reason: 'account_unreachable' });
     }
 
     const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     if (!res.ok) {
       const message = typeof data.message === 'string' && data.message ? verbatim(data.message) : m.srv_remote_unreachable();
       const code = res.status === 404 ? 'not_found' : res.status === 403 || res.status === 401 ? 'forbidden' : 'conflict';
-      throw new DomainError(code, message);
+      throw new DomainError(code, message, res.status >= 500 || res.status === 429 ? { reason: 'account_unreachable' } : undefined);
     }
     return data as T;
   }

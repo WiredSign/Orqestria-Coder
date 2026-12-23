@@ -72,6 +72,7 @@ import { LoginSessions, type LoginSession } from './login.ts';
 import { RunLogs } from './logs.ts';
 import type { StepDecision } from './recovery.ts';
 import { canonicalJson, type RuleRefusal } from './approvals.ts';
+import { takeDownRefusal, type Offline, type TakeDownRefusal } from './takeDown.ts';
 import { analysisOf, assertNoRunUses, isObject, notFound, PUBLISH_ACTOR, PUBLISH_RUN_KINDS, targetChanged, valueList, type PublishCore } from './service/core.ts';
 import { Analyses } from './service/analysis.ts';
 import { Domains, type DomainBindingView, type DomainChecks } from './service/domains.ts';
@@ -143,8 +144,8 @@ export interface TargetView {
   account: { name: string } | null;
   secrets: Array<{ name: string; set: boolean }>;
   liveRelease: DeploymentRelease | null;
-  /** The publish or rollback run that holds the target, if any: a domain run is never it (Ruling 13). */
-  activeRun: DeploymentRun | null;
+  /** The publish, rollback or take-down run that holds the target, if any (`kind` says it is a take-down): a domain run is never it (Ruling 13). */
+  activeRun: (DeploymentRun & { kind?: 'take_down' }) | null;
   /** The publish or rollback run that started last. */
   lastRun: DeploymentRun | null;
   /** The domain run of the target that is active, else the one that started last, with the binding and what it does; null before any. */
@@ -159,6 +160,10 @@ export interface TargetView {
    * before the first release.
    */
   lastPublish: LastPublish | null;
+  /** Why the site is not online any more and since when; null while it is, and before the first publish. */
+  offline: Offline | null;
+  /** What stands in the way of taking the live site offline from here; null when nothing does. */
+  takeDownRefusal: TakeDownRefusal | null;
   /**
    * The domain the Live wizard was given (`domain.choice` "A domain I already have", then `domain.name`), shown
    * in Unicode, or null. The page offers to connect it once the app is online (M2-3); it is not a binding.
@@ -461,6 +466,11 @@ export class PublishService {
     return adapter.validateConnection(structuredClone(target));
   }
 
+  /** Whether the live site is still at the provider; the page asks in the background. */
+  async presence(targetId: string): Promise<{ offline: Offline | null }> {
+    return { offline: await this.engine.checkPresence(this.target(targetId).id) };
+  }
+
   async createPlan(targetId: string, kind: PlanKind, actor: string, sha?: string): Promise<PlanView> {
     return this.planView(await this.engine.createPlan(this.target(targetId).id, kind, actor, sha));
   }
@@ -724,6 +734,7 @@ export class PublishService {
     const team = isObject(target.accountRef) ? target.accountRef['teamName'] : undefined;
     const name = typeof team === 'string' ? team : isObject(target.accountRef) ? target.accountRef['name'] : undefined;
     const liveRelease = this.store.liveRelease(target.id);
+    const takingDown = this.store.activeRunFor(target.id, ['take_down']);
     return {
       id: target.id,
       environment: target.environment,
@@ -733,7 +744,7 @@ export class PublishService {
       account: typeof name === 'string' ? { name } : null,
       secrets: valueList(target, analysisOf(this.core, target)),
       liveRelease,
-      activeRun: this.store.activeRunFor(target.id, PUBLISH_RUN_KINDS),
+      activeRun: this.store.activeRunFor(target.id, PUBLISH_RUN_KINDS) ?? (takingDown && { ...takingDown, kind: 'take_down' }),
       lastRun: this.store.latestRun(target.id, PUBLISH_RUN_KINDS),
       domainRun: this.domainRunOf(target),
       rollback,
@@ -741,6 +752,8 @@ export class PublishService {
       region: target.region,
       lastPublish: liveRelease === null ? null : this.lastPublish(liveRelease),
       domainName: domainNameOf(target),
+      offline: this.engine.offlineOf(target.id),
+      takeDownRefusal: takeDownRefusal(this.store, adapter, target),
     };
   }
 

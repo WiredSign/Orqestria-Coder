@@ -760,3 +760,27 @@ describe('Stop Safely and a Live upload (Ruling 98)', () => {
     expect(noticeText('stop_too_late_rollback')).not.toContain('Roll Back');
   });
 });
+
+describe('a take-down run', () => {
+  const run = (over: Partial<Run> = {}) => aRunView({ kind: 'take_down', releaseId: null, steps: [aStep(), aStep({ key: 'vercel.take_down', kind: 'settings', effect: 'destructive', position: 1 })], ...over });
+
+  it('is never worded as a publish', async () => {
+    const w = mount(run(), { publishPlan: vi.fn(async () => aPlan({ kind: 'take_down' })) });
+    await w.show();
+    expect(w.el.querySelector('#pub-run-title')?.textContent).toBe(m.publish_plan_panel_take_down({ environment: m.publish_env_live() }));
+    expect(w.el.querySelector('.pub-state')?.textContent).toBe(m.publish_domain_run_state_succeeded());
+    expect(w.el.querySelector('.pub-run__version')).toBeNull();
+    expect(w.el.textContent).toContain(m.publish_take_down_done());
+    w.view.hide();
+  });
+
+  it('Try Again plans the take-down again', async () => {
+    const failed = aStep({ key: 'vercel.take_down', kind: 'settings', effect: 'destructive', state: 'failed', error: { reason: 'network' } });
+    const w = mount(run({ state: 'failed', steps: [failed] }), { publishPlan: vi.fn(async () => aPlan({ kind: 'take_down' })), createPublishPlan: vi.fn(async () => aPlan({ kind: 'take_down' })) });
+    await w.show();
+    w.button(reasonText('network').action.label)!.click();
+    await settle();
+    expect(w.client.createPublishPlan).toHaveBeenCalledWith('target-live', 'take_down');
+    w.view.hide();
+  });
+});

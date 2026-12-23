@@ -83,7 +83,7 @@ export function createBrowserView(client: Client): PhoneBrowserView {
         note.textContent = '';
       } else {
         expand.hidden = true;
-        note.textContent = shot.loading ? m.shell_browser_preview_loading() : m.shell_browser_preview_unavailable();
+        note.textContent = shot.starting ? m.shell_browser_preview_starting() : shot.loading ? m.shell_browser_preview_loading() : m.shell_browser_preview_unavailable();
       }
     } catch {
       if (id !== selected) return;

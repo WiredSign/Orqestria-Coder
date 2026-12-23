@@ -200,6 +200,7 @@
   "srv_work_golive_reason_live_failed": "The publish to Live did not go through.",
   "srv_work_golive_refusal_blocked": "It needs a value that is not set yet.",
   "srv_work_golive_refusal_no_rule": "Automatic publishing is not switched on for this environment.",
+  "srv_work_golive_refusal_offline": "The site is offline: putting it back online is always your decision.",
   "srv_work_golive_refusal_first_live": "The first publish to Live is always yours.",
   "srv_work_golive_refusal_new_warning": "The plan has something new for you to look at.",
   "srv_work_golive_refusal_cost": "It would cost more per month.",

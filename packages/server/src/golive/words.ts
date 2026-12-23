@@ -18,6 +18,7 @@ const REFUSALS: Record<RuleRefusal, () => string> = {
   other_target: m.srv_work_golive_refusal_no_rule,
   not_publish: m.srv_work_golive_refusal_no_rule,
   first_live: m.srv_work_golive_refusal_first_live,
+  offline: m.srv_work_golive_refusal_offline,
   new_warning: m.srv_work_golive_refusal_new_warning,
   paid: m.srv_work_golive_refusal_cost,
   cost: m.srv_work_golive_refusal_cost,

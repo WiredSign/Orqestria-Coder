@@ -202,6 +202,9 @@ describe('GitAttribution', () => {
     // A checkpoint from before the rename was made by CodersAI.
     const older = { ...synthetic('Implementation: Feature (attempt 1)', item.id), author: 'CodersAI', authorEmail: 'codersai@localhost' };
     expect(attribution.commits(project.id, [older])[older.sha]).toMatchObject({ kind: 'checkpoint' });
+    // One with the local address: from before the author link, or with the link off.
+    const local = { ...older, author: 'Orqestria', authorEmail: 'orqestria@localhost' };
+    expect(attribution.commits(project.id, [local])[local.sha]).toMatchObject({ kind: 'checkpoint' });
   });
 
   it('card() adds chat tokens of the chat task that produced the item', async () => {

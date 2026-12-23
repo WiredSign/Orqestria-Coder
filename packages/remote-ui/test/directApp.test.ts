@@ -263,6 +263,17 @@ describe('mountRemoteApp with a ready client', () => {
     expect(root.querySelector('.rui-m-browser__pill')!.textContent).toContain(m.shell_app_preview_title());
   });
 
+  it('says the app is starting while the browser has no page yet', async () => {
+    const root = document.createElement('div');
+    const c = client({ browserSessions: vi.fn(async () => [{ id: 's1', agentName: 'Mira', title: 'Check' }]), browserPreview: vi.fn(async () => ({ image: '', loading: true, starting: true })) });
+    const handle = await mountRemoteApp(root, { client: c, deviceName: 'Orqestria', platform: 'phone' });
+    await tick(); await tick();
+    root.querySelector<HTMLButtonElement>('.rui-m-browser__pill')!.click();
+    await tick(); await tick();
+    expect(root.querySelector('.rui-m-browser__note')!.textContent).toBe(m.shell_browser_preview_starting());
+    handle.destroy();
+  });
+
   it('shows no browser card while no agent uses a browser', async () => {
     const root = document.createElement('div');
     const c = client({ browserSessions: vi.fn(async () => []), browserPreview: vi.fn() });

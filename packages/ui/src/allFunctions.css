@@ -1,5 +1,5 @@
 .cai-sidebar .cai-nav [hidden] { display: none; }
-.cai-sidebar-footer { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 18px 20px; border-top: 1px solid var(--cai-border, #e8ebf0); }
+.cai-sidebar-footer { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 14px 20px 18px; flex-wrap: wrap; border-top: 1px solid var(--cai-border, #e8ebf0); }
 .cai-all-functions, .cai-power { display: flex; align-items: center; justify-content: center; gap: 12px; border: 0; background: transparent; font: inherit; cursor: pointer; min-height: 44px; border-radius: 10px; }
 .cai-all-functions { flex: 1; justify-content: flex-start; color: var(--cai-text-muted, #7b8496); text-align: left; }
 .cai-all-functions .bx { font-size: 18px; flex-shrink: 0; }
@@ -24,6 +24,8 @@
 .cai-app[data-sidebar-size="sm"] .cai-sidebar-footer { flex-direction: column; padding: 10px 6px; }
 .cai-app[data-sidebar-size="sm"] .cai-all-functions span { display: none; }
 .cai-app[data-sidebar-size="sm"] .cai-all-functions { justify-content: center; width: 44px; }
+.cai-app[data-sidebar-size="sm"] .cai-plan-badge { flex: none; width: 36px; height: 36px; padding: 0; }
+.cai-app[data-sidebar-size="sm"] .cai-plan-badge span { display: none; }
 .cai-functions { width: min(1000px, calc(100vw - 40px)); max-height: calc(100dvh - 64px); overflow-y: auto; padding: 32px; color: #253044; background: #fff; border: 1px solid #e8e9ef; border-radius: 24px; box-shadow: 0 24px 80px #17203330; }
 .cai-functions::backdrop { background: #edf0f58f; backdrop-filter: blur(5px); }
 .cai-functions header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
@@ -42,3 +44,10 @@
 .cai-functions [hidden] { display: none; }
 .cai-functions__empty { padding: 20px 0; color: #74849c; }
 @media (max-width: 700px) { .cai-functions { padding: 22px; border-radius: 18px; } .cai-functions__grid { grid-template-columns: 1fr; gap: 22px; } }
+/* The free community edition (app/planBadge.ts): the sidebar's badge, the welcome step and the Licence card. */
+.cai-plan-pill { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 4px 12px; border: 1px solid #fcd34d; border-radius: 999px; background: #fef3c7; color: #92400e; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.4; }
+.cai-plan-pill[hidden] { display: none; }
+.cai-plan-badge { flex: 1 0 100%; box-sizing: border-box; min-height: 32px; cursor: pointer; }
+.cai-plan-badge .bx { font-size: 15px; }
+.cai-plan-badge:hover { background: #fde68a; }
+.cai-plan-badge:focus-visible { outline: 2px solid #92400e; outline-offset: 2px; }

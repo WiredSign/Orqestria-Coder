@@ -12,7 +12,8 @@ import { CHECK_TIME_LIMIT_MS, destructiveDatabaseCommand, testEnv } from '../tes
 import { type MetricGoal, metricReport, readMetric, runMetricLoop } from '../workflow/metricLoop.ts';
 import type { ResolvedStep } from '../workflow/steps.ts';
 import type { WorkItem } from '../workItems.ts';
-import { COMMIT_IDENTITY, type Worktree } from '../worktrees.ts';
+import { commitIdentity } from '../commitIdentity.ts';
+import type { Worktree } from '../worktrees.ts';
 import { executeWithFallback } from './execution.ts';
 
 /**
@@ -31,7 +32,7 @@ export async function executeLeadWithMetricLoop(o: Orchestrator,
   // The run's own files (.orqestria: the knowledge laid out for the lead) are never committed, as in a checkpoint.
   const commit = async (actor: string, message: string): Promise<void> => {
     await git(dir, [...noHooksConfig(home), 'add', '--all', '--', '.', ':(exclude).orqestria']);
-    await git(dir, [...COMMIT_IDENTITY, ...safeCommitConfig(home), 'commit', '--quiet', '--no-verify', '-m', message,
+    await git(dir, [...commitIdentity(o.d.db), ...safeCommitConfig(home), 'commit', '--quiet', '--no-verify', '-m', message,
       '-m', `Orqestria-Work-Item: ${item.id}\nOrqestria-Actor: ${actor}`]); // a failed commit throws: a later revert must not lose a kept try
   };
   const changed = async (): Promise<string[]> => {

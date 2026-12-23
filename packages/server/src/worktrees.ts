@@ -18,6 +18,7 @@ import { lstat, mkdir, readdir, readFile, realpath, rename, rm, rmdir, stat } fr
 import { dirname, join } from 'node:path';
 import { m, type LocalizedString } from '@orqestria/i18n';
 import { samePath } from '@orqestria/providers';
+import { commitIdentity } from './commitIdentity.ts';
 import { PRESERVED_FOLDER, type RuntimeConfig } from './config.ts';
 import { now, transaction, type Db } from './db.ts';
 import { DomainError } from './errors.ts';
@@ -56,11 +57,11 @@ async function supersededMerge(repoPath: string, sha: string, tip: string, dataD
  * Merges one dependency branch (no fast-forward). On a conflict the merge stays in progress.
  * `--no-log` keeps the trailers the message's last lines, where the Git page reads them.
  */
-async function mergeDependency(path: string, ref: string, workItemId: string, dataDir: string): Promise<{ files: string[] | null }> {
+async function mergeDependency(db: Db, path: string, ref: string, workItemId: string, dataDir: string): Promise<{ files: string[] | null }> {
   // A branch wins over a tag of the same name, which bare `git merge main` would take.
   const branch = (await git(path, ['show-ref', '--verify', '--quiet', `refs/heads/${ref}`], { allowFailure: true })).exitCode === 0;
   // The runtime's own identity, no repository hooks, no signing prompts.
-  const merge = await git(path, [...COMMIT_IDENTITY, ...safeCommitConfig(dataDir), 'merge', '--no-ff', '--no-log', '--no-edit', '-m', `Bring in dependency ${ref}\n\nOrqestria-Work-Item: ${workItemId}\nOrqestria-Actor: orchestrator`, branch ? `refs/heads/${ref}` : ref], { allowFailure: true });
+  const merge = await git(path, [...commitIdentity(db), ...safeCommitConfig(dataDir), 'merge', '--no-ff', '--no-log', '--no-edit', '-m', `Bring in dependency ${ref}\n\nOrqestria-Work-Item: ${workItemId}\nOrqestria-Actor: orchestrator`, branch ? `refs/heads/${ref}` : ref], { allowFailure: true });
   if (merge.exitCode === 0) return { files: null };
   const files = parseStatus((await git(path, ['status', '--porcelain=v1', '-z'], { allowFailure: true })).stdout)
     .filter((c) => c.status.includes('U') || c.status === 'AA' || c.status === 'DD')
@@ -131,7 +132,6 @@ function designPathspec(copies: DesignCopyRow[], leftovers: Iterable<string> = [
     ...[...leftovers].map(path => `:(top,literal,exclude)${path}`)];
 }
 
-export const COMMIT_IDENTITY = ['-c', 'user.name=Orqestria', '-c', 'user.email=orqestria@localhost'];
 /** No repository hooks, no signing prompts for orchestrator commits and for a person's commit from the Git page. */
 export const SAFE_COMMIT_CONFIG = ['-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false'];
 
@@ -202,7 +202,7 @@ export class WorktreeManager {
         const mergeState: MergeState = { inProgress: null, pending: [], merged: [] };
         const refs = options.mergeRefs ?? [];
         for (const [index, ref] of refs.entries()) {
-          const outcome = await mergeDependency(path, ref, item.id, this.config.home);
+          const outcome = await mergeDependency(this.db, path, ref, item.id, this.config.home);
           if (outcome.files) {
             const files = outcome.files;
             if (options.keepConflicts && files.length) {
@@ -392,7 +392,7 @@ export class WorktreeManager {
       if (state.inProgress) return state.inProgress;
       while (state.pending.length) {
         const ref = state.pending.shift()!;
-        const outcome = await mergeDependency(worktree.path, ref, worktree.workItemId, this.config.home);
+        const outcome = await mergeDependency(this.db, worktree.path, ref, worktree.workItemId, this.config.home);
         if (outcome.files && !outcome.files.length) {
           await git(worktree.path, [...noHooksConfig(this.config.home), 'merge', '--abort'], { allowFailure: true });
           throw new DomainError('git_error', m.srv_core_merge_failed_no_conflict({ ref }), { ref });
@@ -546,7 +546,7 @@ export class WorktreeManager {
       const amendMerge = !merging && this.get(id).mergeState.inProgress !== null
         && (await gitText(worktree.path, ['rev-list', '--parents', '-n', '1', 'HEAD'])).trim().split(' ').length > 2;
       await git(worktree.path, [
-        ...COMMIT_IDENTITY,
+        ...commitIdentity(this.db),
         ...safeCommitConfig(this.config.home),
         'commit', '--quiet', '--no-verify', ...(amendMerge ? ['--amend'] : []),
         '-m', message,

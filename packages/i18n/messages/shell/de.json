@@ -173,6 +173,7 @@
   "shell_browser_preview_hide": "Browser-Vorschau ausblenden",
   "shell_browser_preview_image": "Browser-Vorschau: {title}",
   "shell_browser_preview_loading": "Vorschau wird geladen…",
+  "shell_browser_preview_starting": "Die App startet. Das kann ein paar Minuten dauern.",
   "shell_browser_preview_open": "Browser öffnen: {title}",
   "shell_browser_preview_open_failed": "Der Browser konnte nicht geöffnet werden.",
   "shell_browser_preview_unavailable": "Vorschau nicht verfügbar",

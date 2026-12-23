@@ -41,8 +41,8 @@ export interface Check { code: string; ok: boolean; params?: Params }
 /** One item of the project summary (analysis/detect.ts summaryCodes). */
 export interface SummaryCode { code: string; params?: Record<string, string> }
 
-/** The states of an environment's card on the overview page (design §9.2), and Ready: set up, never published (Ruling 91f). */
-export type CardState = 'live' | 'updating' | 'needs_attention' | 'ready' | 'not_set_up';
+/** The states of an environment's card on the overview page (design §9.2), Ready: set up, never published (Ruling 91f), and Offline: taken down, or deleted at the provider. */
+export type CardState = 'live' | 'updating' | 'needs_attention' | 'offline' | 'ready' | 'not_set_up';
 
 /** The entry of a table by a code from outside, or undefined: an inherited name (`constructor`) is no entry. */
 function pick<T>(table: Readonly<Record<string, T>>, key: unknown): T | undefined {
@@ -473,6 +473,15 @@ const NOTICES: Record<string, (params: Params) => string> = {
   stop_too_late: () => m.publish_notice_stop_too_late(),
   stop_too_late_test: () => m.publish_notice_stop_too_late_test(),
   stop_too_late_rollback: () => m.publish_notice_stop_too_late_rollback(),
+  stop_too_late_take_down: () => m.publish_notice_stop_too_late_take_down(),
+  take_down_nothing_live: () => m.publish_notice_take_down_nothing_live(),
+  take_down_unsupported: () => m.publish_notice_take_down_unsupported(),
+  take_down_with_live: () => m.publish_notice_take_down_with_live(),
+  take_down_not_created: () => m.publish_notice_take_down_not_created(),
+  take_down_permanent: () => m.publish_notice_take_down_permanent(),
+  take_down_test_too: () => m.publish_notice_take_down_test_too(),
+  take_down_domains: (params) => m.publish_notice_take_down_domains({ names: word(params, 'names') }),
+  take_down_address_answers: () => m.publish_notice_take_down_address_answers(),
   plan_kind_unsupported: () => m.publish_notice_plan_kind_unsupported(),
   provider_check_failed: (params) => {
     const reason = reasonText(params.reason as ErrorReason, {}).text;
@@ -597,6 +606,8 @@ const RESOURCES: Record<string, (name: string) => string> = {
   'ssh_runtime:change': (name) => m.publish_ssh_resource_runtime({ name }),
   'ssh_application:create': (name) => m.publish_ssh_resource_application({ name }),
   'ssh_application:change': (name) => m.publish_ssh_resource_application({ name }),
+  'ssh_application:remove': (name) => m.publish_ssh_resource_application_remove({ name }),
+  'vercel_project:remove': (name) => m.publish_resource_vercel_project_remove({ name }),
   'vercel_project:create': (name) => m.publish_resource_vercel_project_create({ name }),
   'vercel_env:change': (name) => m.publish_resource_vercel_env_change({ name }),
   'vercel_deployment:create': (name) => m.publish_resource_vercel_upload_create({ name }),
@@ -720,6 +731,7 @@ const STEP_KEYS: Record<string, () => string> = {
   'ssh.release': () => m.publish_ssh_step_release(),
   'ssh.verify': () => m.publish_ssh_step_verify(),
   'ssh.rollback': () => m.publish_ssh_step_rollback(),
+  'ssh.take_down': () => m.publish_ssh_step_take_down(),
   'ssh.operation': () => m.publish_ssh_step_operation(),
   'ssh.operation_verify': () => m.publish_ssh_step_setup_verify(),
   'vercel.preflight': m.publish_step_vercel_preflight,
@@ -736,6 +748,7 @@ const STEP_KEYS: Record<string, () => string> = {
   'vercel.domain_records': m.publish_step_vercel_domain_records,
   'vercel.dns_apply': m.publish_step_vercel_dns_apply,
   'vercel.domain_detach': m.publish_step_vercel_domain_detach,
+  'vercel.take_down': m.publish_step_vercel_take_down,
 };
 const STEP_KINDS: Record<StepKind, () => string> = {
   preflight: m.publish_step_kind_preflight,
@@ -761,6 +774,7 @@ const CARD_STATES: Record<CardState, () => string> = {
   live: m.publish_state_live,
   updating: m.publish_state_updating,
   needs_attention: m.publish_state_needs_attention,
+  offline: m.publish_state_offline,
   ready: m.publish_state_ready,
   not_set_up: m.publish_state_not_set_up,
 };

@@ -115,11 +115,13 @@ html.setup-open .cai-app { display: none; }
 .setup-welcome h1 { font: 600 40px/1.08 var(--setup-font-display); letter-spacing: -0.025em; margin: 0 0 14px; outline: none; }
 .setup-welcome__text { font-size: 17px; line-height: 1.47; color: var(--setup-secondary); margin: 0 auto; max-width: 430px; }
 .setup-welcome__works { font-size: 13px; color: var(--setup-tertiary); margin: 16px 0 0; }
+.setup-welcome__edition { margin-top: 22px; }
+.setup-welcome__edition p { max-width: 430px; margin: 8px auto 0; font-size: 13px; line-height: 1.45; color: var(--setup-secondary); }
 .setup-welcome__go { margin-top: 38px; }
 .setup-welcome__later { margin-top: 16px; font-size: 14px; }
 .setup-pane--intro .setup-logo { animation: setup-logo-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .setup-pane--intro h1 { animation: setup-rise 0.7s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.setup-pane--intro .setup-welcome__text, .setup-pane--intro .setup-welcome__works { animation: setup-rise 0.7s 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.setup-pane--intro .setup-welcome__text, .setup-pane--intro .setup-welcome__works, .setup-pane--intro .setup-welcome__edition { animation: setup-rise 0.7s 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .setup-pane--intro .setup-welcome__go, .setup-pane--intro .setup-welcome__later { animation: setup-rise 0.7s 0.52s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes setup-logo-in { from { opacity: 0; transform: scale(0.86); } }
 @keyframes setup-rise { from { opacity: 0; transform: translateY(8px); } }

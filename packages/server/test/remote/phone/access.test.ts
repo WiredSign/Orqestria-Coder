@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EventStore } from '../../../src/events.ts';
 import { DomainError } from '../../../src/errors.ts';
-import { verbatim } from '@orqestria/i18n';
+import { m, verbatim } from '@orqestria/i18n';
 import { PhoneAccess, type PhoneAccessOptions } from '../../../src/remote/phone/access.ts';
 import { appLabel, type PhoneApp } from '../../../src/remote/phone/gateway.ts';
 import { HostClientError } from '../../../src/remote/phone/hostClient.ts';
@@ -51,14 +51,14 @@ function fakes(cert = FRESH) {
   return { calls, obtained, hostClient, obtain, tunnel };
 }
 
-function make(o: { dir?: string; db?: ReturnType<typeof openPhoneDb>; f?: ReturnType<typeof fakes>; apps?: () => PhoneApp[]; env?: NodeJS.ProcessEnv; upstream?: PhoneAccessOptions['upstream'] } = {}) {
+function make(o: { dir?: string; db?: ReturnType<typeof openPhoneDb>; f?: ReturnType<typeof fakes>; apps?: () => PhoneApp[]; env?: NodeJS.ProcessEnv; upstream?: PhoneAccessOptions['upstream']; now?: () => Date } = {}) {
   const dir = o.dir ?? mkdtempSync(join(tmpdir(), 'phone-access-'));
   if (!o.dir) cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   const db = o.db ?? openPhoneDb();
   const f = o.f ?? fakes();
   const file = join(dir, 'phone-access.json');
   const r = new PhoneAccess({
-    file, db: () => db, now: () => new Date(),
+    file, db: () => db, now: o.now ?? (() => new Date()),
     team: { events: new EventStore(db), owner: () => 'Owner A', createTask: () => 'item-1' },
     accountCall: async () => { throw new Error('the account must not be called'); },
     upstream: o.upstream ?? (() => null), phoneUiDir: () => join(dir, 'phone'), uiDir: () => join(dir, 'ui'),
@@ -115,6 +115,14 @@ describe.skipIf(!ok)('phone access', () => {
     expect(b.f.calls).toEqual([`tunnel:${HOST}:rt:orqestria.com:8444`]);
   });
 
+  it('says that a plan is missing when this computer has none, instead of a passing fault', async () => {
+    const { r, f } = make();
+    Object.assign(f.hostClient, { register: async () => { throw new DomainError('conflict', m.srv_remote_licence_required(), { reason: 'licence_ineligible' }); } });
+    await r.setEnabled(true);
+    await ready(r);
+    expect(r.status()).toMatchObject({ enabled: true, state: 'error', error: 'licence_ineligible' });
+  });
+
   it('refuses a cached host after revocation and closes an existing tunnel when its lease fails', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const a = make();
@@ -132,6 +140,41 @@ describe.skipIf(!ok)('phone access', () => {
     await vi.advanceTimersByTimeAsync(10);
     expect(b.r.status()).toMatchObject({ state: 'error', tunnel: null, error: 'unauthenticated' });
     expect(b.f.calls).toEqual([]);
+  });
+
+  it('keeps a confirmed tunnel for ten minutes while the account cannot answer, then closes it', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    let at = Date.now();
+    const pass = async (ms: number) => { at += ms; await vi.advanceTimersByTimeAsync(ms); };
+    const { r, f } = make({ now: () => new Date(at) });
+    f.hostClient.check.mockResolvedValue('host-1');
+    await r.setEnabled(true);
+    await vi.advanceTimersByTimeAsync(10);
+    f.hostClient.check.mockRejectedValue(new HostClientError('unavailable'));
+    for (let i = 0; i < 4; i++) await pass(60_000);
+    f.hostClient.check.mockRejectedValue(new DomainError('conflict', m.srv_remote_unreachable(), { reason: 'account_unreachable' }));
+    for (let i = 0; i < 4; i++) await pass(60_000);
+    expect(r.status()).toMatchObject({ state: 'ready', tunnel: 'connected', error: null });
+    expect(r.teamAvailable).toBe(true);
+    for (let i = 0; i < 3; i++) await pass(60_000);
+    expect(r.status()).toMatchObject({ state: 'error', tunnel: null, error: 'unavailable' });
+  });
+
+  it('lets the tunnel reconnect during a short account outage, but not after a refusal', async () => {
+    const f = fakes();
+    let reconnect!: () => Promise<void>;
+    const { r } = make({ f: { ...f, tunnel: ((o: { beforeReconnect: () => Promise<void> }) => {
+      reconnect = o.beforeReconnect;
+      return { stop: async () => {}, state: () => 'connected' as const };
+    }) as unknown as PhoneAccessOptions['tunnel'] } });
+    await r.setEnabled(true);
+    await ready(r);
+    f.hostClient.check.mockRejectedValue(new HostClientError('unavailable'));
+    await expect(reconnect()).resolves.toBeUndefined();
+    f.hostClient.check.mockRejectedValue(new HostClientError('licence_ineligible'));
+    await expect(reconnect()).rejects.toThrow('licence_ineligible');
+    f.hostClient.check.mockRejectedValue(new HostClientError('unavailable'));
+    await expect(reconnect()).rejects.toThrow('unavailable');
   });
 
   it('one host shares a project with four people, keeps attribution and revokes live sessions', async () => {

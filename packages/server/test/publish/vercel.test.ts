@@ -1456,3 +1456,104 @@ describe('the Vercel project id of a target (Ruling 99, M5)', () => {
     expect(w.store.target(w.target.id)?.remoteResourceId).toBe(PRJ);
   });
 });
+
+// ------------------------------------------------------------ taking a site offline
+
+describe('taking a site offline', () => {
+  const BY_ID = ['api', `/v9/projects/${PRJ}`];
+  const HERE = out('hand-api-project-unlinked.stdout.txt');
+  const GONE: FakeResponse = { stderrText: 'Error: Project not found (404)\n', exitCode: 1 };
+  const REMOVE = rule(['project', 'rm'], undefined, 'project-delete-ok.stderr.txt');
+  const INPUT = { projectName: PROJECT, accountId: TEAM, project: 'existing', projectId: PRJ, url: PROD_URL };
+  const down = (over: Partial<DeploymentStep> = {}) => aStep('vercel.take_down', 'settings', INPUT, { effect: 'destructive', ...over });
+  const adapterOf = (fetch: typeof globalThis.fetch = noNetwork) => new VercelAdapter({ tools: makeTools(), fetch, pollMs: 1 });
+  const release = { id: 'rel-1', targetId: 'target-1', runId: 'run-1', revision: REVISION.sha, providerReleaseId: DPL, url: PROD_URL, state: 'live' as const, createdAt: AT };
+  const planOfKind = (target = aTarget('live')) => adapterOf().plan({ target, analysis: anAnalysis(), revision: REVISION, kind: 'take_down', release });
+
+  it('names the project it deletes, by the stored id, and costs nothing', async () => {
+    kit.setRules([VERSION, WHOAMI, sequence(BY_ID, HERE)]);
+    const draft = await planOfKind();
+    expect(draft.blockers).toEqual([]);
+    expect(draft.cost).toEqual([]);
+    expect(draft.resourceDiff).toEqual([{ action: 'remove', item: 'vercel_project', name: PROJECT, paid: false }]);
+    expect(draft.steps.map(({ key, effect, retry }) => [key, effect, retry])).toEqual([['vercel.preflight', 'none', 'safe'], ['vercel.take_down', 'destructive', 'reconcile']]);
+    expect(draft.steps[1]!.input).toEqual(INPUT);
+  });
+
+  it('plans nothing for another account', async () => {
+    kit.setRules([VERSION, WHOAMI, sequence(BY_ID, HERE)]);
+    const draft = await planOfKind(aTarget('live', { accountRef: { id: 'team_other', name: 'Other' } }));
+    expect(draft).toMatchObject({ steps: [], blockers: [{ code: 'vercel_other_account' }] });
+  });
+
+  it('deletes the project and waits until its address stops answering', async () => {
+    kit.setRules([VERSION, WHOAMI, sequence(BY_ID, HERE, GONE), REMOVE]);
+    const answers = [200, 404];
+    const played = contextFor(down());
+    expect(await adapterOf(async () => new Response('', { status: answers.shift() ?? 404 })).applyStep(played.ctx)).toMatchObject({ state: 'succeeded' });
+    expect(kit.callsOf('project').map((call) => call.argv)).toEqual([['project', 'rm', PROJECT, '--yes', ...tail()]]);
+    expect(answers).toEqual([]);
+    expect(played.checkpoints.at(-1)).toEqual({ addressAnswers: false });
+  });
+
+  it('says so when the address keeps answering, without failing what is done', async () => {
+    kit.setRules([VERSION, WHOAMI, sequence(BY_ID, HERE, GONE), REMOVE]);
+    const played = contextFor(down());
+    expect(await adapterOf(async () => new Response('cached')).applyStep(played.ctx)).toMatchObject({ state: 'succeeded' });
+    expect(played.checkpoints.at(-1)).toEqual({ addressAnswers: true });
+  });
+
+  it('from the publish that made the project to a site that is down and can be published again', async () => {
+    const empty = out('hand-project-list-json-empty.stdout.txt');
+    const created = sequence(['project', 'list'], empty, empty, empty, out('hand-project-list-json-with-production.stdout.txt'));
+    kit.setRules([VERSION, WHOAMI, created, rule(['project', 'create'], undefined, 'project-add-new-ok.stderr.txt'), API_PROTECTED, DEPLOY, inspect(DPL, READY), inspect(PROD_HOST, PROD_NEW),
+      // The plan and the take-down's step find the project by its id; after the delete it is gone.
+      sequence(BY_ID, HERE, HERE, GONE), REMOVE]);
+    let down = false;
+    const up = appServing(DPL).fetch;
+    const w = await world('live', { remoteResourceId: null, fetch: (async (...args: Parameters<typeof fetch>) => (down ? new Response('', { status: 404 }) : up(...args))) as typeof fetch });
+    expect((await publish(w)).done.state).toBe('succeeded');
+
+    down = true;
+    const { plan, done } = await publish(w, 'take_down');
+    expect(plan.warnings).toEqual([{ code: 'take_down_permanent' }]);
+    expect(done).toMatchObject({ state: 'succeeded', notices: [] });
+    expect(argvOf('project').filter((argv) => argv[1] === 'rm')).toHaveLength(1);
+    expect(w.store.liveRelease(w.target.id)).toBeNull();
+    expect(w.store.target(w.target.id)?.remoteResourceId).toBeNull();
+
+    kit.setRules([VERSION, WHOAMI, rule(['project', 'list'], 'hand-project-list-json-empty.stdout.txt'), API_PROTECTED]);
+    const again = await planOf(w);
+    expect(again.blockers).toEqual([]);
+    expect(again.steps.map((step) => step.key)).toContain('vercel.project');
+  });
+
+  it('never deletes a project whose name or account is not the planned one', async () => {
+    kit.setRules([VERSION, WHOAMI, sequence(BY_ID, { stdoutText: JSON.stringify({ id: PRJ, name: 'renamed' }) }), REMOVE]);
+    expect(failure(await adapterOf().applyStep(contextFor(down()).ctx)).error.reason).toBe('plan_changed');
+    expect(failure(await adapterOf().applyStep(contextFor(aStep('vercel.take_down', 'settings', { ...INPUT, accountId: 'team_other' })).ctx)).error.reason).toBe('login_expired');
+    expect(kit.callsOf('project')).toEqual([]);
+  });
+
+  it('a take-down whose answer was lost is done once the project is gone', async () => {
+    kit.setRules([VERSION, WHOAMI, sequence(BY_ID, GONE), REMOVE]);
+    const lost = down({ providerOperationId: PRJ });
+    const adapter = adapterOf(async () => new Response('', { status: 404 }));
+    expect(await adapter.inspectOperation(aTarget('live'), lost)).toBe('succeeded');
+    expect(await adapter.applyStep(contextFor(lost).ctx)).toMatchObject({ state: 'succeeded' });
+    expect(kit.callsOf('project')).toEqual([]);
+  });
+
+  it('tells a deleted project, a deleted version and an unclear answer apart', async () => {
+    const found = (rules: FakeRule[], target = aTarget('live')) => {
+      kit.setRules([VERSION, WHOAMI, ...rules]);
+      return adapterOf().presence(target, release);
+    };
+    expect(await found([sequence(BY_ID, GONE)])).toBe('gone');
+    expect(await found([sequence(BY_ID, HERE), inspect(DPL, READY)])).toBe('present');
+    expect(await found([sequence(BY_ID, HERE), inspect(DPL, NOT_FOUND), inspect(PROD_HOST, NOT_FOUND)])).toBe('version_gone');
+    expect(await found([sequence(BY_ID, HERE), inspect(DPL, NOT_FOUND), inspect(PROD_HOST, PROD_NEW)])).toBe('present');
+    expect(await found([sequence(BY_ID, { stderrText: 'Error: Forbidden (403)\n', exitCode: 1 })])).toBe('unknown');
+    expect(await found([sequence(BY_ID, GONE)], aTarget('live', { accountRef: { id: 'team_other', name: 'Other' } }))).toBe('unknown');
+  });
+});

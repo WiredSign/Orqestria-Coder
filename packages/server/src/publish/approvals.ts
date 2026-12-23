@@ -148,10 +148,10 @@ export interface RuleCheck {
 /**
  * Why a standing rule does not cover a plan, the first reason in ruleCovers' order, or null when it
  * covers it. `blocked` (the plan has a blocker) and `no_rule` (the target has no rule that stands) are
- * the engine's to say (whyNotCovered): this function is given one rule and a plan that could start.
+ * the engine's to say, as is `offline` (the site was taken down or is gone: publishing it again is the person's) (whyNotCovered): this function is given one rule and a plan that could start.
  */
 export type RuleRefusal = 'revoked' | 'expired' | 'other_target' | 'not_publish' | 'first_live' | 'new_warning' | 'paid' | 'dns' | 'destructive'
-  | 'cost' | 'test_first' | 'blocked' | 'no_rule';
+  | 'cost' | 'test_first' | 'blocked' | 'no_rule' | 'offline';
 
 export function ruleRefusal(input: RuleCheck): RuleRefusal | null {
   const { rule, plan, isFirstLiveRun, succeededOnTest, costDelta, seenWarnings, now } = input;

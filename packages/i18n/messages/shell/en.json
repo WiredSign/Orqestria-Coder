@@ -187,6 +187,7 @@
   "shell_browser_preview_hide": "Hide browser preview",
   "shell_browser_preview_image": "Browser preview: {title}",
   "shell_browser_preview_loading": "Loading preview…",
+  "shell_browser_preview_starting": "The app is starting. This can take a few minutes.",
   "shell_browser_preview_open": "Open browser: {title}",
   "shell_browser_preview_open_failed": "The browser could not be opened.",
   "shell_browser_preview_unavailable": "Preview unavailable",

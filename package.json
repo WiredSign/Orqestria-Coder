@@ -28,6 +28,7 @@
     "publish-release": "node --disable-warning=ExperimentalWarning scripts/publish.ts",
     "licence": "node --disable-warning=ExperimentalWarning scripts/licence.ts",
     "acceptance": "node --disable-warning=ExperimentalWarning scripts/acceptance.ts",
+    "autonomy": "node --disable-warning=ExperimentalWarning scripts/autonomy.ts",
     "metrics": "node --disable-warning=ExperimentalWarning scripts/runMetrics.ts",
     "replay": "node --disable-warning=ExperimentalWarning scripts/replayBaseline.ts",
     "brand": "node --disable-warning=ExperimentalWarning scripts/brand.ts",

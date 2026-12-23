@@ -29,7 +29,7 @@ import { criteriaRevisionLines } from './criteriaRevision.ts';
 import { affectedTestsLines } from './affectedTests.ts';
 import { leadQuestionLines } from './leadQuestion.ts';
 import { PLAN_BLOCK } from './planning.ts';
-import { orderDiffByRisk } from './riskSignals.ts';
+import { fitDiff, orderDiffByRisk } from './riskSignals.ts';
 import { isSubstantiated, REVIEW_BLOCK, type Finding, type CapabilityRemediation, type ReviewCapabilityRequest } from './reviews.ts';
 import { describeWorkflowsForPrompt, TDD_BLOCK, WRITES_CODE, type Mode, type ResolvedStep, type Workflow } from './steps.ts';
 import type { PhaseDefinition } from './templates.ts';
@@ -798,7 +798,8 @@ export function buildReviewerPrompt(input: {
   item: WorkItem;
   /** The step: its type with the run's settings for it. */
   phase: ResolvedStep;
-  artifact: { kind: string; content: string; hash: string };
+  /** range: the commits a code change lies between, so the reviewer can read what the prompt has no room for. */
+  artifact: { kind: string; content: string; hash: string; range?: { base: string; commit: string } };
   skills?: SelectedSkill[];
   /** The approved project knowledge the lead worked from, at the versions it read. */
   context?: ContextDocument[];
@@ -861,7 +862,8 @@ export function buildReviewerPrompt(input: {
     ...(input.assignedServers ? { assignedServers: input.assignedServers } : {}),
   };
   const orderForChallenge = input.mode === 'challenge' && artifact.kind === 'change' && phase.id !== 'merge_resolution';
-  const artifactContent = orderForChallenge ? orderDiffByRisk(artifact.content, input.sensitivePaths) : artifact.content;
+  const ordered = orderForChallenge ? orderDiffByRisk(artifact.content, input.sensitivePaths) : artifact.content;
+  const { content: artifactContent, omitted } = artifact.range ? fitDiff(ordered, input.sensitivePaths) : { content: ordered, omitted: [] };
   const revision = orderForChallenge && input.revision?.changes
     ? { ...input.revision, changes: orderDiffByRisk(input.revision.changes, input.sensitivePaths) }
     : input.revision;
@@ -916,6 +918,10 @@ export function buildReviewerPrompt(input: {
     ...nativeSkillRule(agent),
     ...nativeToolRule(agent, input.writes === true || input.isolatedVerification === true, input.files),
     data(`ARTIFACT ${artifact.hash.slice(0, 12)}`, artifactContent),
+    ...(artifact.range && artifactContent !== ordered ? [
+      `The change is too large to show whole. The files below are part of it and of your review, but their diff is not above. Read those that bear on what you judge with \`git diff ${artifact.range.base} ${artifact.range.commit} -- <path>\`, a few at a time (\`git diff --stat ${artifact.range.base} ${artifact.range.commit}\` lists every changed file). Name in "details" any you did not read.`,
+      data('CHANGED FILES NOT SHOWN', omitted.join('\n') || '(none; only the file list is shortened)'),
+    ] : []),
     ...(input.testCheck ? [
       ...(input.testCheck.origin === 'author' ? ['This author-selected check is fast feedback, not proof of complete acceptance coverage. The project-selected verification still runs after review.'] : []),
       `Pre-review automated test check on this commit (\`${input.testCheck.command}\`, scope: ${input.testCheck.scope}, result: ${input.testCheck.result}):`,

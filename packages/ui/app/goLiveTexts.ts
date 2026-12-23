@@ -9,6 +9,7 @@ import type { GoLiveWaitReason } from '../src/client/api';
 const REFUSALS: Record<string, () => string> = {
   blocked: m.hub_golive_refusal_blocked,
   first_live: m.hub_golive_refusal_first_live,
+  offline: m.hub_golive_refusal_offline,
   new_warning: m.hub_golive_refusal_new_warning,
   paid: m.hub_golive_refusal_cost,
   cost: m.hub_golive_refusal_cost,

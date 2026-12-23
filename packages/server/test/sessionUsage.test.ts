@@ -80,8 +80,10 @@ describe('token usage of a resumed CLI session', () => {
       VALUES ('m1', 'c', 'assistant', 'a', '', 'done', 'codex', 's', ?, '2026-01-01T00:03:00Z')`).run(JSON.stringify(usage(1700, 25, 1400)));
     db.prepare("INSERT INTO session_usage (provider, session_id, usage) VALUES ('codex', 's', ?)").run(JSON.stringify(usage(1700, 25, 1400)));
 
-    migrate(db, migrations);
-    migrate(db, migrations);
+    // Up to the one this is about: a later one that rebuilds a table checks foreign keys, and these rows have no parents.
+    const through = migrations.slice(0, before.length + 1);
+    migrate(db, through);
+    migrate(db, through);
 
     const stored = (table: string, id: string) => JSON.parse((db.prepare(`SELECT usage FROM ${table} WHERE id = ?`).get(id) as { usage: string }).usage);
     expect(stored('executions', 'e1')).toEqual({ ...usage(100, 10, 900), inputWithCache: 1000 });
