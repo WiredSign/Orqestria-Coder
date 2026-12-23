@@ -31,23 +31,10 @@ Ready-made packages, built and published by us, the makers of Orqestria. No buil
 | --- | --- | --- |
 | 🍎 **macOS** 13.5 or later, Apple Silicon and Intel | `.dmg`, signed and notarized by Apple | **[Download for macOS](https://orqestria.com/downloads?lang=en)** |
 | 🪟 **Windows 11**, x64 and ARM64 | `.exe` installer, signed by Wiredsign Zrt. | **[Download for Windows](https://orqestria.com/downloads?lang=en)** |
-| 🐧 **Linux**, x64 and ARM64 | AppImage, an early build with little desktop testing so far | **[Get it with one command](#linux)** |
+| 🐧 **Linux**, x64 and ARM64 | AppImage, an early build with little desktop testing so far | **[Download for Linux](https://github.com/WiredSign/Orqestria-Coder/releases/latest)** |
 
-<details id="linux">
-<summary><b>Download the latest Linux AppImage</b></summary>
-<br>
-
-This picks the package for your processor and saves it as `Orqestria.AppImage`:
-
-```bash
-case "$(uname -m)" in aarch64|arm64) arch=arm64 ;; *) arch=x64 ;; esac
-url=$(curl -fsSL https://orqestria.com/updates/latest-linux.json | grep -o "https://[^\"]*-$arch.AppImage" | head -n 1)
-curl -fL "$url" -o Orqestria.AppImage && chmod +x Orqestria.AppImage
-```
-
-Then open it with `./Orqestria.AppImage`.
-
-</details>
+On Linux, pick the file ending in `x64.AppImage` for Intel and AMD or `arm64.AppImage` for ARM, then allow it to run:
+`chmod +x Orqestria-*.AppImage`. The [release page](https://github.com/WiredSign/Orqestria-Coder/releases/latest) also has the macOS and Windows installers, with checksums.
 
 ## A whole development department, on your own machine
 
