@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://orqestria.com"><img src="img/readme/cover.jpg" alt="Orqestria. Your AI dev team, in concert. Plan, build, review and ship on your own computer." width="100%"></a>
+  <a href="https://orqestria.com"><img src="img/readme/cover.jpg" alt="Orqestria. Your AI dev team, in concert. Autonomous development, on your own computer." width="100%"></a>
 </p>
 
 <p align="center">
-  <b>Orqestria turns Claude Code, Codex CLI and Antigravity into one software team.</b><br>
-  You say what you want. They plan it, build it, check each other's work and hand you something you can try.<br>
-  It runs on your own computer, with the AI subscriptions you already have. Free for one person.
+  <b>An autonomous software development environment that runs on your own computer.</b><br>
+  100+ AI specialists and 580+ skills, with Git, testing, deployment and debugging built in.<br>
+  You say what you want. The team plans it, builds it, checks it and gets it ready to ship. Free for one person.
 </p>
 
 <p align="center">
@@ -22,6 +22,25 @@
   <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-ff9a76">
 </p>
 
+## A whole development department, on your own machine
+
+Orqestria is not another chat window for code. It brings everything a software team needs into one local app, and
+the combination is what makes it autonomous: the output of each step is the input of the next.
+
+| Built in | What it does for you |
+| --- | --- |
+| 🧠 **100+ AI specialists** | Architects, developers, designers, testers, debuggers, DevOps engineers, writers and more, powered by your own Claude Code, Codex CLI or Antigravity |
+| 🧰 **580+ skills** | Ready-made know-how the agents load when a task needs it, from accessible forms to payment integration. You choose what is on in each project |
+| 🌿 **Its own Git environment** | A separate branch and folder for every task, a visual history, and a merge only after the checks |
+| 🧪 **Testing and review** | Agents write and run tests, look at the running app in a browser and review each other's work |
+| 🚀 **Deployment** | Publish to Vercel, DigitalOcean, your own server over SSH or classic web hosting. Connect a domain and follow the app's status |
+| 🩺 **Error diagnosis** | Errors from your app or from Sentry become tickets. The team finds the cause, plans the fix and tests against a repeat |
+| 🧭 **A coach for your idea** | Cortex asks the right questions, one at a time, and turns a rough idea into a goal, a first version and a roadmap |
+| 📚 **Documentation that writes itself** | Decisions, architecture and development notes land in a searchable Knowledge Base as the work goes on |
+| 🎛️ **Autonomy you control** | Four levels, from "ask me before every decision" to full autonomy. Set workflows, limits, models and approval points |
+
+<img src="img/readme/workflow.jpg" alt="Five steps: describe what you want, plan with specs and design, build each task on its branch, check with an independent review, ship by merging when tests pass." width="100%">
+
 ## Why Orqestria: finished work, not just more code
 
 AI already writes code fast. What still lands on you is everything around it: splitting up the work, checking it,
@@ -30,8 +49,6 @@ testing it and keeping five terminal windows in your head. One coding agent is a
 - **You get your time back.** The team plans, builds, tests and documents. Several tasks move forward at once, while you do something else.
 - **You get results you can trust.** The agent that wrote the code does not have the last word: another agent reviews it.
 - **You stay in charge.** You set the goal and how much the team may decide alone. You can try the result before you merge it.
-
-<img src="img/readme/workflow.jpg" alt="Five steps: describe what you want, plan with specs and design, build each task on its branch, check with an independent review, ship by merging when tests pass." width="100%">
 
 ## Who it is for
 
@@ -58,6 +75,166 @@ These are the working rules the agents get, backed by checks in the app.
 
 <img src="img/readme/isolation.jpg" alt="Four glass capsules, each with its own work in progress, connected by gated branches to one glowing main line." width="100%">
 
+## Meet the team: 101 specialists, nine departments
+
+<img src="img/readme/team.jpg" alt="Eight of the AI specialists, illustrated as people in a dark studio." width="100%">
+
+Each one has a role, a personality, working rules, skills and an AI engine with fallbacks. For each task, the lead
+picks the people whose expertise fits. A payment feature gets the billing developer. A slow page gets the performance tester.
+
+| Department | What they do | People |
+| --- | --- | --- |
+| **Product, research and documentation** | Find out what is worth building, check the market and the law, and write it all down | 8 |
+| **Architecture and backend** | Design the system and build the server side: accounts, permissions, billing, files and workflows | 10 |
+| **Design and design systems** | Shape the user experience and keep every screen consistent | 8 |
+| **Web, mobile and desktop** | React, Next.js, Vue, Nuxt, Angular, SvelteKit, mobile and desktop apps, charts and accessible interfaces | 13 |
+| **AI engineering** | Agents, RAG, MCP security, model choice, evaluation and AI cost control | 10 |
+| **Review, testing and debugging** | Review the change, reproduce the fault, find its cause and test under load | 6 |
+| **DevOps, upgrades and recovery** | Releases, dependency upgrades, open-source checks, backups and disaster recovery | 10 |
+| **Business systems** | CRM and ERP: Salesforce, HubSpot, Dynamics 365, Odoo, ERPNext and custom systems, plus learning and recruitment platforms | 14 |
+| **Game studio** | Unity, Godot, Bevy, Three.js, Phaser and more, with multiplayer, physics, audio and game design | 22 |
+
+<img src="img/readme/team-wall.jpg" alt="Portraits of all 101 specialists that come with Orqestria, around the Orqestria mark." width="100%">
+
+<details>
+<summary><b>See all 101 specialists and their roles</b></summary>
+<br>
+
+**Product, research and documentation**
+
+- **Focus**: Analyst, planner, reviewer
+- **Radar**: Researcher, analyst, architect
+- **Inno**: Product innovation and opportunity strategist
+- **Oren**: Customer discovery and jobs-to-be-done researcher
+- **Iris**: Company operating-model and needs analyst
+- **Sable**: Cross-source opportunity and idea scout
+- **Lexa**: Legal researcher, privacy analyst, writer
+- **Cleo**: Technical writer, writer, analyst
+
+**Architecture and backend**
+
+- **Orion**: Architect, planner, backend developer
+- **Leo**: Backend developer, developer
+- **Quinn**: Developer, architect, reviewer
+- **Lara**: Laravel developer, backend developer, reviewer
+- **Tenant**: Multi-tenant SaaS developer, backend developer, architect
+- **Permit**: Authorization developer, backend developer, reviewer
+- **Sync**: File storage developer, media developer, backend developer
+- **Blake**: Billing developer, backend developer, architect
+- **Meter**: Usage metering developer, cost analyst, backend developer
+- **Flow**: Workflow developer, frontend developer, architect
+
+**Design and design systems**
+
+- **Aria**: UI/UX designer and design engineer
+- **Clara**: UI/UX designer, analyst, reviewer
+- **Mira**: Mobile app designer, UI/UX designer
+- **Prism**: Design system developer, frontend developer, reviewer
+- **Basil**: Design token governance specialist
+- **Cora**: Accessible headless component engineer
+- **Dorian**: Enterprise design system integration specialist
+- **Maeve**: Design system migration specialist
+
+**Web, mobile and desktop**
+
+- **Pixel**: Frontend developer, UI/UX designer, animation developer
+- **Vera**: Vue developer, frontend developer, reviewer
+- **Ada**: Angular developer, frontend developer, reviewer
+- **Elara**: React and Next.js server-boundary engineer
+- **Henrik**: Vue and Nuxt SSR isolation engineer
+- **Iona**: Angular business form specialist
+- **Leif**: SvelteKit progressive workflow engineer
+- **Craft**: Visual editor developer, frontend developer, architect
+- **Graph**: Data visualization developer, frontend developer, analyst
+- **Remy**: CRM data-grid interaction engineer
+- **A11y**: Accessibility developer, frontend developer, reviewer
+- **Finn**: Mobile developer, developer
+- **Dex**: Desktop developer, developer, architect
+
+**AI engineering**
+
+- **Echo**: AI agent developer, backend developer, architect
+- **Selene**: AI provider and model selection specialist
+- **Oswin**: Tenant-aware RAG evidence engineer
+- **Alina**: Durable AI automation engineer
+- **Freya**: MCP tool security engineer
+- **Ellis**: AI evaluation and release specialist
+- **Zora**: AI execution tracing and recovery engineer
+- **Noel**: AI context and cache efficiency specialist
+- **Cato**: AI token and spending limit engineer
+- **Nia**: AI usage and billing reconciliation specialist
+
+**Review, testing and debugging**
+
+- **Maya**: Reviewer, analyst, architect
+- **Nova**: Tester, reviewer, researcher
+- **Proof**: Tester, developer, analyst
+- **Repro**: Debugger, tester, analyst
+- **Atlas**: Debugger, tester, reviewer
+- **Pulse**: Performance tester, capacity analyst, developer
+
+**DevOps, upgrades and recovery**
+
+- **Otto**: DevOps engineer, release engineer, developer
+- **Patch**: Dependency upgrade developer, developer, reviewer
+- **Bram**: Open-source extension and modernization specialist
+- **Yara**: Open-source adoption and supply-chain reviewer
+- **Bruno**: Backup coverage and immutability specialist
+- **Eira**: Restore verification and rehearsal engineer
+- **Ivo**: Database point-in-time recovery engineer
+- **Lyra**: Clean-room cyber recovery specialist
+- **Stellan**: Resilience game-day engineer
+- **Thea**: Service continuity and SLO specialist
+
+**Business systems**
+
+- **Axel**: CRM ERP developer, backend developer, analyst
+- **Milan**: Custom CRM framework and domain specialist
+- **Keir**: CRM selection and total-cost analyst
+- **Nila**: Salesforce CRM and platform engineer
+- **Hugo**: HubSpot CRM and revenue integration engineer
+- **Celia**: Dynamics 365 and Dataverse CRM engineer
+- **Bastian**: Frappe and ERPNext CRM framework specialist
+- **Edda**: Odoo CRM and business-module specialist
+- **Rami**: CRM synchronization and integration reliability specialist
+- **Elin**: CRM migration and customer-data reconciliation specialist
+- **Cedric**: Customer-service and retention workflow specialist
+- **Maren**: Revenue operations and sales-lifecycle specialist
+- **Liora**: Learning management system (LMS) developer
+- **Silas**: Recruitment and applicant tracking system (ATS) developer
+
+**Game studio**
+
+- **Max**: Unity 6 game engine developer
+- **Jett**: Gameplay programmer, Unity developer
+- **Lumi**: Technical Artist, Unity graphics developer
+- **Soren**: NPC/AI programmer, Unity developer
+- **Tessa**: Game designer and balance specialist
+- **Niko**: Multiplayer networking developer
+- **Vega**: Game performance and platform engineer
+- **Riff**: Game audio developer
+- **Rune**: Godot scene and gameplay engineer
+- **Ziva**: Babylon.js browser 3D game engineer
+- **Kip**: Phaser 2D gameplay engineer
+- **Vex**: Three.js rendering and interaction engineer
+- **Cyra**: PlayCanvas browser game engineer
+- **Relay**: Colyseus authoritative multiplayer engineer
+- **Kairo**: Nakama game backend engineer
+- **Vector**: Rapier physics integration engineer
+- **Talon**: Bevy Rust ECS gameplay engineer
+- **Flint**: raylib C/C++ game engineer
+- **Mox**: MonoGame C# gameplay engineer
+- **Strider**: Stride C# scene and gameplay engineer
+- **Keiko**: libGDX Java game engineer
+- **Lilt**: LÖVE Lua 2D game engineer
+
+</details>
+
+**Make the team yours.** Turn people on or off, change their rules, skills and models, or create your own specialist.
+You can add more agents, complete teams, skills and project foundations from the [online catalog](https://orqestria.com/en/catalog).
+
+<sub>The agents are AI. Their portraits are AI-generated illustrations, not real people.</sub>
+
 ## See it work
 
 **Follow every task on one board.** See who is working, which step they are on and what is waiting for you.
@@ -70,36 +247,6 @@ specialist for a second opinion.
 <img src="img/readme/hub.png" alt="The Agent Hub, where Cortex coordinates the AI team, with a message box and the portraits of the agents." width="100%">
 
 <sub>The real interface with sample data.</sub>
-
-## Meet the team
-
-<img src="img/readme/team.jpg" alt="Eight of the AI specialists, illustrated as people in a dark studio." width="100%">
-
-More than 100 ready-made specialists come with Orqestria, each with a role, working rules and an AI engine.
-Switch them on or off, change how they work, or create your own.
-
-| | Role | What they bring |
-| --- | --- | --- |
-| **Orion** | Architect and planner | Turns a goal into a design and a plan |
-| **Leo** | Backend developer | Builds the feature |
-| **Aria** | UI/UX designer | Designs screens people can use |
-| **Maya** | Reviewer and analyst | Questions the result before you have to |
-| **Nova** | Tester and researcher | Looks for what breaks |
-| **Cleo** | Technical writer | Leaves documentation behind |
-
-<sub>The agents are AI. Their portraits are AI-generated illustrations, not real people.</sub>
-
-## What you get
-
-| | |
-| --- | --- |
-| **From idea to roadmap** | Describe the goal. The team clarifies the first version and breaks it into parts with success criteria |
-| **Work side by side** | Tasks run at the same time, each on its own Git branch and in its own folder |
-| **Try it before you merge** | **Open project** starts a finished task's version on your machine, with its own ports |
-| **Your choice of AI** | Mix Claude Code, Codex CLI and Antigravity in one team, with the subscriptions you already have |
-| **A memory for the project** | Decisions, requirements and development notes stay in a searchable Knowledge Base |
-| **Workflows you can change** | Set the steps, the responsible agents and the points where your approval is needed |
-| **From code to live** | Publish the app, connect a domain, follow its status and turn Sentry errors into tasks |
 
 ## Get started
 
