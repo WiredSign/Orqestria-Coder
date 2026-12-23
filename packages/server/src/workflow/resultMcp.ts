@@ -268,7 +268,7 @@ export class PhaseResultBroker {
 
     const url = `http://127.0.0.1:${this.port}${PHASE_RESULT_MCP_PATH}`;
     const instruction = ctx.role === 'reviewer'
-      ? 'Prefer calling submit_review once your inspection is complete so Orqestria validates your review JSON immediately in this turn.'
+      ? 'Prefer calling submit_review once your inspection is complete so Orqestria validates your review JSON immediately in this turn. In a long review, submit what you have established once about half of your execution budget is used, and submit again when you know more: the last submission counts, also when your time runs out. Never approve or list as verified what you have not checked; name what is still open in the summary.'
       : ctx.phaseKind === 'plan'
         ? 'Prefer calling submit_plan once your plan is ready so Orqestria validates the item schema and dependency DAG immediately in this turn.'
         : 'Call submit_screens to register the changed dev-server screens (or [] if none) with immediate validation.';

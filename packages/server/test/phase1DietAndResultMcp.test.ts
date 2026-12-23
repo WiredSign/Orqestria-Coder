@@ -127,7 +127,7 @@ describe('Phase 1B — capability- and phase-scoped execution policy', () => {
 });
 
 describe('Phase 1C — PhaseResultBroker (orqestria_result) structured MCP submission', () => {
-  it('validates and accepts structured plans and reviews via MCP with zero blockRetry re-runs when prose has no JSON fence', async () => {
+  it.each([['ends well', false], ['runs out of time after submitting', true]])('validates and accepts structured plans and reviews via MCP with zero blockRetry re-runs when prose has no JSON fence and the review run %s', async (_how, timesOut) => {
     const dir = scratchDir();
     const repo = await makeRepo(dir);
     let planCalls = 0;
@@ -220,11 +220,12 @@ describe('Phase 1C — PhaseResultBroker (orqestria_result) structured MCP submi
         });
         expect(rev.result?.isError).toBeFalsy();
         return {
-          ok: true,
+          ok: !timesOut,
           processStarted: true,
-          exitCode: 0,
+          exitCode: timesOut ? null : 0,
           cancelled: false,
-          timedOut: false,
+          timedOut: timesOut,
+          ...(timesOut ? { errorClass: 'timeout' as const, reachedOutside: false } : {}),
           quota: [],
           log: '',
           durationMs: 10,
@@ -263,6 +264,7 @@ describe('Phase 1C — PhaseResultBroker (orqestria_result) structured MCP submi
       expect(children.map((c) => c.title)).toEqual(['Add cold-chain temperature excursion alert']);
 
       // Zero blockRetry re-runs! Both lead and reviewer succeeded in 1 execution each despite returning pure prose!
+      expect(rt.db.prepare('SELECT DISTINCT verdict FROM reviews').all()).toEqual([{ verdict: 'approved' }]);
       expect(planCalls).toBe(1);
       expect(reviewCalls).toBeGreaterThanOrEqual(1);
       const retryExecutions = rt.db.prepare("SELECT COUNT(*) AS n FROM executions WHERE step_key LIKE '%:retry%'").get() as { n: number };

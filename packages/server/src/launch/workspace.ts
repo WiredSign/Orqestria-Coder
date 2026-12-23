@@ -443,7 +443,7 @@ export function fileHash(path: string): string | null {
  * Unlike `worktreeChanges` in preview.ts, a git that fails is an error here: an empty answer would read
  * as "clean", and `enforceClean` would then take every file the person had changed for the step's own work.
  */
-async function statusEntries(cwd: string): Promise<Map<string, string>> {
+export async function statusEntries(cwd: string): Promise<Map<string, string>> {
   const result = await git(cwd, ['status', '--porcelain=v1', '-z', '--untracked-files=all'], { allowFailure: true });
   if (result.exitCode !== 0) {
     const why = result.exitCode === null ? m.srv_launch_git_not_finished() : lastLine(result.stderr);

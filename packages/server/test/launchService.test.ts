@@ -251,6 +251,33 @@ describe('LaunchService: starting', () => {
     expect(rt.errorTracking.tickets(projectId)[0]).toMatchObject({ number: 1, type: 'TypeError', environment: 'local', release: head });
   }, 30_000);
 
+  // Orqestria Finance 2026-12-17: Open ran `npm install` in the main folder, npm only reordered the lockfile, and that
+  // uncommitted change then held back every merge that touched it.
+  describe('a lockfile an install rewrote in the main folder', () => {
+    const REWRITE = "const fs = require('fs'); fs.writeFileSync('poetry/uv.lock', 'reordered'); fs.appendFileSync('server.mjs', '// by the step\\n')";
+
+    async function openWith(before: () => void): Promise<string> {
+      mkdirSync(join(repo, 'poetry'));
+      writeFileSync(join(repo, 'poetry', 'uv.lock'), 'committed');
+      writeFileSync(join(repo, 'poetry', 'pyproject.toml'), '[project]\n');
+      await commit(repo, 'python part');
+      before();
+      setRecipe({ ...RECIPE, steps: [{ id: 'install', run: [NODE, '-e', REWRITE] }] });
+      const env = await rt.launch.start(projectId, { kind: 'main' }, {}, 'gabor');
+      await untilState(env.id, 'running');
+      return (await git(repo, ['status', '--porcelain'])).stdout;
+    }
+
+    it('is put back, and no other file of the person is touched', async () => {
+      expect(await openWith(() => undefined)).toBe(' M server.mjs\n');
+      expect(readFileSync(join(repo, 'poetry', 'uv.lock'), 'utf8')).toBe('committed');
+    }, 30_000);
+
+    it('stays when the person was changing it or its manifest', async () => {
+      expect(await openWith(() => writeFileSync(join(repo, 'poetry', 'pyproject.toml'), '[project]\nname = "new"\n'))).toContain(' M poetry/uv.lock\n');
+    }, 30_000);
+  });
+
   it('starts a task environment, reports ready with its url and appends launch.state_changed', async () => {
     const { item, worktree } = await finishedTask('Health check');
     const ephemeral: Array<{ type: string; payload: Record<string, unknown> }> = [];

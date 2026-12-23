@@ -928,6 +928,9 @@ async function settleExecution(o: Orchestrator, s: OneExecution): Promise<Execut
   if (result.ok) return result;
   if (result.cancelled || signal.aborted) throw new AbortedError();
   if (pointerChanged) throw new BlockedError({ code: 'git_pointer_changed', role, agent: agent.name });
+  // A review handed in through submit_review was checked and stored then: a run that ends badly after it (its time ran
+  // out while it went on looking) does not take it back.
+  if (role === 'reviewer' && !consultation && !isPreStep && o.d.phaseResult?.submittedReview(attempt.id, agent.id)) return { ...result, ok: true };
   // A failed run that goes on (its session read, no tool-server call open) is as safe to follow as one without effects.
   return { ...result, errorClass: result.errorClass ?? 'unknown', ...(goesOn ? { reachedOutside: false } : {}) };
   s.result = result;

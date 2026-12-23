@@ -42,6 +42,8 @@ const MAX_ATTEMPTS = 3;
 
 export class BacklogSelectionService {
   private readonly running = new Map<string, AbortController>();
+  /** The Backlog each project's lead has already looked at (its fingerprint). */
+  private readonly considered = new Map<string, string>();
   private stopped = false;
   private readonly d: Dependencies;
   constructor(deps: Dependencies) { this.d = deps; }
@@ -69,11 +71,19 @@ export class BacklogSelectionService {
     return { ...input, fingerprint };
   }
 
+  /** The lead is choosing from the Backlog, or has not looked at it as it is now: its choice comes before the Roadmap. */
+  choosing(projectId: string): boolean {
+    if (this.running.has(projectId)) return true;
+    const snapshot = this.snapshot(projectId);
+    return snapshot !== null && this.considered.get(projectId) !== snapshot.fingerprint;
+  }
+
   /** Never make overlapping decisions or re-ask an unchanged, deliberately deferred backlog. */
   async consider(projectId: string): Promise<void> {
     if (this.running.has(projectId)) return;
     const snapshot = this.snapshot(projectId);
     if (!snapshot) return;
+    this.considered.set(projectId, snapshot.fingerprint);
     const last = this.d.events.matching(projectId, 'backlog.selection_decided', 'fingerprint', snapshot.fingerprint).at(-1);
     if (last?.payload.status === 'deferred' || last?.payload.status === 'selected') return;
     const attempts = [

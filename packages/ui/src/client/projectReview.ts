@@ -51,6 +51,7 @@ export interface ReviewView {
   resolvedCount: number;
   ideas: GradedIdea[];
   notDue: string | null;
+  hold: { reason: 'waiting_limit' | 'nothing_left'; count: number } | null;
 }
 
 /** The review's calls for one project. */

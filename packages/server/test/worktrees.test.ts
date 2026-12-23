@@ -106,6 +106,29 @@ describe('finalizing integrated worktrees', () => {
     expect((await rt.worktrees.commitDiff(wt.id, commit.sha)).patch).toContain('+complete');
   });
 
+  // Orqestria Finance 2026-12-21: a finished task's folder had vanished, and its merge died while it prepared the checks.
+  it('merges finished work whose folder vanished, from its branch', async () => {
+    const item = newItem();
+    const wt = await rt.worktrees.create(item.id, { actor: 't' });
+    writeFileSync(join(wt.path, 'feature.txt'), 'complete\n');
+    await rt.worktrees.checkpoint(wt.id, { actor: 't', message: 'Complete feature' });
+    rt.db.prepare("UPDATE work_items SET state = 'done' WHERE id = ?").run(item.id);
+    rt.projects.update(projectId, { settings: { testCommand: [process.execPath, '-e', '0'] } }, 't');
+    rmSync(wt.path, { recursive: true });
+    expect((await rt.integration.integrate(item.id, 't')).state).toBe('completed');
+    expect((await git(repo, ['show', 'main:feature.txt'])).stdout).toBe('complete\n');
+  });
+
+  it('clears a folder whose work reached the default branch with another merge', async () => {
+    const item = newItem();
+    const wt = await rt.worktrees.create(item.id, { actor: 't' });
+    rt.db.prepare("UPDATE work_items SET state = 'done' WHERE id = ?").run(item.id);
+    expect((await rt.integration.integrate(item.id, 't')).state).toBe('nothing_to_integrate');
+    await new DiskWatch({ home: rt.config.home, worktreeRoot: rt.config.worktreeRoot, db: rt.db, events: rt.events, worktrees: rt.worktrees,
+      notices: { notify: () => undefined }, space: async () => ({ freeBytes: 300 * 1024 ** 3, totalBytes: 500 * 1024 ** 3 }) }).look();
+    expect(rt.worktrees.get(wt.id).status).toBe('removed');
+  });
+
   it('requires a recorded integration into the configured default branch', async () => {
     const item = newItem();
     const wt = await rt.worktrees.create(item.id, { actor: 't' });

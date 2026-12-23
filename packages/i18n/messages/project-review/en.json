@@ -27,6 +27,8 @@
   ],
   "project_review_acts": "It fixes what it is sure of by itself and asks about the rest.",
   "project_review_reports": "It only reports: nothing starts until you say so.",
+  "project_review_hold_waiting": "Nothing new starts: {count} pieces of work are waiting. Once one of them moves on, the project lead continues.",
+  "project_review_hold_nothing_left": "Nothing new starts. Roadmap parts not proven yet: {count}. Each one was already tried or has open work. Restart the ones you want to continue.",
   "project_review_blocks_goal": "Blocks the goal",
   "project_review_hurts_goal": "Weakens the goal",
   "project_review_question": "Question for you",

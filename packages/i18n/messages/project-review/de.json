@@ -27,6 +27,8 @@
   ],
   "project_review_acts": "Was sicher ist, behebt sie selbst, zum Rest fragt sie.",
   "project_review_reports": "Sie berichtet nur: Nichts startet, bevor du es sagst.",
+  "project_review_hold_waiting": "Es startet nichts Neues: {count} Arbeiten warten. Sobald eine davon weitergeht, macht die Projektverantwortung weiter.",
+  "project_review_hold_nothing_left": "Es startet nichts Neues. Noch nicht nachgewiesene Roadmap-Teile: {count}. Jeder wurde schon versucht oder hat offene Arbeit. Starte neu, was weitergehen soll.",
   "project_review_blocks_goal": "Blockiert das Ziel",
   "project_review_hurts_goal": "Schwächt das Ziel",
   "project_review_question": "Frage an dich",

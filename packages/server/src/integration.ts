@@ -248,8 +248,10 @@ export class IntegrationService {
     if (options.targetBranch !== undefined && !isBranchName(options.targetBranch)) throw new DomainError('validation_error', m.srv_core_invalid_branch_name(), { branch: options.targetBranch });
     if (item.state !== 'done') throw new DomainError('conflict', m.srv_core_integrate_done_only(), { state: item.state });
     const project = this.d.projects.get(item.projectId);
-    const worktree = this.d.worktrees.forWorkItem(workItemId);
-    if (!worktree || worktree.status !== 'active') throw new DomainError('conflict', m.srv_core_no_active_worktree());
+    const recorded = this.d.worktrees.forWorkItem(workItemId);
+    if (!recorded || recorded.status !== 'active') throw new DomainError('conflict', m.srv_core_no_active_worktree());
+    // A folder that vanished is rebuilt from its branch: the checks below read it.
+    const worktree = await this.d.worktrees.ensure(recorded.id, actor);
 
     const result = await this.d.locks.run(project.id, async (): Promise<Integration | null> => {
       requireCurrent();

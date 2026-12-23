@@ -10,22 +10,23 @@
  */
 import { lstat, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { m } from '@orqestria/i18n';
 import { destructiveDatabaseCommand } from '../testCommand.ts';
 import { isolatedAgentEnvironment } from '@orqestria/providers';
+import { git } from '../git.ts';
 import type { ProviderProbeRunner } from '../execution/providerProbe.ts';
 import { copyDatabase, copyName, migrationFingerprint, readDbConfig, initializeDatabase, sqliteCopyAbsent } from './database.ts';
 import { androidBuild } from './androidDevice.ts';
 import { checkout, commitAll, pullFastForward, stashAll } from './gitSteps.ts';
-import { shown } from './plan.ts';
+import { INSTALL_DIR_OF_LOCK, shown } from './plan.ts';
 import type { ProgramAccess } from './programs.ts';
 import type { LaunchPlan, PlanStep } from './plan.ts';
 import type { RecipeStep, ResolvedRecipe } from './recipe.ts';
 import { expandRecipe } from './recipe.ts';
 import type { LaunchStore } from './store.ts';
 import { runStep } from './supervisor.ts';
-import { LaunchError, cloneDependency, enforceClean, fileHash, taskEnvSource, writeTaskEnv } from './workspace.ts';
+import { LaunchError, cloneDependency, enforceClean, fileHash, statusEntries, taskEnvSource, writeTaskEnv } from './workspace.ts';
 
 /** Spec: a setup step may take up to 10 minutes. */
 const STEP_TIMEOUT_MS = 10 * 60_000;
@@ -241,6 +242,8 @@ async function copyDb(run: StepRun, recreate: boolean, tools: StepTools, initial
 async function runCommand(run: StepRun, step: PlanStep, argv: string[], tools: StepTools): Promise<void> {
   if (destructiveDatabaseCommand(argv)) throw new LaunchError(m.execution_policy_launch_unsafe(), 'environment');
   tools.log(`$ ${shown(argv)}`);
+  // Only tidying: a folder whose status git cannot tell still opens.
+  const before = run.mode === 'main' ? await statusEntries(run.cwd).catch(() => null) : null;
   const result = await runStep({
     argv, cwd: run.cwd, env: processEnv(run), timeoutMs: STEP_TIMEOUT_MS, signal: tools.signal,
     ...(tools.programs ? { programs: tools.programs } : {}), access: run.programAccess ?? { allowedLoopbackPorts: Object.values(run.plan.ports) },
@@ -250,6 +253,8 @@ async function runCommand(run: StepRun, step: PlanStep, argv: string[], tools: S
     },
   });
   const id = step.id;
+  // Before the stamp, which is the lockfile as it stays. (A task's folder is put back whole: keepClean.)
+  if (before) await restoreLockfiles(run.cwd, before, tools);
   if (result.ok) {
     stampInstall(run, step, tools);
     return;
@@ -258,6 +263,25 @@ async function runCommand(run: StepRun, step: PlanStep, argv: string[], tools: S
   if (result.timedOut) throw new LaunchError(m.srv_launch_step_timed_out({ id, minutes: STEP_TIMEOUT_MS / 60_000 }), 'environment');
   if (result.exitCode === null) throw new LaunchError(m.srv_launch_step_not_started({ id }), 'environment');
   throw new LaunchError(m.srv_launch_step_exit_code({ id, code: result.exitCode }), traceable(run, step) ? 'task' : 'environment', true);
+}
+
+/** The file a person edits to change what a lockfile holds, by the folder the lockfile's install fills. */
+const MANIFEST_OF_DIR: Record<string, string> = { node_modules: 'package.json', vendor: 'composer.json', '.venv': 'pyproject.toml' };
+
+/**
+ * In the main folder an install may rewrite a committed lockfile (npm reorders it), and that uncommitted change then
+ * holds back every merge that touches it. Only a lockfile that was clean before the step goes back, and only while no
+ * manifest of its kind is being changed: then the new lockfile belongs to the person's edit.
+ */
+async function restoreLockfiles(cwd: string, before: Map<string, string>, tools: StepTools): Promise<void> {
+  const after = await statusEntries(cwd).catch(() => before);
+  const edited = new Set([...before.keys(), ...after.keys()].map((path) => basename(path)));
+  const files = [...after].filter(([path, code]) => {
+    const dir = Object.hasOwn(INSTALL_DIR_OF_LOCK, basename(path)) ? INSTALL_DIR_OF_LOCK[basename(path)]! : null;
+    return code === ' M' && !before.has(path) && dir !== null && !edited.has(MANIFEST_OF_DIR[dir]!);
+  }).map(([path]) => path);
+  if (files.length === 0) return;
+  if ((await git(cwd, ['--literal-pathspecs', 'checkout', '--', ...files], { allowFailure: true })).exitCode === 0) tools.log(m.srv_launch_log_restored({ files: files.join(', ') }));
 }
 
 /** After an install, the lockfile's hash: the next plan installs again only when it changes. */

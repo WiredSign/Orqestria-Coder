@@ -9,7 +9,7 @@ const finding = (over: Partial<ReviewFinding> = {}): ReviewFinding => ({ id: 'f1
   certainty: 'certain', next: 'fix', question: null, options: [], asIs: null, proven: true, state: 'open', conversationId: null, roadmapItemId: null, ideaId: null, ...over });
 const idea = (over: Partial<GradedIdea> = {}): GradedIdea => ({ id: 'i1', agent: 'Vera', title: 'Reminders', why: 'People forget.', decision: 'build', value: 5, effort: 'small', reason: 'It saves a late fee.', against: 'One more mail.', state: 'open', ...over });
 const done = { id: 'r1', status: 'done' as const, verdict: 'at_risk' as const, summary: 'The export is missing.', journeys: [], error: null, startedAt: '2026-12-20T10:00:00Z', finishedAt: '2026-12-20T10:05:00Z' };
-const view = (over: Partial<ReviewView> = {}): ReviewView => ({ enabled: true, acts: false, review: done, lastDone: done, findings: [], resolvedCount: 0, ideas: [], notDue: null, ...over });
+const view = (over: Partial<ReviewView> = {}): ReviewView => ({ enabled: true, acts: false, review: done, lastDone: done, findings: [], resolvedCount: 0, ideas: [], notDue: null, hold: null, ...over });
 
 async function setup(start: ReviewView, answers: Record<string, unknown> = {}) {
   const root = document.createElement('section');
@@ -28,6 +28,13 @@ describe('the project review band', () => {
     expect(s.root.textContent).toContain('has not looked over the whole project');
     await s.press('Review now');
     expect(s.request).toHaveBeenCalledWith('POST', '/api/projects/p1/review/now', {});
+  });
+
+  it('says why nothing new starts, also before the first review', async () => {
+    const s = await setup(view({ review: null, lastDone: null, hold: { reason: 'waiting_limit', count: 3 } }));
+    expect(s.root.textContent).toContain('3 pieces of work are waiting');
+    const t = await setup(view({ hold: { reason: 'nothing_left', count: 2 } }));
+    expect(t.root.textContent).toContain('Roadmap parts not proven yet: 2');
   });
 
   it('shows the verdict, what it causes, and starts a fix on a click', async () => {

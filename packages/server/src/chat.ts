@@ -29,7 +29,7 @@ import { compareRepairLeadCandidates, leadAllocationFingerprint, modelInputRequi
 import { MAX_WORK_ITEM_ATTACHMENTS, type Attachment, type AttachmentFile, type AttachmentStore } from './attachments.ts';
 import { blockReason, canStandIn, defaultRecoveryChoices, itemOpenPoints, stuckNeed, type BlockDetail, type WaitingProvider } from './blockReasons.ts';
 import { BacklogSelectionService } from './backlogSelection.ts';
-import { boardOptions, boardThresholds } from './boardSettings.ts';
+import { boardThresholds } from './boardSettings.ts';
 import { browserTestNextStep, projectBrowserTestRoute } from './workflow/browserTestRoute.ts';
 import { cortexBusinessFoundationsPointer } from './businessFoundations.ts';
 import { afterCommit, now, savepoint, transaction, type Db } from './db.ts';
@@ -67,6 +67,9 @@ import { roadmapClassificationSchema, type RoadmapClassification, type RoadmapCl
 import type { RoadmapIdeaProposal } from './roadmap/types.ts';
 import type { NoticeService, NoticeSubject } from './notices.ts';
 import { STALL_ROUNDS, type ExpertConsultBinding, type PreparedExpertConsultation, type Orchestrator, type Run, type Attempt } from './orchestrator.ts';
+import { WAITING_MAX, type StepHold } from './projectFlow.ts';
+import { continueRoadmaps, freeForNextStep, nextStepHold } from './chat/nextStep.ts';
+import { remindWaiting } from './chat/reminders.ts';
 import { projectBranches, projectPause, type Project, type ProjectRegistry } from './projects.ts';
 import { nextReleaseIdeas, PROJECT_RUN_DOCUMENTS, type ProductInterface, type ProjectRun, type ProjectRunService, type ProjectRunStage } from './projectRun.ts';
 import { newLeadBudget, taskBudget, reserveLeadExecution, restartLeadExecutions, completionReserve, allowanceUsedUp, projectExecutionAvailable } from './projectLeadResources.ts';
@@ -141,7 +144,6 @@ const PROJECT_RUN_STAGE_BRIEF: Record<ProjectRunStage, string> = {
   ideate: `Every committed criterion of the frozen scope is verified. Review the built product, ${PROJECT_RUN_RESEARCH}, ${PROJECT_RUN_BUSINESS_PLAN} (including deferred nice-to-haves) and the team's specialist views, and propose 2 to 5 high-leverage next-release parts in an orqestria-roadmap JSON array: [{"title":"Part name","parentId":null,"description":"What the part does for the person","reason":"Why it belongs in the next release"}]. Do not start building new scope in this slice.`,
 };
 /** At most this many slices of a run wait for the owner at once; three failed slices in a row stop the run. */
-const PROJECT_RUN_WAITING_MAX = 3;
 const PROJECT_RUN_FAILED_MAX = 3;
 /** Statuses in which a slice waits for the person rather than works. */
 const WAITING_FOR_PERSON: readonly string[] = ['awaiting_unblock', 'awaiting_merge', 'awaiting_start', 'choosing'];
@@ -980,48 +982,9 @@ export class ChatService {
     return work;
   }
 
-  /**
-   * An autonomous lead keeps the Roadmap moving (owner, 2026-12-13): when its project has no open task, no active
-   * project run and no open Board work, and the person left "take work by itself" on, it starts the next committed
-   * part not yet proven, in Roadmap order, through
-   * the same path as the person's "make it" (startRoadmapTask). A part it already started once is never started again
-   * by itself: a cancelled or failed try is the person's to restart. Only with the direction allowance does it first
-   * commit the next idea. One task per project at a time, so the quota goes to one part after the other.
-   */
-  private continueRoadmaps(): void {
-    const roadmap = this.d.roadmap;
-    if (!roadmap) return;
-    const rows = this.d.db.prepare(`SELECT p.id FROM projects p WHERE p.status = 'active'
-      AND COALESCE(json_extract(p.settings, '$.projectRun.status'), '') != 'active'
-      AND NOT EXISTS (SELECT 1 FROM chat_tasks t WHERE t.project_id = p.id AND t.status NOT IN ('done', 'failed', 'cancelled'))
-      AND NOT EXISTS (SELECT 1 FROM work_items w WHERE w.project_id = p.id AND w.archived_at IS NULL AND w.deleted_at IS NULL AND w.state NOT IN ('done', 'cancelled'))
-      AND EXISTS (SELECT 1 FROM roadmap_items r WHERE r.project_id = p.id AND r.archived_at IS NULL)`).all() as Array<{ id: string }>;
-    for (const { id } of rows) {
-      try {
-        // The person's "take work by itself" switch on the Board covers the Roadmap too.
-        if (projectPause(this.d.projects.get(id)) || !boardOptions(this.d.db, id).autoPullBacklog) continue;
-        const owner = this.projectLead(id);
-        if (!owner?.configured || !owner.available || owner.policy.autonomy !== 'autonomous') continue;
-        const items = roadmap.items(id);
-        const tried = new Set((this.d.db.prepare('SELECT DISTINCT roadmap_item_id AS id FROM chat_tasks WHERE project_id = ? AND roadmap_item_id IS NOT NULL').all(id) as Array<{ id: string }>).map((r) => r.id));
-        const openWork = new Set(roadmap.links(id).filter((l) => l.state !== 'done' && l.state !== 'cancelled').map((l) => l.itemId));
-        const parents = new Set(items.map((i) => i.parentId).filter(Boolean));
-        const { items: progress } = computeProgress({ items, criteria: roadmap.criteria(id), links: roadmap.links(id),
-          verifications: this.d.roadmapEvidence?.verifications(id) ?? [], checks: this.d.roadmapEvidence?.currentChecks(id, undefined, 'all') ?? [] });
-        const free = (item: (typeof items)[number]) => !parents.has(item.id) && !tried.has(item.id) && !openWork.has(item.id);
-        let next = items.find((item) => free(item) && (progress[item.id]?.chip === 'planned' || progress[item.id]?.chip === 'unassessed'));
-        if (!next && owner.policy.allowances?.includes('direction_decisions')) {
-          const byId = new Map(items.map((i) => [i.id, i]));
-          // The next idea whose parents are already in the plan, so committing it alone brings it in.
-          const idea = items.find((item) => free(item) && !item.committed && (!item.parentId || progress[item.parentId]?.chip !== 'idea'));
-          if (idea) next = roadmap.updateItem(id, idea.id, { committed: true, expectedVersion: byId.get(idea.id)!.version }, 'system');
-        }
-        if (next) this.startRoadmapTask(id, next.id, {}, 'system');
-      } catch (error) {
-        console.error('roadmap could not continue', error);
-      }
-    }
-  }
+  /** The project review's fixes start by the same rule as the Roadmap's parts (chat/nextStep.ts). */
+  freeForNextStep(projectId: string): boolean { return freeForNextStep(this, projectId); }
+  nextStepHold(projectId: string): StepHold | null { return nextStepHold(this, projectId); }
 
   /** One Board-authorized coordination episode, never a synthetic request from the person. */
   private backlogCoordinationTask(projectId: string): ChatTask | null {
@@ -1443,7 +1406,7 @@ export class ChatService {
     // A slice at work holds the next one; slices that wait for the owner do not, up to a few (design §3: one owner
     // question must not stop the run). Three failed slices in a row stop the run instead of retrying all night.
     const remaining = current.budget - current.spent;
-    if (slices.working || (slices.waiting >= PROJECT_RUN_WAITING_MAX && remaining > 0)) return null;
+    if (slices.working || (slices.waiting >= WAITING_MAX && remaining > 0)) return null;
     if (slices.failedInRow >= PROJECT_RUN_FAILED_MAX) {
       runs.stop(projectId, 'failed', 'system');
       return null;
@@ -1544,7 +1507,8 @@ export class ChatService {
     for (const { id } of this.d.db.prepare("SELECT id FROM projects WHERE status = 'active'").all() as Array<{ id: string }>) this.resumeDesignChoices(id);
     this.continueProjectRuns();
     this.d.review?.()?.act();
-    this.continueRoadmaps();
+    continueRoadmaps(this);
+    remindWaiting(this);
     this.bindAuthorizedStandaloneWork();
     this.track(retryHeldMerges(this));
     for (const event of this.d.orchestrator.reconcileRecoveryWaits()) this.onEvent(event);

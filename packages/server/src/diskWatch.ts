@@ -119,7 +119,7 @@ export class DiskWatch {
   /** Merged work whose task is over but whose folder stayed: its cleanup stopped once and nothing tried it again. */
   private async retryCleanups(now: number, short: boolean): Promise<void> {
     const rows = this.d.db.prepare(`SELECT w.id, w.work_item_id AS itemId FROM worktrees w JOIN work_items i ON i.id = w.work_item_id
-      WHERE w.status = 'active' AND i.state = 'done' AND EXISTS (SELECT 1 FROM integrations g WHERE g.work_item_id = i.id AND g.state = 'completed')`)
+      WHERE w.status = 'active' AND i.state = 'done' AND EXISTS (SELECT 1 FROM integrations g WHERE g.work_item_id = i.id AND g.state IN ('completed', 'nothing_to_integrate'))`)
       .all() as Array<{ id: string; itemId: string }>;
     for (const row of rows) {
       if (!short && now - (this.tried.get(row.id) ?? 0) < RETRY_MS) continue;

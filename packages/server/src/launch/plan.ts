@@ -496,7 +496,7 @@ function envReason(overrides: Record<string, string>): string {
 }
 
 /** The folder a lockfile's install fills, by the lockfile's name (also the ones a task's worktree does not clone). */
-const INSTALL_DIR_OF_LOCK: Record<string, string> = {
+export const INSTALL_DIR_OF_LOCK: Record<string, string> = {
   'composer.lock': 'vendor',
   'package-lock.json': 'node_modules',
   'npm-shrinkwrap.json': 'node_modules',

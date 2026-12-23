@@ -15,6 +15,7 @@ const JOURNEY = { passed: () => m.project_review_journey_passed(), failed: () =>
 
 /** What has to change before a first review can run; the other reasons only mean that it is not time yet. */
 const MISSING: Record<string, () => string> = { power_off: () => m.srv_project_review_power_off(), paused: () => m.srv_project_review_paused(), no_lead: () => m.srv_project_review_no_lead(), nothing_to_measure: () => m.srv_project_review_no_goal(), no_code: () => m.srv_project_review_no_code() };
+const HOLD = { waiting_limit: (count: number) => m.project_review_hold_waiting({ count }), nothing_left: (count: number) => m.project_review_hold_nothing_left({ count }) };
 /** The projects whose folded ideas the person opened: an event's redraw keeps them open. */
 const unfolded = new Set<string>();
 
@@ -114,6 +115,7 @@ export async function renderProjectReview(root: HTMLElement, deps: ReviewDeps): 
       review?.status === 'failed' ? h('p', { class: 'rm-strip__lost', role: 'status' }, m.project_review_failed({ reason: review.error ?? '' })) : null,
       lastDone ? h('p', { class: 'rm-findings__summary' }, lastDone.summary) : running ? null : h('p', { class: 'rm-strip__line' }, m.project_review_never()),
       missing ? h('p', { class: 'rm-strip__line' }, missing) : null,
+      view.hold ? h('p', { class: 'rm-strip__line', role: 'status' }, HOLD[view.hold.reason](view.hold.count)) : null,
       lastDone && (view.findings.length || first.length) ? h('p', { class: 'rm-strip__line' }, view.acts ? m.project_review_acts() : m.project_review_reports()) : null,
       view.findings.length ? h('ul', { class: 'rm-findings' }, ...view.findings.map(findingRow)) : lastDone ? h('p', { class: 'rm-strip__line' }, m.project_review_no_findings()) : null,
       view.resolvedCount ? h('p', { class: 'rm-strip__line' }, m.project_review_resolved({ count: view.resolvedCount })) : null,

@@ -35,6 +35,7 @@ import { assumedHubDecisions } from '../workflow/reviewDecisions.ts';
 import { resolveStep } from '../workflow/steps.ts';
 import { PHASES } from '../workflow/templates.ts';
 import type { WorkItem } from '../workItems.ts';
+import { landFinishedParts } from './openMerges.ts';
 import { advanceUnblock, agentName, budgetReason, engineNote, nextStuck, note as noteOf, speakerName as speakerNameOf, startUnblock, tellBoardStuck, tellWaiting, unblockNeedsPerson } from './unblock.ts';
 
 /** Run events of a task's work items, and the images made in its steps, as notes in its conversation. */
@@ -702,6 +703,7 @@ export function savedCompletionEnd(o: ChatService, task: ChatTask): HandoffEnd |
  */
 export async function retryHeldMerges(o: ChatService): Promise<void> {
   if (o.stopped || !o.d.db.isOpen || o.d.enabled?.() === false) return;
+  o.track(landFinishedParts(o));
   const rows = o.d.db.prepare(`SELECT t.id FROM chat_tasks t JOIN projects p ON p.id = t.project_id
       WHERE p.status = 'active' AND t.autonomy = 'autonomous' AND (
         t.status = 'failed' AND json_extract(t.failure, '$.kind') = 'merge_failed'
@@ -1217,28 +1219,50 @@ function handoffGoesLive(o: ChatService, task: ChatTask, live: HandoffLive, acto
   });
 }
 
+/** Parts being merged right now, so a heartbeat never starts a second merge of one. */
+const landing = new Set<string>();
+
 /**
  * An autonomous task's work item that finished while others still work goes into the default
  * branch at once, through the same checked integration, so other work builds on it and a stuck
  * sibling holds back nothing that is done. Only once its own dependencies are there; anything
- * that does not merge cleanly here is left to the task's merge at its end (merge), unchanged.
+ * that does not merge cleanly here is tried again on the heartbeat (openMerges.ts) and at the task's
+ * end (merge). `starting` runs right before the merge does, once nothing holds it back.
  */
-async function mergeFinished(o: ChatService, taskId: string, workItemId: string): Promise<void> {
-  if (o.stopped || !o.d.db.isOpen || o.d.enabled?.() === false || o.mergingTasks.has(taskId)) return;
+export async function mergeFinished(o: ChatService, taskId: string, workItemId: string, starting?: () => void): Promise<void> {
+  if (landing.has(workItemId) || o.stopped || !o.d.db.isOpen || o.d.enabled?.() === false || o.mergingTasks.has(taskId)) return;
   const task = o.bindProjectLead(o.tasks.get(taskId));
   if (task.autonomy !== 'autonomous' || !['running', 'unblocking', 'awaiting_unblock'].includes(task.status) || !o.mayDecide(task)) return;
   const item = o.d.workItems.get(workItemId);
   if (item.state !== 'done' || item.type === 'epic') return;
-  const landed = (id: string) => o.d.integration.list(id).some((i) => i.state === 'completed' || i.state === 'nothing_to_integrate');
-  if (landed(item.id) || o.d.workItems.dependencies(item.id).some((d) => d.type !== 'epic' && !landed(d.id))) return;
+  if (landed(o, item.id)) return;
+  landing.add(item.id);
   try {
+    if (!(await dependenciesIn(o, item))) return;
+    starting?.();
     const run = o.d.orchestrator.latestRun(item.id);
     const fullTests = run?.phases.some((phase) => PHASES[phase].kind === 'test' && run.steps?.[phase]?.tests?.scope === 'all');
     await o.d.integration.integrate(item.id, 'orchestrator', { targetBranch: o.d.projects.get(task.projectId).defaultBranch, automatic: true, ...(fullTests ? { testScope: 'all' as const } : {}) });
   } catch (error) {
     // The task's own merge at its end meets the same problem and handles it as always.
     o.d.events.append({ projectId: task.projectId, type: 'chat.early_merge_skipped', payload: { taskId, workItemId: item.id, reason: error instanceof Error ? error.message : String(error) }, actor: 'orchestrator' });
-  }
+  } finally { landing.delete(item.id); }
+}
+
+const landed = (o: ChatService, id: string) => o.d.integration.list(id).some((i) => i.state === 'completed' || i.state === 'nothing_to_integrate');
+
+/** Every dependency is in the default branch, or comes in with the item's own branch. */
+export async function dependenciesIn(o: ChatService, item: WorkItem): Promise<boolean> {
+  for (const d of o.d.workItems.dependencies(item.id)) if (d.type !== 'epic' && !landed(o, d.id) && !(await carriesConflicted(o, item.id, d))) return false;
+  return true;
+}
+
+/** The item's branch holds this finished dependency, whose own merge only met a conflict: merging the item lands both. */
+async function carriesConflicted(o: ChatService, itemId: string, dependency: WorkItem): Promise<boolean> {
+  const [own, theirs] = [o.d.worktrees.forWorkItem(itemId), o.d.worktrees.forWorkItem(dependency.id)];
+  if (!own || !theirs || dependency.state !== 'done' || o.d.integration.list(dependency.id).at(-1)?.state !== 'conflict') return false;
+  const { repoPath } = o.d.projects.get(dependency.projectId);
+  return (await git(repoPath, ['merge-base', '--is-ancestor', `refs/heads/${theirs.branch}`, `refs/heads/${own.branch}`], { allowFailure: true })).exitCode === 0;
 }
 
 /** Merges every finished work item of the task, in the order it was split into. */

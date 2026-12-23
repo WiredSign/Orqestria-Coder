@@ -235,6 +235,16 @@ describe('what an Autonomous lead does by itself', () => {
     expect(s.rt.projectReview.view(s.project.id).findings.find((f) => f.title === 'Big')!.state).toBe('open');
   });
 
+  it('fixes beside work that waits, but not in the part that work belongs to', async () => {
+    const s = await setup(() => block({ findings: [finding({ title: 'Held', roadmapItemId: part.id }), finding({ title: 'Free', impact: 'hurts_goal' })] }), 'autonomous');
+    const part = s.rt.roadmap.createItem({ projectId: s.project.id, parentId: null, title: 'Reports', committed: true }, 'test');
+    const waiting = s.rt.workItems.create({ projectId: s.project.id, type: 'task', title: 'Report totals', source: 'agent' }, 'test');
+    s.rt.roadmap.link(s.project.id, part.id, waiting.id, 'test');
+    await s.review();
+    await s.supervise();
+    expect(s.tasks().map((t) => t.title)).toEqual(['Free']);
+  });
+
   it('builds a part the goal needs and nobody planned through the Roadmap', async () => {
     const s = await setup(() => block({ findings: [finding({ next: 'add_part' })] }), 'autonomous');
     expect((await s.review()).findings[0]!.state).toBe('in_work');

@@ -238,16 +238,57 @@ describe('an autonomous lead keeps the Roadmap moving', () => {
     expect(roadmapTasks(rt, project.id).map((t) => t.itemId)).toEqual([idea.id]);
   });
 
-  it('waits while other work is open, and leaves the Roadmap to the person under a lead that is not autonomous', async () => {
+  it('waits while agents work, and leaves the Roadmap to the person under a lead that is not autonomous', async () => {
     const { rt, project, orion, setLead, makeTask } = await fixture();
     setLead(orion.id);
     rt.roadmap.createItem({ projectId: project.id, parentId: null, title: 'Ledger', committed: true }, 'test');
-    makeTask('awaiting_start');
+    makeTask('specifying');
     rt.chat.recover(); await rt.chat.supervise();
     expect(roadmapTasks(rt, project.id)).toHaveLength(0);
     rt.db.prepare("UPDATE chat_tasks SET status = 'cancelled' WHERE project_id = ?").run(project.id);
     rt.projectLead.update(project.id, { agentId: orion.id, autonomy: 'auto', instructions: '', expectedRevision: rt.projectLead.get(project.id).policy.revision }, 'test');
     await rt.chat.supervise();
     expect(roadmapTasks(rt, project.id)).toHaveLength(0);
+  });
+
+  it.each(['awaiting_unblock', 'awaiting_merge', 'awaiting_start', 'choosing'] as const)('goes on beside work that waits for the person (%s)', async (status) => {
+    const { rt, project, orion, setLead, makeTask } = await fixture();
+    setLead(orion.id);
+    const part = rt.roadmap.createItem({ projectId: project.id, parentId: null, title: 'Ledger', committed: true }, 'test');
+    makeTask(status);
+    rt.chat.recover(); await rt.chat.supervise();
+    expect(roadmapTasks(rt, project.id).map((t) => t.itemId)).toEqual([part.id]);
+  });
+
+  it('goes on beside a Board card kept for a later date', async () => {
+    const { rt, project, orion, setLead } = await fixture();
+    setLead(orion.id);
+    const part = rt.roadmap.createItem({ projectId: project.id, parentId: null, title: 'Ledger', committed: true }, 'test');
+    rt.workItems.create({ projectId: project.id, type: 'task', title: 'Measure in January', source: 'agent' }, 'test');
+    rt.chat.recover(); await rt.chat.supervise();
+    expect(roadmapTasks(rt, project.id).map((t) => t.itemId)).toEqual([part.id]);
+  });
+
+  it('stops at three things that wait for the person, and says so', async () => {
+    const { rt, project, orion, setLead, makeTask } = await fixture();
+    setLead(orion.id);
+    rt.roadmap.createItem({ projectId: project.id, parentId: null, title: 'Ledger', committed: true }, 'test');
+    for (let i = 0; i < 3; i++) makeTask('awaiting_start');
+    rt.chat.recover(); await rt.chat.supervise();
+    expect(roadmapTasks(rt, project.id)).toHaveLength(0);
+    expect(rt.projectReview.view(project.id).hold).toEqual({ reason: 'waiting_limit', count: 3 });
+  });
+
+  it('says how many parts are unproven when it tried every one', async () => {
+    const { rt, project, orion, setLead } = await fixture();
+    setLead(orion.id);
+    const part = rt.roadmap.createItem({ projectId: project.id, parentId: null, title: 'Ledger', committed: true }, 'test');
+    expect(rt.projectReview.view(project.id).hold).toBeNull();
+    rt.chat.recover(); await rt.chat.supervise();
+    expect(rt.projectReview.view(project.id).hold).toBeNull();
+    const [task] = rt.db.prepare('SELECT id FROM chat_tasks WHERE roadmap_item_id = ?').all(part.id) as Array<{ id: string }>;
+    rt.chat.cancelTask(task!.id, 'person');
+    await rt.chat.supervise();
+    expect(rt.projectReview.view(project.id).hold).toEqual({ reason: 'nothing_left', count: 1 });
   });
 });

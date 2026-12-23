@@ -13,6 +13,8 @@
   "project_review_resolved": "{count} korábbi megállapítás megoldódott.",
   "project_review_acts": "Amiben biztos, azt magától javítja, a többiről kérdez.",
   "project_review_reports": "Csak jelent: semmi nem indul el, amíg nem szólsz.",
+  "project_review_hold_waiting": "Új munka most nem indul: {count} munka várakozik. Ha valamelyik továbblép, a projektfelelős folytatja.",
+  "project_review_hold_nothing_left": "Új munka most nem indul. Még nem bizonyított Roadmap-részek: {count}. Mindegyiket próbálta már, vagy van rajta nyitott munka. Indítsd újra, amelyiket folytatnád.",
   "project_review_blocks_goal": "A cél útjában áll",
   "project_review_hurts_goal": "Gyengíti a célt",
   "project_review_question": "Kérdés hozzád",

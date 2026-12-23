@@ -17,6 +17,7 @@ import { REAL_LIMITS_RULE } from '../src/executionPolicy.ts';
 import { FOUNDATION_LEAD_RULE } from '../src/workflow/prompts.ts';
 import { CONCEPT_RULE, EXPERT_REVIEW_RULE, extractDecisions, extractGoals, extractSpec, extractTask, extractUnblock, HUB_TASK_DEFAULTS, noteContent, opinionPrompt, riskyInstruction, SPEC_BLOCK, specPrompt, taskRule, unblockDecisionRules } from '../src/chatTasks.ts';
 import { ScriptedBackend, type ExecutionRequest, type ScriptFn } from '../src/execution/backend.ts';
+import { landFinishedParts } from '../src/chat/openMerges.ts';
 import { git } from '../src/git.ts';
 import { GOALS_KEY } from '../src/knowledge.ts';
 import { withLocale } from '../src/locale.ts';
@@ -2329,7 +2330,7 @@ describe('stuck work items', () => {
    * approved; the speaker finds the block serious. "Second"'s lead changes its file only once the
    * task has recorded First as blocked, so the test observes whether the sibling continues.
    */
-  async function siblingsSetup(second: Record<string, unknown>) {
+  async function siblingsSetup(second: Record<string, unknown>, prepare: (rt: Runtime) => void = () => undefined) {
     let waiting = () => false;
     const env = await setup({
       spec: { ...SPEC, subtasks: [{ ...SPEC, title: 'First' }, { ...SPEC, ...second, title: 'Second' }] },
@@ -2338,6 +2339,10 @@ describe('stuck work items', () => {
         if (req.phase === 'chat' && req.prompt.includes('is stuck:')) return { answer: `It touches old data.${fence('orqestria-unblock', { ...DECISION, serious: true, why: 'Rewrites rows' })}` };
         // Shared project experiences may name First while reviewing another task.
         if (req.role === 'reviewer') return { answer: /^Work item \([^\n]+\): First$/m.test(req.prompt) ? REJECT : APPROVE };
+        if (req.phase === 'merge_resolution') {
+          writeFileSync(join(req.cwd, 'second-implementation.txt'), 'both\n');
+          return { answer: 'LEAD-SELF-SUMMARY: kept both sides' };
+        }
         if (req.role === 'lead' && req.mode === 'workspace_write' && req.prompt.includes('Second')) {
           return (async () => {
             for (let i = 0; i < 1000 && !waiting(); i++) await new Promise((r) => setTimeout(r, 10));
@@ -2349,6 +2354,7 @@ describe('stuck work items', () => {
       },
     });
     env.rt.chat.updateHubSettings(env.project.id, { onTask: 'go', reviewRounds: 1, restarts: 0 }, 'test');
+    prepare(env.rt);
     const sent = await env.rt.chat.send(env.project.id, { message: 'Add a health endpoint', autonomy: 'autonomous' }, 'test');
     waiting = () => {
       const task = env.rt.chat.tasks.list(sent.conversation.id)[0];
@@ -2388,6 +2394,101 @@ describe('stuck work items', () => {
     expect(rt.chat.tasks.get(task.id).status).toBe('awaiting_unblock');
   }, 20_000);
 
+  // A finished part had one chance to land while its task went on: what stopped that one merge held it for as long as
+  // the task waited for the person. Now the heartbeat brings it in.
+  describe('a finished part whose first merge did not go in, while the task waits for the person', () => {
+    const COMMIT = ['-c', 'user.name=test', '-c', 'user.email=test@localhost', '-c', 'commit.gpgsign=false', 'commit', '-qm'];
+
+    async function firstMergeMeets(problem: (rt: Runtime, repoPath: string) => Promise<void>) {
+      const env = await siblingsSetup({}, (rt) => {
+        rt.chat.recover();
+        const integrate = rt.integration.integrate.bind(rt.integration);
+        let met = false;
+        vi.spyOn(rt.integration, 'integrate').mockImplementation(async (id, actor, options) => {
+          if (!met && rt.workItems.get(id).title === 'Second') {
+            met = true;
+            await problem(rt, rt.projects.get(rt.workItems.get(id).projectId).repoPath);
+          }
+          return integrate(id, actor, options);
+        });
+      });
+      await settle(env.rt, () => env.rt.integration.list(env.secondId).length > 0);
+      return env;
+    }
+    const beats = async (rt: Runtime, until: () => boolean) => {
+      for (let i = 0; i < 40 && !until(); i++) { await rt.chat.supervise(); await rt.chat.idle(); await rt.orchestrator.waitForIdle(); }
+    };
+
+    it('resolves its conflict with its own run, once, and lands it', async () => {
+      const { rt, project, task, secondId } = await firstMergeMeets(async (_rt, repoPath) => {
+        writeFileSync(join(repoPath, 'second-implementation.txt'), 'main\n');
+        await git(repoPath, ['add', '-A']);
+        await git(repoPath, [...COMMIT, 'main moves']);
+      });
+      expect(rt.integration.list(secondId)[0]?.state).toBe('conflict');
+      const landed = () => rt.integration.list(secondId).at(-1)?.state === 'completed';
+      await beats(rt, landed);
+      expect(rt.integration.list(secondId).map((i) => i.state)).toEqual(['conflict', 'completed']);
+      expect((await git(project.repoPath, ['show', 'main:second-implementation.txt'])).stdout).toBe('both\n');
+      expect(rt.chat.tasks.get(task.id)).toMatchObject({ status: 'awaiting_unblock', question: { title: 'First' } });
+      const runs = () => rt.events.matching(project.id, 'run.started', 'workItemId', secondId).length;
+      expect(runs()).toBe(2);
+      for (let i = 0; i < 3; i++) { await rt.chat.supervise(); await rt.chat.idle(); }
+      expect(runs()).toBe(2);
+      expect(rt.integration.list(secondId)).toHaveLength(2);
+    }, 40_000);
+
+    it('waits for a dirty project folder without repeating the checks, and lands once it is clean', async () => {
+      let readme = '';
+      const { rt, project, secondId } = await firstMergeMeets(async (_rt, repoPath) => {
+        writeFileSync(join(repoPath, 'second-implementation.txt'), 'the person is writing this\n');
+        readme = join(repoPath, 'second-implementation.txt');
+        await git(repoPath, ['add', '-A']);
+      });
+      expect(rt.integration.list(secondId).map((i) => i.state)).toEqual(['checkout_dirty']);
+      for (let i = 0; i < 3; i++) { await rt.chat.supervise(); await rt.chat.idle(); }
+      expect(rt.integration.list(secondId)).toHaveLength(1);
+      await git(project.repoPath, ['rm', '-qf', '--', readme]);
+      await beats(rt, () => rt.integration.list(secondId).at(-1)?.state === 'completed');
+      expect(rt.integration.list(secondId).map((i) => i.state)).toEqual(['checkout_dirty', 'completed']);
+    }, 40_000);
+
+    it('still lands when another task of the sweep cannot be read', async () => {
+      const { rt, secondId } = await firstMergeMeets(async (rt, repoPath) => {
+        const columns = (rt.db.prepare('PRAGMA table_info(chat_tasks)').all() as Array<{ name: string }>).map((c) => c.name);
+        const own: Record<string, string> = { id: "'broken'", status: "'awaiting_unblock'", updated_at: "'2000-01-01T00:00:00.000Z'" };
+        rt.db.prepare(`INSERT INTO chat_tasks (${columns.join(',')}) SELECT ${columns.map((c) => own[c] ?? c).join(',')} FROM chat_tasks LIMIT 1`).run();
+        const get = rt.chat.tasks.get.bind(rt.chat.tasks);
+        vi.spyOn(rt.chat.tasks, 'get').mockImplementation((id) => { if (id === 'broken') throw new Error('the disk is not attached'); return get(id); });
+        writeFileSync(join(repoPath, 'second-implementation.txt'), 'main\n');
+        await git(repoPath, ['add', '-A']);
+        await git(repoPath, [...COMMIT, 'main moves']);
+      });
+      for (let i = 0; i < 100 && rt.integration.list(secondId).at(-1)?.state !== 'completed'; i++) {
+        await landFinishedParts(rt.chat).catch(() => undefined);
+        await rt.orchestrator.waitForIdle();
+        await new Promise((r) => setTimeout(r, 20));
+      }
+      expect(rt.integration.list(secondId).map((i) => i.state)).toEqual(['conflict', 'completed']);
+    }, 40_000);
+
+    it('tries a merge that died without a result once per state of the default branch', async () => {
+      const env = await siblingsSetup({}, (rt) => {
+        rt.chat.recover();
+        vi.spyOn(rt.integration, 'integrate').mockRejectedValue(new Error('the merge died'));
+      });
+      const { rt, project, secondId } = env;
+      await settle(rt, () => rt.events.matching(project.id, 'chat.early_merge_skipped', 'workItemId', secondId).length > 0);
+      const tries = () => rt.events.matching(project.id, 'chat.early_merge_skipped', 'workItemId', secondId).length;
+      for (let i = 0; i < 4; i++) { await rt.chat.supervise(); await rt.chat.idle(); }
+      expect(tries()).toBe(2);
+      vi.restoreAllMocks();
+      await git(project.repoPath, [...COMMIT, 'main moves', '--allow-empty']);
+      await beats(rt, () => rt.integration.list(secondId).length > 0);
+      expect(rt.integration.list(secondId).map((i) => i.state)).toEqual(['completed']);
+    }, 40_000);
+  });
+
   it('does not start a work item that depends on the one waiting for the person', async () => {
     const { rt, sent, task, firstId, secondId } = await siblingsSetup({ dependsOn: [0] });
     expect(task.question).toMatchObject({ kind: 'unblock', workItemId: firstId, title: 'First' });
@@ -2398,7 +2499,8 @@ describe('stuck work items', () => {
     expect(rt.workItems.get(secondId).state).not.toBe('done');
   });
 
-  it('starts a work item whose dependency finishes while another waits for the person', async () => {
+  /** First stays blocked for the person; Second builds on Third, which finishes meanwhile. */
+  async function dependentSetup(prepare: (rt: Runtime) => void = () => undefined) {
     let waiting = () => false;
     const { rt, project } = await setup({
       spec: { ...SPEC, subtasks: [{ ...SPEC, title: 'First' }, { ...SPEC, title: 'Third' }, { ...SPEC, title: 'Second', dependsOn: [1] }] },
@@ -2418,6 +2520,7 @@ describe('stuck work items', () => {
       },
     });
     rt.chat.updateHubSettings(project.id, { onTask: 'go', reviewRounds: 1, restarts: 0 }, 'test');
+    prepare(rt);
     const sent = await rt.chat.send(project.id, { message: 'Add a health endpoint', autonomy: 'autonomous' }, 'test');
     waiting = () => rt.chat.tasks.list(sent.conversation.id)[0]?.status === 'awaiting_unblock';
     let task: ChatTask | undefined;
@@ -2426,14 +2529,36 @@ describe('stuck work items', () => {
     const firstId = byTitle('First');
     const secondId = byTitle('Second');
     expect(task!.question).toMatchObject({ kind: 'unblock', workItemId: firstId, title: 'First' });
-
     await settle(rt, () => rt.orchestrator.latestRun(secondId)?.state === 'completed');
+    return { rt, project, sent, task, firstId, secondId, thirdId: byTitle('Third') };
+  }
+
+  it('starts a work item whose dependency finishes while another waits for the person', async () => {
+    const { rt, sent, task, firstId, secondId } = await dependentSetup();
     expect(rt.orchestrator.latestRun(secondId)!.state).toBe('completed');
     const notes = notesOf(rt, sent.conversation.id);
     expect(notes.some((note) => note.kind === 'started' && note.title === 'Second')).toBe(true);
     expect(notes).toContainEqual({ kind: 'done', title: 'Second', did: 'A GET /health route for the load balancer.', left: ['First'] });
     expect(rt.chat.tasks.get(task!.id).status).toBe('awaiting_unblock');
     expect(rt.workItems.get(firstId).state).toBe('blocked');
+  });
+
+  // Orqestria Finance 2026-12-20: a part hit a merge conflict, the part built on it resolved it in its own branch, and
+  // was still held back without a word because the first one had not landed by itself.
+  it('merges a work item that carries the finished dependency whose own merge hit a conflict', async () => {
+    const { rt, project, secondId, thirdId } = await dependentSetup((rt) => {
+      const integrate = rt.integration.integrate.bind(rt.integration);
+      vi.spyOn(rt.integration, 'integrate').mockImplementation(async (id, actor, options) => {
+        if (rt.workItems.get(id).title !== 'Third') return integrate(id, actor, options);
+        rt.db.prepare(`INSERT INTO integrations (id, project_id, work_item_id, state, target_branch, base_sha, branch_sha, merge_sha, details, created_at)
+          VALUES (?, ?, ?, 'conflict', 'main', 'base', 'branch', NULL, '{}', ?)`).run(`conflict-${id}`, rt.workItems.get(id).projectId, id, new Date().toISOString());
+        return rt.integration.list(id).at(-1)!;
+      });
+    });
+    await settle(rt, () => rt.integration.list(secondId).length > 0);
+    expect(rt.integration.list(thirdId).map((i) => i.state)).toEqual(['conflict']);
+    expect(rt.integration.list(secondId).map((i) => i.state)).toEqual(['completed']);
+    expect((await git(project.repoPath, ['show', 'main:third-implementation.txt'])).stdout).toBe('third\n');
   });
 
   it('decides on its own once per work item: the same work item stuck again asks the person', async () => {

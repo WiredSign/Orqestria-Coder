@@ -18,7 +18,8 @@ async function waitFor(check: () => boolean) {
   for (let i = 0; i < 300 && !check(); i++) await new Promise(resolve => setTimeout(resolve, 5));
   expect(check()).toBe(true);
 }
-async function fixture(interval = 0, honorAbort = true, limit = 40, cortex = false) {
+const started = (result: ReturnType<Runtime['chat']['startRoadmapTask']>) => ('started' in result ? result.started.taskId : '');
+async function fixture(interval = 0, honorAbort = true, limit = 40, cortex = false, openPart = false) {
   const dir = scratchDir();
   const held: Array<{ request: ExecutionRequest; resolve: (result: Partial<ExecutionResult>) => void }> = [];
   const backend = new ScriptedBackend({ script: request => new Promise(resolve => {
@@ -36,6 +37,9 @@ async function fixture(interval = 0, honorAbort = true, limit = 40, cortex = fal
   rt.boardSettings.save(project.id, { maxActiveRuns: 1 }, 'test');
   rt.knowledge.writeRevision({ projectId: project.id, canonicalKey: GOALS_KEY, docType: 'spec', title: 'Goals', content: 'Customers must be able to finish checkout.', provenance: { source: 'agent_draft' }, actor: 'test' });
   const part = rt.roadmap.createItem({ projectId: project.id, parentId: null, title: 'Reliable checkout', committed: true }, 'test');
+  // Already tried once, so these tests see the Backlog alone: the lead starts no Roadmap part beside it.
+  if (!openPart) rt.chat.cancelTask(started(rt.chat.startRoadmapTask(project.id, part.id, {}, 'test')), 'test');
+  await rt.chat.idle(); held.length = 0; backend.calls.length = 0;
   const create = (title: string, priority: 'low' | 'urgent' = 'low') => rt.workItems.create({ projectId: project.id, type: 'task', title, priority, description: title, acceptance: ['The agreed behavior works'] }, 'test');
   const choose = (workItemId: string | null, reason = 'This advances checkout reliability.') => '```orqestria-backlog-selection\n' + JSON.stringify({ workItemId, reason }) + '\n```';
   return { rt, dir, backend, held, project, owner, part, create, choose };
@@ -66,6 +70,19 @@ describe('autonomous project owner backlog selection', () => {
     const pulled = rt.events.matching(project.id, 'run.pulled_from_backlog', 'workItemId', checkout.id);
     expect(pulled).toHaveLength(1);
     expect(pulled[0]!.payload).toMatchObject({ reason: 'This advances checkout reliability.', agentId: owner.id });
+  });
+
+  it('looks at the Backlog first, and takes the next Roadmap part when it chooses nothing there', async () => {
+    const { rt, held, project, part, create, choose } = await fixture(0, true, 40, false, true);
+    create('Recolor the dashboard');
+    const partTasks = () => rt.db.prepare('SELECT 1 FROM chat_tasks WHERE project_id = ? AND roadmap_item_id = ?').all(project.id, part.id).length;
+    rt.chat.recover(); await rt.chat.supervise();
+    await waitFor(() => held.length === 1);
+    expect(partTasks()).toBe(0);
+    held[0]!.resolve({ answer: choose(null, 'Nothing here serves the goal.') });
+    await waitFor(() => rt.events.matching(project.id, 'backlog.selection_decided', 'status', 'deferred').length === 1);
+    await rt.chat.supervise();
+    expect(partTasks()).toBe(1);
   });
 
   it.each(['auto', 'approval', 'disabled', 'revoked', 'power-off'] as const)('does not select backlog work with %s authority', async mode => {

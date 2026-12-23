@@ -21,6 +21,7 @@ import { backgroundTurn } from '../learning/backgroundTurn.ts';
 import { withLocale } from '../locale.ts';
 import type { NoticeService } from '../notices.ts';
 import type { ProjectLeadService } from '../projectLead.ts';
+import type { StepHold } from '../projectFlow.ts';
 import { projectPause, type Project } from '../projects.ts';
 import type { ProviderMonitor } from '../providerMonitor.ts';
 import type { RoadmapVerifier } from '../roadmap/verifier.ts';
@@ -55,6 +56,8 @@ export interface ReviewView {
   resolvedCount: number;
   ideas: GradedIdea[];
   notDue: NotDue | null;
+  /** Why the lead starts nothing by itself although it may. */
+  hold: StepHold | null;
 }
 
 export interface ProjectReviewDeps extends Omit<SnapshotDeps, 'store'> {
@@ -67,7 +70,7 @@ export interface ProjectReviewDeps extends Omit<SnapshotDeps, 'store'> {
   backend: ExecutionBackend;
   notices: NoticeService;
   verifier: Pick<RoadmapVerifier, 'runChecks'>;
-  chat: Pick<ChatService, 'startIntakeTask' | 'startRoadmapTask'>;
+  chat: Pick<ChatService, 'startIntakeTask' | 'startRoadmapTask' | 'freeForNextStep' | 'nextStepHold'>;
   enabled: () => boolean;
 }
 
@@ -314,7 +317,7 @@ export class ProjectReviewService {
       && boardOptions(this.d.db, projectId).autoPullBacklog && (project.settings.projectRun as { status?: string } | undefined)?.status !== 'active';
   }
 
-  /** Parts and ideas to build go on the Roadmap, which the lead builds in order; with `fixes` the next certain fix starts, when nothing else is open. */
+  /** Parts and ideas to build go on the Roadmap, which the lead builds in order; with `fixes` the next certain fix starts, when nothing else moves (projectFlow.ts). */
   private actOn(projectId: string, fixes = false): void {
     const review = this.store.lastDone(projectId);
     if (!review || !this.mayAct(projectId)) return;
@@ -329,8 +332,8 @@ export class ProjectReviewService {
       // A full Roadmap takes no more parts: they stay for the person, and the fixes go on.
       if (!(error instanceof DomainError)) throw error;
     }
-    if (!fixes || this.busy(projectId)) return;
-    const next = this.store.findings(projectId, ['open']).find((finding) => finding.next === 'fix' && this.mayStart(finding));
+    if (!fixes || !this.d.chat.freeForNextStep(projectId)) return;
+    const next = this.store.findings(projectId, ['open']).find((finding) => finding.next === 'fix' && this.mayStart(finding) && !this.partHasOpenWork(finding));
     if (!next) return;
     transaction(this.d.db, () => {
       this.startWork(next, null, 'system');
@@ -343,9 +346,10 @@ export class ProjectReviewService {
       && ownerReason('autonomous', `${f.title}. ${f.what}. ${f.consequence}`, { declared: 'none' }) === null;
   }
 
-  private busy(projectId: string): boolean {
-    return Boolean(this.d.db.prepare(`SELECT 1 WHERE EXISTS (SELECT 1 FROM chat_tasks WHERE project_id = ? AND status NOT IN ('done', 'failed', 'cancelled'))
-      OR EXISTS (SELECT 1 FROM work_items WHERE project_id = ? AND archived_at IS NULL AND deleted_at IS NULL AND state NOT IN ('done', 'cancelled'))`).get(projectId, projectId));
+  /** The part the finding is about has open work of its own: a fix beside it would collide with it. */
+  private partHasOpenWork(f: ReviewFinding): boolean {
+    return f.roadmapItemId !== null && (this.d.roadmap.links(f.projectId).some((l) => l.itemId === f.roadmapItemId && l.state !== 'done' && l.state !== 'cancelled')
+      || Boolean(this.d.db.prepare("SELECT 1 FROM chat_tasks WHERE roadmap_item_id = ? AND status NOT IN ('done', 'failed', 'cancelled')").get(f.roadmapItemId)));
   }
 
   /** The certain fixes a slice of a running project run takes over as its own work; the same ones each time it asks. Null without any. */
@@ -477,7 +481,7 @@ export class ProjectReviewService {
       review: this.store.latest(projectId), lastDone,
       findings: this.store.findings(projectId, ['open', 'in_work']), resolvedCount: this.store.findings(projectId, ['resolved']).length,
       ideas: lastDone ? this.store.ideas(lastDone.id) : [],
-      notDue: 'reason' in due ? due.reason : null,
+      notDue: 'reason' in due ? due.reason : null, hold: this.d.chat.nextStepHold(projectId),
     };
   }
 
