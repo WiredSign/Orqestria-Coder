@@ -48,7 +48,7 @@ import { SSH_RUN_TOKEN_ENV } from '../publish/ssh/tools.ts';
 import type { PhaseId } from '../workflow/templates.ts';
 import type { Weight } from '../workItems.ts';
 import { hostFaultMessage } from './hostFaultMessage.ts';
-import { ToolLoopWatch } from './toolLoop.ts';
+import { ToolLoopWatch, type ToolLoop } from './toolLoop.ts';
 
 /**
  * The MCP servers one run is allowed to use, decided by McpService.forRun for a team agent, for the
@@ -196,6 +196,8 @@ export interface ExecutionResult {
   toolCalls?: string[];
   /** The last tool call the CLI reported as failed (ParsedRun.failedCall), credentials masked; absent when none. */
   failedCall?: string;
+  /** The run repeated the same calls and was ended early for it (toolLoop.ts); stalled and timedOut are true as well. */
+  looped?: ToolLoop;
   /** The CLI wrote nothing for the silence limit and was ended early; timedOut is true as well. */
   stalled?: boolean;
   /**
@@ -817,7 +819,7 @@ export class CliExecutionBackend implements ExecutionBackend {
       // Stopped for a loop, not by a person: it ends as a stalled run, the same as one that went silent.
       const loop = loopWatch.loop;
       if (loop && loopStop.signal.aborted && !request.signal.aborted) {
-        Object.assign(result, { ok: false, cancelled: false, timedOut: true, stalled: true, errorClass: 'timeout' as const });
+        Object.assign(result, { ok: false, cancelled: false, timedOut: true, stalled: true, looped: loop, errorClass: 'timeout' as const });
         delete result.failureDetail;
         result.log = `${result.log}\n${m.srv_core_run_looped({ calls: loop.calls, tool: loop.tool })}`;
       }
@@ -1391,6 +1393,8 @@ export class ScriptedBackend implements ExecutionBackend {
       ...(partial.errorClass ? { errorClass: partial.errorClass } : {}),
       ...(partial.cause ? { cause: partial.cause } : {}),
       ...(partial.rejectedBeforeWork ? { rejectedBeforeWork: true } : {}),
+      ...(partial.stalled ? { stalled: true } : {}),
+      ...(partial.looped ? { looped: partial.looped } : {}),
       ...(partial.reachedOutside !== undefined ? { reachedOutside: partial.reachedOutside } : {}),
       ...(partial.goalEnd ? { goalEnd: partial.goalEnd } : {}),
       ...(partial.toolCalls?.length ? { toolCalls: partial.toolCalls } : {}),

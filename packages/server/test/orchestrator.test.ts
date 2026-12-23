@@ -928,6 +928,38 @@ describe('Orchestrator — resilience', () => {
     expect(types(rt, project.id)).not.toContain('execution.handoff');
   });
 
+  it.each([
+    ['a loop', { looped: { calls: 10, tool: 'view_page' } }, 'view_page'],
+    ['silence', {}, 'wrote nothing'],
+  ])('lets a lead stopped early for %s go on once from its own changes, and blocks at the second stop', async (_cause, why, named) => {
+    for (const stops of [1, 2]) {
+      let novaCalls = 0;
+      const { rt, backend, project, byName } = await setup(cooperative({
+        lead: (req) => (req.agent.name === 'Nova' && ++novaCalls <= stops ? { ok: false, errorClass: 'timeout', timedOut: true, stalled: true, reachedOutside: false, ...why } : cooperative()(req)),
+      }));
+      const item = rt.workItems.create({ projectId: project.id, type: 'subtask', title: 'x', preferredLeadAgentId: byName('Nova').id }, 't');
+      await rt.orchestrator.start(item.id, 't');
+      await rt.orchestrator.waitForIdle();
+      const leads = leadCalls(backend, 'implementation');
+      expect(leads.slice(0, 2).map((c) => c.agent.name)).toEqual(['Nova', 'Nova']);
+      expect(leads[0]!.prompt).not.toContain('was cut off before it finished');
+      expect(leads[1]!.prompt).toContain('was cut off before it finished');
+      expect(leads[1]!.prompt).toContain(named);
+      expect(rt.orchestrator.latestRun(item.id)!.state).toBe(stops === 1 ? 'completed' : 'blocked');
+    }
+  });
+
+  it('does not run a lead again whose whole time ran out', async () => {
+    const { rt, backend, project, byName } = await setup(cooperative({
+      lead: (req) => (req.agent.name === 'Nova' ? { ok: false, errorClass: 'timeout', timedOut: true, reachedOutside: false } : cooperative()(req)),
+    }));
+    const item = rt.workItems.create({ projectId: project.id, type: 'subtask', title: 'x', preferredLeadAgentId: byName('Nova').id }, 't');
+    await rt.orchestrator.start(item.id, 't');
+    await rt.orchestrator.waitForIdle();
+    expect(rt.orchestrator.latestRun(item.id)!.state).toBe('blocked');
+    expect(leadCalls(backend, 'implementation')).toHaveLength(1);
+  });
+
   it('hands the lead role to another agent in Auto mode when the retry is denied too', async () => {
     const { rt, backend, project, byName } = await setup(cooperative({
       lead: (req) => (req.agent.name === 'Nova' ? { ok: false, errorClass: 'permission_denied' } : cooperative()(req)),

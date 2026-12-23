@@ -194,6 +194,27 @@ fs.writeFileSync(process.env.TMPDIR+'/scratch','ok');process.stdout.write('read-
     try { expect((await runProcess(writer.binary, writer.args, { cwd, env: writer.env, timeoutMs: 5000 })).exitCode).toBe(0); } finally { await writer.cleanup?.(); }
     expect(await readFile(join(cwd, 'notes.txt'), 'utf8')).toBe('changed');
   });
+  it('reaches no other machine and no local server when it runs offline', async (context) => {
+    if (!resolvesNames || !(await probeAgentIsolation()).supported) { context.skip('needs OS isolation and a network'); return; }
+    const { address } = await lookup('example.com', { family: 4 });
+    const dir = await mkdtemp(join(tmpdir(), 'orqestria-offline-')); dirs.push(dir);
+    const runtime = join(dir, 'runtime'); const cwd = join(dir, 'work'); await mkdir(runtime); await mkdir(cwd);
+    const script = `const s=require('node:net').connect(Number(process.argv[2]),process.argv[1]);s.on('connect',()=>process.exit(41));s.on('error',(e)=>process.exit(['EPERM','EACCES'].includes(e.code)?0:43));setTimeout(()=>process.exit(42),6000)`;
+    const server = createServer((socket) => { socket.on('error', () => {}); socket.end(); });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const { port } = server.address() as { port: number };
+    const exit = async (host: string, to: number, offline: boolean) => {
+      const command = await isolateAgentCommand({ binary: process.execPath, args: ['-e', script, host, String(to)], cwd, runtimeHome: runtime, denyReadDirs: [], denyReadFiles: [], allowedLoopbackPorts: [port], reachesOwnServers: true, ...(offline ? { offline } : {}) });
+      if (!command.ok) throw new Error(command.reason);
+      try { return (await runProcess(command.binary, command.args, { cwd, env: command.env, timeoutMs: 10_000 })).exitCode; } finally { await command.cleanup?.(); }
+    };
+    try {
+      expect(await exit(address, 443, false)).toBe(41);
+      expect(await exit('127.0.0.1', port, false)).toBe(41);
+      expect(await exit(address, 443, true)).toBe(0);
+      expect(await exit('127.0.0.1', port, true)).toBe(0);
+    } finally { await new Promise<void>((resolve) => server.close(() => resolve())); }
+  });
   it('keeps simultaneous provider homes and temporary directories isolated from each other', async () => {
     if (!(await probeAgentIsolation()).supported) return;
     const dir = await mkdtemp(join(tmpdir(), 'orqestria-cross-run-')); dirs.push(dir);

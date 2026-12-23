@@ -72,6 +72,10 @@ export function validBuildRecipe(recipe: FileBuildRecipe): boolean {
   return recipe.command === null || (recipe.packageManager === 'npm' && recipe.command.length === 3 && recipe.command[0] === 'npm'
     && recipe.command[1] === 'run' && /^[a-zA-Z0-9:_-]{1,80}$/.test(recipe.command[2] ?? '') && recipe.outputDir !== '.');
 }
+/** The person's sign-ins and registry settings under their home: a confined project command reads none of them. */
+export const OWNER_CREDENTIAL_FILES = ['.npmrc','.netrc','.git-credentials','.gitconfig','.yarnrc','.yarnrc.yml','.codex/auth.json','.codex/config.toml',
+  '.claude.json','.claude/.credentials.json','.gemini/oauth_creds.json','.gemini/settings.json','.gemini/antigravity-cli/settings.json',
+  '.gemini/antigravity-cli/antigravity-oauth-token','.config/gh/hosts.yml','.docker/config.json','.kube/config'];
 interface BuildInput { source: string; home: string; recipe: FileBuildRecipe; signal?: AbortSignal; onSpawn?: (pid: number) => void }
 interface BuildDependencies { isolate?: typeof isolateAgentCommand; run?: typeof runProcess }
 export async function buildStaticFiles(input: BuildInput, deps: BuildDependencies = {}): Promise<StaticFile[]> {
@@ -97,9 +101,7 @@ export async function buildStaticFiles(input: BuildInput, deps: BuildDependencie
       const owner = process.env.HOME ?? homedir();
       const command = await (deps.isolate ?? isolateAgentCommand)({ binary: binary!, args, cwd: workspace, runtimeHome: input.home,
         denyReadDirs: [join(input.home, 'secrets'), join(input.home, 'publish')],
-        denyReadFiles: ['.npmrc','.netrc','.git-credentials','.gitconfig','.yarnrc','.yarnrc.yml','.codex/auth.json','.codex/config.toml',
-          '.claude.json','.claude/.credentials.json','.gemini/oauth_creds.json','.gemini/settings.json','.gemini/antigravity-cli/settings.json',
-          '.gemini/antigravity-cli/antigravity-oauth-token','.config/gh/hosts.yml','.docker/config.json','.kube/config'].map(path => join(owner,path)),
+        denyReadFiles: OWNER_CREDENTIAL_FILES.map(path => join(owner,path)),
         env: isolatedAgentEnvironment(process.env),
         protectedWritePaths: runtimeCodePaths(), allowedLoopbackPorts: [] });
       if (!command.ok) throw new DomainError('forbidden', m.srv_ssh_isolation_required());

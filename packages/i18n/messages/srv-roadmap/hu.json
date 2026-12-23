@@ -77,6 +77,7 @@
   "srv_roadmap_login_no_copy": "Nincs adatbázis-másolat a tesztfelhasználóhoz; az alkalmazás adatbázisát az Orqestria nem tudja másolni.",
   "srv_roadmap_login_environment": "Az indítás környezete nem érhető el, ezért nem hoztam létre tesztfelhasználót.",
   "srv_roadmap_login_no_recipe": "A kódban nem találtam módot tesztfelhasználó létrehozására.",
+  "srv_roadmap_login_author_failed": "A tesztfelhasználó készítésének módját kereső lépés nem fejeződött be, ezért nem tudni, van-e ilyen a kódban.",
   "srv_roadmap_login_create_failed": "Nem sikerült létrehozni a tesztfelhasználót: {reason}",
   "srv_roadmap_login_command_failed": "A parancs sikertelen.",
   "srv_roadmap_login_command_timeout": "A parancs túllépte a 60 másodperces időkorlátot.",

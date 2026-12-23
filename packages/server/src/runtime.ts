@@ -91,6 +91,7 @@ import { KnowledgeStore } from './knowledge.ts';
 import { RoadmapAi } from './roadmap/ai.ts';
 import { RoadmapEvidence } from './roadmap/evidence.ts';
 import { RoadmapVerifier, type CheckLaunch } from './roadmap/verifier.ts';
+import { confinedRun } from './roadmap/confinedRun.ts';
 import { CheckLogin, type Login } from './roadmap/login.ts';
 import { RoadmapLeftovers } from './roadmap/leftovers.ts';
 import { discardSetAsideLeftovers } from './roadmap/discardLeftovers.ts';
@@ -914,7 +915,7 @@ export function createRuntime(overrides: Partial<RuntimeConfig> = {}, deps: Runt
             if (early) return early.login;
             const fresh = await checkLogin.beforeStart(project, { cwd: copy.cwd, signal: callSignal });
             if (fresh) return !('before' in fresh.login) ? fresh.login : targetWorkItemId ? { reason: m.srv_roadmap_login_restart(), restart: true } : { reason: m.srv_roadmap_login_environment() };
-            return checkLogin.prepare(project, { cwd: copy.cwd, dbCopy, env, signal: callSignal });
+            return checkLogin.prepare(project, { cwd: copy.cwd, throwaway: true, dbCopy, env, signal: callSignal });
           };
           let made: Promise<Login> | null = null;
           return {
@@ -1009,6 +1010,7 @@ export function createRuntime(overrides: Partial<RuntimeConfig> = {}, deps: Runt
     evidence: roadmapEvidence,
     agent: { backend, providers, available, home: deps.mcpHome ?? homedir(), cwd: join(config.home, 'agent-work'), list: mcpList },
     run: deps.roadmapChecks?.loginRun ?? runProcess,
+    confined: confinedRun(config.home),
   });
   const tryout = new TryoutService({ previews, launch: () => late.launch, login: checkLogin, runProgram: providerProbes.runProgram, ...(deps.roadmapChecks?.runners ? { checkRunners: deps.roadmapChecks.runners } : {}) });
   const orchestrator = new Orchestrator({

@@ -77,6 +77,7 @@
   "srv_roadmap_login_no_copy": "there is no database copy to make a test user in (the app uses a database Orqestria cannot copy)",
   "srv_roadmap_login_environment": "The launch environment is unavailable, so no test user was created.",
   "srv_roadmap_login_no_recipe": "no way to make a test user was found in the code",
+  "srv_roadmap_login_author_failed": "the search for a way to make a test user did not finish, so it is not known whether the code has one",
   "srv_roadmap_login_create_failed": "the test user could not be made: {reason}",
   "srv_roadmap_login_command_failed": "the command failed",
   "srv_roadmap_login_command_timeout": "the command took longer than 60 s",

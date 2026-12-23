@@ -6,6 +6,8 @@
  * tool_use/tool_result pair, a Codex item when it completes, an Antigravity tool step when it is done).
  * A loop is a cycle of one to five such calls repeated back to back, whole, `repeats` times within
  * `windowMs`. Polling a long job is not one: its result changes, or it waits between calls.
+ * A result that only acknowledges (`{"outcome":"done"}`) shows nothing of the state it left, so a cycle of such
+ * calls alone (Tab pressed through a page) is one only after ten times as many repeats.
  * (The rule follows gemini-cli's loopDetectionService, which stops on a cycle of identical calls.)
  */
 
@@ -16,7 +18,11 @@ export interface ToolLoop {
   tool: string;
 }
 
-interface Completed { key: string; tool: string; at: number }
+/** How many times more repeats a cycle needs whose results only acknowledge. */
+const ACKNOWLEDGED = 10;
+
+interface Call { key: string; tool: string; acknowledged: boolean }
+interface Completed extends Call { at: number }
 
 export class ToolLoopWatch {
   private readonly repeats: number;
@@ -51,15 +57,15 @@ export class ToolLoopWatch {
     if (!isRecord(event)) return null;
     for (const call of this.completed(event)) {
       this.calls.push({ ...call, at: this.now() });
-      if (this.calls.length > this.maxCycle * this.repeats) this.calls.shift();
+      if (this.calls.length > this.maxCycle * this.repeats * ACKNOWLEDGED) this.calls.shift();
       this.found = this.check();
       if (this.found) break;
     }
     return this.found;
   }
 
-  private completed(event: Record<string, unknown>): Array<{ key: string; tool: string }> {
-    const out: Array<{ key: string; tool: string }> = [];
+  private completed(event: Record<string, unknown>): Call[] {
+    const out: Call[] = [];
     // Claude Code: the call in an assistant message, its result in the next user message.
     const content = isRecord(event.message) && Array.isArray(event.message.content) ? event.message.content : [];
     for (const block of content) {
@@ -71,7 +77,7 @@ export class ToolLoopWatch {
         const call = this.pending.get(block.tool_use_id);
         if (!call) continue;
         this.pending.delete(block.tool_use_id);
-        out.push({ tool: call.tool, key: `${call.tool}\u0000${call.input}\u0000${stable(block.content)}\u0000${block.is_error === true}` });
+        out.push({ tool: call.tool, acknowledged: acknowledges(block.content), key: `${call.tool}\u0000${call.input}\u0000${stable(block.content)}\u0000${block.is_error === true}` });
       }
     }
     // Codex: an item when it completes, with its result in it; the app-server's the same, in camelCase.
@@ -81,13 +87,13 @@ export class ToolLoopWatch {
       const { id: _id, ...rest } = item;
       // An item that names only its kind (Codex's view_image) says nothing of its input or result: no evidence of a repeat.
       const said = Object.keys(rest).some((key) => key !== 'type' && key !== 'tool' && key !== 'status');
-      if (said) out.push({ tool: typeof item.tool === 'string' ? item.tool : item.type, key: stable(rest) });
+      if (said) out.push({ tool: typeof item.tool === 'string' ? item.tool : item.type, acknowledged: acknowledges(item.result), key: stable(rest) });
     }
     // Antigravity: a tool step when it is done, with its parameters and output.
     const step = isRecord(event.step_update) ? event.step_update : undefined;
     if (step?.step_type === 'tool' && step.state === 'DONE' && typeof step.tool_name === 'string') {
       const info = isRecord(step.tool_info) ? step.tool_info : {};
-      out.push({ tool: step.tool_name, key: `${step.tool_name}\u0000${stable(info.parameters)}\u0000${stable(info.output)}` });
+      out.push({ tool: step.tool_name, acknowledged: acknowledges(info.output), key: `${step.tool_name}\u0000${stable(info.parameters)}\u0000${stable(info.output)}` });
     }
     return out;
   }
@@ -95,8 +101,9 @@ export class ToolLoopWatch {
   private check(): ToolLoop | null {
     const calls = this.calls;
     for (let cycle = 1; cycle <= this.maxCycle; cycle++) {
-      const span = cycle * this.repeats;
-      if (calls.length < span) break;
+      const blind = calls.slice(-cycle).every((call) => call.acknowledged);
+      const span = cycle * this.repeats * (blind ? ACKNOWLEDGED : 1);
+      if (calls.length < span) continue;
       const start = calls.length - span;
       if (calls[calls.length - 1]!.at - calls[start]!.at > this.windowMs) continue;
       let repeated = true;
@@ -109,6 +116,20 @@ export class ToolLoopWatch {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** Whether a tool's result says only that the call was carried out: a flat JSON object of `true` and "done". */
+function acknowledges(result: unknown): boolean {
+  if (Array.isArray(result)) return result.length > 0 && result.every(acknowledges);
+  if (isRecord(result)) return acknowledges(result.content ?? result.text);
+  if (typeof result !== 'string') return false;
+  try {
+    const said: unknown = JSON.parse(result);
+    const values = isRecord(said) ? Object.values(said) : [];
+    return values.length > 0 && values.every((value) => value === true || value === 'done');
+  } catch {
+    return false;
+  }
 }
 
 /** JSON with object keys sorted, so the same input written in another order is the same call. */

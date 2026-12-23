@@ -63,6 +63,8 @@ export interface AgentIsolationInput {
    * one of `allowedLoopbackPorts`; a service started later is reachable (the owner's choice, 2026-11-20).
    */
   reachesOwnServers?: boolean;
+  /** Reaches no network at all, this machine's servers included: a command that may only change its own folder. */
+  offline?: boolean;
   /**
    * The project lets its code open desktop apps (a board setting): an Electron window or a browser of its own, started
    * with their own sandbox off. macOS only: the window server and the few system services an app's window needs are
@@ -391,7 +393,7 @@ export async function protectedAgentFilesSafe(dirs: string[], files: string[]): 
 }
 
 /** A deny rule cannot be widened by provider options; descendants inherit the outer sandbox. */
-export function macAgentSandboxProfile(paths: { root: string; exceptions: string[]; dirs: string[]; files: string[]; socket: string | null }, allowedLoopbackPorts: number[] = [], writeProtection?: AgentWriteProtection, writablePaths: string[] = [], writablePatterns: string[] = [], projectCode?: ProjectCodeAllowances, denyTag?: string): string {
+export function macAgentSandboxProfile(paths: { root: string; exceptions: string[]; dirs: string[]; files: string[]; socket: string | null }, allowedLoopbackPorts: number[] = [], writeProtection?: AgentWriteProtection, writablePaths: string[] = [], writablePatterns: string[] = [], projectCode?: ProjectCodeAllowances, denyTag?: string, offline = false): string {
   const except = paths.exceptions.filter((path) => within(path, paths.root)).map((path) => `(require-not (subpath ${sbString(path)}))`).join(' ');
   const rootMatch = except ? `(require-all (subpath ${sbString(paths.root)}) ${except})` : `(subpath ${sbString(paths.root)})`;
   // SQLite and native file APIs stat the containing directories before opening an exact file.
@@ -453,11 +455,13 @@ export function macAgentSandboxProfile(paths: { root: string; exceptions: string
     '(allow mach-lookup (global-name "com.apple.cfprefsd.daemon") (global-name "com.apple.cfprefsd.agent"))',
     '(deny user-preference-write)',
     '(deny network-outbound (remote ip "localhost:*"))',
-    ...localAllows,
+    // A narrower allow outlives a later (deny network*), so an offline run is given none.
+    ...(offline ? [] : localAllows),
     // The project's own servers: open loopback, but what already listened at launch is another
     // program's and stays closed (the last matching rule wins).
-    ...(projectCode?.loopbackOpen ? ['(allow network-outbound (remote ip "localhost:*"))',
+    ...(projectCode?.loopbackOpen && !offline ? ['(allow network-outbound (remote ip "localhost:*"))',
       ...(projectCode.listeningPorts ?? []).map((port) => `(deny network-outbound (remote ip "localhost:${port}"))`)] : []),
+    ...(offline ? ['(deny network*)'] : []),
     // Every refusal carries the run's tag, a refused system service or signal as much as a file: a run that stalls on one shows it.
   ].map((rule) => denyTag && rule.startsWith('(deny ') ? `${rule.slice(0, -1)} (with message ${sbString(denyTag)}))` : rule).join('\n');
 }
@@ -714,7 +718,7 @@ async function commandWithStatus(input: AgentIsolationInput, status: Extract<Age
     if (status.kind === 'macos-sandbox') {
       // Each refusal carries the run's tag into the system log, which tells it apart from parallel runs.
       const tag = `orqestria-${basename(temporary)}`; const started = new Date(Date.now() - 1000);
-      const args = ['-p', macAgentSandboxProfile(paths, input.allowedLoopbackPorts, writeProtection, writable, patterns, projectCode, tag), input.binary, ...input.args];
+      const args = ['-p', macAgentSandboxProfile(paths, input.allowedLoopbackPorts, writeProtection, writable, patterns, projectCode, tag, input.offline), input.binary, ...input.args];
       const live = watchRefusals(tag, status.launcher);
       await live.ready;
       return { ok: true, kind: status.kind, binary: status.launcher, args, env, cleanup: async () => { live.close(); await cleanup(); },
@@ -730,6 +734,7 @@ async function commandWithStatus(input: AgentIsolationInput, status: Extract<Age
       allowedLoopbackPorts: [...(input.allowedLoopbackPorts ?? []), ...await loopbackResolverPorts()],
       ...(projectCode ? { nestedGitRoots: projectCode.nestedGitRoots, loopbackOpen: projectCode.loopbackOpen === true, deniedLoopbackPorts: projectCode.listeningPorts ?? [] } : {}),
       ...(display ? { displaySockets: [`/tmp/.X11-unix/X${display[1]}`] } : {}),
+      ...(input.offline ? { offline: true } : {}),
       blockedLog,
     });
     return { ok: true, kind: status.kind, binary: status.launcher, args: ['--policy', policy, '--', input.binary, ...input.args], env, cleanup,

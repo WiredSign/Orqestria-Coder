@@ -6,6 +6,8 @@
  * marker, or with external tools, needs the person. Unknown stays closed.
  */
 
+import type { ExecutionResult } from '../execution/backend.ts';
+
 /** The actor of changes the runtime makes on its own (seating a reviewer, accepting a local-only interruption). */
 export const RUNTIME_ACTOR = 'orqestria:runtime';
 
@@ -63,13 +65,22 @@ export function failsOver(session: { serverCallOpen: boolean }, earlier: number)
   return earlier < MAX_CONTINUATIONS && !session.serverCallOpen;
 }
 
-/** What the agent is told when it goes on after the runtime cut its run off (model input, not translated). */
-export function continuationNote(open: readonly string[], sameSession: boolean): string {
+/** Why the host ended a run before its time was up, for the agent that goes on (model input, not translated). */
+export function stoppedEarly(result: Pick<ExecutionResult, 'looped'>): string {
+  return result.looped
+    ? `its last ${result.looped.calls} tool calls repeated the same calls with the same results (last: ${result.looped.tool}). Go on another way than that one`
+    : 'it wrote nothing for a long time, as when a command waits for input or never ends. Do not start that command the same way again';
+}
+
+/** What the agent is told when it goes on after the runtime cut its run off, `why` when the run itself was the cause (model input, not translated). */
+export function continuationNote(open: readonly string[], sameSession: boolean, why?: string): string {
+  const cause = (work: string, cli: string) => (why ? `: ${why}.` // i18n-ignore: model input
+    : ` (Orqestria's runtime restarted, or ${cli} CLI stopped: a limit, a sign-in, a timeout). ${work} work did not cause it and it is not a finding.`); // i18n-ignore: model input
   return [
     'CONTINUE AFTER AN INTERRUPTION',
     sameSession
-      ? 'Your earlier run in this session was cut off before it finished (Orqestria\'s runtime restarted, or the CLI stopped: a limit, a sign-in, a timeout). Your work did not cause it and it is not a finding. You are back in the same session and the same folder: your changes are still there.'
-      : 'An earlier run of this step was cut off before it finished (Orqestria\'s runtime restarted, or its CLI stopped: a limit, a sign-in, a timeout). That work did not cause it and it is not a finding. Its changes are still in this folder: inspect them (git status, git diff) and build on them instead of starting over.',
+      ? `Your earlier run in this session was cut off before it finished${cause('Your', 'the')} You are back in the same session and the same folder: your changes are still there.`
+      : `An earlier run of this step was cut off before it finished${cause('That', 'its')} Its changes are still in this folder: inspect them (git status, git diff) and build on them instead of starting over.`,
     open.length
       ? 'These calls had no recorded result and may or may not have run. Check the effect of each before you repeat it, and never repeat one that acts outside this machine (a push, deploy, upload, payment or message) without first verifying that it did not already happen:\n' + open.map((line) => `- ${line}`).join('\n')
       : 'Every call the run made had its result recorded; nothing was left half done.',

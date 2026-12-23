@@ -3,10 +3,13 @@
  * the launched copy runs on a copy of the database whose passwords nobody knows, so before checks that
  * need a signed-in user the runtime makes a test user there and logs in with it.
  *
- * - Only in a database copy the launch made for this run: with none (a hosted database, an address the
- *   copy cannot replace) no user is made, and those checks are not run, with the reason.
+ * - Only in a database copy the launch made for this run, or in the app's own data files inside a throwaway
+ *   copy of its folder (`throwaway`), where the command is confined to that folder and reaches no network
+ *   (confinedRun.ts). With neither (a hosted database, an address the copy cannot replace) no user is made,
+ *   and those checks are not run, with the reason.
  * - The e-mail and the password are made for the run, never stored, and masked in every log, in the
  *   evidence and in what an agent is shown.
+ * - The recipe is read from the code that runs (`cwd`): a sign-in page may exist only on the branch under review.
  * - The recipe (a command with {{password}}, and {{email}} when the sign-in has a user name, and the
  *   login steps) is written once per project by a read-only agent from the code; when it fails, the
  *   agent sees the masked output once and may correct it; then the reason stands.
@@ -25,6 +28,7 @@ import type { Project } from '../projects.ts';
 import { parseCommandLine } from '../testCommand.ts';
 import { readOnlyPass, type AgentPassDeps } from './agentPass.ts';
 import { parseChecks } from './checks.ts';
+import type { ConfinedRun } from './confinedRun.ts';
 import type { RoadmapEvidence } from './evidence.ts';
 import type { BrowserStep } from './types.ts';
 
@@ -99,6 +103,8 @@ export class CheckLogin {
     evidence: Pick<RoadmapEvidence, 'loginRecipe' | 'saveLoginRecipe' | 'loginFailed'>;
     agent: AgentPassDeps;
     run: typeof runProcess;
+    /** For an app that keeps its data in its own folder; without it no test user is made there. */
+    confined?: ConfinedRun;
   };
   // shortcut: the roles already asked for live as long as the runtime, so a restart may ask once more.
   private readonly askedRoles = new Map<string, Set<string>>();
@@ -109,28 +115,35 @@ export class CheckLogin {
 
   /**
    * Makes a test user for this run in `cwd` (the launched app's folder, whose `.env` points at the copy)
-   * and gives the steps that log in with it, or why it could not.
+   * and gives the steps that log in with it, or why it could not. `throwaway`: `cwd` is a copy nothing of is kept.
    */
-  async prepare(project: Project, input: { cwd: string; dbCopy: boolean; env: NodeJS.ProcessEnv; signal: AbortSignal; allowAuthoring?: boolean; roles?: string[] }): Promise<Login> {
+  async prepare(project: Project, input: { cwd: string; dbCopy: boolean; throwaway?: boolean; env: NodeJS.ProcessEnv; signal: AbortSignal; allowAuthoring?: boolean; roles?: string[] }): Promise<Login> {
     let recipe: Recipe | null = this.stored(project.id);
     if (recipe?.beforeStart) return restart();
-    if (!input.dbCopy) return { reason: m.srv_roadmap_login_no_copy() };
+    const confined = !input.dbCopy && input.throwaway && this.d.confined && await this.d.confined.available() ? this.d.confined.run : undefined;
+    if (!input.dbCopy && !confined) return { reason: m.srv_roadmap_login_no_copy() };
     if (!input.env) return { reason: m.srv_roadmap_login_environment() };
+    const target = { cwd: input.cwd, env: input.env, signal: input.signal, ...(confined ? { run: confined } : {}) };
     // Passive proof refresh may use an existing recipe but cannot spend an agent pass on one.
-    if (!recipe && input.allowAuthoring !== false) recipe = await this.write(project, null, input.signal, this.missingRoles(project.id, null, input.roles));
+    if (!recipe && input.allowAuthoring !== false) {
+      const written = await this.write(project, null, input, this.missingRoles(project.id, null, input.roles));
+      if ('none' in written) return { reason: written.none };
+      recipe = written;
+    }
     else if (recipe && input.allowAuthoring !== false) {
       const missing = this.missingRoles(project.id, recipe, input.roles);
-      if (missing.length) recipe = (await this.write(project, null, input.signal, missing)) ?? recipe;
+      const written = missing.length ? await this.write(project, null, input, missing) : recipe;
+      if (!('none' in written)) recipe = written;
     }
     if (!recipe) return { reason: m.srv_roadmap_login_no_recipe() };
     if (recipe.beforeStart) return restart();
-    let failure = await this.make(recipe, input);
+    let failure = await this.make(recipe, target);
     if ('before' in failure) return failure;
     if (input.allowAuthoring !== false) {
-      recipe = await this.write(project, failure.output, input.signal);
-      if (recipe?.beforeStart) return restart();
-      if (recipe) {
-        failure = await this.make(recipe, input);
+      const corrected = await this.write(project, failure.output, input);
+      if (!('none' in corrected)) {
+        if (corrected.beforeStart) return restart();
+        failure = await this.make(corrected, target);
         if ('before' in failure) return failure;
       }
     }
@@ -146,16 +159,17 @@ export class CheckLogin {
     let recipe = this.stored(project.id);
     if (!recipe) {
       if (input.allowAuthoring === false) return null;
-      recipe = await this.write(project, null, input.signal);
-      if (!recipe) return { env: {}, login: { reason: m.srv_roadmap_login_no_recipe() } };
+      const written = await this.write(project, null, input);
+      if ('none' in written) return { env: {}, login: { reason: written.none } };
+      recipe = written;
     }
     if (!recipe.beforeStart) return null;
     let made = await this.settings(recipe, input);
     if ('env' in made) return made;
     if (input.allowAuthoring !== false) {
-      const corrected = await this.write(project, made.output, input.signal);
-      if (corrected && !corrected.beforeStart) return null;
-      if (corrected) {
+      const corrected = await this.write(project, made.output, input);
+      if (!('none' in corrected)) {
+        if (!corrected.beforeStart) return null;
         made = await this.settings(corrected, input);
         if ('env' in made) return made;
       }
@@ -183,7 +197,7 @@ export class CheckLogin {
   }
 
   /** Makes a user in the running app with this run's values: the login when it worked, else the masked output. */
-  private async make(recipe: Recipe, input: { cwd: string; env: NodeJS.ProcessEnv; signal: AbortSignal }): Promise<Extract<Login, { before: BrowserStep[] }> | { output: string }> {
+  private async make(recipe: Recipe, input: { cwd: string; env: NodeJS.ProcessEnv; signal: AbortSignal; run?: typeof runProcess }): Promise<Extract<Login, { before: BrowserStep[] }> | { output: string }> {
     if (!recipe.roles?.length) {
       const run = await this.runCommand(recipe, input);
       return 'output' in run ? run : run.login;
@@ -214,11 +228,11 @@ export class CheckLogin {
   }
 
   /** Runs the recipe's command with new values; its output and the login with them, or the masked output of its failure. */
-  private async runCommand(recipe: Recipe, input: { cwd: string; env: NodeJS.ProcessEnv; signal: AbortSignal }, role?: string): Promise<{ stdout: string; login: Extract<Login, { before: BrowserStep[] }> } | { output: string }> {
+  private async runCommand(recipe: Recipe, input: { cwd: string; env: NodeJS.ProcessEnv; signal: AbortSignal; run?: typeof runProcess }, role?: string): Promise<{ stdout: string; login: Extract<Login, { before: BrowserStep[] }> } | { output: string }> {
     const values = { email: `orqestria-check-${randomBytes(4).toString('hex')}@example.test`, password: randomBytes(12).toString('base64url'), ...(role ? { role } : {}) };
     const mask = [values.email, values.password];
     const [bin, ...args] = recipe.createCommand.map((part) => fill(part, values));
-    const result = await this.d.run(bin!, args, { cwd: input.cwd, env: input.env, timeoutMs: COMMAND_TIMEOUT_MS, signal: input.signal });
+    const result = await (input.run ?? this.d.run)(bin!, args, { cwd: input.cwd, env: input.env, timeoutMs: COMMAND_TIMEOUT_MS, signal: input.signal });
     if (result.exitCode !== 0 || result.timedOut) {
       const output = masked(`${result.stdout}\n${result.stderr}`.trim().split('\n').slice(-30).join('\n'), mask) || (result.timedOut ? m.srv_roadmap_login_command_timeout() : m.srv_roadmap_login_command_unavailable({ command: bin! }));
       return { output };
@@ -228,12 +242,12 @@ export class CheckLogin {
     return { stdout: result.stdout, login: { before, mask, values: { password: values.password, ...(named ? { email: values.email } : {}) } } };
   }
 
-  /** Asks the agent for a recipe (or a corrected one, given the masked output of the failed one) and keeps it. */
-  private async write(project: Project, failedOutput: string | null, signal: AbortSignal, neededRoles: string[] = []): Promise<Recipe | null> {
+  /** Asks the agent for a recipe from the code in `cwd` (or a corrected one, given the masked output of the failed one) and keeps it; `none`: why there is none. */
+  private async write(project: Project, failedOutput: string | null, { cwd, signal }: { cwd: string; signal: AbortSignal }, neededRoles: string[] = []): Promise<Recipe | { none: string }> {
     const old = this.stored(project.id);
     const prompt = [
       `Checks of the software project "${project.name}" need a signed-in user. Write how the runtime makes a test sign-in and logs in with it. Read the repository in the current folder (read-only: change nothing) to find where the app keeps its sign-ins and how its login page works.`,
-      'Users in its database (a factory, a seeder, an artisan or a CLI command, an SQL insert): the command makes one after the app started, against a copy of the database made for the check run, never the person\'s own.',
+      'Users in its database (a factory, a seeder, an artisan or a CLI command, an SQL insert): the command makes one after the app started, against a copy of the database made for the check run, never the person\'s own. An app that keeps its data in files of its own folder runs in a copy of that folder: there the command writes only inside the folder and reaches no network, and the app is running, so it may hold a lock on its data.',
       'A sign-in kept in its settings (a password, or its hash, in .env or an environment variable): add "beforeStart": true. The command runs before the app starts, writes nothing, and prints only the KEY=VALUE lines of the settings that make the password work (the hash the app checks it against, for example); the runtime gives them to that start alone.',
       'The command runs in the project folder, without a shell. Put {{password}} where the password goes, and {{email}} where a user name or an e-mail goes when the sign-in has one; the runtime makes new values for each run. The login steps use the same placeholders.',
       'Answer with one JSON object only, in a ```json block, for example:',
@@ -243,10 +257,10 @@ export class CheckLogin {
       ...(neededRoles.length ? [`Checks need a signed-in user of these kinds: ${neededRoles.join(', ')}. Make a user of each that the app has, under the name its code uses${old ? `; the current recipe makes none of them:\n${JSON.stringify(old)}` : ''}.`] : []),
       ...(failedOutput && old ? [`The recipe below failed; correct it.\n${JSON.stringify(old)}\nIts output:\n${failedOutput}`] : []),
     ].join('\n\n');
-    const pass = await readOnlyPass(this.d.agent, { cwd: project.repoPath, prompt, timeoutMs: AGENT_TIMEOUT_MS, signal });
-    if ('error' in pass) return null;
+    const pass = await readOnlyPass(this.d.agent, { cwd, prompt, timeoutMs: AGENT_TIMEOUT_MS, signal });
+    if ('error' in pass) return { none: m.srv_roadmap_login_author_failed() };
     const recipe = parseRecipe(pass.answer);
-    if (!recipe) return null;
+    if (!recipe) return { none: m.srv_roadmap_login_no_recipe() };
     this.d.evidence.saveLoginRecipe(project.id, recipe, 'agent');
     return recipe;
   }

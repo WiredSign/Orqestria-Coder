@@ -437,7 +437,7 @@ export class RoadmapVerifier {
       const baseUrl = start?.state === 'running' ? start.url : null;
       const needsLogin = baseUrl !== null && checks.some((k) => k.definition.login && needsApp(k.definition));
       const login = !needsLogin ? null : early ? early.login
-        : this.d.login ? await this.d.login.prepare(project, { cwd: path, dbCopy: start?.state === 'running' && start.dbCopy, env: start?.state === 'running' ? start.env : {}, signal, allowAuthoring, roles: rolesNamed([], checks.map((k) => k.definition).filter(needsApp)) }) : { reason: m.srv_roadmap_login_unavailable() };
+        : this.d.login ? await this.d.login.prepare(project, { cwd: path, throwaway: true, dbCopy: start?.state === 'running' && start.dbCopy, env: start?.state === 'running' ? start.env : {}, signal, allowAuthoring, roles: rolesNamed([], checks.map((k) => k.definition).filter(needsApp)) }) : { reason: m.srv_roadmap_login_unavailable() };
       const ran = await runCheckList(checks.map((k) => k.definition), runners, { baseUrl, cwd: path, signal, notStarted: appReason, login });
       for (const [i, result] of ran.entries()) {
         const check = checks[i]!;

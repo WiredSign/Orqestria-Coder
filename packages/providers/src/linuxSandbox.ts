@@ -32,6 +32,8 @@ export interface LinuxSandboxPolicy {
   blockedLog?: string;
   /** An app's own X display: its socket (by path or abstract name) is reachable, no other local one. */
   displaySockets?: string[];
+  /** No network address at all, loopback included. */
+  offline?: boolean;
 }
 
 export function encodeLinuxSandboxPolicy(policy: LinuxSandboxPolicy): string {
@@ -53,6 +55,7 @@ export function encodeLinuxSandboxPolicy(policy: LinuxSandboxPolicy): string {
   for (const path of policy.nestedGitRoots ?? []) push('G', path);
   for (const path of policy.displaySockets ?? []) push('Y', path);
   if (policy.loopbackOpen) push('H', '1');
+  if (policy.offline) push('O', '1');
   for (const port of policy.deniedLoopbackPorts ?? []) {
     if (Number.isInteger(port) && port > 0 && port <= 65535) push('N', String(port));
   }
@@ -124,6 +127,7 @@ typedef struct {
   StrList nested_git_roots;
   StrList display_sockets;
   int loopback_open;
+  int offline;
   int *denied_ports;
   size_t denied_ports_count;
   char *blocked_log;
@@ -220,6 +224,7 @@ static void parse_policy(const char *b64, Policy *pol) {
         break;
       }
       case 'B': free(pol->blocked_log); pol->blocked_log = strdup(val); break;
+      case 'O': pol->offline = strcmp(val, "1") == 0; break;
       case 'H': pol->loopback_open = strcmp(val, "1") == 0; break;
       case 'L': {
         int port = atoi(val);
@@ -717,6 +722,8 @@ static int check_sockaddr(const Policy *pol, int notif_fd, uint64_t req_id, pid_
 
   /* A VM socket leaves the machine's network rules behind: on WSL2 it is the channel to Windows. */
   if (ss.ss_family == 40 /* AF_VSOCK */) return 0;
+
+  if (pol->offline && (ss.ss_family == AF_INET || ss.ss_family == AF_INET6)) return 0;
 
   if (ss.ss_family == AF_INET) {
     if (to_read < sizeof(struct sockaddr_in)) return 0;

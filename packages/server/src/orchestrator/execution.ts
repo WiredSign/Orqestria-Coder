@@ -25,7 +25,7 @@ import { teamSkillIdsOf } from '../skills.ts';
 import { selectTestCommand } from '../testCommand.ts';
 import type { ExpertRunScope } from '../workflow/expertMcp.ts';
 import { deniedCallNote, projectKeysLine, withMcp, withWebRule, workflowGoal } from '../workflow/prompts.ts';
-import { continuationNote, failsOver } from '../workflow/recoveryHold.ts';
+import { continuationNote, failsOver, stoppedEarly } from '../workflow/recoveryHold.ts';
 import { PHASE_RESULT_MCP_NAME, type PhaseResultRunScope } from '../workflow/resultMcp.ts';
 import { type ReuseAudit, reuseBlock, validateReuseReport } from '../workflow/reuse.ts';
 import type { ReviewSheets } from '../workflow/reviewSheets.ts';
@@ -102,7 +102,7 @@ interface OneExecution {
   warmDeltaPrompt?: string;
   isPreStep: boolean;
   sessionCutoff: ReturnType<Orchestrator['recoverySessionCutoff']>;
-  continuation: { executionIds: string[]; open: string[]; restart?: boolean } | undefined;
+  continuation: { executionIds: string[]; open: string[]; restart?: boolean; why?: string } | undefined;
   cutOff: { id: string; provider: string; sessionId: string | null } | undefined;
   credited: (selection: Record<string, unknown>) => string[];
   restartCredit: string | undefined;
@@ -122,6 +122,7 @@ type EnginePrepare = Parameters<typeof walkEngines<ExecutionResult>>[3]['prepare
  * Runs the lead or a reviewer through its engines. The agent stays the same when its CLIs are out
  * (spec goal 3, the person's decision): the run waits for the earliest CLI, or says no CLI can run
  * the agent. Only a lead whose CLI ended the run on a denied tool, also after a retry, hands over.
+ * A lead the host stopped early (a loop, silence) goes on once; stopped again, it blocks.
  */
 export async function executeWithFallback(o: Orchestrator, 
   run: Run,
@@ -150,6 +151,14 @@ export async function executeWithFallback(o: Orchestrator,
       outcome = await executeAgent(o, run, attempt, phase, current, role,
         async (runsAs) => `${await prompt(runsAs)}\n\nYour previous attempt ended because it tried an action that needs approval, and nobody can approve it in this run. Use your built-in tools to list, find, search and view files (and to edit them where this phase allows) instead of shell commands, and do not repeat the denied action.${deniedCallNote(runsAs, denied, phase.mode !== 'workspace_write')}`,
         cwd, signal, taskFingerprint, purpose, retry);
+    }
+    if (!outcome.ok && role === 'lead' && outcome.result?.stalled && !outcome.result.cancelled) {
+      // Ended early by the host, with time left and its changes still in the folder: it goes on once before the task blocks.
+      // Where its session was read, settleExecution has stored why for the next run's note; else it is said here.
+      const why = stoppedEarly(outcome.result);
+      const told = (o.getAttempt(attempt.id).selection.continuation as { why?: string } | undefined)?.why === why;
+      outcome = await executeAgent(o, run, attempt, phase, current, role,
+        async (runsAs) => (told ? prompt(runsAs) : `${await prompt(runsAs)}\n\n${continuationNote([], false, why)}`), cwd, signal, taskFingerprint, purpose, retry);
     }
     if (outcome.ok) return { result: outcome.result!, agent: current };
     lastError = outcome.errorClass ?? 'unknown';
@@ -642,7 +651,7 @@ async function admitExecution(o: Orchestrator, s: OneExecution): Promise<void> {
   const sessionCutoff = o.recoverySessionCutoff(run.id); s.sessionCutoff = sessionCutoff;
   // A restart cut this step's last run off and the attempt goes on by itself (settleCutOff): the agent is told, and
   // where it is the same agent on the same CLI it goes on in that run's session.
-  const continuation = consultation || isPreStep ? undefined : o.getAttempt(attempt.id).selection.continuation as { executionIds: string[]; open: string[]; restart?: boolean } | undefined; s.continuation = continuation;
+  const continuation = consultation || isPreStep ? undefined : o.getAttempt(attempt.id).selection.continuation as { executionIds: string[]; open: string[]; restart?: boolean; why?: string } | undefined; s.continuation = continuation;
   // This agent's last run of the step that counts: a cut-off one, unless a later run of its own already finished.
   const cut = continuation ? o.d.db.prepare(`
         SELECT id, provider, session_id AS sessionId FROM executions
@@ -769,7 +778,7 @@ async function dispatchExecution(o: Orchestrator, s: OneExecution): Promise<void
     // A reviewer whose time ran out writes its review up in the session it still has, in the copy it still works in (review.ts finishReview).
     const finishing = role === 'reviewer' && stepKey.endsWith(`:retry${FINISH_RETRY}`);
     const cutSession = !finishing && cutOff && canResumeSession && cutOff.provider === agent.provider ? cutOff.sessionId : null;
-    if (cutOff && !finishing) prompt += `\n\n${continuationNote(continuation!.open, false)}`;
+    if (cutOff && !finishing) prompt += `\n\n${continuationNote(continuation!.open, false, continuation!.why)}`;
     const priorSession = finishing ? timedOutSession(o.d.db, attempt.id, agent)
       : cutSession ? cutSession : canResumeSession && (attempt.attempt > 1 || stepKey.includes(':retry'))
       ? (o.d.db.prepare(`
@@ -791,7 +800,7 @@ async function dispatchExecution(o: Orchestrator, s: OneExecution): Promise<void
       // task-scoped grants only after this dispatch's row is inserted, preserving all final MCP settings.
       const boundMcp = !inputFailure && mcp?.bindExecution ? mcp.bindExecution(executionId, mcp) : mcp;
       const { bindExecution: _hostBinding, ...dispatchMcp } = boundMcp ?? {};
-      if (cutSession) warmDeltaPrompt = continuationNote(continuation!.open, true);
+      if (cutSession) warmDeltaPrompt = continuationNote(continuation!.open, true, continuation!.why);
       const useWarmDelta = Boolean(priorSession && warmDeltaPrompt);
       result = inputFailure
         ? { ok: false, processStarted: false, exitCode: null, cancelled: false, timedOut: false, quota: [], errorClass: 'model_unsupported', log: '', durationMs: 0 }
@@ -904,7 +913,7 @@ async function settleExecution(o: Orchestrator, s: OneExecution): Promise<Execut
       const open = failedSession!.open.slice(0, CONTINUATION_CALLS).map((line) => (line.length > CONTINUATION_CALL_CHARS ? `${line.slice(0, CONTINUATION_CALL_CHARS)}…` : line));
       o.mergeSelection(attempt.id, (selection) => ({ ...selection,
         continuedExecutions: [...(Array.isArray(selection.continuedExecutions) ? selection.continuedExecutions as string[] : []), executionId],
-        continuation: { executionIds: [executionId], open, at: now() } }));
+        continuation: { executionIds: [executionId], open, at: now(), ...(result.stalled ? { why: stoppedEarly(result) } : {}) } }));
       if (!result.log && failedSession!.text) o.mergeSelection(attempt.id, (selection) => ({ ...selection, sessionLogWhole: { ...(selection.sessionLogWhole as Record<string, boolean> | undefined), [executionId]: failedSession!.whole } }));
     }
     if (held) o.mergeSelection(attempt.id, (selection) => ({ ...selection, recoveryRequired: true, recoveryAccepted: undefined,

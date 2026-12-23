@@ -4,14 +4,15 @@
  * read-only agent and corrected once when it fails.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { runProcess } from '@orqestria/providers';
+import { probeAgentIsolation, runProcess } from '@orqestria/providers';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { ScriptedBackend, type ScriptFn } from '../src/execution/backend.ts';
 import { gitText } from '../src/git.ts';
 import type { PreviewStart } from '../src/launch/service.ts';
 import type { CheckOutcome } from '../src/roadmap/checks.ts';
+import { confinedRun } from '../src/roadmap/confinedRun.ts';
 import { CheckLogin, parseRecipe } from '../src/roadmap/login.ts';
 import { runCheckList } from '../src/tryout.ts';
 import type { BrowserStep, CheckDef } from '../src/roadmap/types.ts';
@@ -107,7 +108,56 @@ describe('a sign-in kept in the settings', () => {
   });
 });
 
+describe('an app that keeps its data in its own folder', () => {
+  const user = (target: string) => ({
+    ...RECIPE,
+    createCommand: [process.execPath, '-e', `require('node:fs').writeFileSync(${JSON.stringify(target)}, process.argv[1] + ' ' + process.env.APP_DATA)`, '{{email}}', '{{password}}'],
+  });
+  async function folder(recipe: unknown) {
+    const seen: string[] = [];
+    const { project } = await setup(() => ({ answer: '' }), []);
+    const copy = join(dir, 'worktrees', 'copy');
+    mkdirSync(copy, { recursive: true });
+    const backend = new ScriptedBackend({ script: (req) => { seen.push(req.cwd); return { answer: answer(recipe) }; } });
+    const login = new CheckLogin({ evidence: rt.roadmapEvidence, agent: { backend, providers: rt.providers, cwd: dir, home: dir }, run: runProcess, confined: confinedRun(dir) });
+    const prepare = (throwaway: boolean) => login.prepare(rt.projects.get(project.id), { cwd: copy, dbCopy: false, throwaway, env: { ...process.env, APP_DATA: 'tickets' }, signal: new AbortController().signal });
+    return { copy, prepare, seen };
+  }
+
+  it('makes the test user in a throwaway copy, from the code of that copy', async (context) => {
+    if (!(await probeAgentIsolation()).supported) return context.skip();
+    const { copy, prepare, seen } = await folder(user('users.txt'));
+    const result = await prepare(true);
+    if ('reason' in result) throw new Error(result.reason);
+    expect(readFileSync(join(copy, 'users.txt'), 'utf8')).toBe(`${result.values.email} tickets`);
+    // The sign-in page may exist only on the branch under review, not on the project's default branch.
+    expect(seen).toEqual([copy]);
+  });
+
+  it('keeps the command from writing outside that copy', async (context) => {
+    if (!(await probeAgentIsolation()).supported) return context.skip();
+    const outside = join(scratchDir(), 'users.txt');
+    try {
+      const { prepare } = await folder(user(outside));
+      expect(await prepare(true)).toEqual({ reason: expect.stringContaining('test user') });
+      expect(existsSync(outside)).toBe(false);
+    } finally { cleanup(dirname(outside)); }
+  });
+
+  it('makes none in a folder that is kept', async () => {
+    const { prepare, seen } = await folder(user('users.txt'));
+    expect(await prepare(false)).toEqual({ reason: expect.stringContaining('database copy') });
+    expect(seen).toEqual([]);
+  });
+});
+
 describe('logging in', () => {
+  it('says that the search for a recipe failed, not that the code has no way', async () => {
+    const { project, login } = await setup(() => ({ ok: false }), []);
+    const failed = await login.prepare(rt.projects.get(project.id), { cwd: dir, dbCopy: true, env: {}, signal: new AbortController().signal });
+    expect(failed).toEqual({ reason: expect.stringContaining('did not finish') });
+  });
+
   it('creates the test user with the copy environment even when .env.local names the real database', async () => {
     const { project } = await setup(() => ({ answer: '' }), []);
     const created = join(dir, 'created-in.txt');

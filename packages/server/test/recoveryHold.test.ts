@@ -5,7 +5,7 @@ import { ScriptedBackend } from '../src/execution/backend.ts';
 import type { Runtime } from '../src/runtime.ts';
 import { externalEffectPossible, uncertaintyNeedsPerson } from '../src/workflow/recoveryHold.ts';
 import { makeRepo, makeRuntime, scratchDir } from './helpers.ts';
-import { MAX_CONTINUATIONS, continuationNote, continuesInSession } from '../src/workflow/recoveryHold.ts';
+import { MAX_CONTINUATIONS, continuationNote, continuesInSession, stoppedEarly } from '../src/workflow/recoveryHold.ts';
 
 describe('uncertaintyNeedsPerson', () => {
   it('is false without an open flag, or when the interrupted executions were all local-only', () => {
@@ -187,5 +187,10 @@ describe('a run the runtime stopped under', () => {
     expect(note).toContain('Bash: npm run deploy');
     expect(note).toContain('same session');
     expect(continuationNote([], false)).toContain('git status');
+    // Stopped for what it did itself: it hears that, not that its work had no part in it.
+    const looped = continuationNote([], true, stoppedEarly({ looped: { calls: 10, tool: 'view_page' } }));
+    expect(looped).toContain('view_page');
+    expect(looped).not.toContain('did not cause it');
+    expect(note).toContain('did not cause it');
   });
 });
