@@ -47,7 +47,7 @@ AI already writes code fast. What still lands on you is everything around it: sp
 testing it and keeping five terminal windows in your head. One coding agent is a soloist. This is the orchestra.
 
 - **You get your time back.** The team plans, builds, tests and documents. Several tasks move forward at once, while you do something else.
-- **You get results you can trust.** The agent that wrote the code does not have the last word: another agent reviews it.
+- **You get results you can trust.** A different agent reviews the work before it counts as done. Small, low-risk tasks can skip this, and you can always add a reviewer.
 - **You stay in charge.** You set the goal and how much the team may decide alone. You can try the result before you merge it.
 
 ## Who it is for
@@ -66,7 +66,7 @@ It is not a one-click app generator. It works best when you know what you want t
 These are the working rules the agents get, backed by checks in the app.
 
 1. **People decide what matters.** The team settles technical details. Goals, money and live data stay with you, unless you give it more freedom.
-2. **Nobody approves their own work.** Building and reviewing are separate roles, held by different agents.
+2. **Review is a separate role.** The agent that builds something is never its reviewer. Tasks marked Light run without a reviewer unless you choose one.
 3. **Proof before "done".** Behaviour changes start with a failing test where one can run safely. A skipped check never counts as a pass.
 4. **The smallest complete solution.** Reuse what the project already has. No placeholders, no invented data, no failure dressed up as success.
 5. **Every task is isolated.** Each one has its own Git branch and folder, so agents do not overwrite each other or your files. It reaches your default branch only after the tests pass on the merged result.
@@ -250,7 +250,7 @@ specialist for a second opinion.
 
 ## Get started
 
-1. **[Download Orqestria](https://orqestria.com/downloads?lang=en)** for macOS or Windows and open it. On Linux, [run it from source](#run-from-source). You need no Orqestria account or key.
+1. **[Download Orqestria](https://orqestria.com/downloads?lang=en)** for macOS or Windows and open it. On Linux, use the x64 or ARM64 AppImage named in the [latest Linux release](https://orqestria.com/updates/latest-linux.json), an early build with little desktop testing so far, or [run it from source](#run-from-source). You need no Orqestria account or key.
 2. **Connect your AI tools.** Sign in to at least one of Claude Code, Codex CLI or Antigravity.
 3. **Add a project**, or start one from an idea, and describe the first thing you want built.
 
