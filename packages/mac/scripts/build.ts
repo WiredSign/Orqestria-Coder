@@ -27,7 +27,7 @@ import { checkNotaryProfile, dmgName, ENTITLEMENTS, notarizeAndStaple, notaryLab
 import { assertAppFuses, ELECTRON_FUSES } from './fuses.ts';
 
 const THIS_REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-export const ELECTRON_VERSION = '44.6.0';
+export const ELECTRON_VERSION = '44.13.3';
 const APP_ID = 'com.orqestria.app';
 const ICON = 'packages/ui/assets/brand/icon-512.png';
 /** Icon centres in the dmg window: the arrow in dmg/background.svg is drawn between them. */
