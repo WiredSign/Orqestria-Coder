@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://orqestria.com/downloads?lang=en"><b>Download for macOS and Windows</b></a> ·
+  <a href="#download"><b>Download for macOS, Windows and Linux</b></a> ·
   <a href="#run-from-source">Run from source</a> ·
   <a href="https://orqestria.com/features?lang=en">See the features</a> ·
   <a href="https://orqestria.com/learn?lang=en">Learning Center</a>
@@ -21,6 +21,32 @@
   <img alt="Interface in English, Hungarian and German" src="https://img.shields.io/badge/interface-EN_%7C_HU_%7C_DE-ff6ad5">
   <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-ff9a76">
 </p>
+
+## Download
+
+Ready-made packages, built and published by us, the makers of Orqestria. No build step, no Orqestria account and no licence key.
+
+| Your computer | Package | |
+| --- | --- | --- |
+| 🍎 **macOS** 13.5 or later, Apple Silicon and Intel | `.dmg`, signed and notarized by Apple | **[Download for macOS](https://orqestria.com/downloads?lang=en)** |
+| 🪟 **Windows 11**, x64 and ARM64 | `.exe` installer, signed by Wiredsign Zrt. | **[Download for Windows](https://orqestria.com/downloads?lang=en)** |
+| 🐧 **Linux**, x64 and ARM64 | AppImage, an early build with little desktop testing so far | **[Get it with one command](#linux)** |
+
+<details id="linux">
+<summary><b>Download the latest Linux AppImage</b></summary>
+<br>
+
+This picks the package for your processor and saves it as `Orqestria.AppImage`:
+
+```bash
+case "$(uname -m)" in aarch64|arm64) arch=arm64 ;; *) arch=x64 ;; esac
+url=$(curl -fsSL https://orqestria.com/updates/latest-linux.json | grep -o "https://[^\"]*-$arch.AppImage" | head -n 1)
+curl -fL "$url" -o Orqestria.AppImage && chmod +x Orqestria.AppImage
+```
+
+Then open it with `./Orqestria.AppImage`.
+
+</details>
 
 ## A whole development department, on your own machine
 
@@ -250,7 +276,7 @@ specialist for a second opinion.
 
 ## Get started
 
-1. **[Download Orqestria](https://orqestria.com/downloads?lang=en)** for macOS or Windows and open it. On Linux, use the x64 or ARM64 AppImage named in the [latest Linux release](https://orqestria.com/updates/latest-linux.json), an early build with little desktop testing so far, or [run it from source](#run-from-source). You need no Orqestria account or key.
+1. **[Download Orqestria](#download)** for macOS, Windows or Linux and open it.
 2. **Connect your AI tools.** Sign in to at least one of Claude Code, Codex CLI or Antigravity.
 3. **Add a project**, or start one from an idea, and describe the first thing you want built.
 
