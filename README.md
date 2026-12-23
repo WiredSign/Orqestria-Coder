@@ -1,37 +1,114 @@
-# Orqestria
+<p align="center">
+  <a href="https://orqestria.com"><img src="img/readme/cover.jpg" alt="Orqestria. Your AI dev team, in concert. Plan, build, review and ship on your own computer." width="100%"></a>
+</p>
 
-A local workspace where AI coding agents (Claude Code, Codex CLI and Antigravity) work on your software projects as one team:
-- they plan and specify;
-- they design and implement;
-- independent agents review each other's work;
-- they test and document.
+<p align="center">
+  <b>Orqestria turns Claude Code, Codex CLI and Antigravity into one software team.</b><br>
+  You say what you want. They plan it, build it, check each other's work and hand you something you can try.
+</p>
 
-You follow and steer the work on a local Kanban board at `127.0.0.1`.
+<p align="center">
+  <a href="https://orqestria.com/downloads?lang=en"><b>Download for macOS and Windows</b></a> ·
+  <a href="#run-from-source">Run from source</a> ·
+  <a href="https://orqestria.com/features?lang=en">See the features</a> ·
+  <a href="https://orqestria.com/learn?lang=en">Learning Center</a>
+</p>
 
-Solo includes the desktop installer, local work and basic updates for free.
-No Orqestria account or key is required. Remote adds hosted access from your
-own devices for USD 12 per month. Team includes Remote and one shared workspace
-on one host for USD 49 per month, with unlimited invitees. Another Team host
-requires a separate subscription. Prices exclude applicable taxes. All plans allow unlimited projects and agents.
-Model providers have their own charges and terms. A Team invitation does not
-grant access to the owner's model account.
+<p align="center">
+  <a href="LICENSE"><img alt="Licence: AGPL v3" src="https://img.shields.io/badge/licence-AGPL_v3-7c5cff"></a>
+  <img alt="Runs on macOS, Windows and Linux" src="https://img.shields.io/badge/runs_on-macOS_%7C_Windows_%7C_Linux-2f81f7">
+  <img alt="Interface in English, Hungarian and German" src="https://img.shields.io/badge/interface-EN_%7C_HU_%7C_DE-ff6ad5">
+  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-ff9a76">
+</p>
 
-## Licensing
+## One coding agent is a soloist. This is the orchestra.
 
-Orqestria uses [AGPLv3 only](LICENSE) with [origin and distribution notices](LICENSING.md).
-You can keep the original artwork in your own installation. Independent releases
-must use their own branding under the [separate logo policy](TRADEMARKS.md).
+A single agent writes code, then tells you its own code is fine. You end up as the project manager, the reviewer
+and the tester, with five terminal windows open.
 
-## Requirements
+Orqestria gives that work to a team. A lead plans the task, a specialist builds it on its own branch, and a
+different agent reviews the result. You watch it happen on a board and step in when a decision is yours.
 
-- macOS, Linux, or Windows 10 (2004 or newer) or 11, with **Node.js 24** or newer. The built-in SQLite module is used, and TypeScript runs without a build step.
-  - On Windows, Orqestria runs in WSL 2: agents and the project's programs run only in a sandbox, and native Windows has none. The Windows app sets up and uses its own WSL distribution by itself. From source, clone and start it in a WSL terminal (Ubuntu or Debian) as on Linux, and open it in your Windows browser. Started natively in PowerShell it opens, but refuses every agent run and project program.
-- **Git 2.38** or newer (on Windows, Git for Windows).
-- At least one agent CLI, installed and signed in: `claude`, `codex` or `agy`. Without one you can still try everything with demo agents (`--scripted`).
+<img src="img/readme/workflow.jpg" alt="Five steps: describe what you want, plan with specs and design, build each task on its branch, check with an independent review, ship by merging when tests pass." width="100%">
 
-## Install
+## See it work
 
-For a bundled runtime, extract the runtime archive and open its directory. Run:
+**Follow every task on one board.** See who is working, which step they are on and what is waiting for you.
+
+<img src="img/readme/board.png" alt="The Orqestria task board with tasks in Backlog, Ready, Running, Validating and Done, and the agents working on them." width="100%">
+
+**Talk to the team in the Agent Hub.** Ask Cortex, the coordinator, about your project, plan a feature or @-mention a
+specialist for a second opinion.
+
+<img src="img/readme/hub.png" alt="The Agent Hub, where Cortex coordinates the AI team, with a message box and the portraits of the agents." width="100%">
+
+<sub>The real interface with sample data.</sub>
+
+## Meet the team
+
+<img src="img/readme/team.jpg" alt="Eight of the AI specialists, illustrated as people in a dark studio." width="100%">
+
+More than 100 ready-made specialists come with Orqestria, each with a role, working rules and an AI engine.
+Switch them on or off, change how they work, or create your own.
+
+| | Role | What they bring |
+| --- | --- | --- |
+| **Orion** | Architect and planner | Turns a goal into a design and a plan |
+| **Leo** | Backend developer | Builds the feature |
+| **Aria** | UI/UX designer | Designs screens people can use |
+| **Maya** | Reviewer and analyst | Questions the result before you have to |
+| **Nova** | Tester and researcher | Looks for what breaks |
+| **Cleo** | Technical writer | Leaves documentation behind |
+
+<sub>The agents are AI. Their portraits are AI-generated illustrations, not real people.</sub>
+
+## What you get
+
+| | |
+| --- | --- |
+| **From idea to roadmap** | Describe the goal. The team clarifies the first version and breaks it into parts with success criteria |
+| **Work side by side** | Tasks run at the same time, each on its own Git branch and in its own folder |
+| **Independent review** | A different agent than the one that built the change checks it |
+| **Try it before you merge** | **Open project** starts a finished task's version on your machine, with its own ports |
+| **Your choice of AI** | Mix Claude Code, Codex CLI and Antigravity in one team, with the subscriptions you already have |
+| **A memory for the project** | Decisions, requirements and development notes stay in a searchable Knowledge Base |
+| **Workflows you can change** | Set the steps, the responsible agents and the points where your approval is needed |
+| **From code to live** | Publish the app, connect a domain, follow its status and turn Sentry errors into tasks |
+
+## Many agents, one safe main branch
+
+<img src="img/readme/isolation.jpg" alt="Four glass capsules, each with its own work in progress, connected by gated branches to one glowing main line." width="100%">
+
+- **Every task is isolated.** Agents work in separate Git worktrees, so they do not overwrite each other or your files.
+- **Your default branch has a gate.** A task gets there only when it is integrated, and only after its tests pass on the merged result.
+- **Agents run in a sandbox.** Orqestria never starts the agent CLIs with flags that bypass their permissions.
+- **It runs on your computer.** Projects, history and the database stay on your machine, and the board listens only on `127.0.0.1`. The AI providers you connect still process the requests their agents send.
+
+## Get started
+
+1. **[Download Orqestria](https://orqestria.com/downloads?lang=en)** for macOS or Windows and open it. On Linux, [run it from source](#run-from-source). You need no Orqestria account or key.
+2. **Connect your AI tools.** Sign in to at least one of Claude Code, Codex CLI or Antigravity.
+3. **Add a project**, or start one from an idea, and describe the first thing you want built.
+
+Only want to look around? [Run it from source](#run-from-source) with `--scripted`: demo agents do the work, with no model calls.
+
+## Plans
+
+| | Solo | Remote | Team |
+| --- | --- | --- | --- |
+| **Price** | **Free** | **USD 12 / month** | **USD 49 / month** |
+| **For** | One person, on their own computer | Your own work, from your phone and other devices | One shared workspace on one host |
+| **Includes** | The full local app, installer and updates | Everything in Solo, plus hosted remote access | Everything in Remote, plus unlimited invitees |
+
+All plans allow unlimited projects and agents. Prices exclude applicable taxes, and another Team host needs its own
+subscription. Model providers have their own charges and terms. A Team invitation does not give access to the owner's
+model account.
+
+---
+
+## Run from source
+
+You need the [requirements](#requirements) below. For a bundled runtime, extract the runtime archive and open its directory. Run:
 
 ```bash
 node bin/orqestria.mjs doctor
@@ -46,7 +123,7 @@ npm run build:phone -w @orqestria/remote-ui
 npm run doctor -- --skip-providers
 ```
 
-## Use
+### Commands
 
 ```bash
 node bin/orqestria.mjs start              # http://127.0.0.1:4317
@@ -63,6 +140,13 @@ Open the printed address, register a Git repository as a project and add the def
 When a task is finished, the black **Open project** button in the topbar runs its branch in its own worktree, with its own ports and, if the task brings migrations, its own database copy, so you can review it live before you merge. It shows what it will run first, and runs only what you start from that Plan (the one exception is main mode's check for pending migrations, which runs to build the Plan). How a project starts comes from `.orqestria/launch.json` in the repository, else `settings.launch`, else detection; see [Open project](packages/server/README.md#workflow-engine-phase-2) in the server README for the recipe, the task-mode rules and the commands it refuses.
 
 Chrome and Edge can install the page as an app (the install icon in the address bar); Safari has File › Add to Dock.
+
+### Requirements
+
+- macOS, Linux, or Windows 10 (2004 or newer) or 11, with **Node.js 24** or newer. The built-in SQLite module is used, and TypeScript runs without a build step.
+  - On Windows, Orqestria runs in WSL 2: agents and the project's programs run only in a sandbox, and native Windows has none. The Windows app sets up and uses its own WSL distribution by itself. From source, clone and start it in a WSL terminal (Ubuntu or Debian) as on Linux, and open it in your Windows browser. Started natively in PowerShell it opens, but refuses every agent run and project program.
+- **Git 2.38** or newer (on Windows, Git for Windows).
+- At least one agent CLI, installed and signed in: `claude`, `codex` or `agy`. Without one you can still try everything with demo agents (`--scripted`).
 
 ## Data and safety
 
@@ -100,3 +184,9 @@ Packages:
 | [`packages/ui`](packages/ui/README.md) | The board and pages, adapted from ContentTrail |
 | [`packages/providers`](packages/providers) | The CLI adapters |
 | `packages/e2e` | The browser checks |
+
+## Licensing
+
+Orqestria uses [AGPLv3 only](LICENSE) with [origin and distribution notices](LICENSING.md).
+You can keep the original artwork in your own installation. Independent releases
+must use their own branding under the [separate logo policy](TRADEMARKS.md).
