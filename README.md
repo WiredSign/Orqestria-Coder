@@ -4,7 +4,8 @@
 
 <p align="center">
   <b>Orqestria turns Claude Code, Codex CLI and Antigravity into one software team.</b><br>
-  You say what you want. They plan it, build it, check each other's work and hand you something you can try.
+  You say what you want. They plan it, build it, check each other's work and hand you something you can try.<br>
+  It runs on your own computer, with the AI subscriptions you already have. Free for one person.
 </p>
 
 <p align="center">
@@ -21,15 +22,41 @@
   <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-ff9a76">
 </p>
 
-## One coding agent is a soloist. This is the orchestra.
+## Why Orqestria: finished work, not just more code
 
-A single agent writes code, then tells you its own code is fine. You end up as the project manager, the reviewer
-and the tester, with five terminal windows open.
+AI already writes code fast. What still lands on you is everything around it: splitting up the work, checking it,
+testing it and keeping five terminal windows in your head. One coding agent is a soloist. This is the orchestra.
 
-Orqestria gives that work to a team. A lead plans the task, a specialist builds it on its own branch, and a
-different agent reviews the result. You watch it happen on a board and step in when a decision is yours.
+- **You get your time back.** The team plans, builds, tests and documents. Several tasks move forward at once, while you do something else.
+- **You get results you can trust.** The agent that wrote the code does not have the last word: another agent reviews it.
+- **You stay in charge.** You set the goal and how much the team may decide alone. You can try the result before you merge it.
 
 <img src="img/readme/workflow.jpg" alt="Five steps: describe what you want, plan with specs and design, build each task on its branch, check with an independent review, ship by merging when tests pass." width="100%">
+
+## Who it is for
+
+| You are | What changes for you |
+| --- | --- |
+| **A founder or business owner with an idea** | Describe the product in your own words. You get questions about your business, not about frameworks |
+| **A solo developer** | Hand over the backlog, the tests and the documentation. Keep the decisions and the parts you enjoy |
+| **A small team or agency** | Move several features or client projects forward at once, each project on its own board |
+| **Already using Claude Code, Codex or Antigravity** | Keep your subscriptions and your repositories. Your agents start to work together and check each other |
+
+It is not a one-click app generator. It works best when you know what you want to achieve and are ready to judge the result.
+
+## The principles behind it
+
+These are the working rules the agents get, backed by checks in the app.
+
+1. **People decide what matters.** The team settles technical details. Goals, money and live data stay with you, unless you give it more freedom.
+2. **Nobody approves their own work.** Building and reviewing are separate roles, held by different agents.
+3. **Proof before "done".** Behaviour changes start with a failing test where one can run safely. A skipped check never counts as a pass.
+4. **The smallest complete solution.** Reuse what the project already has. No placeholders, no invented data, no failure dressed up as success.
+5. **Every task is isolated.** Each one has its own Git branch and folder, so agents do not overwrite each other or your files. It reaches your default branch only after the tests pass on the merged result.
+6. **There is a way back.** The team plans recovery before it changes code, a release or data. Deleting a database needs your explicit approval.
+7. **Your computer is home.** Projects, history and the database stay on your machine, and agents run in a sandbox. The AI providers you connect still process the requests their agents send.
+
+<img src="img/readme/isolation.jpg" alt="Four glass capsules, each with its own work in progress, connected by gated branches to one glowing main line." width="100%">
 
 ## See it work
 
@@ -68,21 +95,11 @@ Switch them on or off, change how they work, or create your own.
 | --- | --- |
 | **From idea to roadmap** | Describe the goal. The team clarifies the first version and breaks it into parts with success criteria |
 | **Work side by side** | Tasks run at the same time, each on its own Git branch and in its own folder |
-| **Independent review** | A different agent than the one that built the change checks it |
 | **Try it before you merge** | **Open project** starts a finished task's version on your machine, with its own ports |
 | **Your choice of AI** | Mix Claude Code, Codex CLI and Antigravity in one team, with the subscriptions you already have |
 | **A memory for the project** | Decisions, requirements and development notes stay in a searchable Knowledge Base |
 | **Workflows you can change** | Set the steps, the responsible agents and the points where your approval is needed |
 | **From code to live** | Publish the app, connect a domain, follow its status and turn Sentry errors into tasks |
-
-## Many agents, one safe main branch
-
-<img src="img/readme/isolation.jpg" alt="Four glass capsules, each with its own work in progress, connected by gated branches to one glowing main line." width="100%">
-
-- **Every task is isolated.** Agents work in separate Git worktrees, so they do not overwrite each other or your files.
-- **Your default branch has a gate.** A task gets there only when it is integrated, and only after its tests pass on the merged result.
-- **Agents run in a sandbox.** Orqestria never starts the agent CLIs with flags that bypass their permissions.
-- **It runs on your computer.** Projects, history and the database stay on your machine, and the board listens only on `127.0.0.1`. The AI providers you connect still process the requests their agents send.
 
 ## Get started
 
