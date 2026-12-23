@@ -23,6 +23,11 @@
   <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-ff9a76">
 </p>
 
+<p align="center">
+  <img src="img/readme/demo.gif" alt="A task moves across the board: specialists write the spec, design and plan, a developer writes the code, a reviewer sends it back because searching jose does not find José, the developer fixes it, the review passes and the task is done." width="100%"><br>
+  <sub>The real interface with a demo project. The agents' replies are scripted and the recording is sped up.</sub>
+</p>
+
 ## Download
 
 Ready-made packages, built and published by us, the makers of Orqestria. No build step, no Orqestria account and no licence key.
