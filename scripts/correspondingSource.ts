@@ -6,9 +6,9 @@ import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const sourceFile = (version: string) => `Orqestria-${version}-source.tar.gz`;
-const paths = ['.gitignore', 'img/orqestria-logo.png', 'img/orqestria-fav.png', 'deploy/orqestria-web/Caddyfile.staging',
+const paths = ['.gitignore', 'img/orqestria-logo.png', 'img/orqestria-fav.png', 'img/readme', 'deploy/orqestria-web/Caddyfile.staging',
   'docs/examples/pdf-studio/hero.png', 'docs/examples/pdf-studio/brand.json', 'docs/examples/pdf-studio/prospektus.typ',
-  'LICENSE', 'LICENSING.md', 'TRADEMARKS.md', 'README.md', 'package.json',
+  'LICENSE', 'LICENSING.md', 'TRADEMARKS.md', 'README.md', 'CONTRIBUTING.md', '.github/ISSUE_TEMPLATE', '.github/PULL_REQUEST_TEMPLATE.md', 'package.json',
   'package-lock.json', 'tsconfig.base.json', 'tsconfig.scripts.json', 'bin', 'packages', 'scripts'];
 
 function checksum(path: string) {

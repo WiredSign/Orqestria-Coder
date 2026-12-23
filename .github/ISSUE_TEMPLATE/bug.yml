@@ -1,0 +1,56 @@
+name: 🐞 Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping. This page is public, so please leave out keys, personal data and private project content.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead? A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your computer
+      options: [macOS, Windows, Linux]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Orqestria version
+      placeholder: 0.5.2844, or the commit if you run it from source
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: AI tool involved
+      multiple: true
+      options: [Claude Code, Codex CLI, Antigravity, None or not sure]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or log
+      description: Remove anything private first.
+      render: text
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to fix it?
+      options:
+        - label: Yes, I would like to send a pull request

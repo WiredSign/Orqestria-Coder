@@ -12,8 +12,8 @@ it('requires a reviewed, unmodified archive of the exact source revision before 
   for (const name of ['LICENSE', 'TRADEMARKS.md', 'LICENSING.md', 'README.md', 'package.json',
     'package-lock.json', 'tsconfig.base.json', 'tsconfig.scripts.json', 'bin/orqestria.mjs',
     'docs/examples/pdf-studio/hero.png', 'docs/examples/pdf-studio/brand.json', 'docs/examples/pdf-studio/prospektus.typ',
-    'img/orqestria-logo.png', 'img/orqestria-fav.png', 'deploy/orqestria-web/Caddyfile.staging', '.gitignore',
-    'scripts/bundle.ts', 'packages/server/src/runtime.ts', 'packages/ui/app/phoneSettings.ts', '.claude/private', 'img/private.png', 'deploy/private.service']) {
+    'img/orqestria-logo.png', 'img/orqestria-fav.png', 'img/readme/cover.jpg', 'CONTRIBUTING.md', '.github/ISSUE_TEMPLATE/bug.yml', '.github/PULL_REQUEST_TEMPLATE.md', 'deploy/orqestria-web/Caddyfile.staging', '.gitignore',
+    'scripts/bundle.ts', 'packages/server/src/runtime.ts', 'packages/ui/app/phoneSettings.ts', '.claude/private', '.github/workflows/private.yml', 'img/private.png', 'deploy/private.service']) {
     mkdirSync(dirname(join(repo, name)), { recursive: true });
     writeFileSync(join(repo, name), name === '.gitignore' ? 'node_modules/' : name);
   }
@@ -27,11 +27,11 @@ it('requires a reviewed, unmodified archive of the exact source revision before 
   const file = join(root, receipt.file);
   const names = execFileSync('tar', ['-tzf', file], { encoding: 'utf8', maxBuffer: 8 * 1024 ** 2 }).trim().split('\n');
   for (const name of ['LICENSE', 'LICENSING.md', 'TRADEMARKS.md', 'package-lock.json', 'docs/examples/pdf-studio/hero.png', 'docs/examples/pdf-studio/brand.json', 'docs/examples/pdf-studio/prospektus.typ',
-    'img/orqestria-logo.png', 'img/orqestria-fav.png', 'deploy/orqestria-web/Caddyfile.staging', '.gitignore',
+    'img/orqestria-logo.png', 'img/orqestria-fav.png', 'img/readme/cover.jpg', 'CONTRIBUTING.md', '.github/ISSUE_TEMPLATE/bug.yml', '.github/PULL_REQUEST_TEMPLATE.md', 'deploy/orqestria-web/Caddyfile.staging', '.gitignore',
     'scripts/bundle.ts', 'packages/server/src/runtime.ts', 'packages/ui/app/phoneSettings.ts']) {
     expect(names).toContain('Orqestria-' + version + '/' + name);
   }
-  expect(names.some(n => n.endsWith('/private.png') || n.endsWith('/private.service') || n.includes('/.git/') || n.includes('/.claude/') || n.includes('/.orqestria/') || n.endsWith('/.env'))).toBe(false);
+  expect(names.some(n => n.endsWith('/private.png') || n.includes('/.github/workflows/') || n.endsWith('/private.service') || n.includes('/.git/') || n.includes('/.claude/') || n.includes('/.orqestria/') || n.endsWith('/.env'))).toBe(false);
   expect(() => checkSource(root, version, commit)).toThrow();
   const review = { ...receipt, publicFiles: true, thirdParty: true, branding: true };
   writeFileSync(join(root, 'source-review.json'), JSON.stringify(review));

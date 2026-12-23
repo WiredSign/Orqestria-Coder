@@ -12,7 +12,8 @@
   <a href="#download"><b>Download for macOS, Windows and Linux</b></a> ·
   <a href="#run-from-source">Run from source</a> ·
   <a href="https://orqestria.com/features?lang=en">See the features</a> ·
-  <a href="https://orqestria.com/learn?lang=en">Learning Center</a>
+  <a href="https://orqestria.com/learn?lang=en">Learning Center</a> ·
+  <a href="#build-it-with-us">Contribute</a>
 </p>
 
 <p align="center">
@@ -294,6 +295,21 @@ All plans allow unlimited projects and agents. Prices exclude applicable taxes, 
 subscription. Model providers have their own charges and terms. A Team invitation does not give access to the owner's
 model account.
 
+## Build it with us
+
+Orqestria is open source, and we want to develop it together with the people who use it. If you feel like it, fix a bug,
+add the feature you miss or improve a translation. You do not have to be an expert, and small changes are welcome.
+
+| | |
+| --- | --- |
+| 🐞 **Something is broken** | [Report a bug](https://github.com/WiredSign/Orqestria-Coder/issues/new?template=bug.yml) |
+| 💡 **Something is missing** | [Suggest a feature](https://github.com/WiredSign/Orqestria-Coder/issues/new?template=feature.yml) |
+| 🛠️ **You want to build it** | [Read how to contribute](https://github.com/WiredSign/Orqestria-Coder/blob/main/CONTRIBUTING.md), then send a pull request |
+| 🔒 **You found a security problem** | [Report it privately](https://github.com/WiredSign/Orqestria-Coder/security/advisories/new) |
+
+The [contribution guide](https://github.com/WiredSign/Orqestria-Coder/blob/main/CONTRIBUTING.md) covers the setup, what a good change looks like and how a pull
+request gets into the app.
+
 ---
 
 ## Run from source
@@ -347,14 +363,6 @@ Chrome and Edge can install the page as an app (the install icon in the address 
 | Task worktrees | `~/.orqestria/worktrees`, one Git worktree and branch per work item. Orqestria never deletes a branch. A task reaches your default branch only when you integrate it, and only after its tests pass on the merge |
 | API | `127.0.0.1` only. A bearer token, stored in a 0600 file, is required. Host and Origin are checked. The token is never accepted in URLs |
 | Agent CLIs | They run with their own sandbox, permission and skill settings, never with bypass flags. Usage limits are shown only as the CLIs report them |
-
-## Contributing
-
-Start with a small change and a focused regression test. Keep user-facing text in English,
-Hungarian and German in `packages/i18n/messages`. Include the commands you ran and any
-platforms you could not check. Keep personal project data and credentials out of issues,
-patches and screenshots. Report sensitive issues privately to the operator via
-[orqestria.com](https://orqestria.com/).
 
 ## Develop
 
