@@ -53,10 +53,13 @@ describe('the overlay', () => {
     expect(host().getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('shows the portrait and the name on the cursor', () => {
+  it('shows the name, and the initial while the portrait cannot be drawn', async () => {
+    // The drawn portrait needs a real browser: browserOverlay.e2e.test.ts.
     const { root } = load({ ...INIT, portrait: 'data:image/png;base64,AAAA' });
-    expect(root().querySelector('.cursor')!.textContent).toContain('Mira');
-    expect(root().querySelector('.cursor img')!.src).toBe('data:image/png;base64,AAAA');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(root().querySelector('.cursor .name')!.textContent).toBe('Mira');
+    expect(root().querySelector('.cursor .face')!.textContent).toBe('M');
+    expect(root().querySelector('img')).toBeNull();
   });
 
   it('a name with markup stays text', () => {

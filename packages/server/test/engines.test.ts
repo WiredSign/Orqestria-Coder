@@ -249,6 +249,25 @@ describe('a hold that ends while a walk runs a later engine', () => {
     expect(effects).toEqual(['claude-code']);
   });
 
+  it('goes on once on the same engine when the login it started with ran out during the run', async () => {
+    const { gate } = heldGate();
+    const ran: Array<[string, number]> = [];
+    const walk = await walkEngines<EngineRun>({ gate }, LEO, PAIR, {
+      prepare: async (runsAs, handoff) => async () => {
+        ran.push([runsAs.provider, handoff.length]);
+        return ran.length === 1 ? { ok: false, errorClass: 'auth', loginLapsed: true, answer: 'half done' } : { ok: true };
+      },
+    });
+    expect(walk).toMatchObject({ ok: true, runsAs: { provider: 'claude-code' } });
+    // The second run is told what the first one had done.
+    expect(ran).toEqual([['claude-code', 0], ['claude-code', 1]]);
+    // Lapsing again, or a login refused outright, moves on.
+    const again: string[] = [];
+    await walkEngines<EngineRun>({ gate }, LEO, PAIR, { prepare: async (runsAs) => async () => { again.push(runsAs.provider); return { ok: false, errorClass: 'auth', loginLapsed: true }; } });
+    expect(again.filter((provider) => provider === 'claude-code')).toHaveLength(2);
+    expect(again).toContain('codex');
+  });
+
   it('does not run an engine again that failed earlier in the same walk', async () => {
     const { gate, holds, hold } = heldGate();
     hold('claude-code');

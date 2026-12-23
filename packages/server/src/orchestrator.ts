@@ -136,7 +136,7 @@ import { data, deniedCallNote, buildLeadPrompt, buildReviewerPrompt, buildWarmLe
 import { earlierReviews, reviewHistoryBlock } from './workflow/reviewHistory.ts';
 import { decidedPointsBlock, decidedQuestionIds, decidedQuestions, projectDecidedAnswer, projectDecidedQuestionIds, recordReviewDecision, type ReviewDecision } from './workflow/reviewDecisions.ts';
 import { taskAllowances } from './workflow/allowances.ts';
-import { aggregate, approvesThisWork, decisionQuestion, diffFiles, eligibleCarryForwardReviews, isSubstantiated, sameFinding, parseReview, parseDynamicReview, dynamicReviewProblem, requiredDynamicReviewers, missingDynamicReviewers, repeatedFindings, REVIEW_BLOCK, REVIEW_PROBLEM, reviewRevisionFingerprint, settleDecidedObjections, type Finding, type ReviewOutput, type ReviewScope, type StoredReview, type ReviewCapabilityRequest, type CapabilityRemediation } from './workflow/reviews.ts';
+import { aggregate, approvesThisWork, decisionQuestion, diffFiles, eligibleCarryForwardReviews, isSubstantiated, sameFinding, parseReview, parseDynamicReview, dynamicReviewProblem, requiredDynamicReviewers, missingDynamicReviewers, missingReviewFindings, repeatedFindings, REVIEW_BLOCK, REVIEW_PROBLEM, reviewRevisionFingerprint, settleDecidedObjections, type Finding, type ReviewOutput, type ReviewScope, type StoredReview, type ReviewCapabilityRequest, type CapabilityRemediation } from './workflow/reviews.ts';
 import { checkRulings, type Ruling } from './workflow/leadRulings.ts';
 import type { DynamicContract } from './workflow/dynamicContract.ts';
 import { dynamicChecks } from './workflow/dynamicTasks.ts';
@@ -425,8 +425,8 @@ export interface TakenPreview {
 
 /** A preview's outcome in a few words, for the attempt and the approval. */
 export function previewOutcome(summary: TakenPreview['summary']): string {
-  if (summary.skipped) return 'no screenshots taken';
   if (summary.error) return `no screenshots: ${summary.error}`;
+  if (summary.skipped) return 'no screenshots taken';
   const failed = summary.failed ? `, ${summary.failed} screen${summary.failed === 1 ? '' : 's'} failed` : '';
   return `${summary.shots} screenshot${summary.shots === 1 ? '' : 's'}${failed}`;
 }
@@ -2432,15 +2432,14 @@ export class Orchestrator {
       }
       if (options.leadAgentId) this.d.db.prepare('UPDATE runs SET lead_agent_id = ? WHERE id = ?').run(options.leadAgentId, run.id);
       if (proofGap || codeStep !== undefined) {
-        const changeIndex = codeStep;
-        if (instructed && changeIndex !== undefined) {
+        if (instructed && codeStep !== undefined) {
           // A new instruction (a person's, or the Hub's way forward): the work goes back to its last
           // code step with the note as the finding, and gets its rounds again.
-          const phase = run.phases[changeIndex]!;
+          const phase = run.phases[codeStep]!;
           const previous = this.latestAttempt(run.id, phase);
           const next = this.nextAttemptNumber(run.id, phase);
           const noted: Finding[] = note ? [{ severity: 'major', location: 'user', evidence: note, fix: '' }] : proofFindings;
-          this.setRun(run.id, { state: 'active', blocked_reason: null, blocked_detail: null, current_phase_index: changeIndex }, 'run.resumed', actor, resumed);
+          this.setRun(run.id, { state: 'active', blocked_reason: null, blocked_detail: null, current_phase_index: codeStep }, 'run.resumed', actor, resumed);
           this.createAttempt(run.id, phase, next, options.leadAgentId ?? previous?.leadAgentId ?? null,
             options.recoveryAdvice ? [...(previous?.findings ?? []), ...noted, ...advice] : noted, { retryAfterBlock: true, revisionBase: next - 1, ...(completion ? { finalVerification: true } : {}) });
           this.syncWorkItem(run.id, actor);
@@ -2539,7 +2538,9 @@ export class Orchestrator {
     const proofGap = run.state === 'blocked' && run.blockedDetail?.code === 'evidence_missing';
     const completion = run.blockedDetail?.code === 'completion_verification_missing' ? recoveryState(this.d.db, run.id).completionVerification : undefined;
     const checkRounds = run.state === 'blocked' && !options.standIn && (completion || run.blockedDetail?.code === 'verification_replay_blocked' || run.blockedDetail?.code === 'tests_rounds' || run.blockedDetail?.code === 'tryout_rounds' || run.blockedDetail?.code === 'check_unavailable' || run.blockedDetail?.code === 'verification_failed' || run.blockedDetail?.code === 'verification_source_changed' || legacyVerificationFailure(this, run));
-    const codeStep = proofGap || options.reopenCode ? latestCodeStep(run.phases, run.phases.length)
+    // A named review found missing at the run's end is given on a new result, not on the check the run stopped at.
+    const reviewGap = run.state === 'blocked' && run.blockedDetail?.code === 'dynamic_reviews_missing' && run.phases[run.currentPhaseIndex] !== 'dynamic';
+    const codeStep = proofGap || reviewGap || options.reopenCode ? latestCodeStep(run.phases, run.phases.length)
       : checkRounds && (note || options.recoveryAdvice || options.leadAgentId) ? latestCodeStep(run.phases, run.currentPhaseIndex) : undefined;
     // A run held for proof whose proof is still missing: a plain Continue sends the work back to its last code step
     // with the missing checks as the finding, as the gate itself does (proveOrSendBack). Proving is the team's work.
@@ -2548,7 +2549,8 @@ export class Orchestrator {
       const { acceptance } = this.d.workItems.get(workItemId);
       throw new DomainError('conflict', m.srv_work_evidence_missing({ criteria: proofGaps.map((gap) => acceptance[gap.criterion]!).join('; ') }), { criteria: proofGaps.map((gap) => gap.criterion) });
     }
-    const proofFindings: Finding[] = proofGaps.length ? [missingProofFinding(this.d.workItems.get(workItemId).acceptance, proofGaps)] : [];
+    const proofFindings: Finding[] = proofGaps.length ? [missingProofFinding(this.d.workItems.get(workItemId).acceptance, proofGaps)]
+      : reviewGap ? missingReviewFindings(missingDynamicReviewers(this.d.db, this.d.workItems.get(workItemId), run.id), this.reviews(this.latestAttempt(run.id, 'dynamic')?.id ?? ''), (id) => this.agentName(id)) : [];
     const instructed = Boolean(note || options.recoveryAdvice || options.leadAgentId || options.reopenCode || proofFindings.length);
     const targetPhase = run.phases[instructed && codeStep !== undefined ? codeStep : run.currentPhaseIndex]!;
     // Host checks spend no model execution. A later code/diagnosis phase still reserves its

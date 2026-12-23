@@ -116,6 +116,34 @@ const lead = (answer: string): ScriptFn => {
 };
 
 describe('required preview completion', () => {
+  it.each([
+    ['nothing starts the app', {}, true, 'no screenshots: no usable start command or .orqestria/launch.json was found', '.orqestria/launch.json'],
+    ['the project turned them off', false, true, "no screenshots: they are turned off in the project's settings", 'turned off'],
+    ['the System settings turned them off', {}, false, 'no screenshots: they are turned off in the System settings', 'turned off'],
+  ])('tells the lead and the person the real reason when %s', async (_case, preview, enabled, outcome, told) => {
+    // Planned while the app could be tried out; what starts it is gone by the end of the work.
+    let change = () => {};
+    const write = lead('The price list pages are ready.');
+    const { rt, backend, project } = await setup({ script: (req) => { if (req.mode === 'workspace_write') change(); return write(req); } });
+    change = () => {
+      rt.projects.update(project.id, { settings: { preview } }, 'test');
+      if (!enabled) rt.settings.update({ 'previews.enabled': false }, 'test');
+    };
+    const item = rt.workItems.create({ projectId: project.id, type: 'subtask', title: 'Price list',
+      acceptance: ['The price list is shown.'], acceptanceChecks: [[{ kind: 'preview' }]] }, 'test');
+    await rt.orchestrator.start(item.id, 'test');
+    await rt.orchestrator.waitForIdle();
+
+    const run = rt.orchestrator.latestRun(item.id)!;
+    expect(run.state).toBe('blocked');
+    expect(run.blockedReason).toContain(outcome);
+    const repair = backend.calls.filter((call) => call.mode === 'workspace_write').at(-1)!.prompt;
+    expect(repair).toContain('CURRENT HOST VERIFICATION');
+    expect(repair).toContain(told);
+    // A switch nobody turned is never named as the reason.
+    if (told !== 'turned off') expect(repair).not.toMatch(/Screenshots are off|turned off in the/);
+  });
+
   it('repairs a missing rendering prerequisite with the current lead before asking a coordinator', async () => {
     const report = 'Render preparation failed: generated schema-view.json is missing.';
     let calls = 0;

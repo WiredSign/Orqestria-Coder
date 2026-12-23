@@ -13,7 +13,7 @@ type ShadowRoot = any;
 
 export interface OverlayInit {
   agentName: string;
-  /** A data URL; the page cannot load the runtime's own image URLs. */
+  /** A base64 data URL of a PNG, JPEG or WebP; the page cannot load the runtime's own image URLs. */
   portrait: string | null;
   /** The translated "waiting for you" label. */
   waitingLabel: string;
@@ -96,14 +96,21 @@ function overlayMain(init: OverlayInit, style: string, glideMs: number, typeMs: 
     return node;
   };
   const face = (): HTMLElement => {
-    if (init.portrait) {
-      const img = document.createElement('img');
-      img.className = 'face';
-      img.alt = '';
-      img.src = init.portrait;
-      return img;
-    }
-    return el('span', 'face', (init.agentName.trim()[0] ?? '?').toUpperCase());
+    const node = el('span', 'face', (init.agentName.trim()[0] ?? '?').toUpperCase());
+    // Drawn from its bytes: a page's img-src blocks an <img>, even with a data URL.
+    // Until it is drawn, or if it cannot be, the initial stays.
+    if (init.portrait) void draw(init.portrait).then((canvas) => node.replaceWith(canvas), () => {});
+    return node;
+  };
+  const draw = async (dataUrl: string): Promise<HTMLElement> => {
+    const bytes = Uint8Array.from(window.atob(dataUrl.slice(dataUrl.indexOf(',') + 1)), (c: string) => c.charCodeAt(0));
+    // Three times the 26px face, for sharp screens; the height follows the picture.
+    const bitmap = await window.createImageBitmap(new Blob([bytes]), { resizeWidth: 78, resizeQuality: 'high' });
+    const canvas = el('canvas', 'face');
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    canvas.getContext('2d').drawImage(bitmap, 0, 0);
+    return canvas;
   };
   const person = (cls: string): HTMLElement => {
     const chip = el('span', cls);

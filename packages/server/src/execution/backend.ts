@@ -184,6 +184,8 @@ export interface ExecutionResult {
   usage?: UsageObservation;
   quota: QuotaObservation[];
   errorClass?: ErrorClass;
+  /** With errorClass 'auth': the login the run started with ran out while it ran; the next run gets a renewed one. */
+  loginLapsed?: true;
   /** Why an 'unknown' failure happened before the CLI could run, when Orqestria knows it (RunFailureCause). */
   cause?: RunFailureCause;
   /** Potential effects beyond local/host-certified reads (ParsedRun.reachedOutside); false requires a complete native trace. */
@@ -795,6 +797,7 @@ export class CliExecutionBackend implements ExecutionBackend {
         if (result.errorClass && ['model_unsupported', 'quota_exhausted', 'rate_limited', 'auth'].includes(result.errorClass)
           && parsed.rejectedBeforeWork && !run.truncated
           && run.exitCode !== null && run.exitCode !== 0) result.rejectedBeforeWork = true;
+        if (result.errorClass === 'auth' && authentication.lapsesAt !== undefined && Date.now() >= authentication.lapsesAt) result.loginLapsed = true;
         if (!result.errorClass || result.errorClass === 'unknown') {
           if (run.exitCode === 0 && !parsed.answer?.trim()) result.errorClass = 'invalid_output';
         }

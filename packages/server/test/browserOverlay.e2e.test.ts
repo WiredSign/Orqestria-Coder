@@ -27,6 +27,22 @@ async function box(cdp: CDPSession, name: string) {
   return (await cdp.send('DOM.getBoxModel', { nodeId: node!.nodeId })).model;
 }
 
+// One red pixel.
+const RED = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC';
+/** The colour the face shows, read from the element itself; null while it shows no picture. */
+async function facePixel(cdp: CDPSession): Promise<number[] | null> {
+  const { root } = await cdp.send('DOM.getDocument', { depth: -1, pierce: true });
+  const node = byClass(root, 'face');
+  if (!node) return null;
+  const { object } = await cdp.send('DOM.resolveNode', { nodeId: node.nodeId });
+  const { result } = await cdp.send('Runtime.callFunctionOn', { objectId: object.objectId!, returnByValue: true, functionDeclaration: `function () {
+    const c = document.createElement('canvas').getContext('2d');
+    try { c.drawImage(this, 0, 0); } catch { return null; }
+    return [...c.getImageData(0, 0, 1, 1).data];
+  }` });
+  return result.value ?? null;
+}
+
 describe.skipIf(!enabled)('browser presence layout on pages with different CSPs', () => {
   let server: Server;
   let url: string;
@@ -40,7 +56,8 @@ describe.skipIf(!enabled)('browser presence layout on pages with different CSPs'
     dir = mkdtempSync(join(scratch, 'csp-'));
     server = createServer((req, res) => {
       const policy = req.url === '/strict' ? "style-src 'none'; script-src 'none'"
-        : req.url === '/nonce' ? "style-src 'nonce-fixture'; script-src 'none'; require-trusted-types-for 'script'" : '';
+        : req.url === '/nonce' ? "style-src 'nonce-fixture'; script-src 'none'; require-trusted-types-for 'script'"
+        : req.url === '/self-only' ? "default-src 'self'" : '';
       res.writeHead(200, { 'Content-Type': 'text/html', ...(policy ? { 'Content-Security-Policy': policy } : {}) });
       res.end(`<!doctype html><title>Inventory fixture</title>
         <style nonce="fixture">svg { width: 90vw !important; height: 90vh !important; } body { font-size: 40px; }</style>
@@ -97,6 +114,19 @@ describe.skipIf(!enabled)('browser presence layout on pages with different CSPs'
           expect(await page.evaluate("document.body.style.color = ''; const s = document.createElement('style'); s.textContent = 'body { color: rgb(1, 2, 3) }'; document.head.append(s); getComputedStyle(document.body).color")).not.toBe('rgb(1, 2, 3)');
         }
       }
+    } finally {
+      await cdp.detach();
+      await tab.close();
+    }
+  });
+
+  it.each(['/plain', '/strict', '/nonce', '/self-only'])('shows the portrait on %s', async (path) => {
+    const tab = await driver.open(url + path, { agentName: 'Inventory tester', portrait: RED, waitingLabel: 'Waiting' });
+    const cdp = await context.newCDPSession(context.pages().find((candidate) => candidate.url() === url + path)!);
+    try {
+      await tab.overlay({ kind: 'move', x: 180, y: 120 });
+      await expect.poll(() => facePixel(cdp), { timeout: 5000 }).toEqual([255, 0, 0, 255]);
+      expect((await box(cdp, 'face')).width).toBe(26);
     } finally {
       await cdp.detach();
       await tab.close();

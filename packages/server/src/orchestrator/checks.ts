@@ -9,6 +9,7 @@ import { type BlockDetail, blockReason, checkOutput, failingLines, markedFailure
 import { boardOptions, boardThreshold } from '../boardSettings.ts';
 import { now, transaction } from '../db.ts';
 import { git, gitText, noHooksConfig } from '../git.ts';
+import { RECIPE_FILE } from '../launch/recipe.ts';
 import { AbortedError, ACTOR, type Artifact, type Attempt, changesCode, OPEN_POINT_LINES, type Orchestrator, type PreverifiedTestRun, previewChecksInFlight, previewOutcome, type Run, SAME_RESULT_NOTE, sameResultSignature, type TakenPreview, TEST_OUTCOMES, TEST_TIMEOUT_MS, testFailureTarget, uncertainOpen } from '../orchestrator.ts';
 import { defaultScreens, isAbort, parseScreens, previewReport, type Screen, type Shot } from '../preview.ts';
 import type { Project } from '../projects.ts';
@@ -503,7 +504,11 @@ export async function capturePreview(o: Orchestrator, project: Project, worktree
       if (signal.aborted) throw new AbortedError();
       return { taken: { report: ran.report, stored: [], summary: { ...summary, skipped: false }, screensRequired: false, checks: await storeCheckPictures(o, project.id, ran.checks) }, verdict: null };
     }
-    return { taken: { report: "Screenshots are off (the System settings, or the project's settings.preview), so none were taken.", stored: [], summary, checks: [] }, verdict: null };
+    const off = !previews?.enabled() ? 'the System settings' : project.settings.preview === false || project.settings.preview === null ? "the project's settings" : null;
+    const error = off ? `they are turned off in ${off}` : `no usable start command or ${RECIPE_FILE} was found`;
+    const report = off ? `No screenshots were taken: they are turned off in ${off}. Only a person can turn them on.`
+      : `No screenshots were taken: Orqestria found nothing to start in this task's folder (no usable start command and no valid ${RECIPE_FILE}). Screenshots are not turned off. To have them taken, add a ${RECIPE_FILE} that serves what this change built; pages without a server of their own need a service that serves their folder.`;
+    return { taken: { report, stored: [], summary: { ...summary, error }, checks: [] }, verdict: null };
   }
   const asNamed = named !== null || carried.length > 0;
   const defaults = plan?.via === 'launch' ? plan.paths.map((path): Screen => ({ path, title: path === '/' ? 'Home page' : path, click: [], waitFor: null })) : defaultScreens(plan?.via === 'runner' ? plan.settings : settings!);

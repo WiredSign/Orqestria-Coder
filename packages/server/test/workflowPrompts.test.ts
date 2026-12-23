@@ -145,6 +145,17 @@ describe('shared execution policy across planning, implementation and review', (
     }
   });
 
+  // 2026-12-23: a run stopped for approval of a suite that only deletes the databases it makes in its own temporary folder.
+  it('lets a suite delete only the databases it makes itself in its own temporary folder, for the lead and the reviewer', () => {
+    const phase = resolveStep('implementation');
+    for (const prompt of [lead(phase), reviewer(phase)]) {
+      expect(prompt).toContain('Only exception: a test suite may damage or delete a database it creates itself during that run in its own new temporary folder');
+      expect(prompt).toContain('A configured, server, project or worktree database is never one');
+      expect(prompt).toContain('if the setup does not prove it, ask');
+    }
+    expect(reviewer(phase)).toContain('outside that test-suite exception');
+  });
+
   it('preserves human-only decisions in autonomous mode', () => {
     const rule = autonomyRule('autonomous');
     expect(rule).not.toContain('Do not ask the person anything');

@@ -247,18 +247,25 @@ export class ProviderMonitor {
     return this.latestQuota(provider).some((q) => q.usedPercent !== null && q.usedPercent >= soft && (!q.resetsAt || Date.parse(q.resetsAt) > t));
   }
 
-  /** Advisory observations older than five minutes cannot authorize parallel starts. Holds
-   * deliberately keep their existing reset/recovery semantics even when the report is stale. */
+  /**
+   * Observations older than five minutes authorize parallel starts only while every window that still runs was
+   * last seen below the soft limit: a reading comes with a run's start, so long runs would otherwise hold back all
+   * others. Anything high or unknown starts one at a time. Holds deliberately keep their existing reset/recovery
+   * semantics even when the report is stale.
+   */
   quotaFreshness(provider: string): ProviderStatus['advisoryQuota'] {
     const rows = this.latestQuota(provider);
     const t = this.clock();
     const fresh = rows.filter(q => Number.isFinite(Date.parse(q.observedAt)) && Date.parse(q.observedAt) <= t
       && t - Date.parse(q.observedAt) <= QUOTA_FRESH_MS && (!q.resetsAt || Date.parse(q.resetsAt) > t)
       && (q.usedPercent !== null || q.status !== null));
+    const soft = this.settings.get('quota.softPercent');
+    const current = rows.filter(q => q.resetsAt && Date.parse(q.resetsAt) > t);
+    const knownLow = current.length > 0 && current.every(q => q.usedPercent !== null && q.usedPercent < soft);
     const latest = [...rows].sort((a,b) => b.observedAt.localeCompare(a.observedAt))[0];
     return { freshness: fresh.length ? 'measured' : rows.length ? 'stale' : 'unknown',
       observedAt: latest?.observedAt ?? null, source: latest?.source ?? null,
-      effectiveConcurrency: fresh.length ? this.settings.get('providers.maxConcurrent') : 1 };
+      effectiveConcurrency: fresh.length || knownLow ? this.settings.get('providers.maxConcurrent') : 1 };
   }
 
   // ------------------------------------------------------------------ health

@@ -100,6 +100,27 @@ describe('ProviderMonitor', () => {
     expect(rt.monitor.tryAcquire('codex', { leaveFree: 1 })).toBeNull();
   });
 
+  // 2026-12-23: runs waited 16 minutes behind one long run, with 9% of the week's limit used: a reading arrives with a run's start.
+  it('keeps its slots on an older reading while its window lasts and is known to be low', () => {
+    const { rt } = setup({ fresh: false });
+    const old = (window: string, usedPercent: number | undefined, resetsInMs: number | null, agoMs = 20 * 60_000) => ({ provider: 'claude-code' as const, window, source: 'synthetic',
+      observedAt: new Date(Date.now() - agoMs).toISOString(), ...(usedPercent === undefined ? { status: 'allowed' } : { usedPercent }),
+      ...(resetsInMs === null ? {} : { resetsAt: new Date(Date.now() + resetsInMs).toISOString() }) });
+    const slots = () => rt.monitor.quotaFreshness('claude-code');
+    // A window that ended says nothing about the next one, nor does one whose end is not known.
+    rt.monitor.recordProbe([old('five_hour', 0, -60_000), old('daily', 5, null)]);
+    expect(slots()).toMatchObject({ freshness: 'stale', effectiveConcurrency: 1 });
+    rt.monitor.recordProbe([old('seven_day', 9, 6 * 86_400_000)]);
+    expect(slots()).toMatchObject({ freshness: 'stale', effectiveConcurrency: 3 });
+    // Another running window near its limit, or of unknown use, keeps new runs one at a time.
+    rt.monitor.recordProbe([old('hourly', undefined, 3_600_000)]);
+    expect(slots().effectiveConcurrency).toBe(1);
+    rt.monitor.recordProbe([old('hourly', 85, 3_600_000, 15 * 60_000)]);
+    expect(slots().effectiveConcurrency).toBe(1);
+    rt.monitor.recordProbe([old('hourly', 40, 3_600_000, 10 * 60_000)]);
+    expect(slots().effectiveConcurrency).toBe(3);
+  });
+
   it('without a fresh quota reading, background work takes the one slot only on an idle provider, and gives way to whoever waits for it', async () => {
     const { rt } = setup({ fresh: false });
     expect(rt.monitor.quotaFreshness('claude-code').effectiveConcurrency).toBe(1);

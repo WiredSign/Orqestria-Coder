@@ -309,6 +309,16 @@ export function missingDynamicReviewers(db: Db, item: WorkItem, runId: string | 
   return required.filter(id => id === latest.lead_agent_id || !approved.some(row => row.reviewer_agent_id === id));
 }
 
+/** What the lead reads when its step reopens for those approvals: what is missing, and what the reviewers objected to. */
+export function missingReviewFindings(missing: string[], reviews: StoredReview[], nameOf: (agentId: string) => string): Finding[] {
+  if (!missing.length) return [];
+  return [{
+    severity: 'major', kind: 'fix', location: 'final review',
+    evidence: `The assigned final review has no approval from: ${missing.map(nameOf).join(', ')}.`,
+    fix: 'Check the result against the original acceptance criteria, settle the objections listed with this finding, and hand over the complete result again for the same review. When no file changes, your final answer is the result the reviewer reads: write all of it out, not a summary or a reference to an earlier answer.',
+  }, ...reviews.filter((review) => missing.includes(review.reviewerAgentId)).flatMap((review) => review.findings.filter((finding) => finding.kind !== 'insight'))];
+}
+
 /** A review as the retry names it (blockRetry.ts): the JSON object, bare or in a json fence. */
 export const REVIEW_BLOCK: BlockShape = {
   fence: 'json',

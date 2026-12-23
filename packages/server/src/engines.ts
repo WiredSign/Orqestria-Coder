@@ -337,6 +337,8 @@ export interface EngineRun {
    * answer, such as a CLI that died while loading its configuration, moves the walk on.
    */
   effectFree?: boolean;
+  /** The login the run started with ran out while it ran (errorClass 'auth'): the same engine goes on with a renewed one. */
+  loginLapsed?: boolean;
 }
 
 export interface WalkDeps {
@@ -584,11 +586,18 @@ export async function walkEngines<R extends EngineRun>(
       let errorClass = 'model_unsupported';
       let result: R | undefined;
       if (tries.length) {
+        let relogged = false;
         for (const { model, effort } of tries) {
           for (let wait = 0; ; wait++) {
             const run = await options.prepare(runsAs, boundedHandoff(handoff), selection);
             ran = true;
             result = await run(model, effort);
+            // Its login ran out during the run: the same engine goes on once, told what was done, as another engine would be.
+            if (result.errorClass === 'auth' && result.loginLapsed && !result.cancelled && !relogged) {
+              relogged = true;
+              handoff = boundedHandoff([...handoff, { provider: engine.provider, model: result.model ?? model, errorClass: 'auth', partialAnswer: result.answer ?? '' }]);
+              continue;
+            }
             // A run that changed nothing outside and could not reach its service (the network dropped) runs again here, bounded.
             if (result.ok || result.cancelled || result.errorClass !== 'network' || !result.effectFree || wait >= NETWORK_WAITS_MS.length) break;
             await (deps.pause ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms).unref())))(NETWORK_WAITS_MS[wait]!);

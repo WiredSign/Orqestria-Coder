@@ -60,6 +60,21 @@ describe('selected-provider authentication bridge', () => {
     expect(renewClaudeLogin).toHaveBeenCalledTimes(1);
     expect(renewWithNativeClaude).toHaveBeenCalledTimes(1);
   });
+  // Seen 2026-12-23: with the login still good for part of the run limit, every start was refused until the CLI would renew it.
+  it.each([['too large to write back', 4_100], ['whose exchange failed', 0]])('starts on the time a login %s has left, without a renewal the CLI would not do yet', async (_case, padding) => {
+    const expiresAt = now + 6 * 60_000;
+    const saved = JSON.stringify({ claudeAiOauth: { accessToken: 'still-valid', refreshToken: 'private-refresh', expiresAt, scopes: ['user:inference'] }, mcpOAuth: 'm'.repeat(padding) });
+    const renewWithNativeClaude = vi.fn(async () => {});
+    expect(await prepareProviderAuthentication({ ...options, readKeychain: vi.fn(async () => saved), renewClaudeLogin: vi.fn(async () => false), renewWithNativeClaude }))
+      .toEqual({ ok: true, env: { CLAUDE_CODE_OAUTH_TOKEN: 'still-valid' }, secrets: ['still-valid'], lapsesAt: expiresAt });
+    expect(renewWithNativeClaude).not.toHaveBeenCalled();
+  });
+  it('lets the native CLI renew a login in its last five minutes, and refuses the run when it could not', async () => {
+    const saved = oversized('nearly-out', now + 4 * 60_000);
+    const renewWithNativeClaude = vi.fn(async () => {});
+    expect(await prepareProviderAuthentication({ ...options, readKeychain: vi.fn(async () => saved), renewWithNativeClaude })).toEqual({ ok: false, reason: 'login_expiring' });
+    expect(renewWithNativeClaude).toHaveBeenCalledTimes(1);
+  });
   it('shares one refresh among concurrent agent starts and reads the saved result for each', async () => {
     let saved = JSON.stringify({ claudeAiOauth: { accessToken: 'expired', refreshToken: 'private', expiresAt: now - 1,
       scopes: ['user:inference'] } });
@@ -166,12 +181,12 @@ describe('selected-provider authentication bridge', () => {
     expect(await prepareProviderAuthentication({ ...options, readKeychain })).toMatchObject({ env: { CLAUDE_CODE_OAUTH_TOKEN: 'renewed' } });
     expect(JSON.stringify(first)).not.toMatch(/never-forward/);
   });
-  it.each([now - 1, now + 1_200_001, Number.NaN])('rejects expiry %s without falling back to a paid API key', async (expiresAt) => {
+  it.each([now - 1, now + 299_000, Number.NaN])('rejects expiry %s without falling back to a paid API key', async (expiresAt) => {
     const readKeychain = vi.fn().mockResolvedValue(oauth(expiresAt));
     expect(await prepareProviderAuthentication({ ...options, readKeychain })).toMatchObject({ ok: false });
     expect(readKeychain).toHaveBeenCalledTimes(1);
   });
-  it.each([now - 2 * 86_400_000, now - 1, now + 1_200_001])('checks saved Claude login at expiry %s without relaxing execution admission', async (expiresAt) => {
+  it.each([now - 2 * 86_400_000, now - 1, now + 299_000])('checks saved Claude login at expiry %s without relaxing execution admission', async (expiresAt) => {
     const readKeychain = vi.fn().mockResolvedValue(oauth(expiresAt));
     expect(await prepareProviderAuthentication({ ...options, purpose: 'auth_status', readKeychain })).toEqual({
       ok: true, env: { CLAUDE_CODE_OAUTH_TOKEN: 'oauth-secret', CLAUDE_CODE_SUBSCRIPTION_TYPE: 'max' }, secrets: ['oauth-secret'],

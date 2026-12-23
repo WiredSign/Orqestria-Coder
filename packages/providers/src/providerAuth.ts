@@ -35,7 +35,9 @@ export type ProviderAuthentication = { ok: true; env: Record<string, string>; se
   /** Native provider login/session files live only in this disposable HOME. */
   readPaths?: string[]; originalHome?: string; cleanup?: () => Promise<void>;
   /** When the saved login ends for good (ms since epoch), as the CLI recorded it. */
-  loginEndsAt?: number; }
+  loginEndsAt?: number;
+  /** Set when the access token may run out before the run's own limit (ms since epoch): a sign-in failure after it is a lapse, not a refusal. */
+  lapsesAt?: number; }
   /** `login_missing`: nothing is saved, the person is signed out; the others say the login could not be used. */
   | { ok: false; reason: 'login_missing' | 'login_unavailable' | 'login_expiring' }
   /** This computer failed while preparing it (`hostFaultCode`): nothing is wrong with the login. */
@@ -100,12 +102,15 @@ async function readProviderKeychain(service: string, account: string, home: stri
 
 /**
  * Keychain access is confined to the trusted host. Each launch reads the current login afresh;
- * an OAuth token must cover the entire bounded execution. The fixed auth-status command may inspect
+ * an OAuth token that does not cover the entire bounded execution is renewed first, and when it cannot
+ * be renewed yet the run starts on the time it has left (`lapsesAt`). The fixed auth-status command may inspect
  * an expired saved login without running a model or refreshing it. Before execution, the host follows
  * the native CLI's ordinary refresh protocol; it never switches billing to a saved API key.
  */
 /** How many half-second waits for another Claude process's renewal: about 15 s. */
 const CLAUDE_LOCK_TRIES = 30;
+/** The native CLI renews a login only in its last five minutes (2.1.x); before that, asking it to is a wasted turn. */
+const CLAUDE_NATIVE_RENEWAL_MS = 5 * 60_000;
 
 export async function prepareProviderAuthentication(options: ProviderAuthenticationOptions): Promise<ProviderAuthentication> {
   if (options.signal?.aborted) return { ok: false, reason: 'login_unavailable' };
@@ -152,7 +157,9 @@ export async function prepareProviderAuthentication(options: ProviderAuthenticat
       let oauth = claudeOAuth(encoded);
       if (oauth) {
         const fresh = (login: ClaudeOAuth) => login.expiresAt > (options.now ?? Date.now)() + options.runTimeoutMs + 60_000;
-        if (options.purpose !== 'auth_status' && !fresh(oauth)) {
+        // Good enough to start on when it cannot be renewed: refusing it would shut Claude out until its last minutes.
+        const usable = (login: ClaudeOAuth) => login.expiresAt > (options.now ?? Date.now)() + CLAUDE_NATIVE_RENEWAL_MS;
+        if (options.purpose !== 'auth_status' && !fresh(oauth) && !(usable(oauth) && !renewableClaudeOAuth(oauth))) {
           if (!renewableClaudeOAuth(oauth) || options.signal?.aborted) return { ok: false, reason: 'login_expiring' };
           const key = JSON.stringify([resolve(home), store.key, account]);
           let pending = claudeRenewals.get(key);
@@ -195,7 +202,8 @@ export async function prepareProviderAuthentication(options: ProviderAuthenticat
               }
               // A failed host exchange leaves the login to the native CLI, which refreshes it in its own way.
               const exchangeFailed = exchanged && !(persisted && fresh(persisted));
-              if (nativeRenewal || (exchangeFailed && !options.signal?.aborted)) {
+              const saved = persisted ?? claudeOAuth(await read());
+              if ((nativeRenewal || (exchangeFailed && !options.signal?.aborted)) && !(saved && usable(saved))) {
                 try { await (options.renewWithNativeClaude ?? renewWithNativeClaude)({ source, home }); } catch { /* verified below */ }
                 persisted = claudeOAuth(await read());
               }
@@ -209,13 +217,13 @@ export async function prepareProviderAuthentication(options: ProviderAuthenticat
           // Exit status alone cannot establish success (or a failed exchange). Verify what
           // the native CLI actually saved, including after timeout; never retry blindly.
           oauth = persisted ?? claudeOAuth(await read());
-          if (!oauth || !fresh(oauth)) return { ok: false, reason: 'login_expiring' };
+          if (!oauth || !usable(oauth)) return { ok: false, reason: 'login_expiring' };
         }
         env.CLAUDE_CODE_OAUTH_TOKEN = oauth.accessToken;
         if ('subscriptionType' in oauth && typeof oauth.subscriptionType === 'string') env.CLAUDE_CODE_SUBSCRIPTION_TYPE = oauth.subscriptionType;
         if ('rateLimitTier' in oauth && typeof oauth.rateLimitTier === 'string') env.CLAUDE_CODE_RATE_LIMIT_TIER = oauth.rateLimitTier;
         const ends = oauth.refreshTokenExpiresAt;
-        return { ...ready(), ...(typeof ends === 'number' && Number.isFinite(ends) && ends > 0 ? { loginEndsAt: ends } : {}) };
+        return { ...ready(), ...(options.purpose !== 'auth_status' && !fresh(oauth) ? { lapsesAt: oauth.expiresAt } : {}), ...(typeof ends === 'number' && Number.isFinite(ends) && ends > 0 ? { loginEndsAt: ends } : {}) };
       }
     }
     // A saved Console API-key account has no subscription OAuth. Never reach this after invalid OAuth or expiry.

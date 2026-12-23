@@ -70,3 +70,15 @@ describe.each(['agent', 'probe'] as const)('%s cancellation while preparing prov
     expect(mocked.run).not.toHaveBeenCalled(); expect(cleanup).toHaveBeenCalledOnce();
   });
 });
+
+describe('a login that ran out during a run', () => {
+  it.each([[Date.now() - 1, true], [Date.now() + 3_600_000, undefined]])('is told apart from a refused one (ends at %s)', async (lapsesAt, lapsed) => {
+    const f = await fixture('agent');
+    mocked.authenticate.mockResolvedValue({ ok: true, env: {}, secrets: [], lapsesAt });
+    mocked.run.mockResolvedValue({ exitCode: 1, signal: null, stdout: '', stderr: 'API Error: 401 OAuth token has expired. Please run /login', durationMs: 1,
+      timedOut: false, cancelled: false, truncated: false });
+    const result = await f.run() as { errorClass?: string; loginLapsed?: boolean };
+    expect(result.errorClass).toBe('auth');
+    expect(result.loginLapsed).toBe(lapsed);
+  });
+});
