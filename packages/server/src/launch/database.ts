@@ -166,6 +166,11 @@ function readIfThere(path: string): Buffer | null {
 
 const sanitize = (text: string): string => text.replace(/[^A-Za-z0-9_]/g, '_');
 
+/** What a copy is named after: the task, and for a preview beside its own (`slot`) one of its own. */
+export const copyKey = (workItemId: string, slot = 0): string =>
+  // Letters no uuid has: a second preview's copy never gets the name of another task's.
+  slot === 0 ? workItemId : `${(slot + 15).toString(36)}${workItemId}`;
+
 /**
  * Where a task's copy lives. SQLite: the file `database.sqlite` in the task's launch folder
  * (`<home>/launch/<projectId>/<workItemId>`, outside the worktree). MySQL / PostgreSQL:

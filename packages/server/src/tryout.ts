@@ -33,7 +33,7 @@ import type { BrowserStep, CheckDef } from './roadmap/types.ts';
 /** What the try-out needs of Open project (LaunchService). */
 export interface LaunchLike {
   hasRecipe(project: Project, cwd?: string): boolean;
-  startForPreview(projectId: string, workItemId: string, signal: AbortSignal, options?: { signIn?: Record<string, string> }): Promise<PreviewStart>;
+  startForPreview(projectId: string, workItemId: string, signal: AbortSignal, options?: { cwd?: string; signIn?: Record<string, string> }): Promise<PreviewStart>;
   release(environmentId: string): Promise<void>;
 }
 
@@ -165,6 +165,8 @@ export class TryoutService {
     checkRunners?: CheckRunners;
     /** The same credential-isolated project runner used by the standard testing phase. */
     runProgram?: ProviderProbeRunner['runProgram'];
+    /** A throwaway copy of the task's folder (snapshotWorktree): where an app with its own data files may get a test user. */
+    copy?: (project: Project, cwd: string) => Promise<{ cwd: string; dispose: () => Promise<void> }>;
     /** Makes a test user for the checks that need one (roadmap/login.ts): in the settings before the start, or in the running app. */
     login?: Pick<CheckLogin, 'prepare'> & Partial<Pick<CheckLogin, 'beforeStart'>>;
   };
@@ -238,11 +240,11 @@ export class TryoutService {
    * Runs the Roadmap checks while the app answers at `baseUrl` (null: it was not started, so only test
    * checks run, in the worktree). A check that needs a signed-in user waits for a test user (design §7.5).
    */
-  private async runChecks(input: TryoutInput, baseUrl: string | null, notStarted: string, dbCopy = false, env: NodeJS.ProcessEnv = {}, early: EarlyLogin | null = null): Promise<CheckResult[]> {
+  private async runChecks(input: TryoutInput & { throwaway?: boolean }, baseUrl: string | null, notStarted: string, dbCopy = false, env: NodeJS.ProcessEnv = {}, early: EarlyLogin | null = null): Promise<CheckResult[]> {
     const checks = input.checks ?? [];
     const needsLogin = baseUrl !== null && checks.some((def) => def.login && needsApp(def));
     const login = !needsLogin ? null : early ? early.login
-      : this.d.login ? await this.d.login.prepare(input.project, { cwd: input.cwd, dbCopy, env, signal: input.signal, roles: rolesNamed([], checks) }) : { reason: m.srv_roadmap_login_unavailable() };
+      : this.d.login ? await this.d.login.prepare(input.project, { cwd: input.cwd, ...(input.throwaway ? { throwaway: true } : {}), dbCopy, env, signal: input.signal, roles: rolesNamed([], checks) }) : { reason: m.srv_roadmap_login_unavailable() };
     return runCheckList(checks, this.checkRunners(input.projectKeys), { baseUrl, cwd: input.cwd, signal: input.signal, notStarted, login });
   }
 
@@ -252,9 +254,23 @@ export class TryoutService {
     const started = Date.now();
     // A sign-in the app keeps in its settings is made before it starts (roadmap/login.ts).
     const screensSignIn = input.screens.some((screen) => screen.signedIn);
-    const early = this.d.login?.beforeStart && (screensSignIn || (input.checks ?? []).some((def) => def.login && needsApp(def)))
-      ? await this.d.login.beforeStart(input.project, { cwd: input.cwd, signal: input.signal }) : null;
-    const start = await launch.startForPreview(input.project.id, input.workItemId, input.signal, early && Object.keys(early.env).length > 0 ? { signIn: early.env } : {});
+    const signsIn = this.d.login && (screensSignIn || (input.checks ?? []).some((def) => def.login && needsApp(def)));
+    // Without the copy the app still runs in the task's folder; only the test user may be missing, and the report says so.
+    // What a screen's steps change in the app's data goes with the copy too: the next check starts from the same data.
+    const copy = signsIn || input.screens.some((screen) => screen.click.length || screen.steps?.length) ? await this.d.copy?.(input.project, input.cwd).catch((error: unknown) => { console.error('tryout: could not copy the folder', error); return undefined; }) : undefined;
+    try {
+      return await this.inFolder(input, plan, changed, launch, { cwd: copy?.cwd ?? input.cwd, throwaway: copy !== undefined, signsIn: Boolean(signsIn), screensSignIn, started });
+    } finally {
+      await copy?.dispose().catch((error: unknown) => console.error('tryout: could not remove the folder copy', error));
+    }
+  }
+
+  /** `viaLaunch` in the folder the app runs from: the task's own, or a throwaway copy of it when something signs in. */
+  private async inFolder(input: TryoutInput, plan: Extract<TryoutPlan, { via: 'launch' }>, changed: string[], launch: LaunchLike,
+    { cwd, throwaway, signsIn, screensSignIn, started }: { cwd: string; throwaway: boolean; signsIn: boolean; screensSignIn: boolean; started: number }): Promise<TryoutResult> {
+    const folder = { cwd, ...(throwaway ? { throwaway } : {}) };
+    const early = this.d.login?.beforeStart && signsIn ? await this.d.login.beforeStart(input.project, { cwd, signal: input.signal }) : null;
+    const start = await launch.startForPreview(input.project.id, input.workItemId, input.signal, { ...(throwaway ? { cwd } : {}), ...(early && Object.keys(early.env).length > 0 ? { signIn: early.env } : {}) });
     let environmentId = 'environmentId' in start ? start.environmentId : undefined;
     const giveBack = async () => {
       const id = environmentId;
@@ -289,7 +305,7 @@ export class TryoutService {
       const controlScreen = controlFor(input.screens);
       // One test sign-in for the screens behind the app's sign-in and for the checks that need one.
       const login = !screensSignIn ? null : early ? early.login
-        : this.d.login ? await this.d.login.prepare(input.project, { cwd: input.cwd, dbCopy: start.dbCopy, env: start.env, signal: input.signal, roles: rolesNamed(input.screens, (input.checks ?? []).filter(needsApp)) }) : { reason: m.srv_roadmap_login_unavailable() };
+        : this.d.login ? await this.d.login.prepare(input.project, { ...folder, dbCopy: start.dbCopy, env: start.env, signal: input.signal, roles: rolesNamed(input.screens, (input.checks ?? []).filter(needsApp)) }) : { reason: m.srv_roadmap_login_unavailable() };
       const signIn = !login ? undefined : 'before' in login ? { steps: login.before, ...(login.roles ? { roles: login.roles } : {}) } : { reason: login.reason };
       let shots: Shot[];
       try {
@@ -305,7 +321,7 @@ export class TryoutService {
       // (a test server, a browser suite), which would find the app's ports, files and services taken:
       // they run once the environment is given back.
       const all = input.checks ?? [];
-      const withApp = await this.runChecks({ ...input, checks: all.filter(needsApp) }, start.url, '', start.dbCopy, start.env, login ? { env: {}, login } : early);
+      const withApp = await this.runChecks({ ...input, ...folder, checks: all.filter(needsApp) }, start.url, '', start.dbCopy, start.env, login ? { env: {}, login } : early);
       await giveBack();
       const own = await this.runChecks({ ...input, checks: all.filter((def) => !needsApp(def)) }, null, '');
       const pending = { app: [...withApp], own: [...own] };

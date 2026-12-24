@@ -1176,6 +1176,21 @@ describe.skipIf(!findChrome())('the installed Chrome', () => {
     expect(shots[0]!.pageErrors).toEqual(['uncaught boom']);
   }, 60_000);
 
+  it('looks again before it calls a text missing that a busy machine shows late', async () => {
+    const server = createServer((_req, res) => {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      res.end('<h1 hidden>Tide table</h1><script>setTimeout(() => { document.querySelector("h1").hidden = false; }, 9000)</script>');
+    });
+    servers.push(server);
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    const shots = await captureWithChrome({
+      baseUrl: `http://127.0.0.1:${(server.address() as AddressInfo).port}/`,
+      screens: [{ path: '/', title: 'Tides', click: [], waitFor: null, expectText: 'Tide table' }],
+      viewports: ['desktop'], signal: new AbortController().signal,
+    });
+    expect(shots.map((s) => s.error)).toEqual([null]);
+  }, 60_000);
+
   it('signs in once for the screens behind the sign-in and leaves the others signed out', async () => {
     const server = createServer((req, res) => {
       const signedIn = (req.headers.cookie ?? '').includes('s=1');

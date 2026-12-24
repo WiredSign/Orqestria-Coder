@@ -233,6 +233,17 @@ describe.skipIf(!findChrome())('the browser runner', () => {
     } finally { server.close(); }
   }, 30_000);
 
+  it('chooses an option by its words when an invisible control lies over them', async () => {
+    const option = (kind: string, name: string) => `<label style="position:relative;display:inline-block;padding:20px"><input type="${kind}" name="o" value="${name}" style="position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0" onchange="document.getElementById('result').textContent='Chosen '+this.value"><span>${name}</span></label>`;
+    const server = createServer((_req, res) => res.end(`<!doctype html>${option('radio', 'Morning tide')}${option('checkbox', 'Remind me')}<p id="result"></p>`));
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+      const outcome = await runBrowserCheck({ criterionId: 'c1', kind: 'browser', steps: [{ goto: '/' }, { click: 'Morning tide' }, { expectText: 'Chosen Morning tide' }, { click: 'Remind me' }, { expectText: 'Chosen Remind me' }] }, { baseUrl: url, signal: new AbortController().signal, timeoutMs: 40_000 });
+      expect(outcome.result, JSON.stringify(outcome.reason)).toBe('passed');
+    } finally { server.close(); }
+  }, 60_000);
+
   it('shows where the text it found stands, so a longer sentence is not taken for the thing looked for', async () => {
     const server = createServer((_req, res) => res.end(`<button onclick="this.after('Paid')">Pay</button><p>You can download every invoice later from the receipts page of your account.</p>`));
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));

@@ -211,6 +211,27 @@ describe('screens behind the app\'s sign-in', () => {
     expect(vi.mocked(p.capture).mock.calls[0]![0].signIn).toEqual({ steps: STEPS });
   });
 
+  it('tries a screen behind the sign-in out in a throwaway copy of the folder, and removes it after', async () => {
+    const p = previews();
+    const l = launch(RUNNING);
+    const dispose = vi.fn(async () => undefined);
+    const copy = vi.fn(async () => ({ cwd: '/copy', dispose }));
+    const prepare = vi.fn(async () => ({ before: STEPS, mask: ['pw'], values: { password: 'pw' } }));
+    const beforeStart = vi.fn(async () => null);
+    const t = new TryoutService({ previews: p, launch: () => l, changedFiles: async () => [], copy, login: { beforeStart, prepare } });
+    await run(t, [ADMIN]);
+    expect(l.startForPreview).toHaveBeenCalledWith('p1', 'w1', expect.anything(), { cwd: '/copy' });
+    expect(prepare).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ cwd: '/copy', throwaway: true }));
+    expect(dispose).toHaveBeenCalledOnce();
+    // Steps that act on the app change its data: a copy as well.
+    await run(t, [{ ...HOME, click: ['Count'] }]);
+    expect(copy).toHaveBeenCalledTimes(2);
+    // Nothing signs in or acts: the task's own folder, as before.
+    await run(t, [HOME]);
+    expect(copy).toHaveBeenCalledTimes(2);
+    expect(l.startForPreview).toHaveBeenLastCalledWith('p1', 'w1', expect.anything(), {});
+  });
+
   it('asks for the roles the screens name and hands each role\'s sign-in to the capture', async () => {
     const p = previews();
     const staff = [{ goto: '/staff/login' }];

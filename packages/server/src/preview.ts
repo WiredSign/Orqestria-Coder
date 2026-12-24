@@ -751,8 +751,8 @@ export const captureWithChrome: Capturer = async ({ baseUrl, screens, viewports,
             else missing.push(...await perform(page, screen, (step) => runStep(page, step, base, [])));
             missing.push(...[...unanswered].map((path) => `the page never asked for ${path}, so the answer given for it was not used`));
           } else await settle(page);
-          if (screen.expectSelector) await page.locator(screen.expectSelector).filter({ visible: true }).first().waitFor({ timeout: 5000 }).catch(() => missing.push(`expected selector ${screen.expectSelector} was not visible`));
-          if (screen.expectText) await page.getByText(screen.expectText).filter({ visible: true }).first().waitFor({ timeout: 5000 }).catch(() => missing.push(`expected text "${screen.expectText}" was not visible`));
+          if (screen.expectSelector && !await appears(page.locator(screen.expectSelector))) missing.push(`expected selector ${screen.expectSelector} was not visible`);
+          if (screen.expectText && !await appears(page.getByText(screen.expectText))) missing.push(`expected text "${screen.expectText}" was not visible`);
           if (missing.length) {
             shot.assertionErrors = missing;
             shot.error = missing.join('; ');
@@ -786,6 +786,14 @@ export const captureWithChrome: Capturer = async ({ baseUrl, screens, viewports,
 };
 
 type Page = import('playwright-core').Page;
+
+/** Whether it becomes visible. A busy machine can let the first look run out on a page that shows it, so it looks twice. */
+async function appears(target: import('playwright-core').Locator): Promise<boolean> {
+  for (const timeout of [5000, 10_000]) {
+    if (await target.filter({ visible: true }).first().waitFor({ timeout }).then(() => true, () => false)) return true;
+  }
+  return false;
+}
 
 /** Answers the page's own data requests as the screen's state asks; returns the paths not asked for yet. */
 async function answerRequests(page: Page, responses: ScreenResponse[]): Promise<Set<string>> {

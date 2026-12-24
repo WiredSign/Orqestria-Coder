@@ -935,6 +935,8 @@ export function createRuntime(overrides: Partial<RuntimeConfig> = {}, deps: Runt
       }
       if ('environmentId' in start && start.environmentId) await late.launch.release(start.environmentId, start.token).catch(() => undefined);
       await copy.dispose().catch(() => undefined);
+      // A reviewer who cannot open the app learns why, instead of an address nothing answers at.
+      if (ctx.verification) throw new DomainError('conflict', start.state === 'failed' ? verbatim(start.report) : start.state === 'not_started' ? verbatim(start.reason) : m.srv_launch_tryout_no_app());
       return null;
     },
   });
@@ -1012,7 +1014,9 @@ export function createRuntime(overrides: Partial<RuntimeConfig> = {}, deps: Runt
     run: deps.roadmapChecks?.loginRun ?? runProcess,
     confined: confinedRun(config.home),
   });
-  const tryout = new TryoutService({ previews, launch: () => late.launch, login: checkLogin, runProgram: providerProbes.runProgram, ...(deps.roadmapChecks?.runners ? { checkRunners: deps.roadmapChecks.runners } : {}) });
+  const tryout = new TryoutService({ previews, launch: () => late.launch, login: checkLogin,
+    copy: (project, cwd) => snapshotWorktree(project.repoPath, cwd, join(config.worktreeRoot, project.id, `_preview-try-${randomUUID().slice(0, 8)}`)),
+    runProgram: providerProbes.runProgram, ...(deps.roadmapChecks?.runners ? { checkRunners: deps.roadmapChecks.runners } : {}) });
   const orchestrator = new Orchestrator({
     dynamicWorkflow, projectLead, expert,
     ensureDynamicBinding: (id, actor) => { chat.ensureDynamicBinding(id,actor); },

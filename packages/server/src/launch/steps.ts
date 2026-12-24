@@ -16,7 +16,7 @@ import { destructiveDatabaseCommand } from '../testCommand.ts';
 import { isolatedAgentEnvironment } from '@orqestria/providers';
 import { git } from '../git.ts';
 import type { ProviderProbeRunner } from '../execution/providerProbe.ts';
-import { copyDatabase, copyName, migrationFingerprint, readDbConfig, initializeDatabase, sqliteCopyAbsent } from './database.ts';
+import { copyDatabase, migrationFingerprint, readDbConfig, initializeDatabase, sqliteCopyAbsent } from './database.ts';
 import { androidBuild } from './androidDevice.ts';
 import { checkout, commitAll, pullFastForward, stashAll } from './gitSteps.ts';
 import { INSTALL_DIR_OF_LOCK, shown } from './plan.ts';
@@ -217,8 +217,9 @@ async function copyFile(run: StepRun, from: string, to: string, tools: StepTools
 /** Makes a new copy or reuses a complete one. Resetting a retained copy is never implicit. */
 async function copyDb(run: StepRun, recreate: boolean, tools: StepTools, initialize = false): Promise<void> {
   const config = readDbConfig(run.mainEnv ?? new Map(), run.repoPath, run.resolved.recipe.database);
-  if (!config || run.workItemId === null) throw new LaunchError(m.srv_launch_db_copy_no_settings(), 'environment');
-  const name = copyName(config, run.workItemId, run.launchDir);
+  // The plan's own name: the services' settings point at that one.
+  const name = run.plan.database.copyName;
+  if (!config || run.workItemId === null || name === null) throw new LaunchError(m.srv_launch_db_copy_no_settings(), 'environment');
   let current = tools.store.get(run.envId).dbCopy;
   if (current?.ready === false && current.connection === 'sqlite' && config.connection === 'sqlite' && current.name === name && await sqliteCopyAbsent(name)) current = null;
   if (current?.ready === false) throw new LaunchError(m.execution_policy_database_incomplete({ name: current.name }), 'environment');

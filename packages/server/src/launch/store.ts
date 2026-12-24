@@ -26,6 +26,8 @@ export interface EnvRecord {
   /** Null for main mode, the project folder itself. */
   workItemId: string | null;
   mode: 'task' | 'main';
+  /** 0: the target's own environment. Above it: a check's preview that runs beside another one. */
+  slot?: number;
   cwd: string;
   state: EnvState;
   ports: Record<string, number>;
@@ -51,13 +53,14 @@ export interface ProcessRecord {
   stoppedAt: string | null;
 }
 
-export type EnvPatch = Partial<Omit<EnvRecord, 'id' | 'projectId' | 'workItemId' | 'mode' | 'createdAt'>>;
+export type EnvPatch = Partial<Omit<EnvRecord, 'id' | 'projectId' | 'workItemId' | 'mode' | 'slot' | 'createdAt'>>;
 
 interface EnvRow {
   id: string;
   project_id: string;
   work_item_id: string | null;
   mode: EnvRecord['mode'];
+  slot: number;
   cwd: string;
   state: EnvState;
   ports: string;
@@ -89,23 +92,31 @@ export class LaunchStore {
   }
 
   /** The environment of one target: the project folder (workItemId null) or one work item. */
-  forTarget(projectId: string, workItemId: string | null): EnvRecord | null {
+  forTarget(projectId: string, workItemId: string | null, slot = 0): EnvRecord | null {
     const row = this.db
-      .prepare("SELECT * FROM launch_environments WHERE project_id = ? AND COALESCE(work_item_id, '') = ?")
-      .get(projectId, workItemId ?? '') as EnvRow | undefined;
+      .prepare("SELECT * FROM launch_environments WHERE project_id = ? AND COALESCE(work_item_id, '') = ? AND slot = ?")
+      .get(projectId, workItemId ?? '', slot) as EnvRow | undefined;
     return row ? toEnv(row) : null;
   }
 
-  /** A second environment for the same target throws the unique-index violation (isUniqueViolation). */
-  create(input: Pick<EnvRecord, 'projectId' | 'workItemId' | 'mode' | 'cwd' | 'ports'>): EnvRecord {
+  /** Every environment of a task, the previews beside its own included. */
+  allOf(projectId: string, workItemId: string): EnvRecord[] {
+    const rows = this.db
+      .prepare('SELECT * FROM launch_environments WHERE project_id = ? AND work_item_id = ? ORDER BY slot')
+      .all(projectId, workItemId) as unknown as EnvRow[];
+    return rows.map(toEnv);
+  }
+
+  /** A second environment for the same target and slot throws the unique-index violation (isUniqueViolation). */
+  create(input: Pick<EnvRecord, 'projectId' | 'workItemId' | 'mode' | 'slot' | 'cwd' | 'ports'>): EnvRecord {
     const id = randomUUID();
     const at = now();
     this.db
       .prepare(`
-        INSERT INTO launch_environments (id, project_id, work_item_id, mode, cwd, ports, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO launch_environments (id, project_id, work_item_id, mode, slot, cwd, ports, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
       `)
-      .run(id, input.projectId, input.workItemId, input.mode, input.cwd, JSON.stringify(input.ports), at, at);
+      .run(id, input.projectId, input.workItemId, input.mode, input.slot ?? 0, input.cwd, JSON.stringify(input.ports), at, at);
     return this.get(id);
   }
 
@@ -142,9 +153,10 @@ export class LaunchStore {
     });
   }
 
+  /** The environments of the project's targets, without the previews beside them. */
   list(projectId: string): EnvRecord[] {
     const rows = this.db
-      .prepare('SELECT * FROM launch_environments WHERE project_id = ? ORDER BY created_at, rowid')
+      .prepare('SELECT * FROM launch_environments WHERE project_id = ? AND slot = 0 ORDER BY created_at, rowid')
       .all(projectId) as unknown as EnvRow[];
     return rows.map(toEnv);
   }
@@ -188,6 +200,7 @@ function toEnv(row: EnvRow): EnvRecord {
     projectId: row.project_id,
     workItemId: row.work_item_id,
     mode: row.mode,
+    slot: row.slot,
     cwd: row.cwd,
     state: row.state,
     ports: JSON.parse(row.ports) as Record<string, number>,

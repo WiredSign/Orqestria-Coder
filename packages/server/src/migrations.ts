@@ -2571,4 +2571,14 @@ export const migrations: Migration[] = [
       CREATE INDEX deployment_plans_target ON deployment_plans (target_id, created_at);
     `,
   },
+  {
+    // Reviewers of one task each run its app at the same time: slot 0 is the target's own environment, the
+    // others are previews beside it. Recovery: an older build reads and writes slot 0 rows as before.
+    id: '0102_launch_slots',
+    sql: `
+      ALTER TABLE launch_environments ADD COLUMN slot INTEGER NOT NULL DEFAULT 0;
+      DROP INDEX launch_env_target;
+      CREATE UNIQUE INDEX launch_env_target ON launch_environments(project_id, COALESCE(work_item_id, ''), slot);
+    `,
+  },
 ];

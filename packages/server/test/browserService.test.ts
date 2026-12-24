@@ -418,6 +418,28 @@ describe('the browser service', () => {
     } finally { access.release(); await reviewCopy.dispose(); }
   });
 
+  it('tells a reviewer why the app did not start instead of opening an address nothing answers at', async () => {
+    const f = await setup();
+    const tree = await f.rt.worktrees.create(f.item.id, { actor: 'test' });
+    mkdirSync(join(tree.path, '.orqestria'), { recursive: true });
+    writeFileSync(join(tree.path, 'app.cjs'), "console.error('the tide table is missing'); process.exit(3)");
+    writeFileSync(join(tree.path, '.orqestria', 'launch.json'), JSON.stringify({
+      url: 'http://127.0.0.1:{port}/', env: { PORT: '{port}' }, readyTimeoutSeconds: 5,
+      services: [{ id: 'web', run: ['node', 'app.cjs'], ready: { http: 'http://127.0.0.1:{port}/' } }],
+    }));
+    const reviewCopy = await snapshotWorktree(f.project.repoPath, tree.path, join(dir!, 'review-copy'));
+    const access = f.rt.browser.runAccess(f.agent, f.project.id, {
+      mode: 'read_only', browserVerification: { cwd: reviewCopy.cwd }, owner: { type: 'work_item', workItemId: f.item.id },
+      roadmap: { runId: 'r1', attemptId: 'at1', role: 'reviewer', taskFingerprint: 'f', signal: new AbortController().signal },
+    })!;
+    try {
+      const result = (await f.rpc(f.tokenOf(access), 'tools/call', { name: 'browser_open', arguments: { url: 'http://127.0.0.1:49244/' } })).body.result;
+      expect(result.isError).toBe(true);
+      expect(JSON.stringify(result)).toContain('the tide table is missing');
+      expect(f.driver.tabs).toHaveLength(0);
+    } finally { access.release(); await reviewCopy.dispose(); }
+  });
+
   it('gives a reviewer a test sign-in its preview was started with, typed by name and never shown', async () => {
     // A staff page whose token hash the app reads from its settings: the sign-in is made before the start.
     const recipe = { beforeStart: true, createCommand: ['node', '-e', "console.log('STAFF_TOKEN_HASH=' + require('node:crypto').createHash('sha256').update(process.argv[1]).digest('hex'))", '{{password}}'], loginSteps: [{ goto: '/staff' }, { fill: 'Token', value: '{{password}}' }, { click: 'Open' }, { expectText: 'Today' }] };

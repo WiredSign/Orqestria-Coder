@@ -286,7 +286,9 @@ type Locator = import('playwright-core').Locator;
 function target(page: Page, text: string, as: 'action' | 'field'): Locator {
   if (/^(text=|role=|css=|xpath=|#|\.|\[)/.test(text)) return page.locator(text).filter({ visible: true }).first();
   if (as === 'field') return page.getByLabel(text).or(page.getByPlaceholder(text)).filter({ visible: true }).first();
-  return page.getByRole('button', { name: text }).or(page.getByRole('link', { name: text })).or(page.getByText(text, { exact: true })).filter({ visible: true }).first();
+  const words = page.getByText(text, { exact: true });
+  // The whole label of an option, not its words alone: the control itself often lies invisibly over them.
+  return page.getByRole('button', { name: text }).or(page.getByRole('link', { name: text })).or(page.locator('label').filter({ has: words })).or(words).filter({ visible: true }).first();
 }
 
 async function settle(page: Page): Promise<void> {

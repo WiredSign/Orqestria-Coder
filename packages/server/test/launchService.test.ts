@@ -12,12 +12,13 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, wri
 import { createServer, type Server } from 'node:http';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { groupAlive } from '@orqestria/providers';
 import { m } from '@orqestria/i18n';
 import { ScriptedBackend, type ScriptFn } from '../src/execution/backend.ts';
 import { git, gitText } from '../src/git.ts';
 import type { EnvironmentView } from '../src/launch/service.ts';
+import { snapshotWorktree } from '../src/launch/agentTry.ts';
 import { LaunchStore } from '../src/launch/store.ts';
 import { withRequestLocale } from '../src/locale.ts';
 import { freePort } from '../src/preview.ts';
@@ -1422,6 +1423,86 @@ describe('LaunchService: the Preview phase’s try-out', () => {
     expect(second.state, JSON.stringify(second)).toBe('running');
     expect(existsSync(join(next, 'compiled-assets.dat'))).toBe(true);
     if (second.state === 'running') await rt.launch.release(second.environmentId);
+  });
+
+  it('gives checks of one task that run at the same time a preview each', async () => {
+    const { item, worktree } = await runningTask('Check the harvest calendar');
+    const copies = ['first-check', 'second-check'].map((name) => join(dir, name));
+    for (const copy of copies) await git(repo, ['worktree', 'add', '--detach', copy, 'HEAD']);
+    const starts = await Promise.all(copies.map((cwd) => rt.launch.startForPreview(projectId, item.id, never(), { cwd })));
+    const [a, b] = starts;
+    expect([a!.state, b!.state], JSON.stringify(starts)).toEqual(['running', 'running']);
+    if (a!.state !== 'running' || b!.state !== 'running') return;
+    expect(a!.url).not.toBe(b!.url);
+    expect(await (await fetch(a!.url)).text()).toBe('ok /');
+    // The person's list shows neither: both run beside the task's own environment.
+    expect((await rt.launch.overview(projectId)).environments).toEqual([]);
+    await rt.launch.release(b!.environmentId, b!.token);
+    expect(await (await fetch(a!.url)).text()).toBe('ok /');
+    await rt.launch.release(a!.environmentId, a!.token);
+    // The next check takes a free place again, and removing the task's folder forgets both.
+    const again = await rt.launch.startForPreview(projectId, item.id, never(), { cwd: copies[1]! });
+    expect(again.state).toBe('running');
+    if (again.state === 'running') await rt.launch.release(again.environmentId, again.token);
+    const rows = () => (rt.db.prepare('SELECT COUNT(*) AS n FROM launch_environments WHERE work_item_id = ?').get(item.id) as { n: number }).n;
+    expect(rows()).toBe(2);
+    rt.events.append({ projectId, type: 'worktree.removed', payload: { workItemId: item.id, path: worktree.path }, actor: 't' });
+    await rt.launch.idle();
+    expect(rows()).toBe(0);
+  });
+
+  it('gives every check its own fresh start data, which goes with its folder', async () => {
+    const { item, worktree } = await runningTask('Count the lighthouse visitors');
+    // The recipe makes the data itself; each start adds one visitor to whatever it finds.
+    const seed = [NODE, '-e', "const { DatabaseSync } = require('node:sqlite'); const db = new DatabaseSync(process.env.DB_DATABASE); db.exec('CREATE TABLE IF NOT EXISTS visitors (id INTEGER PRIMARY KEY)'); db.exec('INSERT INTO visitors DEFAULT VALUES'); db.close();"];
+    writeFileSync(join(repo, '.env'), 'DB_CONNECTION=sqlite\nDB_DATABASE=main.sqlite\n');
+    setRecipe({ ...RECIPE, database: { migrations: 'schema', connection: 'sqlite', path: 'main.sqlite', taskStrategy: 'initialize' }, steps: [{ id: 'seed', run: seed, when: 'always' }] });
+    const visitors = (path: string) => { const db = new DatabaseSync(path, { readOnly: true }); try { return (db.prepare('SELECT COUNT(*) AS n FROM visitors').get() as { n: number }).n; } finally { db.close(); } };
+    const seen: string[] = [];
+    for (const name of ['one', 'two']) {
+      const copy = await snapshotWorktree(repo, worktree.path, join(dir, `check-${name}`));
+      const started = await rt.launch.startForPreview(projectId, item.id, never(), { cwd: copy.cwd });
+      expect(started.state, JSON.stringify(started)).toBe('running');
+      if (started.state !== 'running') return;
+      expect(started.dbCopy).toBe(true);
+      const path = started.env.DB_DATABASE!;
+      expect(visitors(path)).toBe(1);
+      seen.push(path);
+      await rt.launch.release(started.environmentId, started.token);
+      await copy.dispose();
+      expect(existsSync(path)).toBe(false);
+    }
+    expect(seen[0]).not.toBe(seen[1]);
+    // The person's own environment of the task keeps its data, as before.
+    for (const expected of [1, 2]) {
+      const own = await rt.launch.startForPreview(projectId, item.id, never());
+      expect(own.state, JSON.stringify(own)).toBe('running');
+      if (own.state !== 'running') return;
+      expect(visitors(own.env.DB_DATABASE!)).toBe(expected);
+      await rt.launch.release(own.environmentId, own.token);
+    }
+  });
+
+  it('points each of two checks at the server database made for it', async () => {
+    const { item } = await runningTask('Compare the orchard harvests');
+    const bin = join(dir, 'bin');
+    const log = join(dir, 'mysql.log');
+    mkdirSync(bin);
+    writeFileSync(join(bin, 'mysql'), `#!/bin/sh\nprintf '%s\\n' "$*" >> '${log}'\n`, { mode: 0o755 });
+    vi.stubEnv('PATH', `${bin}:${process.env.PATH}`);
+    try {
+      writeFileSync(join(repo, '.env'), 'DB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_DATABASE=orchard\nDB_USERNAME=root\n');
+      setRecipe({ ...RECIPE, database: { migrations: 'schema', taskStrategy: 'initialize' } });
+      const copies = ['left', 'right'].map((name) => join(dir, name));
+      for (const copy of copies) await git(repo, ['worktree', 'add', '--detach', copy, 'HEAD']);
+      const starts = await Promise.all(copies.map((cwd) => rt.launch.startForPreview(projectId, item.id, never(), { cwd })));
+      const names = starts.map((start) => (start.state === 'running' ? start.env.DB_DATABASE! : JSON.stringify(start)));
+      expect(new Set(names).size).toBe(2);
+      for (const name of names) expect(readFileSync(log, 'utf8')).toContain(name);
+      for (const start of starts) if (start.state === 'running') await rt.launch.release(start.environmentId, start.token);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('starts a running task’s app, which the person still cannot open, and gives it back clean', async () => {

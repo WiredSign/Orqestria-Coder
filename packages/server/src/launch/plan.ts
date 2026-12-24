@@ -36,7 +36,7 @@ import { git } from '../git.ts';
 import { answers } from '../preview.ts';
 import type { Project } from '../projects.ts';
 import { holdsPackages } from './workspace.ts';
-import { copyEnvOverrides, copyName, migrationFingerprint, migrationsAdded, readDbConfig, sharedEnvOverrides, sqliteCopyAbsent } from './database.ts';
+import { copyEnvOverrides, copyKey, copyName, migrationFingerprint, migrationsAdded, readDbConfig, sharedEnvOverrides, sqliteCopyAbsent } from './database.ts';
 import type { DbConfig } from './database.ts';
 import { branchState, pendingMigrations } from './gitSteps.ts';
 import type { ProviderProbeRunner } from '../execution/providerProbe.ts';
@@ -131,6 +131,8 @@ export interface PlanInput {
   mainEnv: Map<string, string> | null;
   /** The task's launch folder, `<home>/launch/<projectId>/<workItemId>`: where a SQLite copy lives. */
   launchDir: string;
+  /** Where a SQLite copy lives instead, when it is to go with the folder of one check (service.ts `prepare`). */
+  dbDir?: string;
   /** How the recipe's `environment` needs resolve now (environment/resolver.ts); absent without needs. */
   environment?: Resolution;
   /**
@@ -444,7 +446,7 @@ function taskDatabase(input: PlanInput, workItemId: string): TaskDatabase {
   let name: string | null = null;
   let unnamable = false;
   try {
-    name = copyName(config, workItemId, input.launchDir);
+    name = copyName(config, copyKey(workItemId, env.slot), input.dbDir ?? input.launchDir);
   } catch (error) {
     if (!(error instanceof LaunchError)) throw error;
     unnamable = true;
@@ -1133,7 +1135,7 @@ export async function gatherFacts(given: Omit<PlanInput, 'facts'>, programs?: Pi
 
   const dbConfig = readDbConfig(input.mainEnv ?? new Map(), project.repoPath, recipe.database);
   const sqliteFacts = dbConfig?.connection === 'sqlite' && input.target.kind === 'task' ? {
-    sqliteCopyAbsent: await sqliteCopyAbsent(copyName(dbConfig, input.target.workItemId, input.launchDir)),
+    sqliteCopyAbsent: await sqliteCopyAbsent(copyName(dbConfig, copyKey(input.target.workItemId, input.env.slot), input.dbDir ?? input.launchDir)),
   } : {};
   const migrations = recipe.database ? await migrationsAdded(cwd, project.defaultBranch, recipe.database.migrations) : [];
   const envFiles: string[] = [];

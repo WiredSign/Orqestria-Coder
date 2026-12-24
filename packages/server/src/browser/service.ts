@@ -487,7 +487,11 @@ export class BrowserService {
       });
       this.localServers.set(ctx.key, starting);
     }
-    const started = await starting;
+    const started = await starting.catch(async (error: unknown) => {
+      // A server the reviewer started itself still opens.
+      if (ctx.verification && await check(url)) return null;
+      throw error;
+    });
     if (ctx.verification && started && isLoopbackTarget(started.url, this.port)) ctx.verification.origin = new URL(started.url).origin;
     return started ? rewriteLocalUrl(url, started.url) : url;
   }

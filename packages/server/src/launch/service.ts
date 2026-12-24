@@ -47,7 +47,7 @@ import { freePort } from '../preview.ts';
 import type { Project, ProjectRegistry } from '../projects.ts';
 import type { WorkItem, WorkItemStore } from '../workItems.ts';
 import type { WorktreeManager } from '../worktrees.ts';
-import { dropDatabaseCopy, readDbConfig } from './database.ts';
+import { copyKey, dropDatabaseCopy, readDbConfig } from './database.ts';
 import type { DbConfig } from './database.ts';
 import { detectRecipe } from './detect.ts';
 import { applyChoices, buildPlan, gatherFacts, isPortFree, shown } from './plan.ts';
@@ -172,6 +172,8 @@ function teardownFor(event: StoredEvent): Teardown | 'resume' | null {
       return null;
   }
 }
+
+const placeOf = (projectId: string, workItemId: string | null, slot: number): string => `${projectId}:${workItemId ?? ''}:${slot}`;
 
 interface StepEntry { plan: PlanStep; view: StepView }
 
@@ -305,6 +307,8 @@ export class LaunchService {
   private readonly lives = new Map<string, Live>();
   /** Targets whose start is being planned, so a double click cannot start one twice. */
   private readonly starting = new Set<string>();
+  /** Preview places (target and slot) whose start is being planned, so two checks never take the same one. */
+  private readonly placing = new Set<string>();
   private readonly pending = new Set<Promise<void>>();
   private readonly unsubscribe: () => void;
   private stopped = false;
@@ -507,12 +511,19 @@ export class LaunchService {
     if (this.d.enabled?.() === false) throw new DomainError('conflict', m.srv_core_power_blocked());
     if (this.stopped) return { state: 'not_started', reason: m.srv_launch_shutting_down() };
     let prepared: Prepared;
+    // A start in a folder of its own runs beside another check's preview instead of ending it.
+    const slot = options.cwd ? this.freeSlot(projectId, workItemId) : 0;
+    const place = placeOf(projectId, workItemId, slot);
+    this.placing.add(place);
     try {
       const target: LaunchTargetRef = workItemId === null ? { kind: 'main' } : { kind: 'task', workItemId };
-      prepared = await withBaseLocale(() => this.prepare(projectId, target, {}, { tryout: true, ...(options.cwd ? { cwd: options.cwd } : {}), ...(options.signIn ? { signIn: options.signIn } : {}) }));
+      prepared = await withBaseLocale(() => this.prepare(projectId, target, {}, { tryout: true, slot, ...(options.cwd ? { cwd: options.cwd } : {}), ...(options.signIn ? { signIn: options.signIn } : {}) }));
     } catch (error) {
       if (error instanceof DomainError) return { state: 'not_started', reason: error.message };
       throw error;
+    } finally {
+      // Nothing awaits between here and `preparing`, which holds the place from then on.
+      this.placing.delete(place);
     }
     const { plan, env } = prepared;
     if (plan.blockers.length > 0) {
@@ -557,6 +568,16 @@ export class LaunchService {
       throw error;
     } finally {
       signal.removeEventListener('abort', abort);
+    }
+  }
+
+  /** The first place beside the target's own that no other check's preview uses. The person's own running app is not one to run beside: that start is refused. */
+  private freeSlot(projectId: string, workItemId: string | null): number {
+    const on = (env: EnvRecord | null) => env !== null && (env.state === 'preparing' || env.state === 'running');
+    const own = this.store.forTarget(projectId, workItemId);
+    if (own && on(own) && !this.lives.get(own.id)?.tryout) return 0;
+    for (let slot = 1; ; slot++) {
+      if (!this.placing.has(placeOf(projectId, workItemId, slot)) && !on(this.store.forTarget(projectId, workItemId, slot))) return slot;
     }
   }
 
@@ -768,7 +789,7 @@ export class LaunchService {
 
   // ------------------------------------------------------------------ planning
 
-  private async prepare(projectId: string, target: LaunchTargetRef, choices: Record<string, boolean>, options: { tryout?: boolean; cwd?: string; signIn?: Record<string, string> } = {}): Promise<Prepared> {
+  private async prepare(projectId: string, target: LaunchTargetRef, choices: Record<string, boolean>, options: { tryout?: boolean; slot?: number; cwd?: string; signIn?: Record<string, string> } = {}): Promise<Prepared> {
     const project = this.d.projects.get(projectId);
     let item: WorkItem | null = null;
     let cwd = options.cwd ?? project.repoPath;
@@ -789,12 +810,13 @@ export class LaunchService {
       }
     }
     const workItemId = item?.id ?? null;
-    let existing = this.store.forTarget(projectId, workItemId);
+    const slot = options.slot ?? 0;
+    let existing = this.store.forTarget(projectId, workItemId, slot);
     if (existing && (existing.state === 'preparing' || existing.state === 'running')) {
       const live = this.lives.get(existing.id);
       if (live?.tryout) {
         await this.release(existing.id, live.token);
-        existing = this.store.forTarget(projectId, workItemId);
+        existing = this.store.forTarget(projectId, workItemId, slot);
       } else {
         throw new DomainError('conflict', m.srv_launch_already_running(), { environmentId: existing.id });
       }
@@ -804,12 +826,19 @@ export class LaunchService {
     // The port the person chose for their own checkout wins over the recipe's (`setPort`).
     const chosen = personPortOf(project.settings);
     const resolved = chosen !== undefined && target.kind === 'main' && !options.tryout ? { ...found, recipe: withMainPort(found.recipe, chosen) } : found;
-    const env = await this.ensureEnvironment(project, target, workItemId, cwd, resolved.recipe, existing, options.tryout);
-    const launchDir = this.launchDir(projectId, workItemId);
+    let env = await this.ensureEnvironment(project, target, workItemId, cwd, resolved.recipe, existing, options.tryout, slot);
+    const launchDir = this.launchDir(projectId, workItemId, slot);
     const mainEnv = target.kind === 'task' ? readMainEnv(project.repoPath) : null;
+    // Start data the recipe makes itself is made anew for every check, inside the check's own folder, and goes with it:
+    // what one reviewer tried out must not be what the next check finds.
+    let dbDir: string | undefined;
+    if (slot > 0 && resolved.recipe.database?.taskStrategy === 'initialize' && readDbConfig(mainEnv ?? new Map(), project.repoPath, resolved.recipe.database)?.connection === 'sqlite') {
+      dbDir = join(cwd, `.orqestria-try-${randomUUID().slice(0, 8)}`);
+      if (env.dbCopy) env = this.store.update(env.id, { dbCopy: null });
+    }
     // Only read here: what the machine already has and what preparing would add (nothing installs before a start).
     const environment = resolved.recipe.environment && this.d.environment ? await this.d.environment.resolve(resolved.recipe.environment) : undefined;
-    const input: Omit<PlanInput, 'facts'> = { project, target, cwd, branch, workItemTitle: item?.title ?? project.name, env, resolved, mainEnv, launchDir, choices, ...(options.tryout ? { tryout: true } : {}), ...(environment ? { environment } : {}), ...(options.signIn ? { signIn: options.signIn } : {}) };
+    const input: Omit<PlanInput, 'facts'> = { project, target, cwd, branch, workItemTitle: item?.title ?? project.name, env, resolved, mainEnv, launchDir, ...(dbDir ? { dbDir } : {}), choices, ...(options.tryout ? { tryout: true } : {}), ...(environment ? { environment } : {}), ...(options.signIn ? { signIn: options.signIn } : {}) };
     let facts: PlanFacts;
     try {
       facts = await gatherFacts(input, this.d.programs, this.d.installedPrograms);
@@ -846,7 +875,7 @@ export class LaunchService {
    * and a name the recipe gained later gets a port of its own. The person's own main port is never
    * moved: what answers there is their app, opened rather than started.
    */
-  private async ensureEnvironment(project: Project, target: LaunchTargetRef, workItemId: string | null, cwd: string, recipe: Recipe, existing: EnvRecord | null, tryout = false): Promise<EnvRecord> {
+  private async ensureEnvironment(project: Project, target: LaunchTargetRef, workItemId: string | null, cwd: string, recipe: Recipe, existing: EnvRecord | null, tryout = false, slot = 0): Promise<EnvRecord> {
     const names = portNames(recipe);
     const own = target.kind === 'main' && !tryout ? mainPortOf(recipe) : undefined;
     if (existing) {
@@ -875,10 +904,10 @@ export class LaunchService {
       ? { app: own, ...(await this.freePorts(names.filter((name) => name !== 'app'))) }
       : await this.freePorts(names);
     try {
-      return this.store.create({ projectId: project.id, workItemId, mode: target.kind, cwd, ports });
+      return this.store.create({ projectId: project.id, workItemId, mode: target.kind, slot, cwd, ports });
     } catch (error) {
       if (!isUniqueViolation(error)) throw error;
-      return this.store.forTarget(project.id, workItemId)!;
+      return this.store.forTarget(project.id, workItemId, slot)!;
     }
   }
 
@@ -896,8 +925,8 @@ export class LaunchService {
     return Object.fromEntries(ports);
   }
 
-  private launchDir(projectId: string, workItemId: string | null): string {
-    return join(this.d.config.home, 'launch', projectId, workItemId ?? 'main');
+  private launchDir(projectId: string, workItemId: string | null, slot = 0): string {
+    return join(this.d.config.home, 'launch', projectId, `${workItemId ?? 'main'}${slot === 0 ? '' : `-${slot}`}`);
   }
 
   /** Finished tasks that are not merged yet and still have their worktree, newest first. */
@@ -924,7 +953,7 @@ export class LaunchService {
   private assertCapacity(environmentId: string): void {
     const busy = this.d.db.prepare(`
       SELECT id, project_id AS projectId, work_item_id AS workItemId, updated_at AS updatedAt FROM launch_environments
-      WHERE mode = 'task' AND state IN ('preparing', 'running') AND id != ?
+      WHERE mode = 'task' AND slot = 0 AND state IN ('preparing', 'running') AND id != ?
     `).all(environmentId) as Array<{ id: string; projectId: string; workItemId: string; updatedAt: string }>;
     if (busy.length < MAX_TASK_ENVIRONMENTS) return;
     const started = busy
@@ -1508,8 +1537,7 @@ export class LaunchService {
     // An old lifecycle event only owns environments that existed when it happened. A Roadmap
     // check may intentionally create a new environment under an already archived helper task.
     const targets = ids.flatMap((workItemId) => {
-      const env = this.store.forTarget(projectId, workItemId);
-      return env ? [{ workItemId, environmentId: env.id }] : [];
+      return this.store.allOf(projectId, workItemId).map((env) => ({ workItemId, environmentId: env.id }));
     });
     if (targets.length === 0) return;
     // The teardown outlives the request behind the event, so what it records is in English (locale.ts).
@@ -1517,8 +1545,8 @@ export class LaunchService {
       if (this.stopped || !this.d.db.isOpen) return;
       for (const { workItemId, environmentId } of targets) {
         try {
-          const env = this.store.forTarget(projectId, workItemId);
-          if (!env || env.id !== environmentId) continue;
+          const env = this.store.allOf(projectId, workItemId).find((e) => e.id === environmentId);
+          if (!env) continue;
           if (rule === 'resume') {
             // Still (or again) finished, as after approving the final review: the environment stays for the merge.
             if (FINISHED_STATES.has(this.d.workItems.get(workItemId).state)) continue;
@@ -1601,7 +1629,7 @@ export class LaunchService {
       await this.halt(environmentId, actor);
       const env = this.store.get(environmentId);
       if (env.mode === 'task') {
-        const launchDir = this.launchDir(env.projectId, env.workItemId);
+        const launchDir = this.launchDir(env.projectId, env.workItemId, env.slot);
         try {
           await removePlaced(env.cwd, [...env.placed, ...env.strays]);
           this.store.update(environmentId, { placed: [], strays: [] });
@@ -1615,7 +1643,7 @@ export class LaunchService {
         if (kind === 'full') {
           if (env.dbCopy && env.workItemId !== null) {
             try {
-              await dropDatabaseCopy(env.dbCopy, this.sharedDbConfig(env.projectId), { workItemId: env.workItemId, launchDir });
+              await dropDatabaseCopy(env.dbCopy, this.sharedDbConfig(env.projectId), { workItemId: copyKey(env.workItemId, env.slot), launchDir });
             } catch (error) {
               const message = m.srv_launch_cleanup_drop_failed({ name: env.dbCopy.name, reason: messageOf(error) });
               // Keep both the durable copy record and its folder; retry/startup grants no authority.
@@ -1697,6 +1725,8 @@ export class LaunchService {
     } catch {
       return;
     }
+    // A preview beside the target's own is not in the person's list (LaunchStore.list).
+    if (env.slot) return;
     this.d.events.publishEphemeral({ projectId: env.projectId, type: 'launch.progress', payload: { environment: this.view(env) } });
   }
 
