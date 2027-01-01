@@ -1473,6 +1473,9 @@ describe('LaunchService: the Preview phase’s try-out', () => {
       expect(existsSync(path)).toBe(false);
     }
     expect(seen[0]).not.toBe(seen[1]);
+    // Nothing of it is left to clean up, so nothing says it failed, and the merge can clear the place away.
+    expect(rt.db.prepare("SELECT payload FROM events WHERE type = 'launch.cleanup_failed'").all()).toEqual([]);
+    expect(rt.db.prepare('SELECT error, strays, db_copy FROM launch_environments WHERE work_item_id = ? AND slot = 1').all(item.id)).toEqual([{ error: null, strays: '[]', db_copy: null }]);
     // The person's own environment of the task keeps its data, as before.
     for (const expected of [1, 2]) {
       const own = await rt.launch.startForPreview(projectId, item.id, never());

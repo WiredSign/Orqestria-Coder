@@ -11,7 +11,7 @@ import type { ProviderMonitor } from './providerMonitor.ts';
 import type { ProviderId } from '@orqestria/providers';
 import type { IntakeSession } from './projectIntake.ts';
 import { data, withWebRule } from './workflow/prompts.ts';
-import { PLAN_LIST_MAX, PLAN_TEXT_MAX } from './projectIntakePlan.ts';
+import { PLAN_ACCEPTANCE_MAX, PLAN_LIST_MAX, PLAN_TEXT_MAX } from './projectIntakePlan.ts';
 
 export function intakeCompletion(d: {
   backend: ExecutionBackend; monitor: Pick<ProviderMonitor, 'acquire' | 'recordQuota' | 'recordOutcome'>;
@@ -51,13 +51,13 @@ export function intakeCompletion(d: {
         signal.throwIfAborted();
         const prompt = `${intakeCoachingInstructions}
 Reply in ${locale}. Return ONLY JSON {"reply":string,"options":string[],"agents":string[],"proposal":null|{"name":string,"description":string,"templateId":string|null},"plan":null|{ "executionIntent":"discuss"|"plan"|"build","mission":string,"audience":string[],"journeys":string[],"environment":string[],"firstVersion":string[],"later":string[],"success":string[],"constraints":string[],"assumptions":string[],"openQuestions":string[],"foundation":{"strategy":"undecided"|"blank"|"adapt"|"compare","reason":string},"leader":null|{"agentId":string,"reason":string,"instructions":string},"team":[{"agentId":string,"responsibility":string}],"operations":{"target":"undecided"|"local"|"later"|"production","debugging":"undecided"|"off"|"investigate"|"fix","security":"undecided"|"off"|"investigate"|"fix"},"initialTasks":[{"title":string,"description":string,"acceptance":string[]}]}}.
-At most 4 reply options. plan is null when this turn leaves the plan as it is (CURRENT_PLAN stays); otherwise the whole updated plan. agents lists the IDs from AVAILABLE_AGENTS that this reply names, introduces, compares or offers, in the order the reply mentions them, so the person sees who they are; empty when the reply names none. Plan lists at most ${PLAN_LIST_MAX} items each, team at most 16, initialTasks at most 8. Each plan text max ${PLAN_TEXT_MAX} chars; leader instructions max 16000. Name max 80 chars. Proposal description max 16000 chars summarizes the agreed goal and open questions. templateId from TEMPLATES or null. No paths, credentials or commands. Proposed leader/team only use supplied active IDs. Do not put unconfirmed operational choices into decided values.
+At most 4 reply options. plan is null when this turn leaves the plan as it is (CURRENT_PLAN stays); otherwise the whole updated plan. agents lists the IDs from AVAILABLE_AGENTS that this reply names, introduces, compares or offers, in the order the reply mentions them, so the person sees who they are; empty when the reply names none. Plan lists at most ${PLAN_LIST_MAX} items each, team at most 16, initialTasks at most 8 with at most ${PLAN_ACCEPTANCE_MAX} acceptance items each; merge related items to stay within these bounds. Each plan text max ${PLAN_TEXT_MAX} chars; leader instructions max 16000. Name max 80 chars. Proposal description max 16000 chars summarizes the agreed goal and open questions. templateId from TEMPLATES or null. No paths, credentials or commands. Proposed leader/team only use supplied active IDs. Do not put unconfirmed operational choices into decided values.
 ${data('PRODUCT_KNOWLEDGE', JSON.stringify(intakeProductKnowledge(locale)))}
 ${data('AVAILABLE_AGENTS_AND_REPOSITORY_EVIDENCE', JSON.stringify(context))}
 ${data('TEMPLATES', JSON.stringify(d.templates()))}
 ${data('USER_REMOVED_AGENT_IDS', JSON.stringify(session.excludedAgentIds ?? []))}
 ${data('CURRENT_PLAN', JSON.stringify(session.plan ?? null))}
-${data('CONVERSATION', JSON.stringify(session.messages.map(({ role, text, attachments }) => ({ role, text, ...(attachments ? { files: attachments.map(a => a.name) } : {}) }))))}${given.block}`;
+${session.planIssue ? `${data('REJECTED_PLAN_UPDATE', session.planIssue)}\nYour last plan update was not saved for that reason, so CURRENT_PLAN misses it: return the whole plan again within the bounds, with what the conversation has settled since.\n` : ''}${data('CONVERSATION', JSON.stringify(session.messages.map(({ role, text, attachments }) => ({ role, text, ...(attachments ? { files: attachments.map(a => a.name) } : {}) }))))}${given.block}`;
         const result = await d.backend.run({ agent: cortexAgent(provider), model: null, mode: 'read_only', role: 'lead', phase: 'chat', cwd, prompt: withWebRule(prompt, provider, true), mcp, webSearch: true, attachments: given.files, signal, timeoutMs, turnTimeoutSec: Math.ceil(timeoutMs / 1000) });
         signal.throwIfAborted();
         d.monitor.recordQuota(result.quota, null);

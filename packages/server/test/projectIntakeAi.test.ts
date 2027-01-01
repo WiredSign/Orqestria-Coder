@@ -118,5 +118,9 @@ describe('the project start conversation', () => {
     });
     await run({ id: 'i', actor: 'u', messages: [{ role: 'user', text: 'A clinic rota' }] } as never, 'en', new AbortController().signal);
     expect(prompts[0]).toContain('"plan":null|{');
+    expect(prompts[0]).toContain('at most 8 acceptance items each');
+    expect(prompts[0]).not.toContain('REJECTED_PLAN_UPDATE');
+    await run({ id: 'i', actor: 'u', messages: [{ role: 'user', text: 'A clinic rota' }], planIssue: 'mission: too long' } as never, 'en', new AbortController().signal);
+    expect(prompts[1]).toContain('mission: too long');
   });
 });

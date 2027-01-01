@@ -503,6 +503,9 @@ export async function enforceClean(cwd: string, baseline: string[]): Promise<{ r
   return { restored: restored.sort(), strays: strays.sort(), unrestored: unrestored.sort() };
 }
 
+/** Start of the folder a check's own start data lives in, inside the throwaway folder the check runs in: it goes with that folder (service.ts `prepare`). */
+export const TRY_DIR = '.orqestria-try-';
+
 /**
  * Removes what Orqestria placed in the worktree, by path relative to it. A path that leaves the
  * worktree is refused, and then nothing is removed. A worktree that is already gone has nothing

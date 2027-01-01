@@ -5,6 +5,7 @@
   "srv_core_worktree_finalize_in_use": "Another checkout or unfinished dependency still uses this branch; cleanup stopped.",
   "srv_core_worktree_finalize_ignored": "The task worktree contains ignored local data. Preserve it before cleanup.",
   "srv_core_invalid_request_body": "Invalid request body",
+  "srv_core_text_too_long": "This text is too long: {length} characters, at most {max} fit here. Shorten it, or attach it as a file.",
   "srv_core_open_run_conflict": "This work item has an open run; use start, pause, resume or cancel",
   "srv_core_work_item_other_project": "The work item belongs to another project",
   "srv_core_from_revision": "from must be a revision number",

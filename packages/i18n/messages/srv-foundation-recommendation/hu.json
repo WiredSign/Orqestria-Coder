@@ -1,5 +1,5 @@
 {
-  "srv_foundation_recommendation_invalid": "Írd le az építendő projektet (legfeljebb 16 000 karakterben).",
+  "srv_foundation_recommendation_invalid": "Írd le az építendő projektet (legfeljebb 100 000 karakterben).",
   "srv_foundation_recommendation_licence": "Az ajánlás kéréséhez aktiválj egy érvényes Orqestria-licencet.",
   "srv_foundation_recommendation_no_cli": "Nincs elérhető, bejelentkezett AI-szolgáltató. Csatlakoztass egyet, majd próbáld újra.",
   "srv_foundation_recommendation_failed": "Az ajánlás nem készült el. Próbáld újra; még nem választottunk repót.",

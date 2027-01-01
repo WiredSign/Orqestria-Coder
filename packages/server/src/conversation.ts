@@ -173,7 +173,7 @@ export class ConversationService {
     const milestones = this.d.events.readAfter({ projectId: item.projectId, limit: 5000 })
       .filter((e) => e.payload.workItemId === workItemId && e.payload.retrying !== true && /^(run\.(started|blocked|completed|paused|resumed|cancelled)|approval\.(requested|decided)|integration\.|tests\.finished$|comment\.reply_failed$)/.test(e.type)
         // The try-out at the end of the work (the pictures before a decision say nothing on their own).
-        || (e.payload.workItemId === workItemId && e.type === 'preview.finished' && e.payload.moment === 'end' && typeof e.payload.verdict === 'string'));
+        || (e.payload.workItemId === workItemId && e.type === 'preview.finished' && (e.payload.moment === 'end' && typeof e.payload.verdict === 'string' || e.payload.moment === 'early' && e.payload.verdict === 'sent_back')));
     for (const e of milestones) {
       const block = e.type === 'run.blocked' && e.payload.detail ? { block: e.payload.detail as BlockDetail } : {};
       const waits = e.type === 'run.blocked' && (block.block?.code === 'waiting_providers' || block.block?.code === 'licence');

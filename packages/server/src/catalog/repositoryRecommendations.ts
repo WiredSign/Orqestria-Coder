@@ -12,11 +12,12 @@ import type { LicenceService } from '../licence/service.ts';
 import type { McpService } from '../mcp.ts';
 import { inFreshFolder } from '../mcpReadme.ts';
 import type { ProviderMonitor } from '../providerMonitor.ts';
+import { BRIEF_TEXT_MAX } from '../textLimits.ts';
 import { agentIdentity, data, withWebRule } from '../workflow/prompts.ts';
 import type { RepositoryDirectory, RepositoryDirectoryEntry } from './repositoryDirectory.ts';
 import type { RepositoryProjectPreview } from './repositoryProjects.ts';
 
-export const recommendationInput = z.object({ description: z.string().trim().min(1).max(16000), locale: z.enum(['en', 'hu', 'de']) }).strict();
+export const recommendationInput = z.object({ description: z.string().trim().min(1).max(BRIEF_TEXT_MAX), locale: z.enum(['en', 'hu', 'de']) }).strict();
 const decision = z.object({ repositorySlug: z.string().max(80).nullable(), reason: z.string().trim().min(1).max(2400), limitation: z.string().trim().min(1).max(1600).nullable() }).strict();
 interface Dependencies {
   backend: ExecutionBackend;

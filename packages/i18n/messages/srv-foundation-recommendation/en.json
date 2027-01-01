@@ -1,5 +1,5 @@
 {
-  "srv_foundation_recommendation_invalid": "Describe the project you want to build (up to 16,000 characters).",
+  "srv_foundation_recommendation_invalid": "Describe the project you want to build (up to 100,000 characters).",
   "srv_foundation_recommendation_licence": "Activate a valid Orqestria licence before requesting a recommendation.",
   "srv_foundation_recommendation_no_cli": "No signed-in AI provider is available. Connect a provider and try again.",
   "srv_foundation_recommendation_failed": "The recommendation could not be completed. Try again; no repository has been selected.",

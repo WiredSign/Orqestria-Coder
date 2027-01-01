@@ -5,6 +5,7 @@
   "srv_core_worktree_finalize_in_use": "Másik munkapéldány vagy befejezetlen függőség még használja ezt az ágat; a takarítás leállt.",
   "srv_core_worktree_finalize_ignored": "A feladat munkapéldánya figyelmen kívül hagyott helyi adatokat tartalmaz. Mentsd el őket a takarítás előtt.",
   "srv_core_invalid_request_body": "Érvénytelen kéréstörzs",
+  "srv_core_text_too_long": "Ez a szöveg túl hosszú: {length} karakter, ide legfeljebb {max} fér. Rövidítsd le, vagy csatold fájlként.",
   "srv_core_open_run_conflict": "Ennek a munkaelemnek nyitott futása van; indítsd, szüneteltesd, folytasd vagy szakítsd meg azt",
   "srv_core_work_item_other_project": "A munkaelem egy másik projekthez tartozik",
   "srv_core_from_revision": "A from értékének egy változat számának kell lennie",

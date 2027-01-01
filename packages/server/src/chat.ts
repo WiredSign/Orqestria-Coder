@@ -207,6 +207,7 @@ import { startDesignDirections, startIntakeTask } from './chat/startedTasks.ts';
 import { activeRecoveryLeadId, activity as activityOf, advanceUnblock, agentEngines, agentName, alreadySetAside, answerStuckFromChat, budgetReason, canStaffRecovery, continueStuck, engineNote, holdRound, mayReassignRecovery, nextStuck, note as noteOf, offerRestatement, offeredChoice, onMachine, questionWithoutTeammate, recoveryCause, recoveryEngines, recoveryExecutors, requireTaskStepStopped, resumeUnblocks, settleParked, speakerName as speakerNameOf, staffNamed, startUnblock, stuckAnswerable, tellBoardStuck, tellWaiting, unblock, unblockNeedsPerson, unblockStepDone, unblockViewSkipped, undoRecoveryStep } from './chat/unblock.ts';
 import { businessDone, businessNeedsPerson, businessPrompt, checkDynamicBusiness, completionProblem, completionReason, finishDynamicRoot, finishMergedTask, finishTask, handoff, holdCompletion, integratedOn, leafIds, merge, mergeBranch, noteGoLive, noteRoadmapChecked, onEvent, previewCheckEvidence, reconcileCompletion, retryHeldMerges, savedCompletionEnd, workDone } from './chat/completion.ts';
 import { finish, park, parkForLicence, promptOf, replyOf, resumeWaitingReplies, startFinal, waitingJob } from './chat/reply.ts';
+import { BRIEF_TEXT_MAX } from './textLimits.ts';
 
 export {
   AGENT_FENCE,
@@ -4322,8 +4323,17 @@ export function transcriptLine(message: ChatMessage, agent: Agent | null, max = 
 export function windowOf(history: ChatMessage[], agent: Agent | null): { lines: string[]; from: number } {
   const lines: string[] = [];
   let total = 0;
+  let briefs = 0;
   let from = history.length;
   for (let i = history.length - 1; i >= Math.max(0, history.length - HISTORY_MESSAGES); i--) {
+    // What the person pasted is the work itself ("start with it" comes a message later): whole, beside the window's own budget.
+    const pasted = history[i]!.role === 'user' ? history[i]!.content.length : 0;
+    if (pasted > MESSAGE_CHARS && briefs + pasted <= BRIEF_TEXT_MAX) {
+      briefs += pasted;
+      lines.unshift(transcriptLine(history[i]!, agent, BRIEF_TEXT_MAX));
+      from = i;
+      continue;
+    }
     const whole = transcriptLine(history[i]!, agent, HISTORY_CHARS / 2), line = whole.length <= HISTORY_CHARS / 2 && total + whole.length <= HISTORY_CHARS ? whole : transcriptLine(history[i]!, agent); // up to half the window comes whole when it fits
     if (total + line.length > HISTORY_CHARS) break;
     total += line.length;

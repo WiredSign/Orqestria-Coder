@@ -41,7 +41,7 @@ import { preReviewDiffFindings } from '../workflow/preReviewGate.ts';
 import { buildLeadPrompt, buildWarmLeadRevisionPrompt, type ContextDocument, type PreReviewTestEvidence } from '../workflow/prompts.ts';
 import { RUNTIME_ACTOR } from '../workflow/recoveryHold.ts';
 import { projectDecidedAnswer, recordReviewDecision } from '../workflow/reviewDecisions.ts';
-import { aggregate, diffFiles, eligibleCarryForwardReviews, type Finding, repeatedFindings, requiredDynamicReviewers, type ReviewCapabilityRequest, reviewRevisionFingerprint, type ReviewScope, type StoredReview } from '../workflow/reviews.ts';
+import { aggregate, approvalsKeptAfterCheck, diffFiles, eligibleCarryForwardReviews, type Finding, repeatedFindings, requiredDynamicReviewers, type ReviewCapabilityRequest, reviewRevisionFingerprint, type ReviewScope, type StoredReview } from '../workflow/reviews.ts';
 import { riskSignal, sensitivePatterns } from '../workflow/riskSignals.ts';
 import { planSeats } from '../workflow/seats.ts';
 import { type ResolvedStep, updateSettings } from '../workflow/steps.ts';
@@ -51,6 +51,7 @@ import type { Worktree } from '../worktrees.ts';
 import { carryForwardReview, changedBeforeReview as changedBeforeReviewOf, decidedScope, freezeArtifact, review, reviewerWrites, revisionContext } from './review.ts';
 import { executeWithFallback } from './execution.ts';
 import { executeLeadWithOptionalTournament } from './tournament.ts';
+import { lookBeforeReview, takeLook } from './earlyLook.ts';
 import { capturePreview, ensureBaseRepairOf, previewable, recordPreview, runPreview, runTests, triesOut } from './checks.ts';
 
 /** What the steps of one attempt (Orchestrator.processAttempt) share; each step sets its fields before the next reads them. */
@@ -123,6 +124,7 @@ export async function processAttempt(o: Orchestrator, attemptId: string, signal:
       s.leadAnswer = o.leadAnswer(attempt.id) ?? '';
     }
     if (await gateFrozenArtifact(o, s)) return;
+    if (await lookBeforeReview(o, s)) return;
     if (await reviewArtifact(o, s)) return;
     await approveAttempt(o, s);
   } catch (error) {
@@ -938,6 +940,22 @@ async function noteDiffSignals(o: Orchestrator, s: AttemptWork): Promise<void> {
   }
 }
 
+/**
+ * The try-out, not a reviewer, sent approved work back and the fix is small and free of risk: one reviewer checks the
+ * fix and the other approvals stand. Reviewers a person named approve every version themselves.
+ */
+function keptAfterTryout(o: Orchestrator, s: AttemptWork, artifact: Artifact, changes: string | null): Map<string, StoredReview> {
+  const none = new Map<string, StoredReview>();
+  if (!s.attempt.selection.reopenedByTryout || s.attempt.selection.retryAfterBlock || changes === null || requiredDynamicReviewers(s.item).length) return none;
+  // The version the reviewers saw last; attempts a check sent back before its reviews lie between.
+  const reviewed = o.previousReviewedArtifact(s.run.id, s.phase.id, s.attempt.attempt);
+  const before = reviewed && o.attempts(s.run.id).find((a) => a.phase === s.phase.id && a.attempt === reviewed.attempt);
+  const files = diffFiles(changes);
+  if (!before || !['approved', 'complete'].includes(before.state) || before.leadAgentId !== (o.getAttempt(s.attempt.id).leadAgentId ?? s.lead.id)
+    || !files?.length || riskSignal({ files, patch: changes, sensitive: sensitivePatterns(s.project.settings.sensitivePaths) })) return none;
+  return approvalsKeptAfterCheck({ reviewerIds: s.reviewers.map((r) => r.id), previousReviews: o.reviews(before.id), previousArtifactHash: reviewed.contentHash, changes, strictness: s.item.runPolicy.strictness });
+}
+
 /** Runs the reviewers (carrying forward earlier reviews, reseating failed seats) and commits what writing reviewers changed. */
 async function runReviewers(o: Orchestrator, s: AttemptWork) {
   const artifact = s.artifact!;
@@ -977,6 +995,7 @@ async function runReviewers(o: Orchestrator, s: AttemptWork) {
           strictness: s.item.runPolicy.strictness,
         });
       })()
+    : revision && artifact.kind === 'change' ? keptAfterTryout(o, s, artifact, revision.changes)
     : new Map<string, StoredReview>();
   const activeReviewers = carryForward.size ? s.reviewers.filter((r) => !carryForward.has(r.id)) : s.reviewers;
   const carriedReviewers = carryForward.size ? s.reviewers.filter((r) => carryForward.has(r.id)) : [];
@@ -1105,7 +1124,7 @@ async function approveAttempt(o: Orchestrator, s: AttemptWork): Promise<void> {
   let screenshots = '';
   if (changesCode(s.phase.id) && previewable(o, s.project) && o.needsPerson(s.run, s.phase, s.item, s.project)) {
     // Pictures for the person's decision: never a send-back, whatever the try-out finds.
-    const { taken, verdict } = await capturePreview(o, s.project, s.worktree, s.item, parseScreens(s.leadAnswer), s.signal);
+    const { taken, verdict } = takeLook(o, s.run.id, artifact.commitSha) ?? await capturePreview(o, s.project, s.worktree, s.item, parseScreens(s.leadAnswer), s.signal);
     if (!taken.summary.skipped) transaction(o.d.db, () => recordPreview(o, s.run, s.attempt.id, s.item, taken, 'decision', verdict));
     if (taken.stored.length) screenshots = ` Screenshots of the change: ${previewOutcome(taken.summary)} (the task's Screenshots tab).`;
   }

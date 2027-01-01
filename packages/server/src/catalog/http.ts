@@ -4,6 +4,7 @@ import { invalid, KINDS } from "./bundle.ts";
 import type { CatalogService, ExportInput } from "./service.ts";
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { RepositoryDirectory } from './repositoryDirectory.ts';
+import { BRIEF_TEXT_MAX } from '../textLimits.ts';
 import { recommendationInput, type RepositoryRecommendations } from './repositoryRecommendations.ts';
 import type { RepositoryProjects } from './repositoryProjects.ts';
 import { m } from '@orqestria/i18n';
@@ -67,7 +68,7 @@ export function addCatalogRoutes(add: Add, catalog: CatalogService, repositories
     if (!idempotencyKey) throw new DomainError('validation_error', m.srv_catalog_repository_idempotency());
     return repositories.create(params.slug!, parse(z.object({
       name: z.string().trim().min(1).max(120), parentPath: z.string().min(1).max(4096),
-      description: z.string().max(20000).optional(), projectLead: z.object({ agentId: z.string().min(1).nullable(), autonomy: z.enum(['auto', 'autonomous', 'approval']), instructions: z.string().max(16000) }).strict().optional(),
+      description: z.string().max(BRIEF_TEXT_MAX).optional(), projectLead: z.object({ agentId: z.string().min(1).nullable(), autonomy: z.enum(['auto', 'autonomous', 'approval']), instructions: z.string().max(16000) }).strict().optional(),
       previewId: z.string().min(1).max(100).optional(),
     }).strict(), body), actor);
   }, { status: 201 });

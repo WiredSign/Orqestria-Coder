@@ -579,6 +579,31 @@ export function eligibleCarryForwardReviews(input: {
   return allTargeted ? clean : empty;
 }
 
+/** A fix of at most this many added and removed lines is read by one reviewer after a check sent approved work back. */
+export const SMALL_FIX_LINES = 120;
+
+/**
+ * The approvals that stand when a check, not a reviewer, sent work back that every reviewer had approved: all but the
+ * one of the reviewer who verified the most criteria, who reads the fix. Empty (everyone reviews) unless the fix is small.
+ */
+export function approvalsKeptAfterCheck(input: {
+  reviewerIds: readonly string[];
+  previousReviews: readonly StoredReview[];
+  previousArtifactHash: string;
+  changes: string;
+  strictness?: ReviewStrictness;
+}): Map<string, StoredReview> {
+  const { reviewerIds, previousReviews, previousArtifactHash, changes, strictness = 'balanced' } = input;
+  const lines = changes.split('\n').filter((line) => /^[+-]/.test(line) && !/^(?:\+\+\+|---) /.test(line)).length;
+  if (reviewerIds.length < 2 || lines === 0 || lines > SMALL_FIX_LINES) return new Map();
+  const reviews = reviewerIds.map((id) => previousReviews.find((r) => r.reviewerAgentId === id && r.artifactHash === previousArtifactHash));
+  const approved = reviews.filter((r): r is StoredReview => r?.verdict === 'approved' && !r.missingSkills?.length
+    && !r.findings.some((f) => isSubstantiated(f, strictness) || isBlockingDecision(f, strictness)));
+  if (approved.length !== reviewerIds.length) return new Map();
+  const reads = approved.reduce((most, r) => ((r.verified?.length ?? 0) > (most.verified?.length ?? 0) ? r : most));
+  return new Map(approved.filter((r) => r !== reads).map((r) => [r.reviewerAgentId, r]));
+}
+
 export interface ReviewOutcome {
   blocking: boolean;
   reasons: string[];

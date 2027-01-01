@@ -38,6 +38,14 @@ const reviewer = (phase: ReturnType<typeof resolveStep>) =>
 const INSTRUCTIONS_HEADING = 'Instructions for this step (from the person who set up the workflow):';
 const REVIEWER_HEADING = 'Instructions the author was given for this step (check the result against them):';
 
+describe('a first review', () => {
+  it('asks for every problem at once, and a revision only for what changed', () => {
+    const review = (revision?: { attempt: number; findings: never[]; changes: string }) => buildReviewerPrompt({ agent, item, phase: resolveStep('implementation'), artifact: { kind: 'change', content: 'diff --git a/x b/x', hash: 'abcdef0123456789' }, ...(revision ? { revision } : {}) });
+    expect(review()).toContain('This is the first review of this work and the one that reads all of it');
+    expect(review({ attempt: 2, findings: [], changes: '+x' })).not.toContain('This is the first review of this work');
+  });
+});
+
 describe('a check only the person can make', () => {
   it('is named to the lead and the reviewers as the person\'s, made after the work, never waited on or raised', () => {
     const withPerson: WorkItem = { ...item, acceptanceChecks: [[{ kind: 'review', role: 'reviewer' }, { kind: 'person', confirm: 'Try it with a recipe of your own' }]] };

@@ -1,4 +1,5 @@
 /** ContentTrail's scheduled templates: one new Board task per occurrence, no missed-cycle flood. */
+import { BRIEF_TEXT_MAX } from './textLimits.ts';
 import { randomUUID } from 'node:crypto';
 import { m } from '@orqestria/i18n';
 import { z } from 'zod';
@@ -14,7 +15,7 @@ import type { WorkItemStore } from './workItems.ts';
 
 export const scheduleDefinitionSchema = z.object({
   title: z.string().trim().min(1).max(255),
-  description: z.string().max(100_000),
+  description: z.string().max(BRIEF_TEXT_MAX),
   taskType: z.enum(['task', 'bug', 'spike']),
   priority: z.enum(['low', 'medium', 'high', 'urgent']),
   workflow: z.string().min(1).max(100),

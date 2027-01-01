@@ -26,7 +26,7 @@ import type { RecipeStep, ResolvedRecipe } from './recipe.ts';
 import { expandRecipe } from './recipe.ts';
 import type { LaunchStore } from './store.ts';
 import { runStep } from './supervisor.ts';
-import { LaunchError, cloneDependency, enforceClean, fileHash, statusEntries, taskEnvSource, writeTaskEnv } from './workspace.ts';
+import { LaunchError, TRY_DIR, cloneDependency, enforceClean, fileHash, statusEntries, taskEnvSource, writeTaskEnv } from './workspace.ts';
 
 /** Spec: a setup step may take up to 10 minutes. */
 const STEP_TIMEOUT_MS = 10 * 60_000;
@@ -108,7 +108,7 @@ export async function keepClean(run: StepRun, tools: StepTools): Promise<void> {
   const { restored, strays, unrestored } = await enforceClean(run.cwd, row.baseline);
   if (restored.length > 0) tools.log(m.srv_launch_log_restored({ files: restored.join(', ') }));
   const known = new Set([...row.placed, ...row.strays]);
-  const fresh = strays.filter((path) => !known.has(path));
+  const fresh = strays.filter((path) => !known.has(path) && !path.startsWith(TRY_DIR));
   if (fresh.length > 0) {
     tools.store.update(run.envId, { strays: [...row.strays, ...fresh] });
     tools.log(m.srv_launch_log_strays({ files: fresh.join(', ') }));

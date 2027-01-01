@@ -475,6 +475,12 @@ describe('Repository foundations in the catalog run', () => {
     withDirectory(directory);
   });
 
+  it('declares every tool that changes nothing as a read, so a denied call later in the run can be asked again', () => {
+    const { grant } = access();
+    expect(grant.server.tools).toContain('install_catalog_package');
+    expect(grant.server.readOnlyTools).toEqual(grant.server.tools!.filter(name => name !== 'install_catalog_package'));
+  });
+
   it('adds read-only search/get beside the package tools and keeps source and freshness', async () => {
     const { ctx, grant } = access();
     expect(grant.server.tools).toEqual(expect.arrayContaining(['search_catalog', 'catalog_repository_search', 'catalog_repository_get']));

@@ -14,7 +14,8 @@ import { AbortedError, ACTOR, type Artifact, type Attempt, changesCode, OPEN_POI
 import { defaultScreens, isAbort, parseScreens, previewReport, type Screen, type Shot } from '../preview.ts';
 import type { Project } from '../projects.ts';
 import { completedProjectCheck, needsApp, repeatableCheck } from '../roadmap/checks.ts';
-import { checkDesignFidelity, fidelityEvidence } from './designFidelity.ts';
+import { checkDesignFidelity, deviationFinding } from './designFidelity.ts';
+import { comparedBeforeReview, takeLook } from './earlyLook.ts';
 import { servedParts } from '../roadmap/runPrompt.ts';
 import type { CheckDef } from '../roadmap/types.ts';
 import { commandLine, selectPreReviewCommands } from '../testCommand.ts';
@@ -231,17 +232,17 @@ export async function runTests(o: Orchestrator, run: Run, attempt: Attempt, phas
  * run is restarted later. Failing tests, a suite that would reset a database and a try-out that
  * certainly failed come back this way.
  */
-export function backToCode(o: Orchestrator, run: Run, changeIndex: number, input: { finding: Finding; reason: string; fixAttempts?: number | null | undefined; exhausted: (rounds: number) => BlockDetail | string; selection: Record<string, unknown> }): void {
+export function backToCode(o: Orchestrator, run: Run, changeIndex: number, input: { finding: Finding; reason: string; fixAttempts?: number | null | undefined; exhausted: (rounds: number) => BlockDetail | string; selection: Record<string, unknown>; /** Not a round of its own: the reviewers have not seen the work yet (earlyLook.ts). */ free?: boolean }): void {
   const changePhase = run.phases[changeIndex]!;
   const finalVerification = o.latestAttempt(run.id, run.phases[run.currentPhaseIndex]!)?.selection.finalVerification === true;
   const previous = o.latestAttempt(run.id, changePhase);
   // A send-back that repeats its reason (the same tests, the same proof gap) is a round without progress.
   if (previous) o.recordProgress(run, previous, { openFindings: 1, repeat: Object.keys(input.selection).some((key) => previous.selection[key] === true), kind: 'sendback' });
   const nextNumber = o.nextAttemptNumber(run.id, changePhase);
-  const base = Number((previous?.selection.revisionBase as number | undefined) ?? 0);
+  const base = Number((previous?.selection.revisionBase as number | undefined) ?? 0) + (input.free ? 1 : 0);
   // As for revision rounds: the item's own review rounds win over the step's, and the step's over the Board setting.
   const maxRevisions = o.d.workItems.get(run.workItemId).runPolicy.reviewRounds ?? input.fixAttempts ?? boardThreshold(o.d.db, run.projectId, 'maxReviewRounds');
-  if (nextNumber - base > maxRevisions + 1 && !fewerFailing(previous?.selection, input.selection)) {
+  if (!input.free && nextNumber - base > maxRevisions + 1 && !fewerFailing(previous?.selection, input.selection)) {
     const detail = input.exhausted(maxRevisions);
     o.block(run.id, detail);
     // A reason given as text (a suite still unsafe) is not worth the same work again from a restart.
@@ -252,7 +253,7 @@ export function backToCode(o: Orchestrator, run: Run, changeIndex: number, input
   // told so once; a third identical result ends the rounds, since a fourth run of the same thing proves nothing more.
   const signature = sameResultSignature(input.finding);
   const same = previous?.selection.sendBackSignature === signature;
-  if (same && previous?.selection.sendBackRepeated === true) {
+  if (!input.free && same && previous?.selection.sendBackRepeated === true) {
     const detail = input.exhausted(Math.max(1, nextNumber - base - 2));
     o.block(run.id, detail);
     if (typeof detail !== 'string') o.restartLater(run.id, run.workItemId, blockReason(detail));
@@ -324,7 +325,8 @@ export async function runPreview(o: Orchestrator, run: Run, attempt: Attempt, ph
   }
   if (mutating.length) o.mergeSelection(attempt.id, (selection) => ({ ...selection, roadmapChecksInFlight: mutating.map((check) => check.id) }));
   try {
-    const { taken, verdict } = await capturePreview(o, project, worktree, item, leadScreens(o, run.id), signal, sentBackScreens(o, run.id), pendingChecks.map((check) => check.definition));
+    const seen = takeLook(o, run.id, checkedCommit);
+    const { taken, verdict } = seen && !pendingChecks.length ? seen : await capturePreview(o, project, worktree, item, leadScreens(o, run.id), signal, sentBackScreens(o, run.id), pendingChecks.map((check) => check.definition));
     if (reused.size && !taken.summary.skipped) {
       const fresh = new Map(pendingChecks.map((check, index) => [check.id, taken.checks[index]]));
       taken.checks = saved.flatMap(check => reused.get(check.id) ?? fresh.get(check.id) ?? []);
@@ -335,8 +337,9 @@ export async function runPreview(o: Orchestrator, run: Run, attempt: Attempt, ph
     const outcome = previewOutcome(taken.summary);
     const gate = item.approvalPhases.includes(phase.id) || ((project.settings.approvalPhases as string[] | undefined) ?? []).includes(phase.id);
     // Screens that loaded are held against the accepted design before anyone approves or builds on them.
+    // The look before the reviews may have held these very screens against it already (earlyLook.ts).
     const fidelity = sourceChanged || (verdict && verdict.kind !== 'shown') ? null
-      : await checkDesignFidelity(o, run, attempt, phase, item, worktree, taken.stored, signal);
+      : comparedBeforeReview(o, run.id, checkedCommit) ?? await checkDesignFidelity(o, run, attempt, phase, item, worktree, taken.stored, signal);
     if (fidelity) taken.report += `\n\n${fidelity.report}`;
     transaction(o.d.db, () => {
       const artifact = recordPreview(o, run, attempt.id, item, taken, 'end', verdict);
@@ -415,7 +418,7 @@ export async function runPreview(o: Orchestrator, run: Run, attempt: Attempt, ph
           selection: JSON.stringify({ ...o.getAttempt(attempt.id).selection, sentBackScreens: verdict.screens }),
         });
         backToCode(o, run, changeIndex, {
-          finding: { severity: 'major', location: 'preview', evidence: verdict.evidence.slice(-3000), fix: verdict.cause === 'start' ? 'Make the app start with this change' : verdict.layout ? 'Fix the layout problems the try-out measured on these screens' : verdict.screens.length ? 'Make these screens load without a server error or an uncaught error' : 'Make these pages show the screens you named, or correct the screen list' },
+          finding: tryoutFinding(verdict),
           reason: 'try-out failed',
           exhausted: (rounds) => ({ code: 'tryout_rounds', rounds }),
           selection: { reopenedByTryout: true },
@@ -437,7 +440,7 @@ export async function runPreview(o: Orchestrator, run: Run, attempt: Attempt, ph
       if (fidelity?.deviations.length && fidelityIndex !== undefined) {
         o.setAttempt(attempt.id, { state: 'failed', outcome: 'sent back: the screens differ from the accepted design' });
         backToCode(o, run, fidelityIndex, {
-          finding: { severity: 'major', location: 'accepted design', evidence: fidelityEvidence(fidelity.deviations).slice(-3000), fix: 'Make these screens keep the accepted design\'s decisions; if a decision cannot hold for this change, say why in your summary instead of drifting from it' },
+          finding: deviationFinding(fidelity.deviations),
           reason: 'design deviation',
           exhausted: (rounds) => ({ code: 'tryout_rounds', rounds }),
           selection: { reopenedByTryout: true },
@@ -465,6 +468,11 @@ export async function runPreview(o: Orchestrator, run: Run, attempt: Attempt, ph
     }
     throw error;
   }
+}
+
+/** What a try-out that sent the work back gives the developer to fix. */
+export function tryoutFinding(verdict: Extract<TryoutVerdict, { kind: 'sent_back' }>): Finding {
+  return { severity: 'major', location: 'preview', evidence: verdict.evidence.slice(-3000), fix: verdict.cause === 'start' ? 'Make the app start with this change' : verdict.layout ? 'Fix the layout problems the try-out measured on these screens' : verdict.screens.length ? 'Make these screens load without a server error or an uncaught error' : 'Make these pages show the screens you named, or correct the screen list' };
 }
 
 /** Whether a run of the project gets the Preview phase: a try-out (tryout.ts), else today's runner. */
@@ -602,21 +610,21 @@ export function screensToCheck(named: Screen[], carried: Screen[]): Screen[] {
 }
 
 /** The screens earlier try-outs of the run sent back. */
-function sentBackScreens(o: Orchestrator, runId: string): Screen[] {
-  const rows = o.d.db.prepare("SELECT selection FROM phase_attempts WHERE run_id = ? AND phase = 'preview' ORDER BY attempt").all(runId) as Array<{ selection: string | null }>;
+export function sentBackScreens(o: Orchestrator, runId: string): Screen[] {
+  const rows = o.d.db.prepare("SELECT selection FROM phase_attempts WHERE run_id = ? ORDER BY rowid").all(runId) as Array<{ selection: string | null }>;
   return rows.flatMap((row) => {
     const screens = row.selection ? (JSON.parse(row.selection) as { sentBackScreens?: Screen[] }).sentBackScreens : undefined;
     return Array.isArray(screens) ? screens : [];
   });
 }
 
-export function recordPreview(o: Orchestrator, run: Run, attemptId: string, item: WorkItem, taken: TakenPreview, moment: 'end' | 'decision', verdict: TryoutVerdict | null = null): Artifact {
+export function recordPreview(o: Orchestrator, run: Run, attemptId: string, item: WorkItem, taken: TakenPreview, moment: 'end' | 'decision' | 'early', verdict: TryoutVerdict | null = null): Artifact {
   const artifact: Artifact = { id: randomUUID(), kind: 'test_report', content: taken.report, contentHash: createHash('sha256').update(taken.report).digest('hex'), commitSha: null };
   o.d.db.prepare('INSERT INTO artifacts (id, project_id, run_id, phase, kind, content, content_hash, commit_sha, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?)')
     .run(artifact.id, run.projectId, run.id, 'preview', artifact.kind, artifact.content, artifact.contentHash, now());
   if (taken.stored.length) o.d.previews!.record({ artifactId: artifact.id, workItemId: item.id, stored: taken.stored }, ACTOR);
   // What the try-out found: the timeline's line and the Hub's note read it (a decision's pictures send nothing back).
-  const found = verdict && moment === 'end' ? {
+  const found = verdict && moment !== 'decision' ? {
     verdict: verdict.kind,
     ...(verdict.kind === 'sent_back' ? { cause: verdict.cause, screen: verdict.screen ?? null, status: verdict.status ?? null, step: verdict.step ?? null, ...(verdict.layout ? { layout: true } : {}), ...(verdict.content ? { content: true } : {}) } : {}),
   } : {};
@@ -624,7 +632,7 @@ export function recordPreview(o: Orchestrator, run: Run, attemptId: string, item
     ...(taken.screensRequired !== undefined ? { screensRequired: taken.screensRequired } : {}), ...found });
   // Pictures of screens that loaded prove the work (workflow/evidence.ts); a try-out that found an error, sent the work back or took no picture proves nothing.
   const { summary } = taken;
-  if (!summary.skipped && !summary.error && summary.shots >= 1 && summary.failed === 0 && (!verdict || verdict.kind === 'shown')) {
+  if (moment !== 'early' && !summary.skipped && !summary.error && summary.shots >= 1 && summary.failed === 0 && (!verdict || verdict.kind === 'shown')) {
     o.d.workItems.addEvidence(item.id, [{ kind: 'preview', criterion: null, ref: artifact.id, runId: run.id, by: ACTOR }], ACTOR);
   }
   return artifact;
@@ -642,9 +650,9 @@ export function legacyVerificationFailure(o: Orchestrator, run: Run): boolean {
 }
 
 /** The screens the run's latest change named, from its newest attempt that named any (null: none). */
-function leadScreens(o: Orchestrator, runId: string): Screen[] | null {
+export function leadScreens(o: Orchestrator, runId: string): Screen[] | null {
   const run = o.getRun(runId);
-  const change = run.phases.slice(0, run.currentPhaseIndex).filter(changesCode).pop();
+  const change = run.phases.slice(0, run.phases.indexOf('preview')).filter(changesCode).pop();
   if (!change) return null;
   const attempts = o.d.db.prepare('SELECT id FROM phase_attempts WHERE run_id = ? AND phase = ? ORDER BY attempt DESC').all(runId, change) as Array<{ id: string }>;
   for (const { id } of attempts) {

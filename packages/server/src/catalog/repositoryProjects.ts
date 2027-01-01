@@ -1,4 +1,5 @@
 /** Explicit project clones from a pinned, published catalog source and portable team. */
+import { BRIEF_TEXT_MAX } from '../textLimits.ts';
 import { lstat, mkdir, realpath, rm } from 'node:fs/promises';
 import { lstatSync, realpathSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -150,7 +151,7 @@ export class RepositoryProjects {
     const { id, repository, category, agentNames } = pinned ? { id: slug, repository: { url: pinned.preview.repository.repoUrl }, category: { id: pinned.preview.repository.categoryId }, agentNames: [] as string[] } : repositoryProjectDefinition(slug);
     const name = input.name.trim();
     if (input.projectLead) this.runtime.projectLead.validateSelection(input.projectLead);
-    if (input.description !== undefined && (typeof input.description !== 'string' || input.description.length > 20000)) throw new DomainError('validation_error', m.srv_core_invalid_request_body());
+    if (input.description !== undefined && (typeof input.description !== 'string' || input.description.length > BRIEF_TEXT_MAX)) throw new DomainError('validation_error', m.srv_core_invalid_request_body());
     const enteredParent = input.parentPath.trim();
     const expandedParent = enteredParent === '~' ? this.home : enteredParent.startsWith('~/') ? join(this.home, enteredParent.slice(2)) : enteredParent;
     if (!name || name.length > 120 || /[\u0000-\u001f\u007f]/.test(name) || !isAbsolute(expandedParent)) {

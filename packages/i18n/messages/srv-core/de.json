@@ -5,6 +5,7 @@
   "srv_core_worktree_finalize_in_use": "Ein anderes Arbeitsverzeichnis oder eine offene Abhängigkeit verwendet diesen Branch noch; die Bereinigung wurde gestoppt.",
   "srv_core_worktree_finalize_ignored": "Das Arbeitsverzeichnis der Aufgabe enthält ignorierte lokale Daten. Sichere sie vor der Bereinigung.",
   "srv_core_invalid_request_body": "Ungültiger Anfrageinhalt",
+  "srv_core_text_too_long": "Dieser Text ist zu lang: {length} Zeichen, hier passen höchstens {max} hinein. Kürze ihn oder hänge ihn als Datei an.",
   "srv_core_open_run_conflict": "Dieses Arbeitselement hat einen offenen Lauf; starte, pausiere, setze ihn fort oder brich ihn ab",
   "srv_core_work_item_other_project": "Das Arbeitselement gehört zu einem anderen Projekt",
   "srv_core_from_revision": "from muss eine Versionsnummer sein",

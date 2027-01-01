@@ -1038,6 +1038,13 @@ describe('rolling conversation summary', () => {
     expect(stored(id).summary).toBe('- Summary 2');
   });
 
+  it('reads a long brief of the person to its end before it leaves the window', async () => {
+    const { backend, project } = await setup({ script: (request) => ({ answer: isSummary(request.prompt) ? '- Summary' : 'Noted.' }) });
+    const id = await talk(project.id, null, 1, 1, `${' Every sample gets a label.'.repeat(700)} BRIEF-END`);
+    await talk(project.id, id, 2, 11);
+    expect(summaryRuns(backend)[0]!.prompt).toContain('BRIEF-END');
+  });
+
   it('keeps the summary as it was when a run fails, and takes the same messages again after the next reply', async () => {
     let fail = true;
     const { backend, project } = await setup({
@@ -1079,7 +1086,7 @@ describe('rolling conversation summary', () => {
       script: (request) => (isSummary(request.prompt) ? (fail ? { ok: false, errorClass: 'unknown' } : { answer: `- Summary ${++made}` }) : { answer: 'Noted.' }),
     });
     // Long messages: the window holds a few of them, and one run reads at most 40,000 characters.
-    const pad = ` ${'x'.repeat(3_990)}`;
+    const pad = ` ${'x'.repeat(3_980)}`;
     const id = await talk(project.id, null, 1, 15, pad);
     const failed = summaryRuns(backend).length;
     fail = false;

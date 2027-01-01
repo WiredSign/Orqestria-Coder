@@ -1,3 +1,4 @@
+import { BRIEF_TEXT_MAX } from '../../server/src/textLimits';
 import { intakePlanText } from '../../server/src/projectIntakePlanText';
 import type { IntakePlan } from '../../server/src/projectIntakePlan';
 import { getLocale, m } from '@orqestria/i18n';
@@ -81,7 +82,7 @@ export function openProjectIntake(client: OrqestriaClient, onAdded: (result: Pro
   dialog.append(shell); document.body.append(dialog); dialog.showModal();
 
   const name = h('input', { maxlength: 80, 'aria-label': m.setup_name() });
-  const description = h('textarea', { rows: 3, maxlength: 20000, 'aria-label': m.setup_description_label() });
+  const description = h('textarea', { rows: 3, maxlength: BRIEF_TEXT_MAX, 'aria-label': m.setup_description_label() });
   const location = h('input', { value: '~/Projects', 'aria-label': m.setup_location() });
   location.value = '~/Projects';
   const kind = h('select', { 'aria-label': m.setup_kind() }, h('option', { value: '' }, m.setup_kind_unsure()));

@@ -133,3 +133,28 @@ it('takes a large brief and a large plan: a big project is not squeezed to fit',
   expect(second.plan?.firstVersion).toHaveLength(20);
   expect(second.messages).toHaveLength(4);
 });
+it('keeps every item of a list the model wrote too long: the overflow joins the last item', async () => {
+  const t = setup(), s = t.service.start('owner');
+  const acceptance = Array.from({ length: 10 }, (_, i) => `Check ${i + 1}`), constraints = Array.from({ length: 26 }, (_, i) => `Rule ${i + 1}`);
+  t.complete.mockResolvedValueOnce({ reply: 'Shall every specimen carry a label?', options: [], proposal: null,
+    plan: { mission: 'Track laboratory specimens', constraints, initialTasks: [{ title: 'Register a specimen', description: 'One form', acceptance }] } } as never);
+  const result = await t.service.send(s.id, 'owner', { id: 'one', message: 'Exactly', locale: 'en' });
+  expect(result.messages.at(-1)?.replyTo).toBe('one');
+  expect(result.plan?.initialTasks[0]?.acceptance).toEqual([...acceptance.slice(0, 7), 'Check 8; Check 9; Check 10']);
+  expect(result.plan?.constraints).toHaveLength(24);
+  expect(result.plan?.constraints.at(-1)).toBe('Rule 24; Rule 25; Rule 26');
+});
+it('delivers the reply when its plan cannot be used, keeps the last plan and tells the next turn why', async () => {
+  const t = setup(), s = t.service.start('owner');
+  t.complete.mockResolvedValueOnce({ reply: 'Noted.', options: [], proposal: null, plan: { mission: 'Publish sheet music' } } as never);
+  await t.service.send(s.id, 'owner', { id: 'one', message: 'Sheet music', locale: 'en' });
+  t.complete.mockResolvedValueOnce({ reply: 'Who sings?', options: [], proposal: null, plan: { mission: 'x'.repeat(5000) } } as never);
+  const result = await t.service.send(s.id, 'owner', { id: 'two', message: 'For choirs', locale: 'en' });
+  expect(result.messages.at(-1)).toMatchObject({ text: 'Who sings?', replyTo: 'two' });
+  expect(result.plan?.mission).toBe('Publish sheet music');
+  expect(result.planIssue).toContain('mission');
+  t.complete.mockResolvedValueOnce({ reply: 'Good.', options: [], proposal: null, plan: { mission: 'Publish choir scores' } } as never);
+  const next = await t.service.send(s.id, 'owner', { id: 'three', message: 'Amateurs', locale: 'en' });
+  expect(next.plan?.mission).toBe('Publish choir scores');
+  expect(next.planIssue).toBeUndefined();
+});

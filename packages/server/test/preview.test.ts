@@ -147,7 +147,7 @@ describe('required preview completion', () => {
   it('repairs a missing rendering prerequisite with the current lead before asking a coordinator', async () => {
     const report = 'Render preparation failed: generated schema-view.json is missing.';
     let calls = 0;
-    const tryout = vi.spyOn(TryoutService.prototype, 'run').mockImplementation(async input => ++calls === 1
+    const tryout = vi.spyOn(TryoutService.prototype, 'run').mockImplementation(async input => ++calls <= 2 // the look before the reviews, then the Preview
       ? { verdict: { kind: 'not_started', reason: report }, shots: [], url: null, report }
       : { verdict: { kind: 'shown' }, url: 'http://localhost:4412', report: 'The requested report rendered.',
         shots: input.screens.map(screen => ({ screen, viewport: 'desktop', url: 'http://localhost:4412/report', png: PNG,
@@ -158,7 +158,7 @@ describe('required preview completion', () => {
     await rt.orchestrator.waitForIdle();
     const repairs = work(backend, 'implementation').filter(call => call.mode === 'workspace_write');
     expect(rt.orchestrator.latestRun(item.id)!.state).toBe('completed');
-    expect(tryout).toHaveBeenCalledTimes(2);
+    expect(tryout).toHaveBeenCalledTimes(3);
     expect(repairs).toHaveLength(2);
     expect(repairs[1]!.agent.id).toBe(repairs[0]!.agent.id);
     expect(repairs[1]!.cwd).toBe(repairs[0]!.cwd);
@@ -203,7 +203,8 @@ describe('required preview completion', () => {
     expect(run.blockedReason).toBeTruthy();
     expect(run.blockedDetail).toMatchObject({ code: 'verification_failed', check: 'preview', outcome: verdict.kind === 'not_started' ? 'unavailable' : 'failed', artifactId: expect.any(String) });
     expect(rt.workItems.get(item.id).state).not.toBe('done');
-    expect(tryout).toHaveBeenCalledTimes(3);
+    // One look before the reviews could not see the app; after that only the Preview tries it.
+    expect(tryout).toHaveBeenCalledTimes(4);
     const repairs = backend.calls.filter(call => call.role === 'lead' && call.phase === 'implementation' && call.mode === 'workspace_write');
     expect(repairs).toHaveLength(3);
     expect(repairs[2]!.prompt).toContain('SAME RESULT AS THE LAST ROUND');
@@ -349,11 +350,9 @@ describe('the try-out through Open project', () => {
 
     expect(rt.orchestrator.latestRun(item.id)!.state).toBe('completed');
     expect(attemptsOf(rt, item.id)).toEqual([
-      'implementation:complete', 'testing:complete', 'preview:failed', 'implementation:complete', 'testing:complete', 'preview:complete',
+      'implementation:complete', 'implementation:complete', 'testing:complete', 'preview:complete',
     ]);
     expect(shots.calls).toEqual([['/settings'], ['/'], ['/settings']]);
-    const preview = rt.orchestrator.attempts(rt.orchestrator.latestRun(item.id)!.id).find((a) => a.phase === 'preview')!;
-    expect(preview.outcome).toBe('sent back: a screen answers with an error');
     const fix = work(backend, 'implementation')[1]!;
     expect(fix.prompt).toContain('HTTP 500');
     expect(fix.prompt).toContain('Make these screens load without a server error or an uncaught error');
@@ -383,10 +382,8 @@ describe('the try-out through Open project', () => {
     await rt.orchestrator.waitForIdle();
 
     expect(attemptsOf(rt, item.id)).toEqual([
-      'implementation:complete', 'testing:complete', 'preview:failed', 'implementation:complete', 'testing:complete', 'preview:complete',
+      'implementation:complete', 'implementation:complete', 'testing:complete', 'preview:complete',
     ]);
-    const preview = rt.orchestrator.attempts(rt.orchestrator.latestRun(item.id)!.id).find((a) => a.phase === 'preview')!;
-    expect(preview.outcome).toBe('sent back: a screen breaks its layout');
     const fix = work(backend, 'implementation')[1]!;
     expect(fix.prompt).toContain('horizontal-overflow');
     expect(fix.prompt).toContain('Price table');
@@ -460,7 +457,7 @@ describe('the try-out through Open project', () => {
     await rt.orchestrator.waitForIdle();
 
     expect(attemptsOf(rt, item.id)).toEqual([
-      'implementation:complete', 'testing:complete', 'preview:failed', 'implementation:complete', 'testing:complete', 'preview:complete',
+      'implementation:complete', 'implementation:complete', 'testing:complete', 'preview:complete',
     ]);
     expect(judged).toHaveLength(2);
     // An independent teammate judges: not the developer who built the screens.
@@ -468,8 +465,6 @@ describe('the try-out through Open project', () => {
     expect(judged.every((req) => req.agent.id !== developer && req.mode === 'read_only')).toBe(true);
     expect(judged[0]!.prompt).toContain('Headings in a serif face on deep green');
     expect(judged[0]!.attachments?.some((file) => file.mime === 'image/png')).toBe(true);
-    const preview = rt.orchestrator.attempts(rt.orchestrator.latestRun(item.id)!.id).find((a) => a.phase === 'preview')!;
-    expect(preview.outcome).toBe('sent back: the screens differ from the accepted design');
     const fix = work(backend, 'implementation')[1]!;
     expect(fix.prompt).toContain('The Menu heading is a grey sans-serif on white.');
     expect(fix.prompt).not.toContain('Prices sit at the right edge.');
@@ -499,7 +494,7 @@ describe('the try-out through Open project', () => {
     await rt.orchestrator.start(gated.id, 'test');
     await rt.orchestrator.waitForIdle();
     // The first try-out went back; the second one's pictures wait for the person.
-    expect(attemptsOf(rt, gated.id).filter((a) => a.startsWith('preview'))).toEqual(['preview:failed', 'preview:waiting_approval']);
+    expect(attemptsOf(rt, gated.id)).toEqual(['implementation:complete', 'implementation:complete', 'testing:complete', 'preview:waiting_approval']);
 
     const decision = statusCapture(() => 500);
     const second = await setup({ script: lead(`Done.${screensFence([{ path: '/settings', title: 'Settings' }])}`), preview: { paths: ['/'] }, launch: RECIPE, capture: decision.capture });

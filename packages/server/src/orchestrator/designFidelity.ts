@@ -15,6 +15,7 @@ import { AbortedError, type Attempt, type Orchestrator, type Run } from '../orch
 import { isAbort, type Shot } from '../preview.ts';
 import { roadmapTaskFingerprint } from '../roadmap/agentMcp.ts';
 import { data } from '../workflow/prompts.ts';
+import type { Finding } from '../workflow/reviews.ts';
 import { latestCodeStep, type ResolvedStep } from '../workflow/steps.ts';
 import type { WorkItem } from '../workItems.ts';
 import type { Worktree } from '../worktrees.ts';
@@ -26,7 +27,8 @@ export const FIDELITY_FENCE = 'orqestria-design-fidelity';
 const MAX_PICTURES = 8;
 
 export interface FidelityEntry { decision: string; status: 'matches' | 'deviates' | 'not_shown'; evidence: string }
-export interface FidelityResult { report: string; deviations: FidelityEntry[] }
+/** `made` false: nobody could compare, and the report says why. */
+export interface FidelityResult { report: string; deviations: FidelityEntry[]; made: boolean }
 
 /** The last ledger block of an answer; null when there is none or it is not a list of entries. */
 export function parseFidelity(answer: string): FidelityEntry[] | null {
@@ -62,13 +64,13 @@ function fidelityPrompt(design: string, item: WorkItem, shots: Array<{ shot: Sho
 export async function checkDesignFidelity(o: Orchestrator, run: Run, attempt: Attempt, phase: ResolvedStep, item: WorkItem,
   worktree: Worktree, stored: Array<{ shot: Shot; attachment: Attachment }>, signal: AbortSignal): Promise<FidelityResult | null> {
   if (!stored.length || !o.d.attachments || !o.d.knowledge) return null;
-  const codeIndex = latestCodeStep(run.phases, run.currentPhaseIndex);
+  const codeIndex = latestCodeStep(run.phases, run.phases.indexOf(phase.id));
   const code = codeIndex === undefined ? undefined : o.attempts(run.id).findLast((a) => a.phase === run.phases[codeIndex] && a.leadAgentId);
   const pinned = (code?.contextRefs as ContextRef[] | undefined)?.find((ref) => ref.canonicalKey === DESIGN_KEY);
   // Without an accepted design, the working design the developer was given (directionRound.ts).
   const working = !pinned && code?.selection.workingDesign ? await workingDesign(o.d, run.projectId) : null;
   if (!code?.leadAgentId || !(pinned || (working && working.id === code.selection.workingDesign))) return null;
-  const notCompared = (reason: string): FidelityResult => ({ report: `Design comparison not made: ${reason}.`, deviations: [] });
+  const notCompared = (reason: string): FidelityResult => ({ report: `Design comparison not made: ${reason}.`, deviations: [], made: false });
   const developer = o.agentById(code.leadAgentId);
   const judge = developer ? o.selectReviewers(phase, developer, item, { count: 1, fill: false, modes: ['verify'], skipSilent: false }).agents[0] : undefined;
   if (!judge) return notCompared('no teammate other than the developer is available to judge');
@@ -86,7 +88,7 @@ export async function checkDesignFidelity(o: Orchestrator, run: Run, attempt: At
     const entries = parseFidelity(outcome.result.answer);
     if (!entries) return notCompared(`${judge.name} gave no valid ${FIDELITY_FENCE} block`);
     const lines = entries.map((e) => `- ${e.status}: ${e.decision}. ${e.evidence}`);
-    return { report: [`Design comparison by ${judge.name} against ${pinned ? `design.md version ${pinned.version}` : 'the working design the team chose'}:`, ...lines].join('\n'), deviations: entries.filter((e) => e.status === 'deviates') };
+    return { report: [`Design comparison by ${judge.name} against ${pinned ? `design.md version ${pinned.version}` : 'the working design the team chose'}:`, ...lines].join('\n'), deviations: entries.filter((e) => e.status === 'deviates'), made: true };
   } catch (error) {
     if (signal.aborted || isAbort(error) || error instanceof AbortedError) throw new AbortedError();
     return notCompared(error instanceof Error ? error.message : String(error));
@@ -94,6 +96,6 @@ export async function checkDesignFidelity(o: Orchestrator, run: Run, attempt: At
 }
 
 /** The finding a deviation sends back to the code step. */
-export function fidelityEvidence(deviations: readonly FidelityEntry[]): string {
-  return deviations.map((e) => `- ${e.decision}: ${e.evidence}`).join('\n');
+export function deviationFinding(deviations: readonly FidelityEntry[]): Finding {
+  return { severity: 'major', location: 'accepted design', evidence: deviations.map((e) => `- ${e.decision}: ${e.evidence}`).join('\n').slice(-3000), fix: 'Make these screens keep the accepted design\'s decisions; if a decision cannot hold for this change, say why in your summary instead of drifting from it' };
 }

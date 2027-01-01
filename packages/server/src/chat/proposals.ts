@@ -331,7 +331,7 @@ async function summarize(o: ChatService, conversationId: string): Promise<void> 
     const through = row.summary_through ? history.findIndex((m) => m.id === row.summary_through) : -1;
     // A summary whose last message is gone covers nothing known any more: it starts over.
     const previous = through >= 0 ? row.summary : null;
-    const batch = upToChars(history.slice(through + 1, from).map((m) => transcriptLine(m, null)), SUMMARY_INPUT_CHARS);
+    const batch = upToChars(history.slice(through + 1, from).map((m) => transcriptLine(m, null, m.role === 'user' ? SUMMARY_INPUT_CHARS : undefined)), SUMMARY_INPUT_CHARS);
     if (!batch.length) return;
     const cortex = await o.cortex();
     if (!cortex.provider || o.stopped) return;

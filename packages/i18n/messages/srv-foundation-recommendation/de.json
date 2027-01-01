@@ -1,5 +1,5 @@
 {
-  "srv_foundation_recommendation_invalid": "Beschreibe dein geplantes Projekt (bis zu 16.000 Zeichen).",
+  "srv_foundation_recommendation_invalid": "Beschreibe dein geplantes Projekt (bis zu 100.000 Zeichen).",
   "srv_foundation_recommendation_licence": "Aktiviere eine gültige Orqestria-Lizenz, bevor du eine Empfehlung anforderst.",
   "srv_foundation_recommendation_no_cli": "Kein angemeldeter KI-Anbieter ist verfügbar. Verbinde einen Anbieter und versuche es erneut.",
   "srv_foundation_recommendation_failed": "Die Empfehlung konnte nicht abgeschlossen werden. Versuche es erneut; es wurde kein Repository ausgewählt.",

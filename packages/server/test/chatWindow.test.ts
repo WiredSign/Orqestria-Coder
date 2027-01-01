@@ -21,4 +21,19 @@ describe('the conversation window', () => {
     expect(lines.at(-1)).not.toContain('END');
     expect(lines.at(-1)!.length).toBeLessThanOrEqual(MESSAGE_CHARS + 20);
   });
+
+  const person = (content: string): ChatMessage => ({ ...message(content, 'user'), role: 'user' });
+
+  it('keeps a long brief of the person whole when a later message says to start', () => {
+    const brief = `start ${'Every sample gets a label. '.repeat(1_500)} END`;
+    const { lines, from } = windowOf([message('Welcome'), person(brief), person('start with it'), message('On it')], null);
+    expect(lines[1]).toContain('END');
+    expect(from).toBe(0);
+  });
+
+  it('keeps the newest long briefs and shortens the ones past the limit of one pasted text', () => {
+    const brief = (name: string) => `${name} ${'x'.repeat(60_000)} END`;
+    const { lines } = windowOf([person(brief('old')), person(brief('new'))], null);
+    expect(lines.map((line) => line.endsWith('END'))).toEqual([false, true]);
+  });
 });

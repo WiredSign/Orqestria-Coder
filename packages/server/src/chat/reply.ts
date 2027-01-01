@@ -540,6 +540,7 @@ function settleFailedReply(o: ChatService, s: ReplyWork): void {
     const failure = replyFailure(s.ranOn.model, result);
     // The person sees the kind, its cause and the CLI's own last word; the full log stays in the server's log for whoever diagnoses it.
     if (failure.kind === 'unknown') console.error(`[chat] reply ${s.job.messageId} on ${s.ranOn.provider} failed${failure.cause ? ` (${failure.cause})` : ''}: ${redact(result.log).slice(-LOG_TAIL_CHARS)}`); // i18n-ignore: server log
+    if (failure.kind === 'permission_denied') console.error(`[chat] reply ${s.job.messageId} on ${s.ranOn.provider} was denied: ${redact(result.failedCall ?? 'a call its trace does not name')}`); // i18n-ignore: server log
     // A CLI that is not signed in answers only that ("Not logged in · Please run /login"): the failure says it.
     const failedAnswer = extractDesignChatAction(failure.kind === 'auth' ? '' : extractSkillTags(extractFoundationRouting(result.answer ?? '').content, []).content.trim());
     const content = failedAnswer.action || failedAnswer.invalid ? m.srv_moodboard_chat_failed() : failedAnswer.content;

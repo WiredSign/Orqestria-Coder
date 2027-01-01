@@ -55,7 +55,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { m } from '@orqestria/i18n';
+import { getLocale, m } from '@orqestria/i18n';
 import { adapters, MCP_DESCRIPTION_MAX_LENGTH, MCP_SERVER_NAME, type ProviderId } from '@orqestria/providers';
 import { tokenMatches, loadOrCreateToken } from './auth.ts';
 import { settingsProposalAcknowledgementSchema } from './workflow/settingsProposal.ts';
@@ -121,6 +121,7 @@ import { DBHUB_MCP_PATH } from './dbhub.ts';
 import { ROADMAP_MCP_PATH } from './roadmap/agentMcp.ts';
 import { PUBLISH_MCP_PATH } from './publish/agentTools.ts';
 import { runtimeVersion } from './version.ts';
+import { BRIEF_TEXT_MAX } from './textLimits.ts';
 
 function stripUndefined<T extends Record<string, unknown>>(value: T): T {
   return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)) as T;
@@ -376,7 +377,7 @@ const projectLeadSelection = z.object({
   allowances: z.array(z.enum(ALLOWANCE_IDS)).max(ALLOWANCE_IDS.length).optional(),
 }).strict();
 
-const schemas = {
+export const schemas = {
   projectRun: z.object({ budget: z.number().int().min(1).max(100_000), deadline: z.string().min(1).max(64), paidServers: z.array(z.string().min(1).max(200)).max(50).optional(), paidCaps: z.record(z.string().min(1).max(200), z.number().int().min(1).max(1_000_000)).optional() }).strict(),
   projectLead: projectLeadSelection.extend({ expectedRevision: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER) }).strict(),
   setupProvider: z.object({ provider: setupProviderId }).strict(),
@@ -391,7 +392,7 @@ const schemas = {
       name: z.string().trim().min(1).max(80),
       location: z.string().min(1).max(4096),
       inPlace: z.boolean().optional(),
-      description: z.string().max(20_000).optional(),
+      description: z.string().max(BRIEF_TEXT_MAX).optional(),
       templateId: z.string().min(1).max(80).optional(),
       agentIds: z.array(z.string().min(1).max(80)).max(200).optional(),
       projectLead: projectLeadSelection.optional(),
@@ -400,7 +401,7 @@ const schemas = {
       mode: z.literal('existing'),
       path: z.string().min(1).max(4096),
       name: z.string().trim().max(80).optional(),
-      description: z.string().max(20_000).optional(),
+      description: z.string().max(BRIEF_TEXT_MAX).optional(),
       initGit: z.boolean().optional(),
       agentIds: z.array(z.string().min(1).max(80)).max(200).optional(),
       projectLead: projectLeadSelection.optional(),
@@ -420,7 +421,7 @@ const schemas = {
   createWorkItem: z.object({
     type: z.enum(WORK_ITEM_TYPES),
     title: z.string().trim().min(1).max(300),
-    description: z.string().max(20_000).optional(),
+    description: z.string().max(BRIEF_TEXT_MAX).optional(),
     acceptance: z.array(z.string().trim().min(1).max(1000)).max(30).optional(),
     acceptanceChecks: acceptanceChecksSchema.nullable().optional(),
     priority: z.enum(PRIORITIES).optional(),
@@ -447,7 +448,7 @@ const schemas = {
   comment: z.object({
     kind: z.enum(['comment', 'change_request', 'stop']).default('comment'),
     // The project's Board settings "comment max length" (at most 50 000) is checked by the conversation.
-    body: z.string().trim().min(1).max(50_000),
+    body: z.string().trim().min(1).max(BRIEF_TEXT_MAX),
   }).strict(),
   decision: z.object({
     decision: z.enum(['approve', 'request_changes']),
@@ -469,7 +470,7 @@ const schemas = {
   }).strict(),
   updateWorkItem: z.object({
     title: z.string().trim().min(1).max(300).optional(),
-    description: z.string().max(20_000).optional(),
+    description: z.string().max(BRIEF_TEXT_MAX).optional(),
     acceptance: z.array(z.string().trim().min(1).max(1000)).max(30).optional(),
     acceptanceChecks: acceptanceChecksSchema.nullable().optional(),
     priority: z.enum(PRIORITIES).optional(),
@@ -499,7 +500,7 @@ const schemas = {
     workMode: z.enum(WORK_MODES).optional(),
     learnIntent: z.boolean().optional(),
     // Empty when the message carries only files; the chat service checks that one of them is there.
-    message: z.string().trim().max(20_000).default(''),
+    message: z.string().trim().max(BRIEF_TEXT_MAX).default(''),
     attachmentIds: z.array(id).max(MAX_MESSAGE_ATTACHMENTS).optional(),
   }).strict(),
   adoptAttachments: z.object({ attachmentIds: z.array(id).min(1).max(50) }).strict(),
@@ -676,10 +677,20 @@ function intQuery(value: string | null, fallback: number, min: number, max: numb
   return Number.isFinite(n) ? Math.min(Math.max(Math.trunc(n), min), max) : fallback;
 }
 
+/** A text past its limit is the one refusal a person can act on, so it says both lengths; undefined for any other. */
+function tooLongText(value: unknown, issues: z.core.$ZodIssue[]) {
+  const issue = issues.length === 1 ? issues[0]! : undefined;
+  if (issue?.code !== 'too_big' || issue.origin !== 'string') return undefined;
+  const text = issue.path.reduce<unknown>((at, key) => (at as Record<PropertyKey, unknown> | undefined)?.[key], value);
+  if (typeof text !== 'string') return undefined;
+  const count = new Intl.NumberFormat(getLocale());
+  return m.srv_core_text_too_long({ length: count.format(text.length), max: count.format(Number(issue.maximum)) });
+}
+
 export function parse<T>(schema: z.ZodType<T>, value: unknown): T {
   const result = schema.safeParse(value ?? {});
   if (!result.success) {
-    throw new DomainError('validation_error', m.srv_core_invalid_request_body(), {
+    throw new DomainError('validation_error', tooLongText(value, result.error.issues) ?? m.srv_core_invalid_request_body(), {
       issues: result.error.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
     });
   }

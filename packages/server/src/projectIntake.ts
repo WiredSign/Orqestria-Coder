@@ -14,12 +14,12 @@ export const INTAKE_MESSAGE_MAX = 200_000;
 const INTAKE_DISCUSSION_MAX = 600_000;
 export const intakeTurn = z.object({ id: z.string().min(1).max(100), message: z.string().trim().max(INTAKE_MESSAGE_MAX), locale: z.enum(['en', 'hu', 'de']),
   attachmentIds: z.array(z.uuid()).max(MAX_MESSAGE_ATTACHMENTS).optional() }).strict().refine(turn => turn.message || turn.attachmentIds?.length);
-const answer = z.object({ plan: intakePlanSchema.nullable().optional(), reply: z.string().trim().min(1).max(8000), options: z.array(z.string().trim().min(1).max(300)).max(4), agents: z.array(z.string().min(1).max(100)).max(16).optional(), proposal: z.object({ name: z.string().trim().min(1).max(80), description: z.string().trim().min(1).max(16000), templateId: z.string().max(100).nullable().default(null) }).strict().nullable() }).strict();
+const answer = z.object({ plan: z.unknown().optional(), reply: z.string().trim().min(1).max(8000), options: z.array(z.string().trim().min(1).max(300)).max(4), agents: z.array(z.string().min(1).max(100)).max(16).optional(), proposal: z.object({ name: z.string().trim().min(1).max(80), description: z.string().trim().min(1).max(16000), templateId: z.string().max(100).nullable().default(null) }).strict().nullable() }).strict();
 export type IntakeProposal = NonNullable<z.infer<typeof answer>['proposal']>;
 export interface IntakeMessage { id: string; role: 'user' | 'assistant'; text: string; options?: string[]; agents?: string[]; attachments?: Attachment[]; replyTo?: string }
 export interface IntakeSession {
   id: string; actor: string; messages: IntakeMessage[]; proposal: IntakeProposal | null;
-  excludedAgentIds?: string[]; busy?: boolean; progress?: 'waiting' | 'running'; plan?: IntakePlan | null; locale?: 'en' | 'hu' | 'de'; conversationId?: string;
+  excludedAgentIds?: string[]; busy?: boolean; progress?: 'waiting' | 'running'; plan?: IntakePlan | null; /** Why the newest plan update could not be used; the next turn is told. */ planIssue?: string; locale?: 'en' | 'hu' | 'de'; conversationId?: string;
   state: 'discussing' | 'creating' | 'created' | 'uncertain'; projectId?: string;
 }
 export type IntakeCreate = Extract<CreateProjectInput, { mode: 'new' }> & { repositorySlug?: string; previewId?: string; launch?: IntakeLaunch };
@@ -103,11 +103,18 @@ export class ProjectIntake {
       if (controller.signal.aborted) throw new DomainError('conflict', m.srv_intake_timeout());
       const result = answer.safeParse(output);
       if (!result.success || (result.data.proposal?.templateId && !this.deps.templates().includes(result.data.proposal.templateId))) throw new DomainError('conflict', m.srv_intake_invalid());
-      if (result.data.plan) {
+      // A plan that cannot be used does not take the reply with it: the last plan stays and the next turn repairs it.
+      const planned = intakePlanSchema.nullable().optional().safeParse(result.data.plan);
+      const plan = planned.data;
+      if (!planned.success) {
+        s.planIssue = planned.error.issues.slice(0, 10).map(issue => `${issue.path.join('.')}: ${issue.message}`).join('; ').slice(0, 1000);
+        console.log(`project intake: plan update not usable (${s.planIssue})`); // i18n-ignore: runtime log line
+      } else if (plan) delete s.planIssue;
+      if (plan) {
         const allowed = new Set(this.deps.agentIds?.() ?? []);
-        const ids = [...result.data.plan.team.map(member => member.agentId), ...(result.data.plan.leader ? [result.data.plan.leader.agentId] : [])];
+        const ids = [...plan.team.map(member => member.agentId), ...(plan.leader ? [plan.leader.agentId] : [])];
         if (ids.some(id => !allowed.has(id))) throw new DomainError('conflict', m.srv_intake_invalid());
-        s.plan = result.data.plan;
+        s.plan = plan;
         s.plan.team = s.plan.team.filter(a => !s.excludedAgentIds?.includes(a.agentId));
         if (s.plan.leader && s.excludedAgentIds?.includes(s.plan.leader.agentId)) s.plan.leader = null;
       }

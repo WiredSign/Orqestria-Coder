@@ -1,4 +1,5 @@
 /** Inbound, owner-issued project capabilities. Reuses the board and its durable event log. */
+import { BRIEF_TEXT_MAX } from './textLimits.ts';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { m } from '@orqestria/i18n';
@@ -21,14 +22,14 @@ const page = { offset: z.number().int().min(0).default(0), limit: z.number().int
 const accessSchema = z.object({ projectIds: z.array(id).max(500), allProjects: z.boolean().default(false), allowNewProjects: z.boolean() }).strict();
 const schemas = {
   list_projects: z.object(page).strict(),
-  create_project: z.object({ ...write, name: z.string().trim().min(1).max(80), description: z.string().trim().min(1).max(20_000), location: z.string().min(1).max(4096) }).strict(),
+  create_project: z.object({ ...write, name: z.string().trim().min(1).max(80), description: z.string().trim().min(1).max(BRIEF_TEXT_MAX), location: z.string().min(1).max(4096) }).strict(),
   register_project: z.object({ ...write, repoPath: z.string().min(1).max(4096), name: z.string().trim().min(1).max(120).optional() }).strict(),
   list_work_items: z.object({ ...project, ...page, state: z.enum(STATES).optional() }).strict(),
   get_work_item: z.object({ ...item, ...page }).strict(),
-  create_work_item: z.object({ ...project, ...write, type: z.enum(WORK_ITEM_TYPES), title: z.string().trim().min(1).max(300), description: z.string().max(20_000).optional(), acceptance: z.array(z.string().trim().min(1).max(1000)).max(30).optional(), priority: z.enum(PRIORITIES).optional(), template: id.optional() }).strict(),
+  create_work_item: z.object({ ...project, ...write, type: z.enum(WORK_ITEM_TYPES), title: z.string().trim().min(1).max(300), description: z.string().max(BRIEF_TEXT_MAX).optional(), acceptance: z.array(z.string().trim().min(1).max(1000)).max(30).optional(), priority: z.enum(PRIORITIES).optional(), template: id.optional() }).strict(),
   start_work_item: z.object({ ...item, ...write }).strict(),
   resume_work_item: z.object({ ...item, ...write, note: z.string().trim().min(1).max(4000) }).strict(),
-  send_message: z.object({ ...item, ...write, body: z.string().trim().min(1).max(50_000), kind: z.enum(['comment', 'change_request']).default('comment') }).strict(),
+  send_message: z.object({ ...item, ...write, body: z.string().trim().min(1).max(BRIEF_TEXT_MAX), kind: z.enum(['comment', 'change_request']).default('comment') }).strict(),
   read_events: z.object({ ...project, after: z.number().int().nonnegative().default(0), limit: z.number().int().min(1).max(500).default(100) }).strict(),
 };
 type Tool = keyof typeof schemas;

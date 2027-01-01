@@ -182,10 +182,12 @@ function followRun(o: ChatService, event: StoredEvent, workItemId: string): void
     const artifactId = String(event.payload.artifactId);
     const files = o.d.attachments.forOwner('preview', artifactId);
     const failed = Number(event.payload.failed) || 0;
-    if (files.length) {
+    // The look before the reviews posts only what it sent back (earlyLook.ts); the Preview at the end shows the pictures.
+    const early = event.payload.moment === 'early';
+    if (!early && files.length) {
       const screens = previewScreens(o, artifactId);
       noteOf(o, task, { kind: 'screenshots', title: item.title, count: files.length, failed, decision: event.payload.moment === 'decision', ...(screens.length ? { screens } : {}) }, 'orchestrator', files.map((f) => f.id));
-    } else if (!screenFreePreview(o, event.payload)) {
+    } else if (!early && !screenFreePreview(o, event.payload)) {
       const error = event.payload.error == null ? null : String(event.payload.error);
       noteOf(o, task, { kind: 'no_screenshots', title: item.title, error }, 'orchestrator');
     }

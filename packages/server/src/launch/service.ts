@@ -67,7 +67,7 @@ import { LogBuffer, LogRelay, ServiceProcess, exitHow } from './supervisor.ts';
 import { androidBuild, type AndroidDevices } from './androidDevice.ts';
 import type { InstalledPrograms } from './installedPrograms.ts';
 import type { AppWindow, NativeApps } from './nativeApp.ts';
-import { LaunchError, resolveDotenv, removePlaced, snapshot } from './workspace.ts';
+import { LaunchError, TRY_DIR, resolveDotenv, removePlaced, snapshot } from './workspace.ts';
 
 export interface StepView { id: string; label: string; status: 'pending' | 'running' | 'done' | 'skipped' | 'failed'; durationMs: number | null }
 export interface ServiceView { id: string; label: string; status: 'pending' | 'starting' | 'ready' | 'failed' | 'stopped'; pid: number | null; url: string | null; /** A native app: it shows in its own window, not at an address. */ window?: true }
@@ -833,8 +833,9 @@ export class LaunchService {
     // what one reviewer tried out must not be what the next check finds.
     let dbDir: string | undefined;
     if (slot > 0 && resolved.recipe.database?.taskStrategy === 'initialize' && readDbConfig(mainEnv ?? new Map(), project.repoPath, resolved.recipe.database)?.connection === 'sqlite') {
-      dbDir = join(cwd, `.orqestria-try-${randomUUID().slice(0, 8)}`);
-      if (env.dbCopy) env = this.store.update(env.id, { dbCopy: null });
+      dbDir = join(cwd, `${TRY_DIR}${randomUUID().slice(0, 8)}`);
+      // What an earlier check left on record was in a folder that is gone.
+      env = this.store.update(env.id, { dbCopy: null, strays: [] });
     }
     // Only read here: what the machine already has and what preparing would add (nothing installs before a start).
     const environment = resolved.recipe.environment && this.d.environment ? await this.d.environment.resolve(resolved.recipe.environment) : undefined;
@@ -1632,7 +1633,9 @@ export class LaunchService {
         const launchDir = this.launchDir(env.projectId, env.workItemId, env.slot);
         try {
           await removePlaced(env.cwd, [...env.placed, ...env.strays]);
-          this.store.update(environmentId, { placed: [], strays: [] });
+          // A check's own start data goes with the check's folder: there is no copy to keep on record.
+          if (env.dbCopy?.connection === 'sqlite' && env.dbCopy.name.startsWith(join(env.cwd, TRY_DIR))) env.dbCopy = null;
+          this.store.update(environmentId, { placed: [], strays: [], dbCopy: env.dbCopy });
           await restoreEnvBackup(env.cwd, launchDir);
         } catch (error) {
           const message = m.srv_launch_cleanup_placed_failed({ reason: messageOf(error) });

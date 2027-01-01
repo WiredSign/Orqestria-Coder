@@ -686,6 +686,9 @@ function screensBlock(): string {
  * A revision is reviewed against the previous round, not from scratch: a fresh full review finds
  * about as many new problems each round, so the rounds would never converge.
  */
+/** The first round reads everything; what it leaves out costs the lead and every reviewer another round. */
+const FIRST_REVIEW_RULE = 'This is the first review of this work and the one that reads all of it: later rounds look only at what changed. Go through every acceptance criterion, every changed file and every state the change can reach before you answer, and do not stop at the first defect. Report every critical and major problem you confirm now, each as its own finding; when one defect has the same cause in several places, name them all.';
+
 function revisionBlock(revision: { attempt: number; findings: Finding[]; changes: string | null } | undefined, strictness?: ReviewStrictness): string[] {
   if (!revision) return [];
   const blocking = revision.findings.filter((f) => isSubstantiated(f, strictness));
@@ -937,7 +940,7 @@ export function buildReviewerPrompt(input: {
     ] : []),
     ...(input.roadmapChecks ? [input.roadmapChecks] : []),
     ...knowledge,
-    ...revisionBlock(revision, input.strictness),
+    ...(revision ? revisionBlock(revision, input.strictness) : [FIRST_REVIEW_RULE]),
     ...(input.reviewHistory ? [input.reviewHistory] : []),
     ...(input.decidedPoints ? [input.decidedPoints] : []),
     ...(input.knownLimits ? [input.knownLimits] : []),
