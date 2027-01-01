@@ -65,7 +65,7 @@
   "hub_work_mode_team_text": "Teammates give their views, a specification is written and the reviews take several rounds before the work is done.",
   "hub_work_mode_quick_label": "Quick feature",
   "hub_work_mode_quick_short": "Quick",
-  "hub_work_mode_quick_text": "One agent builds it straight away with the skills it needs from the whole team, one review and one round of fixes. The docs and the Roadmap are still updated.",
+  "hub_work_mode_quick_text": "One agent builds it straight away with the skills it needs from the whole team, one review and one round of fixes. A large request is built in subtasks, one after another. The docs and the Roadmap are still updated.",
   "hub_task_status_choosing": "Your choice",
   "hub_planning_views": "Planning views",
   "hub_task_status_specifying": "Writing the specification",

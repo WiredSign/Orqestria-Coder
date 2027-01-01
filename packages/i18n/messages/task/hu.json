@@ -479,6 +479,8 @@
   "task_recovery_choice_fix_checks_instruction": "Inspect the failing check directly, fix the underlying mismatch between the implementation and the check, and re-run verification.",
   "task_recovery_choice_retry_step": "Próbálják meg újra változatlanul",
   "task_recovery_choice_retry_step_hint": "A lépés újrafuttatása az utasítások módosítása nélkül",
+  "task_recovery_choice_more_tokens": "Folytassák még {max} millió tokennel",
+  "task_recovery_choice_more_tokens_hint": "A munka onnan megy tovább, ahol megállt",
   "task_recovery_own_placeholder": "Vagy írd le saját szavaiddal az utasítást vagy választ…",
   "task_knowledge_partial": "Hiányos forrás; el kell olvasni",
   "task_knowledge_reads": "Átadott forrásrészletek ({count})",

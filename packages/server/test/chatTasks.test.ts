@@ -379,6 +379,26 @@ describe('Agent Hub tasks', () => {
     expect(lead.prompt).toContain('ENDPOINT CRAFT BODY');
   });
 
+  it('builds a large quick request as subtasks one after another, each with its own run and one reviewer', async () => {
+    // 2027-01-01: a whole product asked for in Quick became one task, and its one run reached the token limit in the fourth round of reviews.
+    const step = (title: string, dependsOn: number[], acceptance: string[]) => ({ ...SPEC, title, acceptance, acceptanceChecks: undefined, dependsOn, reviewers: [{ agent: 'Maya' }, { agent: 'Orion' }] });
+    const spec = { ...SPEC, acceptanceChecks: undefined, splitBySize: true, subtasks: [step('Lending records', [], ['A loan is kept']), step('Overdue letters', [0], ['A letter is written']), step('Yearly report', [1], SPEC.acceptance)] };
+    const { rt, backend, project } = await setup({ spec });
+    const sent = await rt.chat.send(project.id, { message: 'Build the whole library system', autonomy: 'autonomous', workMode: 'quick' }, 'test');
+    await settle(rt, () => ['done', 'awaiting_unblock', 'failed'].includes(rt.chat.tasks.list(sent.conversation.id)[0]?.status ?? ''));
+    const task = rt.chat.tasks.list(sent.conversation.id)[0]!;
+    expect(task.status, JSON.stringify(task.question ?? task.error)).toBe('done');
+    expect(specRequests(backend)[0]!.prompt).toContain('"splitBySize": true');
+    const items = task.workItemIds.map((id) => rt.workItems.get(id));
+    const parts = ['Lending records', 'Overdue letters', 'Yearly report'].map((title) => items.find((item) => item.title === title)!);
+    expect(items.find((item) => item.type === 'epic')?.id).toBe(parts[0]!.parentId);
+    for (const part of parts) expect(part).toMatchObject({ state: 'done', parentId: parts[0]!.parentId, manualReviewerIds: [expect.any(String)] });
+    // Each starts only once the one before it is finished.
+    const startOf = (id: string) => rt.orchestrator.latestRun(id)!.createdAt;
+    expect(startOf(parts[1]!.id) >= rt.orchestrator.latestRun(parts[0]!.id)!.updatedAt).toBe(true);
+    expect(startOf(parts[2]!.id) >= rt.orchestrator.latestRun(parts[1]!.id)!.updatedAt).toBe(true);
+  }, 60_000);
+
   it('gives a voice request the quick path when the person picked the quick work mode', async () => {
     const { rt, backend, project } = await setup({ spec: SPEC });
     const bridge = new LiveVoiceChat(rt, { projectId: project.id, agentId: rt.agents.list().find(a => a.name === 'Leo')!.id, actor: 'test', autonomy: 'autonomous', workMode: 'quick' });

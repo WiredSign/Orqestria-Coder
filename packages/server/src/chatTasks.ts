@@ -1275,7 +1275,10 @@ export function extractSpec(answer: string): { content: string; spec: TaskSpec |
   const missing = uncoveredAcceptance({ acceptance: rawMain.acceptance, subtasks: parsedSubtasks as TaskSpecPart[] });
   if (missing.length) return { content: answer, spec: null, problem: `top-level acceptance criteria have no responsible subtask: ${JSON.stringify(missing)}` };
   const rows = parseResponsibilities(v.responsibilities, parsedSubtasks.length ? parsedSubtasks as TaskSpecPart[] : [rawMain]);
-  const { main, subtasks, responsibilities } = collapseSerialSubtasks(rawMain, parsedSubtasks as TaskSpecPart[], rows);
+  // Split because one run could not carry it all: merging the steps back would undo the reason for the split.
+  const { main, subtasks, responsibilities } = v.splitBySize === true
+    ? { main: rawMain, subtasks: parsedSubtasks as TaskSpecPart[], responsibilities: rows }
+    : collapseSerialSubtasks(rawMain, parsedSubtasks as TaskSpecPart[], rows);
   // A heavy task is the person's to confirm in Auto autonomy; an explicit flag still asks as before.
   return {
     content,
@@ -1560,8 +1563,9 @@ export function opinionPrompt(task: ChatTask, speaker: string, run?: string): st
 /** The specification in the quick work mode: one lead builds it at once, the team helps with skills and one review. */
 export const QUICK_SPEC_RULE = [
   'Work mode: Quick. The person wants this built fast and well, the way one developer builds a feature from a single comment. These rules come before the general ones below:',
-  '- One task carried by one lead from start to finish ("subtasks": []), unless parts are truly independent; workflow "dynamic".',
-  '- Exactly 1 reviewer: the teammate whose role covers what this change most needs checked, on another CLI or model than the lead when the team has one.',
+  '- What one lead can build and one review can judge in a single pass is one task carried from start to finish ("subtasks": []), unless parts are truly independent; workflow "dynamic".',
+  '- A larger request (a whole product, or several outcomes each worth a build and a review of its own) is split into subtasks built one after another, whatever the general rules say about size: set "splitBySize": true on the main task, and let each subtask list the one before it in "dependsOn". Each is a slice someone can use or check on its own, never a layer or phase; the first also lays what the rest share, and the last checks the whole from end to end. Tell the person in the summary which parts come in which order.',
+  '- Exactly 1 reviewer for the task, or for each subtask: the teammate whose role covers what this change most needs checked, on another CLI or model than the lead when the team has one.',
   '- skillIds: up to 4 skills this change needs, found with list_available_skills scope team, whichever teammate they belong to: in this work mode the lead receives them all.',
   '- Begin the description with "Read first:" and the 3 to 10 repository files the lead should open first, then the approach. End it with: "Update the project documentation this change affects in the same change."',
 ].join('\n');

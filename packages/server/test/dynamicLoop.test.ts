@@ -146,6 +146,20 @@ describe('a Dynamic run',()=>{
   expect(rt.db.prepare('SELECT COUNT(*) AS n FROM executions WHERE run_id = ?').get(run.id)).toEqual({n:4});
   expect(rt.orchestrator.getRun(run.id)).toMatchObject({state:'blocked',blockedDetail:{code:'token_budget_used',scope:'task'}});
  });
+ it('names the token limit when it stops the reviewers, and the same result goes to them once the person lets it on',async()=>{
+  // 2027-01-01: the limit was reached as the lead finished; each seat was stored as an invalid review, so the lead was told reviews were missing and worked around a cost decision.
+  const {rt,item,project,backend}=await setup(req=>{
+   if(req.role==='reviewer')return {answer:approve};
+   writeFileSync(join(req.cwd,'rejected.txt'),'line 3: missing amount\n');return {answer:'The import lists rejected rows.',usage:{inputTokens:1_100_000,outputTokens:20_000}};
+  });
+  rt.boardSettings.save(project.id,{maxTaskTokensMillions:1},'test');
+  const run=await rt.orchestrator.start(item.id,'test');await rt.orchestrator.waitForIdle();
+  expect(rt.orchestrator.getRun(run.id)).toMatchObject({state:'blocked',blockedDetail:{code:'token_budget_used',scope:'task',max:1}});
+  expect(rt.db.prepare('SELECT COUNT(*) AS n FROM reviews').get()).toEqual({n:0});
+  rt.orchestrator.resume(item.id,'user');await rt.orchestrator.waitForIdle();
+  expect(rt.workItems.get(item.id).state).toBe('done');
+  expect(backend.calls.filter(c=>c.role==='lead'&&c.mode==='workspace_write')).toHaveLength(1);
+ });
  it('goes on past a reviewer finding the default branch has too, and opens one repair task for it',async()=>{
   // A field far from the Finance case: a CSV import whose project's own sandbox suite cannot run on this machine.
   const found={severity:'major',kind:'fix',cause:'environment',requirement:'execution_policy',onDefaultBranch:true,location:'test/sandbox.test.ts:12',evidence:'The sandbox suite fails on the base commit the same way',fix:'Run it on a machine that allows sandboxing'};

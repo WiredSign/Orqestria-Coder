@@ -65,7 +65,7 @@
   "hub_work_mode_team_text": "Teammitglieder sagen ihre Meinung, eine Spezifikation entsteht und die Reviews laufen über mehrere Runden, bevor die Arbeit fertig ist.",
   "hub_work_mode_quick_label": "Schnelle Funktion",
   "hub_work_mode_quick_short": "Schnell",
-  "hub_work_mode_quick_text": "Ein Agent baut es sofort, mit den Skills aus dem ganzen Team, die es braucht, einem Review und einer Korrekturrunde. Doku und Roadmap werden trotzdem aktualisiert.",
+  "hub_work_mode_quick_text": "Ein Agent baut es sofort, mit den Skills aus dem ganzen Team, die es braucht, einem Review und einer Korrekturrunde. Eine große Anfrage entsteht in Unteraufgaben, eine nach der anderen. Doku und Roadmap werden trotzdem aktualisiert.",
   "hub_task_status_choosing": "Deine Wahl",
   "hub_planning_views": "Planungsmeinungen",
   "hub_task_status_specifying": "Spezifikation wird geschrieben",

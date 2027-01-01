@@ -271,7 +271,7 @@ export async function review(o: Orchestrator, run: Run, attempt: Attempt, phase:
     await judgeReview(o, s);
   } catch (error) {
     if (error instanceof AbortedError) throw error;
-    if (error instanceof BlockedError && (error.detail?.code === 'git_pointer_changed' || error.detail?.code === 'recovery_changed' || error.detail?.code === 'waiting_providers' || error.detail?.code === 'no_engine' || error.detail?.code === 'licence')) throw error;
+    if (error instanceof BlockedError && (error.detail?.code === 'git_pointer_changed' || error.detail?.code === 'recovery_changed' || error.detail?.code === 'waiting_providers' || error.detail?.code === 'no_engine' || error.detail?.code === 'licence' || error.detail?.code === 'token_budget_used')) throw error;
     // A seat the allowance left without a run never judged: the round says the budget stopped it, not the reviewer.
     if (error instanceof BlockedError && error.detail?.code === 'budget_used') o.mergeSelection(s.attempt.id, (selection) => ({ ...selection, budgetSkippedSeats: [...new Set([...((selection.budgetSkippedSeats as string[] | undefined) ?? []), s.reviewer.id])], budgetSkippedMax: (error.detail as { max: number }).max }));
     s.stored = { reviewerAgentId: s.reviewer.id, provider: s.reviewerProvider, verdict: s.mode === 'ideate' ? 'approved' : 'invalid', summary: (error as Error).message, findings: [], artifactHash: s.artifact.contentHash };

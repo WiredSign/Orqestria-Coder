@@ -35,6 +35,14 @@ describe('a block the machine has to fix, not the task', () => {
     }
   });
 
+  it('says what going on from a token limit allows', () => {
+    const task = defaultRecoveryChoices({ code: 'token_budget_used', scope: 'task', used: 30.2, max: 30 });
+    expect(task).toEqual([{ label: m.task_recovery_choice_more_tokens({ max: 30 }), hint: m.task_recovery_choice_more_tokens_hint(), instruction: '' }]);
+    expect(task[0]!.label).toContain('30');
+    // The project's own limit is raised on the Board or waited out: no click grants it more.
+    expect(defaultRecoveryChoices({ code: 'token_budget_used', scope: 'project', used: 60, max: 60 })[0]!.label).toBe(m.task_recovery_choice_retry_step());
+  });
+
   it('says where to set up a CLI and that the work goes on by itself', () => {
     expect(blockParts('', noCli).summary).toBe(m.task_block_summary_no_engine());
   });

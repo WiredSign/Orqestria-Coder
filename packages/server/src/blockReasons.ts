@@ -358,8 +358,10 @@ export function defaultRecoveryChoices(detail: BlockDetail | null | undefined): 
     // The person sets the machine up (the work goes on by itself then), or tries it again as it is.
     case 'no_engine':
     case 'licence':
-    // A token limit is the person's cost decision: going on grants another limit's worth, a way that changes the task fixes nothing.
+      return [{ label: m.task_recovery_choice_retry_step(), hint: m.task_recovery_choice_retry_step_hint(), instruction: '' }];
+    // A token limit is the person's cost decision: going on grants the task another limit's worth, and the button says so.
     case 'token_budget_used':
+      if (detail.scope === 'task') return [{ label: m.task_recovery_choice_more_tokens({ max: detail.max }), hint: m.task_recovery_choice_more_tokens_hint(), instruction: '' }];
       return [{ label: m.task_recovery_choice_retry_step(), hint: m.task_recovery_choice_retry_step_hint(), instruction: '' }];
     default:
       return [

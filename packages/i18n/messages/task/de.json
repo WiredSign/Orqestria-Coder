@@ -597,6 +597,8 @@
   "task_recovery_choice_fix_checks_instruction": "Inspect the failing check directly, fix the underlying mismatch between the implementation and the check, and re-run verification.",
   "task_recovery_choice_retry_step": "Schritt unverändert noch einmal versuchen",
   "task_recovery_choice_retry_step_hint": "Ohne Änderung der Anweisungen erneut starten",
+  "task_recovery_choice_more_tokens": "Mit weiteren {max} Millionen Token fortfahren",
+  "task_recovery_choice_more_tokens_hint": "Die Arbeit geht dort weiter, wo sie angehalten hat",
   "task_recovery_own_placeholder": "Oder schreibe deine eigene Anweisung oder Antwort in einfachen Worten…",
   "task_knowledge_partial": "Quelle unvollständig; Lesen erforderlich",
   "task_knowledge_reads": "Übermittelte Quellenseiten ({count})",

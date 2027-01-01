@@ -65,7 +65,7 @@
   "hub_work_mode_team_text": "A csapattagok elmondják a véleményüket, elkészül a specifikáció, és a review több körben megy, mielőtt kész a munka.",
   "hub_work_mode_quick_label": "Gyors funkcionális",
   "hub_work_mode_quick_short": "Gyors",
-  "hub_work_mode_quick_text": "Egy ügynök azonnal megépíti, a teljes csapat skilljeiből azokkal, amelyek kellenek hozzá, egy review-val és egy javítókörrel. A dokumentáció és a Roadmap így is frissül.",
+  "hub_work_mode_quick_text": "Egy ügynök azonnal megépíti, a teljes csapat skilljeiből azokkal, amelyek kellenek hozzá, egy review-val és egy javítókörrel. A nagy kérés részfeladatokban készül el, egymás után. A dokumentáció és a Roadmap így is frissül.",
   "hub_task_status_choosing": "A te döntésed",
   "hub_planning_views": "Tervezési vélemények",
   "hub_task_status_specifying": "Specifikáció írása",

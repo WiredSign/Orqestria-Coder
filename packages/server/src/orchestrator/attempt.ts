@@ -1000,14 +1000,22 @@ async function runReviewers(o: Orchestrator, s: AttemptWork) {
   const activeReviewers = carryForward.size ? s.reviewers.filter((r) => !carryForward.has(r.id)) : s.reviewers;
   const carriedReviewers = carryForward.size ? s.reviewers.filter((r) => carryForward.has(r.id)) : [];
   const changedBeforeReview = await changedBeforeReviewOf(o, s.attempt.id, s.worktree);
-  const activeReviews = await Promise.all(activeReviewers.map((reviewer) => review(o, s.run, s.attempt, s.phase, s.item, reviewer, artifact!, s.worktree, s.signal, revision)));
+  // A token limit stops the round once the seats already at work have given their reviews: going on then asks only the rest.
+  const judge = async (seats: typeof s.reviewers): Promise<StoredReview[]> => {
+    const given = await Promise.all(seats.map((reviewer) => review(o, s.run, s.attempt, s.phase, s.item, reviewer, artifact!, s.worktree, s.signal, revision)
+      .catch((error: unknown) => { if (error instanceof BlockedError && error.detail?.code === 'token_budget_used') return error; throw error; })));
+    const limit = given.find((result) => result instanceof BlockedError);
+    if (limit) throw limit;
+    return given as StoredReview[];
+  };
+  const activeReviews = await judge(activeReviewers);
   if (s.signal.aborted) throw new AbortedError();
   const useCarryForward = carriedReviewers.length > 0 && activeReviews.some((r) => r.verdict !== 'invalid');
   const remainingReviews = carriedReviewers.length === 0
     ? []
     : useCarryForward
       ? carriedReviewers.map((reviewer) => carryForwardReview(o, s.run, s.attempt, s.phase, reviewer, artifact!, carryForward.get(reviewer.id)!))
-      : await Promise.all(carriedReviewers.map((reviewer) => review(o, s.run, s.attempt, s.phase, s.item, reviewer, artifact!, s.worktree, s.signal, revision)));
+      : await judge(carriedReviewers);
   if (s.signal.aborted) throw new AbortedError();
   const reviewByAgent = new Map([...activeReviews, ...remainingReviews].map((r) => [r.reviewerAgentId, r]));
   let reviews = s.reviewers.map((r) => reviewByAgent.get(r.id)!);
@@ -1022,7 +1030,7 @@ async function runReviewers(o: Orchestrator, s: AttemptWork) {
     const fresh = o.selectReviewers(s.phase, s.lead, s.item, { count: reviews.length, fill: false, modes: reviews.map(() => 'verify' as const) }, undefined, failed).agents;
     if (fresh.length) {
       o.emit(s.run.id, 'review.reseated', { attemptId: s.attempt.id, workItemId: s.run.workItemId, phase: s.phase.id, from: [...failed], to: fresh.map((r) => r.id) });
-      const freshReviews = await Promise.all(fresh.map((reviewer) => review(o, s.run, s.attempt, s.phase, s.item, reviewer, artifact!, s.worktree, s.signal, revision)));
+      const freshReviews = await judge(fresh);
       if (s.signal.aborted) throw new AbortedError();
       if (freshReviews.some((r) => r.verdict !== 'invalid')) { reviews = freshReviews; s.reviewers = fresh; }
     }

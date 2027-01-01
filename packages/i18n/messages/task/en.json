@@ -521,6 +521,8 @@
   "task_recovery_choice_fix_checks_instruction": "Inspect the failing check directly, fix the underlying mismatch between the implementation and the check, and re-run verification.",
   "task_recovery_choice_retry_step": "Try the step again as it is",
   "task_recovery_choice_retry_step_hint": "Re-run without changing the instructions",
+  "task_recovery_choice_more_tokens": "Continue with another {max} million tokens",
+  "task_recovery_choice_more_tokens_hint": "The work goes on from where it stopped",
   "task_recovery_own_placeholder": "Or write your own instruction or answer in plain words…",
   "task_knowledge_partial": "Partial source; reading required",
   "task_knowledge_reads": "Delivered source pages ({count})",
