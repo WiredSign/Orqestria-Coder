@@ -63,7 +63,7 @@ import { servedParts } from './roadmap/runPrompt.ts';
 import type { RoadmapStore } from './roadmap/store.ts';
 import type { RoadmapAi } from './roadmap/ai.ts';
 import type { ElaboratePayload } from './roadmap/aiPrompts.ts';
-import { roadmapClassificationSchema, type RoadmapClassification, type RoadmapClassificationService } from './roadmap/classification.ts';
+import { proposalProblem, roadmapClassificationSchema, type RoadmapClassification, type RoadmapClassificationService } from './roadmap/classification.ts';
 import type { RoadmapIdeaProposal } from './roadmap/types.ts';
 import type { NoticeService, NoticeSubject } from './notices.ts';
 import { STALL_ROUNDS, type ExpertConsultBinding, type PreparedExpertConsultation, type Orchestrator, type Run, type Attempt } from './orchestrator.ts';
@@ -3122,8 +3122,10 @@ export class ChatService {
       && [...(part.roadmapItemIds ?? []), ...(part.roadmap?.kind === 'existing' ? part.roadmap.itemIds : [])].every(id => ids.has(id)));
   }
 
-  roadmapSpecProblem(projectId: string, spec: TaskSpec): string | null {
+  roadmapSpecProblem(projectId: string, spec: TaskSpec, taskId: string): string | null {
     if (!this.d.roadmap) return null;
+    const undecided = proposalProblem(spec, this.d.roadmap.taskApproval(projectId, this.taskRoadmapMessages(this.tasks.get(taskId))).proposals);
+    if (undecided) return undecided;
     for (const part of [spec, ...spec.subtasks]) {
       const ids = [...(part.roadmapItemIds ?? []), ...(part.roadmap?.kind === 'existing' ? part.roadmap.itemIds : []), ...(part.roadmap?.kind === 'new' && part.roadmap.parentId ? [part.roadmap.parentId] : [])];
       for (const id of ids) {
@@ -3296,7 +3298,7 @@ export class ChatService {
       const lessons = this.d.knowledge ? lessonsBlock(this.d.knowledge, task.projectId, speaker?.id ?? CORTEX_AUTHOR, 'task_spec') : '';
       const wayOfThinking = this.d.knowledge ? wayOfThinkingBlock(this.d.knowledge, task.projectId) : '';
       const teamIdeas = !speaker || this.speakingLead(task) ? teamIdeasBlock(this.d, task) : null;
-      const instruction = specPrompt(task, !speaker, team.map((a) => `${a.name} (${a.role}, ${PROVIDER_LABEL[a.provider]})`), models, task.settings, maxSubtasks, this.d.workflows?.list(), { draftGoals: Boolean(this.d.knowledge && !this.d.knowledge.goals(task.projectId)), run: this.projectRunBrief(task) ?? undefined, ...(lessons ? { lessons } : {}), ...(wayOfThinking ? { wayOfThinking } : {}), ...(this.d.moodboard && !this.d.moodboard.snapshot(task.projectId).design ? { lookUnchosen: true } : {}), ...(this.speakingLead(task) ? { projectLead: true } : {}), ...(teamIdeas ? { teamIdeas } : {}) }) + unfinishedWorkBlock(leftovers, true);
+      const instruction = specPrompt(task, !speaker, team.map((a) => `${a.name} (${a.role}, ${PROVIDER_LABEL[a.provider]})`), models, task.settings, maxSubtasks, this.d.workflows?.list(), { draftGoals: Boolean(this.d.knowledge && !this.d.knowledge.goals(task.projectId)), run: this.projectRunBrief(task) ?? undefined, ...(lessons ? { lessons } : {}), ...(wayOfThinking ? { wayOfThinking } : {}), ...(this.d.moodboard && !this.d.moodboard.snapshot(task.projectId).design ? { lookUnchosen: true } : {}), ...(this.speakingLead(task) ? { projectLead: true } : {}), ...(teamIdeas ? { teamIdeas } : {}), ...(this.d.roadmap ? { roadmapProposals: this.d.roadmap.taskApproval(task.projectId, this.taskRoadmapMessages(task)).proposals } : {}) }) + unfinishedWorkBlock(leftovers, true);
       return await this.runStep(task, speaker, 'spec', retry ? `${instruction}\n\n${specRetryPrompt(retry.problem)}` : instruction, null, actor, retry?.attempt ?? 0);
     } finally {
       this.taskAdvancing.delete(taskId);

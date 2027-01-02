@@ -233,6 +233,8 @@ export const ROADMAP_CRITERION_MAX = 1000;
 
 export const ROADMAP_KINDS: readonly RoadmapKind[] = ['group', 'page', 'capability'];
 export const ROADMAP_MAX_DEPTH = 4;
+/** The shape every author of the plan keeps (model input): the pass that drafts it (aiPrompts.ts) and the lead that keeps it current after each task (maintenance.ts). */
+export const ROADMAP_SHAPE_RULE = 'The plan is a tree of parts: main parts (groups of the app) → pages or features → expected behaviour, at most four levels, no empty groups, no part twice under one parent.';
 export const ROADMAP_TITLE_MAX = 200;
 export const ROADMAP_TEXT_MAX = 5000;
 export const ROADMAP_GOAL_MAX = 400;

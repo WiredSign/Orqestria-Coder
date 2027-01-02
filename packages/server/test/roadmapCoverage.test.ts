@@ -110,4 +110,13 @@ describe('the gaps of a change set', () => {
     const elsewhere = coverageGaps({ changed: [{ path: 'api/.env.example', status: 'added' }, { path: shop, status: 'added' }], added: { [shop]: ['CREATE TABLE subscriptions (id int);'] }, value: set([{ op: 'update', itemId: 'orders', sourcePaths: [shop] }]), items: [orders] });
     expect(elsewhere).toEqual([{ kind: 'surface', path: shop, surface: { kind: 'table', path: shop, name: 'subscriptions' } }]);
   });
+
+  it('takes the route of a page part as the name of that route, whatever language its title is in', () => {
+    const changed = [{ path: 'routes/web.php', status: 'modified' as const }];
+    const added = { 'routes/web.php': ["Route::get('/invoices', [InvoiceController::class, 'index']);"] };
+    const page = { op: 'add' as const, key: 'invoices', title: 'Számlák', description: '', kind: 'page' as const, parentId: null, criteria: ['A kiállított számlák listája látszik'], sourcePaths: ['routes/web.php'] };
+    expect(coverageGaps({ changed, added, value: set([page]), items: [orders] })).toEqual([{ kind: 'surface', path: 'routes/web.php', surface: { kind: 'route', path: 'routes/web.php', name: '/invoices' } }]);
+    expect(coverageGaps({ changed, added, value: set([{ ...page, route: '/invoices' }]), items: [orders] })).toEqual([]);
+    expect(coverageGaps({ changed, added, value: set([{ op: 'update', itemId: 'orders', route: '/invoices', sourcePaths: ['routes/web.php'] }]), items: [orders] })).toEqual([]);
+  });
 });

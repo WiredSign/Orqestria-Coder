@@ -342,7 +342,7 @@ function readReplyBlocks(o: ChatService, s: ReplyWork) {
     // Who wrote it, now: the task's speaker can change before its work items exist (bindProjectLead).
     if (spec) spec = { ...spec, author: s.job.agent?.id ?? CORTEX_AUTHOR };
     if (spec) {
-      problem = o.roadmapSpecProblem(s.job.project.id, spec);
+      problem = o.roadmapSpecProblem(s.job.project.id, spec, s.job.step.taskId);
       if (problem) spec = null;
     }
   }

@@ -120,7 +120,7 @@ export function coverageGaps(input: { changed: ChangedFile[]; added: Record<stri
   const changedParts = new Set(value.changes.flatMap((c) => (c.op === 'update' || c.op === 'archive' ? [c.itemId] : [])));
   const texts = [
     ...items.flatMap((item) => [item.title, item.description, item.route ?? '', ...item.criteria]),
-    ...value.changes.flatMap((c) => (c.op === 'add' ? [c.title, c.description, ...c.criteria] : c.op === 'update' ? [c.title ?? '', c.description ?? '', ...(c.criteria ?? [])] : [])),
+    ...value.changes.flatMap((c) => (c.op === 'add' ? [c.title, c.description, c.route ?? '', ...c.criteria] : c.op === 'update' ? [c.title ?? '', c.description ?? '', c.route ?? '', ...(c.criteria ?? [])] : [])),
   ].join('\n').toLowerCase();
   // A settings template the change creates starts a framework in its folder: the settings it lists and the tables of
   // the migrations added with it are the framework's defaults, which no person decides. A later addition is a decision.

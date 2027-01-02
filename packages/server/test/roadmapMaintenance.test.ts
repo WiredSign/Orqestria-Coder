@@ -5,6 +5,7 @@ import { m } from '@orqestria/i18n';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { now } from '../src/db.ts';
 import { git, gitText } from '../src/git.ts';
+import { ROADMAP_SHAPE_RULE } from '../src/roadmap/types.ts';
 import { RoadmapMaintenance, roadmapChangesBlock } from '../src/roadmap/maintenance.ts';
 import type { Runtime } from '../src/runtime.ts';
 import { cleanup, makeRepo, makeRoadmapRuntime as makeRuntime, scratchDir } from './helpers.ts';
@@ -276,4 +277,24 @@ it('names a move into its own subtree and gives the depth and size limits',()=>{
  rt.db.prepare("WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<1996) INSERT INTO roadmap_items(id,project_id,parent_id,position,title,description,kind,route,committed,origin,sources,created_by,version,created_at,updated_at) SELECT 'bulk-'||i,?,NULL,i,'Bulk '||i,'','capability',NULL,1,'person','[]','t',1,?,? FROM n").run(scope.projectId,now(),now());
  expect(rt.roadmap.items(scope.projectId)).toHaveLength(2000);
  expect(refusal([add('one-too-many','One too many')])).toBe('A Roadmap can have at most 2000 parts.');
+});
+// A clinic's reception tool, far from the product that asked for this: the linked part stands for the whole tool.
+it('puts the pages a task built under the part it is linked to, each with its route',async()=>{
+ service.stage(scope,{requestId:'tree',expectedVersion:rt.roadmap.plan(scope.projectId).version,changes:[
+ {op:'update',itemId:partId,route:'/',sourcePaths:['notes.ts']},
+ {op:'add',key:'patients',title:'Betegek',description:'',kind:'group',parentId:partId,criteria:[],sourcePaths:['notes.ts']},
+ {op:'add',key:'today',title:'Mai betegek',description:'A recepció látja, ki jön ma',kind:'page',route:' /patients/today ',parentId:null,parentKey:'patients',criteria:['A mai betegek időrendben látszanak'],sourcePaths:['notes.ts']}]});
+ await service.afterMerge(await merge());
+ const items=rt.roadmap.items(scope.projectId),group=items.find(i=>i.title==='Betegek')!,page=items.find(i=>i.title==='Mai betegek')!;
+ expect(group.parentId).toBe(partId);expect(page.parentId).toBe(group.id);
+ expect(page.route).toBe('/patients/today');expect(group.route).toBeNull();
+ expect(rt.roadmap.item(scope.projectId,partId).route).toBe('/');
+});
+it('asks the lead for the plan\'s tree and the reviewers to send a flat part back',()=>{
+ const prompt=service.prompt(scope.projectId,scope.workItemId,scope.runId);
+ expect(prompt).toContain(ROADMAP_SHAPE_RULE);
+ expect(prompt).toContain('a part of its own');
+ expect(prompt).toContain("route?:string");
+ service.stage(scope,{requestId:'flat',expectedVersion:rt.roadmap.plan(scope.projectId).version,changes:[{op:'update',itemId:partId,description:'Pages: /patients, /rooms, /billing',sourcePaths:['notes.ts']}]});
+ expect(service.reviewBlock(scope.attemptId)).toContain('instead of child parts');
 });

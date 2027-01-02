@@ -142,4 +142,56 @@ describe('roadmapItemIds', () => {
     expect(rt.chat.tasks.get(task.id).status).toBe('failed');
   });
 
+  /** A lending library whose plan words the proposed part its own way; `answer` gives the plan's classification the ids the prompt listed. */
+  async function lending(classify: (proposalId: string | undefined, turn: number) => Record<string, unknown>) {
+    let plans = 0;
+    const { project, prompts } = await setup((req) => {
+      if (req.prompt.includes('Now write the specification')) return `Plan.${fence('orqestria-task-spec', {
+        title: 'Build lending', description: 'Members borrow and return books', acceptance: ['A returned book can be borrowed again'], lead: { agent: 'Leo' },
+        roadmap: { kind: 'new', title: 'The complete book lending desk', description: 'Borrowing and returning', parentId: null, acceptance: ['A returned book can be borrowed again'], ...classify(/"id":"([\da-f-]{36})","path":"Book lending"/.exec(req.prompt)?.[1], ++plans) },
+        subtasks: [], askBeforeStart: true, askBeforeMerge: true,
+      })}`;
+      return `On it.${fence('orqestria-task', { title: 'Build lending', summary: 'Members borrow and return books', consult: [] })}${fence('orqestria-roadmap', [{ title: 'Book lending', parentId: null, description: 'Members borrow books' }])}`;
+    });
+    const sent = await rt.chat.send(project.id, { message: 'Build the lending of the library' }, 'person');
+    await rt.chat.idle();
+    const id = rt.chat.tasks.list(sent.conversation.id)[0]!.id;
+    rt.chat.choose(id, 'approval', 'person');
+    await settle(() => ['awaiting_start', 'failed'].includes(rt.chat.tasks.get(id).status));
+    const task = rt.chat.tasks.get(id);
+    const shown = task.question?.kind === 'start' ? task.question.roadmap : undefined;
+    const start = (ids = shown!.proposals.map((proposal) => proposal.id)) => rt.chat.answer(id, 'yes', 'person', { roadmapVersion: shown!.expectedVersion, roadmapProposalIds: ids });
+    const added = () => rt.roadmap.items(project.id).filter((part) => !['Jegyzetek', 'Lista'].includes(part.title));
+    return { project, prompts, task, start, added, plans: () => plans };
+  }
+
+  it('builds the proposed part itself when the plan words it differently, instead of adding a second one', async () => {
+    const { project, task, start, added } = await lending((proposalId) => (proposalId ? { proposalId } : {}));
+    start();
+    expect(added().map((part) => part.title)).toEqual(['Book lending']);
+    const [part] = added();
+    expect(rt.roadmap.criteria(project.id).filter((criterion) => criterion.itemId === part!.id).map((criterion) => criterion.text)).toEqual(['A returned book can be borrowed again']);
+    expect(rt.roadmapClassification.requireClassified(task.workItemIds[0]!).itemIds).toEqual([part!.id]);
+  });
+
+  it('sends a plan back that does not say whether its new part is the proposed one, and keeps a different part apart', async () => {
+    const { prompts, plans, start, added } = await lending((_, turn) => (turn === 1 ? {} : { proposalId: null }));
+    expect(plans()).toBe(2);
+    expect(prompts.filter((prompt) => prompt.includes('Now write the specification'))[1]).toContain('does not say whether');
+    start();
+    expect(added().map((part) => part.title).sort()).toEqual(['Book lending', 'The complete book lending desk']);
+  });
+
+  it('sends a plan back that names a proposal this task does not have', async () => {
+    const { plans, task } = await lending((proposalId, turn) => ({ proposalId: turn === 1 ? '00000000-0000-4000-8000-000000000000' : proposalId ?? null }));
+    expect(plans()).toBe(2);
+    expect(task.status).toBe('awaiting_start');
+  });
+
+  it('adds no part under other words when the person unchecked the proposal', async () => {
+    const { task, start, added } = await lending((proposalId) => (proposalId ? { proposalId } : {}));
+    start([]);
+    expect(added()).toEqual([]);
+    expect(rt.chat.tasks.get(task.id).failure).toMatchObject({ kind: 'items_failed' });
+  });
 });

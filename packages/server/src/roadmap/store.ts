@@ -58,6 +58,8 @@ export interface CreateItemInput {
   title: string;
   committed?: boolean;
   kind?: RoadmapKind;
+  /** A page's address in the product (types.ts RoadmapItem.route). */
+  route?: string | null;
   description?: string;
   position?: number;
   origin?: RoadmapOrigin;
@@ -875,7 +877,7 @@ export class RoadmapStore {
   }
 
   /** Inserts a live part (its parent checked, the depth and size limits kept) among its siblings; no version, no event. */
-  protected insertItem(projectId: string, input: Omit<CreateItemInput, 'projectId'> & { route?: string | null }, actor: string, at: string): string {
+  protected insertItem(projectId: string, input: Omit<CreateItemInput, 'projectId'>, actor: string, at: string): string {
     if (input.parentId !== null) {
       this.liveRow(projectId, input.parentId);
       if (this.depth(projectId, input.parentId) >= ROADMAP_MAX_DEPTH) throw tooDeep();
@@ -960,6 +962,13 @@ export class RoadmapStore {
     const row = this.db.prepare("SELECT * FROM roadmap_proposals WHERE id = ? AND project_id = ? AND kind = 'idea'").get(id, projectId) as ProposalRow | undefined;
     if (!row) throw new DomainError('not_found', m.srv_roadmap_proposal_not_found(), { proposalId: id });
     return toProposal(row);
+  }
+
+  /** The live part an idea became; null while it is undecided or dismissed, or once its part is gone. */
+  ideaPart(projectId: string, proposalId: string): RoadmapItem | null {
+    const row = this.db.prepare("SELECT i.* FROM roadmap_proposals p JOIN roadmap_items i ON i.id = p.applied_item_id AND i.project_id = p.project_id WHERE p.id = ? AND p.project_id = ? AND p.kind = 'idea' AND i.archived_at IS NULL")
+      .get(proposalId, projectId) as ItemRow | undefined;
+    return row ? toItem(row) : null;
   }
 
   private pendingProposal(projectId: string, id: string): RoadmapIdeaProposal {

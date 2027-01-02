@@ -65,6 +65,17 @@ describe('design first', () => {
     expect(policy.foundation).toBe(expected);
   });
 
+  it('has quick work record the look it settles instead of running the direction round', async () => {
+    const { rt, project } = await setup('create');
+    vi.spyOn(rt.orchestrator, 'startOrQueue').mockResolvedValue(undefined as never);
+    const sent = await rt.chat.send(project.id, { message: 'Build the booking app', autonomy: 'autonomous', workMode: 'quick' }, 'test');
+    const task = await settled(rt, () => rt.chat.tasks.list(sent.conversation.id)[0], 'running');
+    const policy = rt.workItems.get(task.workItemIds[0]!).runPolicy;
+    expect(policy.recordsLook).toBe(true);
+    expect(policy.judgedByEye).toBeUndefined();
+    expect(policy.foundation).toBeUndefined();
+  });
+
   it('recovers a previously persisted design gate after the person grants autonomy', async () => {
     const { rt, project } = await setup('create');
     vi.spyOn(rt.orchestrator, 'startOrQueue').mockResolvedValue(undefined as never);

@@ -6,7 +6,7 @@
  */
 import { jsonObjectIn } from '../mcpReadme.ts';
 import { data } from '../workflow/prompts.ts';
-import { ROADMAP_CRITERIA_MAX, ROADMAP_CRITERION_MAX, ROADMAP_KINDS, ROADMAP_MAX_DEPTH, ROADMAP_TEXT_MAX, ROADMAP_TITLE_MAX, type RoadmapKind, type RoadmapSource } from './types.ts';
+import { ROADMAP_CRITERIA_MAX, ROADMAP_CRITERION_MAX, ROADMAP_KINDS, ROADMAP_MAX_DEPTH, ROADMAP_SHAPE_RULE, ROADMAP_TEXT_MAX, ROADMAP_TITLE_MAX, type RoadmapKind, type RoadmapSource } from './types.ts';
 
 export type ComposeOrigin = 'asked' | 'built' | 'suggested';
 
@@ -72,7 +72,7 @@ export function composePrompt(input: {
 }): string {
   const lines = [
     `You are drafting the Roadmap of the software project "${input.project}": a plan in plain words for a person who is not a developer.`,
-    'The plan is a tree of parts: main parts (groups of the app) → pages or features → expected behaviour, at most four levels, no empty groups, no part twice under one parent.',
+    ROADMAP_SHAPE_RULE,
     'Read the material below and the repository in the current folder (read-only: change nothing). Tell apart what the person asked for (in a conversation or a work item: origin "asked"), what the code already has though nobody asked here (origin "built"), and your own suggestions (origin "suggested").',
     'Every part that is not a group of other parts needs at least one source: {"conversationId": "...", "messageId": "..."} for a request in a conversation, {"workItemId": "..."} for a work item, {"path": "relative/path"} for where the code has it. Use only ids from the material.',
     'For each part that should work in a checkable way, give 1 to 5 "criteria": short sentences of what must be true for it to count as done ("A saved note is still there after a reload.").',

@@ -23,22 +23,35 @@ import { adoptSpeculativeWorktree as adoptTournamentWorktree, measureTournamentW
 import type { WorkItem } from '../workItems.ts';
 import type { Worktree } from '../worktrees.ts';
 import { metricGoalSchema } from '../workflow/metricLoop.ts';
-import { directionsDue, executeLeadWithDirections } from './directionRound.ts';
+import { directionsDue, executeLeadWithDirections, keepRecordedLook, lookRecordDue, RECORD_LOOK } from './directionRound.ts';
 import { executeAgent, executeWithFallback } from './execution.ts';
 import { executeLeadWithMetricLoop } from './metricLoop.ts';
 
-export async function executeLeadWithOptionalTournament(o: Orchestrator, 
+type LeadPrompt = (runsAs: Agent, assignedServers?: readonly string[]) => Promise<string>;
+
+export async function executeLeadWithOptionalTournament(o: Orchestrator, run: Run, attempt: Attempt, phase: ResolvedStep, project: Project, item: WorkItem, lead: Agent,
+  prompt: LeadPrompt, context: ContextEntry[], worktree: Worktree, signal: AbortSignal, warmPrompt?: LeadPrompt,
+): Promise<{ result: ExecutionResult; agent: Agent }> {
+  // Work that settles an unchosen look without a direction round records it, and the record is kept as the working design (directionRound.ts).
+  if (!(phase.mode === 'workspace_write' && changesCode(phase.id) && await lookRecordDue(o, run, item))) return executeLeadTurn(o, run, attempt, phase, project, item, lead, prompt, context, worktree, signal, warmPrompt);
+  const asking = (inner: LeadPrompt): LeadPrompt => async (runsAs, servers) => `${await inner(runsAs, servers)}\n\n${RECORD_LOOK}`;
+  const done = await executeLeadTurn(o, run, attempt, phase, project, item, lead, asking(prompt), context, worktree, signal, warmPrompt && asking(warmPrompt));
+  keepRecordedLook(o, run, attempt, item, done.agent, done.result.answer ?? '', worktree.path);
+  return done;
+}
+
+async function executeLeadTurn(o: Orchestrator, 
   run: Run,
   attempt: Attempt,
   phase: ResolvedStep,
   project: Project,
   item: WorkItem,
   lead: Agent,
-  prompt: (runsAs: Agent, assignedServers?: readonly string[]) => Promise<string>,
+  prompt: LeadPrompt,
   context: ContextEntry[],
   worktree: Worktree,
   signal: AbortSignal,
-  warmPrompt?: (runsAs: Agent, assignedServers?: readonly string[]) => Promise<string>,
+  warmPrompt?: LeadPrompt,
 ): Promise<{ result: ExecutionResult; agent: Agent }> {
   const taskFp = roadmapTaskFingerprint(item);
   // A goal that pushes one number runs its first build of a code step as the metric loop; revisions run as usual.

@@ -4,7 +4,8 @@
  * the references, and only the winner is built. When every one could belong to any other product of its kind, the lead
  * makes new ones, once. The winner goes to the Moodboard as a proposal and is the working design the later parts follow
  * and are checked against until the person accepts, changes or rejects it. Nothing here can block the work: without
- * usable directions or a verdict, the lead goes on and chooses itself.
+ * usable directions or a verdict, the lead goes on and chooses itself. Work that settles the look without a round
+ * (the Hub's quick work mode) records it instead, and that record is the working design in the same way.
  */
 import { lstatSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { basename, extname, join, sep } from 'node:path';
@@ -101,6 +102,24 @@ function comparisonPrompt(item: WorkItem, directions: readonly Direction[], refe
   ].join('\n\n');
 }
 
+/** What a lead is asked when its work settles the look without a round (model input): the look it chose still gets its document. */
+export const RECORD_LOOK = `THE LOOK: nobody has chosen how this product looks yet, and this work settles it on the way, without a separate design round. Where your work shows people anything, decide its look for this product rather than by a framework's defaults (imagery, type, colour, spacing, composition, components), write those decisions and why they fit this product into a short document in the repository, and end your answer with a fenced block tagged ${LOOK_DOCUMENT_FENCE}: {"path": that document's path from the repository root, "why": one sentence on why this look fits}. The document goes to the Moodboard as a proposal the person can accept or change, and later work follows it. Leave the block out when this part shows people nothing.`;
+
+/** Due while a part that settles the look on the way (chatTasks.ts foundationPolicy) runs in a project with no design yet, accepted or working. */
+export async function lookRecordDue(o: Orchestrator, run: Run, item: WorkItem): Promise<boolean> {
+  return item.runPolicy.recordsLook === true && Boolean(o.d.attachments && o.d.moodboard) && !o.d.knowledge.design(run.projectId) && !(await workingDesign(o.d, run.projectId));
+}
+
+/** The document a lead's answer names for the look it settled, kept like a round's winner; an answer that names none keeps nothing. */
+export function keepRecordedLook(o: Orchestrator, run: Run, attempt: Attempt, item: WorkItem, agent: Agent, answer: string, dir: string): void {
+  const block = lastBlock(answer, LOOK_DOCUMENT_FENCE) as { path?: unknown; why?: unknown } | undefined;
+  const document = typeof block?.path === 'string' ? fileInside(dir, join(dir, block.path), DESIGN_MAX_CHARS * 4) : null;
+  if (!document) return;
+  const why = typeof block?.why === 'string' ? block.why.trim().slice(0, 1000) : '';
+  const proposalId = keepWorkingDesign(o.d.moodboard!, run.projectId, attempt.id, `agent:${agent.id}`, { name: item.title, idea: why }, [], readFileSync(document, 'utf8'), null);
+  if (proposalId) o.emit(run.id, 'design.working_chosen', { attemptId: attempt.id, workItemId: item.id, proposalId, name: item.title });
+}
+
 /** Due until it ended or something was built: a first attempt that waited for a CLI goes on in a later one. */
 export function directionsDue(o: Orchestrator, run: Run, attempt: Attempt, item: WorkItem): boolean {
   if (!item.runPolicy.judgedByEye || !o.d.attachments || !o.d.moodboard) return false;
@@ -154,7 +173,11 @@ export async function executeLeadWithDirections(o: Orchestrator, run: Run, attem
         why: verdict?.why ?? '', attachmentIds: pictures.map((p) => p[0]!.id) });
       if (!again) break;
     }
-    if (!directions) return await build('No separate direction round took place. Make and weigh the alternatives yourself, as the foundation rule says.');
+    if (!directions) {
+      const built = await build(`No separate direction round took place. Make and weigh the alternatives yourself, as the foundation rule says.\n\n${RECORD_LOOK}`);
+      keepRecordedLook(o, run, attempt, item, built.agent, built.result.answer ?? '', dir);
+      return built;
+    }
 
     const winner = verdict?.winner ? directions[verdict.winner - 1]! : null;
     const list = directions.map((d, i) => `${i + 1}. ${d.name}: ${d.idea} (${d.pictures.map((p) => p.slice(realpathSync(dir).length + 1)).join(', ')})`).join('\n');
@@ -207,7 +230,7 @@ async function compare(o: Orchestrator, run: Run, attempt: Attempt, phase: Resol
 }
 
 /** The winner on the Moodboard, as a proposal the person decides on; null when it could not be kept there. */
-function keepWorkingDesign(moodboard: MoodboardStore, projectId: string, attemptId: string, actor: string, chosen: Direction, pictures: readonly Attachment[], document: string | null, verdict: DirectionVerdict | null): string | null {
+function keepWorkingDesign(moodboard: MoodboardStore, projectId: string, attemptId: string, actor: string, chosen: Pick<Direction, 'name' | 'idea'>, pictures: readonly Attachment[], document: string | null, verdict: DirectionVerdict | null): string | null {
   try {
     const referenceIds = pictures.map((picture) => moodboard.addReference(projectId, { title: chosen.name, attachmentId: picture.id, note: chosen.idea, requestId: `${attemptId}:${picture.id}` }, actor).id);
     const content = (document?.trim() || [`# ${chosen.name}`, chosen.idea, verdict?.why ?? ''].filter(Boolean).join('\n\n')).slice(0, DESIGN_MAX_CHARS - 5000);
@@ -222,8 +245,8 @@ function keepWorkingDesign(moodboard: MoodboardStore, projectId: string, attempt
 export interface WorkingDesign { id: string; prompt: string; files: AttachmentFile[] }
 
 /**
- * The design the team chose in a direction round, while the person has accepted none and the proposal still waits for
- * them. An accepted design always stands above it, and one whose work item was cancelled binds nobody.
+ * The design the team chose, in a direction round or while building without one, while the person has accepted none and
+ * the proposal still waits for them. An accepted design always stands above it, and one whose work item was cancelled binds nobody.
  */
 export async function workingDesign(d: { db: Db; knowledge: Pick<KnowledgeStore, 'design'>; moodboard?: MoodboardStore; attachments?: AttachmentStore }, projectId: string): Promise<WorkingDesign | null> {
   if (!d.moodboard || !d.attachments || d.knowledge.design(projectId)) return null;
@@ -236,7 +259,7 @@ export async function workingDesign(d: { db: Db; knowledge: Pick<KnowledgeStore,
   const pictures = snapshot.references.flatMap((r) => (proposal.referenceIds.includes(r.id) && r.attachment ? [r.attachment] : []));
   const files = d.attachments.files(pictures).map((file) => ({ ...file, withPrompt: false }));
   return { id: proposal.id, files, prompt: [
-    'WORKING DESIGN: the team chose this look by comparing rendered directions; it is not accepted by the person yet. Follow it wherever this work touches what people see, so that the product stays one piece: a departure needs a reason you record. It limits nothing else.',
+    'WORKING DESIGN: the team chose this look for the product; it is not accepted by the person yet. Follow it wherever this work touches what people see, so that the product stays one piece: a departure needs a reason you record. It limits nothing else.',
     data('WORKING DESIGN', `${proposal.content.slice(0, DESIGN_CONTEXT_CHARS)}${files.length ? `\n\nIts pictures: ${files.map((f) => f.path).join(', ')}` : ''}`),
   ].join('\n\n') };
 }

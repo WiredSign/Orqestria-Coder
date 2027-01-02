@@ -8,11 +8,14 @@ import type { EventStore } from '../events.ts';
 import type { WorkItem } from '../workItems.ts';
 import type { BlockShape } from '../workflow/blockRetry.ts';
 import type { RoadmapStore } from './store.ts';
+import type { RoadmapTaskApproval } from './types.ts';
 
 const id = z.string().regex(/^[A-Za-z0-9-]{1,64}$/);
 export const roadmapClassificationSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('existing'), itemIds: z.array(id).min(1).max(10) }).strict(),
-  z.object({ kind: z.literal('new'), title: z.string().trim().min(1).max(200), description: z.string().trim().min(1).max(5000), parentId: id.nullable(), acceptance: z.array(z.string().trim().min(1).max(1000)).min(1).max(30) }).strict(),
+  z.object({ kind: z.literal('new'), title: z.string().trim().min(1).max(200), description: z.string().trim().min(1).max(5000), parentId: id.nullable(), acceptance: z.array(z.string().trim().min(1).max(1000)).min(1).max(30),
+    /** The idea proposal of its own task this part is, in whatever words; null says it is none of them (chat.ts roadmapSpecProblem). */
+    proposalId: id.nullable().optional() }).strict(),
   z.object({ kind: z.literal('not_product'), reason: z.string().trim().min(1).max(1000) }).strict(),
 ]);
 export type RoadmapClassification = z.infer<typeof roadmapClassificationSchema>;
@@ -48,7 +51,7 @@ export class RoadmapClassificationService {
     return transaction(this.db, () => {
       const task = this.task(workItemId);
       const previous = this.decision(workItemId);
-      if (decision.kind === 'new') this.requireNewPartAllowed(workItemId, decision.title);
+      if (decision.kind === 'new') this.requireNewPartAllowed(workItemId, decision);
       if (decision.kind === 'new' && previous && JSON.stringify(previous.decision) === JSON.stringify(decision) && this.fingerprintOf(workItemId) === fingerprint(task)) {
         // Replaying a completed request cannot recreate an archived capability or resurrect a removed link.
         return this.requireClassified(workItemId);
@@ -60,9 +63,8 @@ export class RoadmapClassificationService {
         itemIds = decision.itemIds;
       } else {
         if (decision.parentId) this.roadmap.item(task.project_id, decision.parentId);
-        // Concurrent tasks naming the same part under the same parent reuse it, without rewriting its brief.
-        const normalized = decision.title.normalize('NFKC').trim().toLowerCase();
-        const existing = this.roadmap.items(task.project_id).find((part) => part.parentId === decision.parentId && part.title.normalize('NFKC').trim().toLowerCase() === normalized);
+        // The part its approved proposal became, or one a concurrent task named the same under the same parent: reused, without rewriting its brief.
+        const existing = (decision.proposalId ? this.roadmap.ideaPart(task.project_id, decision.proposalId) : null) ?? this.roadmap.items(task.project_id).find((part) => part.parentId === decision.parentId && normalizedTitle(part.title) === normalizedTitle(decision.title));
         const part = existing ?? this.roadmap.createItem({ projectId: task.project_id, parentId: decision.parentId, title: decision.title, description: decision.description, kind: 'capability', committed: true, origin: 'agent' }, actor);
         const criteria = new Set(this.roadmap.criteria(task.project_id).filter((criterion) => criterion.itemId === part.id).map((criterion) => criterion.text));
         for (const text of decision.acceptance) if (!criteria.has(text)) { this.roadmap.addCriterion(task.project_id, part.id, text, actor); criteria.add(text); }
@@ -135,15 +137,14 @@ export class RoadmapClassificationService {
   }
 
   /** A task's explicit unchecked proposal cannot be reintroduced by its next agent pass. */
-  private requireNewPartAllowed(workItemId: string, title: string): void {
+  private requireNewPartAllowed(workItemId: string, decision: { title: string; proposalId?: string | null }): void {
     const tasks = this.db.prepare('SELECT t.origin_message_id, t.spec FROM chat_tasks t, json_each(t.work_item_ids) w WHERE w.value = ?').all(workItemId) as Array<{ origin_message_id: string | null; spec: string | null }>;
-    const normalize = (text: string) => text.normalize('NFKC').trim().toLowerCase();
     for (const task of tasks) {
       const spec = task.spec ? JSON.parse(task.spec) as { roadmapApprovalIds?: string[]; roadmapMessageIds?: string[] } : null;
       if (!spec?.roadmapApprovalIds) continue;
       const messages = [...(task.origin_message_id ? [task.origin_message_id] : []), ...(spec.roadmapMessageIds ?? [])];
       const proposals = [...this.roadmap.ideasForMessages(messages).values()].flat();
-      if (proposals.some((proposal) => normalize(proposal.title) === normalize(title) && !spec.roadmapApprovalIds!.includes(proposal.id))) {
+      if (proposals.some((proposal) => (proposal.id === decision.proposalId || normalizedTitle(proposal.title) === normalizedTitle(decision.title)) && !spec.roadmapApprovalIds!.includes(proposal.id))) {
         throw new DomainError('requires_approval', m.srv_roadmap_classification_declined());
       }
     }
@@ -154,6 +155,25 @@ export class RoadmapClassificationService {
     if (!task) throw new DomainError('not_found', m.srv_roadmap_work_item_not_found(), { workItemId });
     return task;
   }
+}
+
+const normalizedTitle = (text: string) => text.normalize('NFKC').trim().toLowerCase();
+
+interface PlannedPart { title: string; roadmap?: RoadmapClassification }
+/**
+ * What a plan leaves open about its task's own proposals, as the planner's retry reads it (model input): a new part that
+ * names an unknown one, or that does not say whether it is one of them. Left open, the Roadmap would get the part twice.
+ */
+export function proposalProblem(plan: PlannedPart & { subtasks: PlannedPart[] }, proposals: RoadmapTaskApproval['proposals']): string | null {
+  for (const { title, roadmap } of [plan, ...plan.subtasks]) {
+    if (roadmap?.kind !== 'new') continue;
+    const { proposalId } = roadmap;
+    if (proposalId ? proposals.some((proposal) => proposal.id === proposalId) : proposalId === null || !proposals.length) continue;
+    const named = (path: string) => normalizedTitle(` › ${path}`).endsWith(normalizedTitle(` › ${roadmap.title}`));
+    if (!proposalId && proposals.some((proposal) => named(proposal.path))) continue;
+    return `the new Roadmap part "${roadmap.title}" on "${title}" ${proposalId ? `names proposalId ${proposalId}, which is no proposal of this task` : 'does not say whether it is one of this task\'s own proposals'}. Set its "proposalId" to the id of the proposal it is, or to null when it is a different part. The proposals: ${JSON.stringify(proposals)}`;
+  }
+  return null;
 }
 
 /** The classification as the retry names it (blockRetry.ts). */

@@ -184,6 +184,8 @@ export interface RunPolicy {
   foundation?: true;
   /** A foundation judged by looking at it: its first build compares rendered directions (orchestrator/directionRound.ts). */
   judgedByEye?: true;
+  /** It settles the product's look on the way, without that round (the Hub's quick work mode): its lead records the look, kept as the working design. */
+  recordsLook?: true;
   /** Retained for old stored work items. Never used for skill selection or staffing. */
   skillKeywords?: string[];
   /** The workflow came from the type's default, not from a choice: each start decides it again (redecideDefaultTemplate). */

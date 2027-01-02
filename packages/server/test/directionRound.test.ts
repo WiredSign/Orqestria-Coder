@@ -4,8 +4,9 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ScriptedBackend, type ExecutionRequest } from '../src/execution/backend.ts';
 import { git } from '../src/git.ts';
-import { DIRECTIONS_FENCE, VERDICT_FENCE, parseDirections, directionsDue, parseVerdict, workingDesign } from '../src/orchestrator/directionRound.ts';
+import { DIRECTIONS_FENCE, LOOK_DOCUMENT_FENCE, VERDICT_FENCE, parseDirections, directionsDue, parseVerdict, workingDesign } from '../src/orchestrator/directionRound.ts';
 import type { Runtime } from '../src/runtime.ts';
+import type { WorkItem } from '../src/workItems.ts';
 import { cleanup, makeRepo, makeRuntime, scratchDir } from './helpers.ts';
 
 let dir: string | undefined;
@@ -31,7 +32,7 @@ function draw(cwd: string): string {
 }
 
 /** A printed menu, not a screen: the round belongs to whatever is judged by looking at it. */
-async function setup(judge: (round: number) => string, lead?: (req: ExecutionRequest, turn: number) => string) {
+async function setup(judge: (round: number) => string, lead?: (req: ExecutionRequest, turn: number) => string, runPolicy: WorkItem['runPolicy'] = { foundation: true, judgedByEye: true }) {
   dir = scratchDir();
   const repoPath = await makeRepo(dir);
   const leads: ExecutionRequest[] = [], judges: ExecutionRequest[] = [];
@@ -60,7 +61,7 @@ async function setup(judge: (round: number) => string, lead?: (req: ExecutionReq
   rt.moodboard.addReference(project.id, { title: 'A type foundry', sourceUrl: 'https://example.com/type', attachmentId: (await sketch('found.png')).id, note: '', requestId: 'r3' }, `agent:${ida.id}`);
   const item = rt.workItems.create({
     projectId: project.id, type: 'task', template: rt.workflows.get('small').key, title: 'Design the printed menu', description: 'The look of the menu.',
-    acceptance: ['The menu has its look'], runPolicy: { foundation: true, judgedByEye: true },
+    acceptance: ['The menu has its look'], runPolicy,
   }, 'user');
   await rt.orchestrator.start(item.id, 'user');
   await rt.orchestrator.waitForIdle();
@@ -109,14 +110,18 @@ describe('direction round', () => {
   });
 
   it('builds as usual when no directions come, and never blocks on the comparison', async () => {
-    const { rt, item, leads, judges, events } = await setup(() => 'no block', (req, turn) => {
-      if (turn > 2) writeFileSync(join(req.cwd, 'menu.html'), '<h1>Menu</h1>\n');
-      return 'Done.';
+    const { rt, project, item, leads, judges, events } = await setup(() => 'no block', (req, turn) => {
+      if (turn <= 2) return 'Done.';
+      writeFileSync(join(req.cwd, 'menu.html'), '<h1>Menu</h1>\n');
+      writeFileSync(join(req.cwd, 'look.md'), '# Look\nInk on kraft paper, hand-cut letters.\n');
+      return `Done.${fence(LOOK_DOCUMENT_FENCE, { path: 'look.md', why: 'It is the kitchen\'s own hand' })}`;
     });
     expect(rt.orchestrator.latestRun(item.id)!.state).toBe('completed');
     expect(leads).toHaveLength(3); // asked once more, then built
     expect(judges).toHaveLength(0);
     expect(events().some((e) => e.type === 'design.directions_skipped')).toBe(true);
+    // The look the lead then chose alone is still recorded for the work that follows.
+    expect((await workingDesign(rt, project.id))!.prompt).toContain('Ink on kraft paper');
   });
 
   it('lets the designer choose when the judge gives no verdict', async () => {
@@ -124,6 +129,38 @@ describe('direction round', () => {
     expect(rt.orchestrator.latestRun(item.id)!.state).toBe('completed');
     expect(leads).toHaveLength(2);
     expect(leads[1]!.prompt).toContain('choose');
+  });
+});
+
+describe('a look settled without a round', () => {
+  it('keeps the document the lead names as the working design, and asks no later part for it again', async () => {
+    const { rt, project, item, leads, judges, events } = await setup(() => verdict(1), undefined, { recordsLook: true });
+    expect(rt.orchestrator.latestRun(item.id)!.state).toBe('completed');
+    expect(leads).toHaveLength(1); // no directions, no comparison: one build
+    expect(judges).toHaveLength(0);
+    expect(leads[0]!.prompt).toContain(LOOK_DOCUMENT_FENCE);
+    const design = await workingDesign(rt, project.id);
+    expect(design!.prompt).toContain('Ink on kraft paper');
+    expect(design!.prompt).toContain('not accepted by the person');
+    expect(rt.moodboard.snapshot(project.id).design).toBeNull(); // the person still decides
+    expect(events().filter((e) => e.type === 'design.working_chosen')).toHaveLength(1);
+    const next = rt.workItems.create({ projectId: project.id, type: 'task', template: rt.workflows.get('small').key, title: 'Wine list', description: 'One more page.', acceptance: ['The wine list is there'], runPolicy: { recordsLook: true } }, 'user');
+    await rt.orchestrator.start(next.id, 'user');
+    await rt.orchestrator.waitForIdle();
+    expect(leads.at(-1)!.prompt).toContain('Ink on kraft paper');
+    expect(leads.at(-1)!.prompt).not.toContain(LOOK_DOCUMENT_FENCE);
+    expect(events().filter((e) => e.type === 'design.working_chosen')).toHaveLength(1);
+  });
+
+  it('goes on without a design when the lead names no document', async () => {
+    const { rt, project, item, leads } = await setup(() => verdict(1), (req) => {
+      writeFileSync(join(req.cwd, 'menu.html'), '<h1>Menu</h1>\n');
+      return 'Built.';
+    }, { recordsLook: true });
+    expect(rt.orchestrator.latestRun(item.id)!.state).toBe('completed');
+    expect(leads).toHaveLength(1);
+    expect(await workingDesign(rt, project.id)).toBeNull();
+    expect(rt.moodboard.snapshot(project.id).proposals).toHaveLength(0);
   });
 });
 
